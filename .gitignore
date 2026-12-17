@@ -1,0 +1,30 @@
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Office & editor temporary files
+~$*
+*.tmp
+*.bak
+*.swp
+*~
+
+# Sensitive configs & credentials
+.env
+.env.*
+auth.json
+*.pem
+*.key
+id_rsa*
+*.pfx
+*secret*
+*token*
+*credential*
+
+# Common caches & environments
+__pycache__/
+node_modules/
+.venv/
+venv/
