@@ -1,0 +1,111 @@
+{
+  "schema_version": "V10.3.5",
+  "active_candidate_scheme": "scheme_a_13",
+  "status_tag": "[待作者裁决｜工程推荐]",
+  "units": {
+    "volume": "万方 (1 万方 = 10,000 方)",
+    "annual_flow": "万方/年",
+    "peak_flow": "方/时辰 (1 时辰 = 2 小时)",
+    "pressure": "LP (灵压帕, 绝对正压强)",
+    "heat": "LH (架空盆地宏观工程热能单位)"
+  },
+  "aquifer_common": {
+    "q_hot_in": 100.0,
+    "v_buf_eq": 1000.0,
+    "v_buf_min_physical": 0.0,
+    "p_cold": 100.0,
+    "p_eq": 130.0,
+    "p_sill_stop": 128.0,
+    "p_sill_resume": 128.5,
+    "q_nat_max": 30.0,
+    "q_ext_normal": 70.0,
+    "q_ext_warn_y1": 87.0,
+    "q_ext_over": 105.0,
+    "q_ext_recovery": 60.0,
+    "linear_valid_v_range": [600.0, 1000.0]
+  },
+  "dark_valve_schemes": {
+    "scheme_a_13": {
+      "label": "方案A：13.0万方/年恒定暗阀（V10.3.5推荐候选）",
+      "q_valve": 13.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -18.0,
+      "annual_dp_critical": -2.25,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 748.0,
+      "expected_vol1_p": 98.5,
+      "expected_vol2_v": 730.0,
+      "expected_vol2_p": 96.25,
+      "expected_node9_v": 712.0,
+      "expected_node9_p": 94.0,
+      "expected_t12_v": 725.0,
+      "expected_t12_p": 95.625
+    },
+    "scheme_b1_18": {
+      "label": "方案B1：18.0万方/年恒定暗阀（沿用k_P=0.125）",
+      "q_valve": 18.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.875,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 698.0,
+      "expected_vol1_p": 92.25,
+      "expected_vol2_v": 675.0,
+      "expected_vol2_p": 89.375,
+      "expected_node9_v": 652.0,
+      "expected_node9_p": 86.5,
+      "expected_t12_v": 670.0,
+      "expected_t12_p": 88.75
+    },
+    "scheme_b2_18": {
+      "label": "方案B2：18.0万方/年恒定暗阀（重标定k_P=36/348≈0.103448）",
+      "q_valve": 18.0,
+      "k_p": 0.10344827586206896,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.3793103448275863,
+      "expected_spring_stop_yr": -21,
+      "expected_node8_v": 924.3793103448276,
+      "expected_node8_p": 122.17717003567182,
+      "expected_vol1_v": 694.3793103448276,
+      "expected_vol1_p": 98.38406658739596,
+      "expected_vol2_v": 671.3793103448276,
+      "expected_vol2_p": 96.00475624256837,
+      "expected_node9_v": 648.3793103448276,
+      "expected_node9_p": 93.62544589774078,
+      "expected_t12_v": 666.3793103448276,
+      "expected_t12_p": 95.48751486325802
+    }
+  },
+  "hydrograph_36_shichen": {
+    "duration_shichen": 36,
+    "total_inflow_m3": 12600.0,
+    "design_sluice_cap": 360.0,
+    "design_basin_max": 1500.0,
+    "degraded_sluice_cap": 180.0,
+    "degraded_basin_max": 600.0,
+    "valley_settling_ratio": 0.15,
+    "sea_outflow_ratio": 0.85
+  },
+  "thermal_research_hypothesis": {
+    "shichen_per_year": 4383.0,
+    "h_dot_geo_per_shichen": 1000.0,
+    "alpha_cold_per_m3": 4.0,
+    "c_eff_lh_per_c": 900.0,
+    "eta_ground_scenarios": [
+      {"name": "严格禁采(ΔQ=45万方/年, η=0.25%)", "dq_m3": 450000.0, "eta": 0.0025},
+      {"name": "基准限采(ΔQ=40万方/年, η=0.22%)", "dq_m3": 400000.0, "eta": 0.0022},
+      {"name": "部分复产(ΔQ=35万方/年, η=0.20%)", "dq_m3": 350000.0, "eta": 0.0020}
+    ]
+  },
+  "package_manifest_rules": {
+    "expected_total_files": 25,
+    "expected_hashed_files": 24,
+    "expected_blank_checkboxes": 25,
+    "signoff_file": "17_风险登记、未决事项与作者裁决单.md",
+    "manifest_file": "19_交付清单、SHA256与上传批次说明.md"
+  }
+}
