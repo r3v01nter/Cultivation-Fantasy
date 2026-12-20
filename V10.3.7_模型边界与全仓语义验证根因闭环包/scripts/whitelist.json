@@ -1,0 +1,66 @@
+{
+  "schema_version": "V10.3.7",
+  "policy": "严禁整文件豁免（scope 必须为 section）；每条豁免必须绑定唯一存在的 Markdown 标题 anchor 与具体 rule_id，运行时强制验证 anchor 存在性与未过期状态。",
+  "exemptions": [
+    {
+      "file": "01_历史资料来源图谱与缺失材料登记.md",
+      "anchor": "## 一、历史资料来源图谱",
+      "rule_id": "R-DARK-VALVE-18",
+      "scope": "section",
+      "identity": "历史版本候选参数溯源",
+      "reason": "记录 V10.3.1/V10.3.2 历史原件中 18 万方/年出处，属证据溯源而非现行定稿",
+      "expiry_condition": "作者在 29_ 终裁单选定唯一暗阀方案后复核",
+      "expired": false,
+      "created_version": "V10.3.6",
+      "reviewed_version": "V10.3.7"
+    },
+    {
+      "file": "03_暗阀13与18参数证据谱系及作者终裁建议.md",
+      "anchor": "## 一、13.0 与 18.0 参数证据谱系对照",
+      "rule_id": "R-DARK-VALVE-18",
+      "scope": "section",
+      "identity": "互斥候选方案并列对照（方案A vs B1/B2）",
+      "reason": "中立并列披露 13.0 与 18.0 两套待作者终裁候选方案，不代作者定稿",
+      "expiry_condition": "作者完成 29_ 终裁单暗阀选项勾选后失效",
+      "expired": false,
+      "created_version": "V10.3.6",
+      "reviewed_version": "V10.3.7"
+    },
+    {
+      "file": "12_至少36项反事实总表与分组报告.md",
+      "anchor": "## 三、CF-35 双货币方案真实定量算账对照（100 碎灵砂 vs 10 碎灵砂）",
+      "rule_id": "R-CURRENCY-10",
+      "scope": "section",
+      "identity": "双货币候选方案对照",
+      "reason": "CF-35 定量对比 1灵石=100碎灵砂 与 1灵石=10碎灵砂 的购买力与找零断层",
+      "expiry_condition": "作者在 29_ 终裁单选定唯一货币方案后失效",
+      "expired": false,
+      "created_version": "V10.3.7",
+      "reviewed_version": "V10.3.7"
+    },
+    {
+      "file": "24_历法年龄货币与全局时间连续性回归.md",
+      "anchor": "## 三、货币双方案并列回归",
+      "rule_id": "R-CURRENCY-10",
+      "scope": "section",
+      "identity": "双货币候选方案回归",
+      "reason": "按任务书第 9 节要求并列保留 100 碎灵砂与 10 碎灵砂两套候选方案",
+      "expiry_condition": "作者在 29_ 终裁单选定唯一货币方案后失效",
+      "expired": false,
+      "created_version": "V10.3.7",
+      "reviewed_version": "V10.3.7"
+    },
+    {
+      "file": "29_风险登记、未决事项与作者终裁单.md",
+      "anchor": "## 二、作者终裁单（全量空白，严禁 AI 代勾）",
+      "rule_id": "R-DARK-VALVE-18",
+      "scope": "section",
+      "identity": "作者终裁选项并列",
+      "reason": "终裁单必须同时列示 13 万方与 18 万方及 100/10 碎灵砂选项供作者勾选",
+      "expiry_condition": "作者签署终裁单后转入历史归档",
+      "expired": false,
+      "created_version": "V10.3.7",
+      "reviewed_version": "V10.3.7"
+    }
+  ]
+}
