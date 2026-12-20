@@ -1,0 +1,118 @@
+{
+  "schema_version": "V10.3.6",
+  "policy": "结构化豁免白名单：仅允许显式登记的文件与锚点引用历史旧口径或互斥备选方案B，禁止靠模糊关键词放行。",
+  "exemptions": [
+    {
+      "file": "00_总执行报告、审计结论承接与版本继承.md",
+      "anchor": "HISTORICAL_OR_SCHEME_COMPARISON",
+      "historical_version": "V10.3.1-V10.3.5",
+      "reason": "审计问题承接与三方案并行综述",
+      "expiry_condition": "作者在29_锁定唯一暗阀方案后转为历史归档"
+    },
+    {
+      "file": "01_历史资料来源图谱与缺失材料登记.md",
+      "anchor": "HISTORICAL_PROVENANCE",
+      "historical_version": "V10.3-V10.3.5",
+      "reason": "历史资料溯源摘录",
+      "expiry_condition": "永久只读历史溯源"
+    },
+    {
+      "file": "02_全局设定注册表与ID完整性审计.md",
+      "anchor": "SCHEME_B_REGISTRY_ENTRY",
+      "historical_version": "V10.3.6",
+      "reason": "注册表 S-12/S-13/S-14 登记备选与否决方案",
+      "expiry_condition": "作者终裁后更新状态标签"
+    },
+    {
+      "file": "03_暗阀13与18参数证据谱系及作者终裁建议.md",
+      "anchor": "SCHEME_COMPARISON",
+      "historical_version": "V10.3.1-V10.3.6",
+      "reason": "13与18并行对比及反向校准风险披露",
+      "expiry_condition": "作者终裁后归档"
+    },
+    {
+      "file": "05_D07年度物质守恒与压力状态模型.md",
+      "anchor": "SCHEME_COMPARISON",
+      "historical_version": "V10.3.6",
+      "reason": "三方案并行年度对照表",
+      "expiry_condition": "作者终裁后归档"
+    },
+    {
+      "file": "06_自然泄流、储层封顶与溢流独立模型.md",
+      "anchor": "SCHEME_COMPARISON",
+      "historical_version": "V10.3.6",
+      "reason": "方案B2温泉延迟断流敏感性分析",
+      "expiry_condition": "作者终裁后归档"
+    },
+    {
+      "file": "12_至少36项反事实总表与分组报告.md",
+      "anchor": "CF_SCHEME_B_SCENARIOS",
+      "historical_version": "V10.3.6",
+      "reason": "CF-06/CF-18 对应方案B1/B2反事实推演",
+      "expiry_condition": "反事实矩阵永久保留"
+    },
+    {
+      "file": "15_宗门制度、水权、经济与灾后财政回归.md",
+      "anchor": "SCHEME_COMPARISON",
+      "historical_version": "V10.3.6",
+      "reason": "13 vs 18 暗阀隐蔽占比对比",
+      "expiry_condition": "作者终裁后归档"
+    },
+    {
+      "file": "26_递归全仓扫描结果与冲突处置清单.md",
+      "anchor": "FORENSIC_SCAN_LOG",
+      "historical_version": "V10.3.4-V10.3.5",
+      "reason": "历史版本冲突命中登记表",
+      "expiry_condition": "历史审计记录永久保留"
+    },
+    {
+      "file": "27_54轮实质修订日志与逐轮Diff索引.md",
+      "anchor": "REVISION_DIFF_LOG",
+      "historical_version": "V10.3.6",
+      "reason": "54轮修订日志与Diff摘录",
+      "expiry_condition": "修订记录永久保留"
+    },
+    {
+      "file": "28_自动化测试、故障注入与独立复核报告.md",
+      "anchor": "FAULT_INJECTION_REPORT",
+      "historical_version": "V10.3.6",
+      "reason": "22类故障注入测试输出实录",
+      "expiry_condition": "测试实录永久保留"
+    },
+    {
+      "file": "29_风险登记、未决事项与作者终裁单.md",
+      "anchor": "AUTHOR_SIGNOFF_OPTIONS",
+      "historical_version": "V10.3.6",
+      "reason": "作者终裁单互斥选项 B1/B2",
+      "expiry_condition": "作者亲自勾选后锁定"
+    },
+    {
+      "file": "scripts/d07_config.json",
+      "anchor": "SCHEME_B_CONFIG",
+      "historical_version": "V10.3.6",
+      "reason": "三方案机器可读配置源",
+      "expiry_condition": "作者锁定后切换 active_candidate_scheme"
+    },
+    {
+      "file": "scripts/registry.json",
+      "anchor": "SCHEME_B_REGISTRY",
+      "historical_version": "V10.3.6",
+      "reason": "机器可读注册表 S-12/S-13",
+      "expiry_condition": "作者终裁后更新状态"
+    },
+    {
+      "file": "scripts/cf36_results.json",
+      "anchor": "CF_RESULTS",
+      "historical_version": "V10.3.6",
+      "reason": "36项反事实含 CF-06/CF-18",
+      "expiry_condition": "反事实输出永久保留"
+    },
+    {
+      "file": "scripts/sim_summary.json",
+      "anchor": "SIM_SUMMARY",
+      "historical_version": "V10.3.6",
+      "reason": "三方案主模拟器汇总",
+      "expiry_condition": "多方案汇总永久保留"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": "V10.3.6",
+  "active_candidate_scheme": "scheme_a_13",
+  "status_tag": "[待作者裁决｜工程候选]",
+  "neutrality_note": "13.0与18.0均为待作者裁决的互斥候选方案；方案A在数学整洁度与卷一临界时点上更易对齐既有节点，但不能作为13是历史唯一真值的独立证明。",
+  "units": {
+    "volume": "万方 (1 万方 = 10,000 方)",
+    "annual_flow": "万方/年",
+    "monthly_flow": "万方/月",
+    "peak_flow": "方/时辰 (1 时辰 = 2 小时)",
+    "pressure": "LP (灵压帕, 绝对正压强)",
+    "heat": "LH (架空盆地宏观工程热能单位)"
+  },
+  "aquifer_common": {
+    "q_hot_in": 100.0,
+    "v_buf_eq": 1000.0,
+    "v_buf_max": 1000.0,
+    "v_buf_min_physical": 0.0,
+    "p_cold": 100.0,
+    "p_eq": 130.0,
+    "p_sill_stop": 128.0,
+    "p_sill_resume": 128.5,
+    "q_nat_max": 30.0,
+    "q_ext_legal_quota": 70.0,
+    "q_ext_normal": 70.0,
+    "q_ext_warn_y1": 87.0,
+    "q_ext_over": 105.0,
+    "q_ext_recovery": 60.0,
+    "q_other_baseline": 0.0,
+    "linear_valid_v_range": [
+      600.0,
+      1000.0
+    ],
+    "post_disaster_years": 15
+  },
+  "seasonal_sensitivity_weights": {
+    "status": "[研究假设｜敏感性研究，非正史]",
+    "q_in_monthly_weights": [
+      0.96,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.05,
+      1.06,
+      1.05,
+      1.02,
+      1.0,
+      0.96,
+      0.94
+    ],
+    "q_ext_monthly_weights": [
+      1.08,
+      1.06,
+      1.0,
+      0.96,
+      0.94,
+      0.92,
+      0.92,
+      0.95,
+      0.98,
+      1.02,
+      1.07,
+      1.1
+    ],
+    "q_valve_monthly_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "dark_valve_schemes": {
+    "scheme_a_13": {
+      "label": "方案A：13.0万方/年恒定暗阀（V10.3.6工程候选基线）",
+      "q_valve": 13.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -18.0,
+      "annual_dp_critical": -2.25,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 748.0,
+      "expected_vol1_p": 98.5,
+      "expected_vol2_v": 730.0,
+      "expected_vol2_p": 96.25,
+      "expected_node9_v": 712.0,
+      "expected_node9_p": 94.0,
+      "expected_t12_v": 725.0,
+      "expected_t12_p": 95.625,
+      "expected_yr8_q_nat": 15.0,
+      "expected_yr8_q_overflow": 17.0,
+      "expected_yr8_v_end": 1000.0
+    },
+    "scheme_b1_18": {
+      "label": "方案B1：18.0万方/年恒定暗阀（沿用k_P=0.125）",
+      "q_valve": 18.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.875,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 698.0,
+      "expected_vol1_p": 92.25,
+      "expected_vol2_v": 675.0,
+      "expected_vol2_p": 89.375,
+      "expected_node9_v": 652.0,
+      "expected_node9_p": 86.5,
+      "expected_t12_v": 670.0,
+      "expected_t12_p": 88.75,
+      "expected_yr8_q_nat": 0.0,
+      "expected_yr8_q_overflow": 0.0,
+      "expected_yr8_v_end": 972.0
+    },
+    "scheme_b2_18": {
+      "label": "方案B2：18.0万方/年恒定暗阀（重标定k_P=36/348≈0.103448）",
+      "q_valve": 18.0,
+      "k_p": 0.10344827586206896,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.3793103448275863,
+      "expected_spring_stop_yr": -21,
+      "expected_node8_v": 924.3793103448276,
+      "expected_node8_p": 122.17717003567182,
+      "expected_vol1_v": 694.3793103448276,
+      "expected_vol1_p": 98.38406658739596,
+      "expected_vol2_v": 671.3793103448276,
+      "expected_vol2_p": 96.00475624256838,
+      "expected_node9_v": 648.3793103448276,
+      "expected_node9_p": 93.62544589774078,
+      "expected_t12_v": 666.3793103448276,
+      "expected_t12_p": 95.48751486325801,
+      "expected_yr8_q_nat": 0.0,
+      "expected_yr8_q_overflow": 0.0,
+      "expected_yr8_v_end": 968.3793103448276
+    }
+  },
+  "causal_interface_annual_to_36h": {
+    "status": "[研究假设｜因果耦合接口]",
+    "base_astronomical_tide_m3": 4200.0,
+    "pressure_amplification_threshold_lp": 100.0,
+    "cold_surge_coeff_m3_per_lp": 1400.0,
+    "explanation": "冬至后12年潮汐共振为独立天文/地脉外部强迫（基础涌量4,200方，正压下可被三闸完好态全量消化，仅构成普通季节涨水）；当年度热储压头P_hot低于冷脉压头100.0 LP时，负压差|ΔP|按1,400方/LP耦合叠加寒脉倒灌涌量（ΔP=-6.0 LP时为4200 + 6*1400 = 12,600方），触发高危寒脉主潮。"
+  },
+  "hydrograph_36_shichen": {
+    "duration_shichen": 36,
+    "baseline_total_inflow_m3": 12600.0,
+    "design_sluice_cap": 360.0,
+    "design_basin_max": 1500.0,
+    "degraded_sluice_cap": 180.0,
+    "degraded_basin_max": 600.0,
+    "valley_settling_ratio": 0.15,
+    "sea_outflow_ratio": 0.85,
+    "settling_ratio_status": "[研究假设]"
+  },
+  "thermal_research_hypothesis": {
+    "status": "[研究假设]",
+    "shichen_per_year": 4383.0,
+    "h_dot_geo_per_shichen": 1000.0,
+    "alpha_cold_per_m3": 4.0,
+    "c_eff_lh_per_c": 900.0,
+    "eta_ground_scenarios": [
+      {
+        "name": "严格禁采(ΔQ=45万方/年, η=0.25%)",
+        "dq_m3": 450000.0,
+        "eta": 0.0025
+      },
+      {
+        "name": "基准限采(ΔQ=40万方/年, η=0.22%)",
+        "dq_m3": 400000.0,
+        "eta": 0.0022
+      },
+      {
+        "name": "部分复产(ΔQ=35万方/年, η=0.20%)",
+        "dq_m3": 350000.0,
+        "eta": 0.002
+      }
+    ]
+  },
+  "package_manifest_rules": {
+    "expected_total_files": 44,
+    "expected_hashed_files": 43,
+    "expected_blank_checkboxes": 25,
+    "signoff_file": "29_风险登记、未决事项与作者终裁单.md",
+    "manifest_file": "30_最终验收、SHA256清单与上传批次说明.md"
+  }
+}
