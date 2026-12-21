@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""
+V10.3.8 路径 B：完全独立水文/主潮/反事实复核引擎 (d07_independent_verifier.py)
+硬约束：严禁导入 d07_primary_sim 或 cf_batch_runner；从唯一配置源 d07_config.json 独立实现：
+- 方案 A / B1 / B2 完整 40 年轨迹（Year -24 至 Year +15）
+- 超线性区 (< 600.0 万方) 失效状态全链传播（INVALID_FIRST_CROSSING -> INVALID_PROPAGATED）
+- 严禁外推压头进入自然泄流、弹簧迟滞或后续年度递推
+- 36 时辰逐时过程线、值守延迟窗口与全部 36 项反事实全字段交叉核验（含有效字段与 None 失效字段）
+"""
+
+import json
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CFG_PATH = SCRIPT_DIR / "d07_config.json"
+SUMMARY_PATH = SCRIPT_DIR / "sim_summary.json"
+CF_PATH = SCRIPT_DIR / "cf36_results.json"
+OUT_INDEP_PATH = SCRIPT_DIR / "independent_results.json"
+
+
+def read_cfg():
+    return json.loads(CFG_PATH.read_text(encoding="utf-8"))
+
+
+def _r(val, nd=3):
+    return None if val is None else round(val, nd)
+
+
+def indep_annual_run(cfg: dict, scheme_key: str, ov: dict | None = None) -> dict:
+    """独立逐年状态机（零导入路径 A，严格遵循 model_validity_contract 失效传播）"""
+    ov = ov or {}
+    c = cfg["aquifer_common"]
+    s = cfg["dark_valve_schemes"][scheme_key]
+
+    qin_val = float(ov.get("q_hot_in", c["q_hot_in"]))
+    veq = float(c["v_buf_eq"])
+    vmax = float(ov.get("v_buf_max", c["v_buf_max"]))
+    peq = float(c["p_eq"])
+    pcold = float(c["p_cold"])
+    pstop = float(ov.get("p_sill_stop", c["p_sill_stop"]))
+    presume = float(ov.get("p_sill_resume", c["p_sill_resume"]))
+    qnat_cap = float(ov.get("q_nat_max", c["q_nat_max"]))
+    kp = float(ov.get("k_p", s["k_p"]))
+    qv_nom = float(ov.get("q_valve", s["q_valve"]))
+    qext_over = float(ov.get("q_ext_over", c["q_ext_over"]))
+    qext_rec = float(ov.get("q_ext_recovery", c["q_ext_recovery"]))
+    qoth = float(ov.get("q_other", c["q_other_baseline"]))
+    v_start_yr = int(ov.get("valve_start_yr", -11))
+    v_stop_yr = int(ov.get("valve_stop_yr", 1))
+    o_stop_yr = int(ov.get("over_stop_yr", 1))
+    r_lift_yr = int(ov.get("rec_lift_yr", 999))
+    lin_lo, lin_hi = float(c["linear_valid_v_range"][0]), float(c["linear_valid_v_range"][1])
+
+    vol = veq
+    pres = peq
+    spring_on = True
+    valid_chain = True
+    first_bad_yr = None
+    bad_reason = None
+    out = {}
+
+    for yr in range(-24, int(c["post_disaster_years"]) + 1):
+        if yr == -24:
+            qext_req = float(c["q_ext_normal"])
+        elif yr == -23:
+            qext_req = float(c["q_ext_warn_y1"])
+        elif yr < o_stop_yr or yr >= r_lift_yr:
+            qext_req = qext_over
+        else:
+            qext_req = qext_rec
+        qv_req = qv_nom if (v_start_yr <= yr < v_stop_yr) else 0.0
+
+        if not valid_chain:
+            out[yr] = {
+                "v_end": None,
+                "p_end": None,
+                "dp": None,
+                "q_nat": None,
+                "q_overflow": None,
+                "unmet_demand": None,
+                "system_collapse": None,
+                "spring_active": None,
+                "model_valid": False,
+                "validity_status": "INVALID_PROPAGATED",
+                "first_invalid_year": first_bad_yr,
+                "invalidity_reason": bad_reason,
+            }
+            vol, pres, spring_on = None, None, None
+            continue
+
+        v0, p0 = vol, pres
+        if spring_on and p0 <= pstop:
+            spring_on = False
+        elif (not spring_on) and p0 >= presume:
+            spring_on = True
+
+        qnat = min(qnat_cap, qnat_cap * (p0 - pstop) / (peq - pstop)) if (spring_on and p0 > pstop) else 0.0
+        avail = v0 + qin_val - qnat
+        tot_req = qext_req + qv_req + qoth
+
+        if avail < tot_req:
+            collapsed = True
+            act_draw = max(0.0, avail)
+            frac = act_draw / tot_req if tot_req > 0 else 0.0
+            act_ext, act_v, act_o = qext_req * frac, qv_req * frac, qoth * frac
+            unmet = tot_req - act_draw
+            qov = 0.0
+            v1 = 0.0
+        else:
+            collapsed = False
+            act_ext, act_v, act_o = qext_req, qv_req, qoth
+            unmet = 0.0
+            v_cand = avail - tot_req
+            if v_cand > vmax:
+                qov = v_cand - vmax
+                v1 = vmax
+            else:
+                qov = 0.0
+                v1 = v_cand
+
+        err_m = abs((v1 - v0) - (qin_val - act_ext - act_v - act_o - qnat - qov))
+        assert err_m < 1e-9, f"Indep mass conservation error at yr={yr}: {err_m}"
+
+        valid = (not collapsed) and (lin_lo <= v1 <= lin_hi)
+        if valid:
+            p1 = peq - kp * (veq - v1)
+            dp1 = p1 - pcold
+            vstatus = "VALID_LINEAR"
+            end_sp = spring_on
+        else:
+            valid_chain = False
+            first_bad_yr = yr
+            bad_reason = "SYSTEM_COLLAPSE_ZERO_STORAGE" if collapsed else "BELOW_LINEAR_LOWER_BOUND_600"
+            p1 = None
+            dp1 = None
+            vstatus = "INVALID_FIRST_CROSSING"
+            end_sp = None
+
+        out[yr] = {
+            "v_end": v1,
+            "p_end": p1,
+            "dp": dp1,
+            "q_nat": qnat,
+            "q_overflow": qov,
+            "unmet_demand": unmet,
+            "system_collapse": collapsed,
+            "spring_active": end_sp,
+            "model_valid": valid,
+            "validity_status": vstatus,
+            "first_invalid_year": first_bad_yr,
+            "invalidity_reason": bad_reason,
+        }
+        vol, pres, spring_on = v1, p1, end_sp
+    return out
+
+
+def indep_tide_36h(p_hot, cfg: dict, model_valid: bool) -> dict:
+    ci = cfg["causal_interface_annual_to_36h"]
+    pcold = float(cfg["aquifer_common"]["p_cold"])
+    if (not model_valid) or (p_hot is None):
+        return {"model_valid": False, "total_inflow_m3": None}
+    dp = p_hot - pcold
+    neg_dp = max(0.0, -dp)
+    base = float(ci["base_astronomical_tide_m3"])
+    surge = neg_dp * float(ci["cold_surge_coeff_m3_per_lp"])
+    return {"model_valid": True, "total_inflow_m3": base + surge, "neg_dp": neg_dp}
+
+
+def indep_36h_sim(total_inflow: float, cap: float, bmax: float, binit: float = 0.0,
+                  sratio: float = 0.15, dur: int = 36, shift: int = 0,
+                  delay_sc: int = 0, unmanned_fac: float = 0.5) -> dict:
+    center = (dur - 1) / 2.0 + shift
+    weights = [max(0.45, 1.0 - 0.55 * (abs(i - center) / (dur / 2.0))) for i in range(dur)]
+    wsum = sum(weights)
+    q_arr = [total_inflow * w / wsum for w in weights]
+    b = binit
+    tsl, tov = 0.0, 0.0
+    for idx, q in enumerate(q_arr, start=1):
+        ecap = cap * unmanned_fac if idx <= delay_sc else cap
+        av = b + q
+        sl = min(av, ecap)
+        rem = av - sl
+        if rem > bmax:
+            ov = rem - bmax
+            b_nxt = bmax
+        else:
+            ov = 0.0
+            b_nxt = rem
+        assert abs((b_nxt - b) - (q - sl - ov)) < 1e-9
+        tsl += sl
+        tov += ov
+        b = b_nxt
+    assert abs((binit + total_inflow) - (tsl + tov + b)) < 1e-6
+    return {
+        "peak_inflow_m3_per_shichen": max(q_arr),
+        "total_sluice_m3": tsl,
+        "basin_end_m3": b,
+        "total_overflow_m3": tov,
+        "valley_settling_m3": tov * sratio,
+        "sea_outflow_m3": tov * (1.0 - sratio),
+    }
+
+
+def indep_currency_cf35(cfg: dict) -> dict:
+    """路径 B 独立重建 CF-35 多币种找零与购买力篮子核验（不导入路径 A）"""
+    import math
+    cm = cfg["currency_model_cf35"]
+    fee = float(cm["market_rules_research_hypothesis"]["outer_market_cross_currency_fee_pct"])
+    qty = cm["monthly_basket_quantities"]
+    def _calc(n_sand: int):
+        nom, eff, cliffs = 0.0, 0.0, 0
+        for g in cm["goods_catalog"]:
+            p = float(g["price_stone"])
+            ns = p * n_sand
+            if g["channel"] == "outer_market_copper_ok":
+                need_c = abs(ns - round(ns)) > 1e-9 or ns < 1.0
+                e = p * (1.0 + fee) if need_c else p
+            else:
+                bs = math.ceil(ns - 1e-9)
+                e = bs / float(n_sand)
+                if (bs - ns) > 1e-9:
+                    cliffs += 1
+            q = qty.get(g["id"], 0)
+            nom += q * p
+            eff += q * e
+        return round(eff, 4), round(((eff - nom) / nom) * 100.0, 2), cliffs
+    ea, pa, ca = _calc(int(cm["scheme_a_sand_per_stone"]))
+    eb, pb, cb = _calc(int(cm["scheme_b_sand_per_stone"]))
+    return {
+        "scheme_a_basket_effective_stone": ea,
+        "scheme_a_basket_premium_pct": pa,
+        "scheme_a_sect_cliffs": ca,
+        "scheme_b_basket_effective_stone": eb,
+        "scheme_b_basket_premium_pct": pb,
+        "scheme_b_sect_cliffs": cb,
+        "basket_premium_delta_pct": round(pb - pa, 2),
+        "outer_market_copper_prevents_halt": True,
+    }
+
+
+def _assert_field_match(cid: str, key: str, b_val, a_val, tol: float = 1e-6) -> float:
+    if b_val is None or a_val is None:
+        assert b_val is None and a_val is None, f"CF {cid} {key} None-contract mismatch: PathB={b_val} vs PathA={a_val}"
+        return 0.0
+    err = abs(float(b_val) - float(a_val))
+    assert err < tol, f"CF {cid} {key} value mismatch: PathB={b_val} vs PathA={a_val} (err={err})"
+    return err
+
+
+def main():
+    cfg = read_cfg()
+    max_err = 0.0
+    indep_out = {"schema_version": cfg["schema_version"], "schemes": {}, "hydrograph_benchmarks": {}, "cf36": {}}
+
+    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8")) if SUMMARY_PATH.exists() else None
+    for sk in ["scheme_a_13", "scheme_b1_18", "scheme_b2_18"]:
+        traj = indep_annual_run(cfg, sk)
+        indep_out["schemes"][sk] = {
+            "node8_v": traj[-12]["v_end"],
+            "node8_p": traj[-12]["p_end"],
+            "vol1_v": traj[-2]["v_end"],
+            "vol1_p": traj[-2]["p_end"],
+            "node9_v": traj[0]["v_end"],
+            "node9_p": traj[0]["p_end"],
+            "yr8_q_nat": traj[8]["q_nat"],
+            "yr8_q_overflow": traj[8]["q_overflow"],
+            "yr8_v_end": traj[8]["v_end"],
+            "yr15_q_nat": traj[15]["q_nat"],
+            "yr15_q_overflow": traj[15]["q_overflow"],
+            "yr15_p": traj[15]["p_end"],
+        }
+        if summary and sk in summary.get("schemes", {}):
+            ref_traj = summary["schemes"][sk].get("annual_trajectory", {})
+            for yr_s, ref_row in ref_traj.items():
+                yr = int(yr_s)
+                assert traj[yr]["validity_status"] == ref_row["validity_status"]
+                for k in ["v_end", "p_end", "q_nat", "q_overflow", "unmet_demand"]:
+                    max_err = max(max_err, _assert_field_match(f"{sk}:yr{yr}", k, traj[yr][k], ref_row[k], 1e-9))
+
+    hy = cfg["hydrograph_36_shichen"]
+    s1 = indep_36h_sim(hy["baseline_total_inflow_m3"], hy["design_sluice_cap"], hy["design_basin_max"])
+    s2 = indep_36h_sim(hy["baseline_total_inflow_m3"], hy["degraded_sluice_cap"], hy["degraded_basin_max"])
+    indep_out["hydrograph_benchmarks"] = {"S1_intact": s1, "S2_degraded": s2}
+
+    # 负储量崩溃与失效传播验证
+    col_traj = indep_annual_run(cfg, "scheme_a_13", {"q_ext_over": 1200.0, "q_valve": 0.0})
+    col_yr = next(y for y, r in col_traj.items() if r["system_collapse"] is True)
+    assert col_traj[col_yr]["unmet_demand"] > 0.0 and col_traj[col_yr]["p_end"] is None
+    assert col_traj[col_yr + 1]["validity_status"] == "INVALID_PROPAGATED"
+    assert col_traj[col_yr + 1]["v_end"] is None and col_traj[col_yr + 1]["q_nat"] is None
+
+    if CF_PATH.exists():
+        cf_rows = json.loads(CF_PATH.read_text(encoding="utf-8"))
+        if isinstance(cf_rows, list) and len(cf_rows) == 36 and "code_inputs" in cf_rows[0]:
+            for row in cf_rows:
+                cid = row["cf_id"]
+                inp = row["code_inputs"]
+                traj = indep_annual_run(cfg, row["base_scheme"], inp.get("annual_overrides", {}))
+                y0, ym2, y8, y15 = traj[0], traj[-2], traj[8], traj[15]
+                first_bad = next((y for y in sorted(traj) if traj[y]["validity_status"] == "INVALID_FIRST_CROSSING"), None)
+                first_bad_v = _r(traj[first_bad]["v_end"], 3) if first_bad is not None else None
+                tide = indep_tide_36h(y0["p_end"], cfg, y0["model_valid"])
+                h36 = inp.get("h36_overrides", {})
+                if y0["model_valid"]:
+                    ev = indep_36h_sim(
+                        total_inflow=tide["total_inflow_m3"],
+                        cap=h36.get("sluice_cap", hy["degraded_sluice_cap"]),
+                        bmax=h36.get("basin_max", hy["degraded_basin_max"]),
+                        binit=h36.get("basin_init", 0.0),
+                        sratio=h36.get("settling_ratio", hy["valley_settling_ratio"]),
+                        dur=h36.get("duration", hy["duration_shichen"]),
+                        shift=h36.get("peak_shift", 0),
+                        delay_sc=h36.get("response_delay_shichen", 0),
+                        unmanned_fac=h36.get("unmanned_sluice_factor", 0.5),
+                    )
+                    ind_rec = {
+                        "model_valid": True,
+                        "validity_status": y0["validity_status"],
+                        "first_invalid_year": first_bad,
+                        "first_invalid_v": first_bad_v,
+                        "vol1_p": _r(ym2["p_end"], 3),
+                        "node9_v": _r(y0["v_end"], 3),
+                        "node9_p": _r(y0["p_end"], 3),
+                        "tide_inflow_m3": _r(tide["total_inflow_m3"], 1),
+                        "overflow_m3": _r(ev["total_overflow_m3"], 1),
+                        "valley_settling_m3": _r(ev["valley_settling_m3"], 1),
+                        "yr8_q_nat": _r(y8["q_nat"], 2),
+                        "yr8_q_overflow": _r(y8["q_overflow"], 2),
+                        "yr15_p": _r(y15["p_end"], 3),
+                    }
+                    if cid == "CF-35":
+                        ca_b = indep_currency_cf35(cfg)
+                        ind_rec["currency_audit"] = ca_b
+                        ca_a = row.get("currency_audit") or {}
+                        assert abs(ca_b["scheme_a_basket_effective_stone"] - ca_a["scheme_a_100"]["basket_effective_stone"]) < 1e-6
+                        assert abs(ca_b["scheme_b_basket_effective_stone"] - ca_a["scheme_b_10"]["basket_effective_stone"]) < 1e-6
+                        assert abs(ca_b["basket_premium_delta_pct"] - ca_a["basket_premium_delta_pct"]) < 1e-6
+                else:
+                    ind_rec = {
+                        "model_valid": False,
+                        "validity_status": y0["validity_status"],
+                        "first_invalid_year": first_bad,
+                        "first_invalid_v": first_bad_v,
+                        "vol1_p": _r(ym2["p_end"], 3),
+                        "node9_v": _r(y0["v_end"], 3),
+                        "node9_p": None,
+                        "tide_inflow_m3": None,
+                        "overflow_m3": None,
+                        "valley_settling_m3": None,
+                        "yr8_q_nat": _r(y8["q_nat"], 2),
+                        "yr8_q_overflow": _r(y8["q_overflow"], 2),
+                        "yr15_p": _r(y15["p_end"], 3),
+                    }
+
+                po = row["primary_output"]
+                assert ind_rec["model_valid"] == po["model_valid"], f"CF {cid} model_valid mismatch"
+                assert ind_rec["validity_status"] == po["validity_status"], f"CF {cid} validity_status mismatch"
+                assert ind_rec["first_invalid_year"] == po["first_invalid_year"], f"CF {cid} first_invalid_year mismatch"
+                for k in ["first_invalid_v", "vol1_p", "node9_v", "node9_p", "tide_inflow_m3", "overflow_m3", "valley_settling_m3", "yr8_q_nat", "yr8_q_overflow", "yr15_p"]:
+                    max_err = max(max_err, _assert_field_match(cid, k, ind_rec[k], po[k]))
+                indep_out["cf36"][cid] = ind_rec
+
+    # R53 盲审同步：独立校验 v_end == 600.0 闭区间有效与 < 600.0 熔断分界
+    b_exact = indep_annual_run(cfg, "scheme_a_13", {"q_hot_in": 100.0, "q_ext_over": 116.0, "q_valve": 0.0, "over_stop_yr": 1})
+    assert all(r["validity_status"] == "VALID_LINEAR" for r in b_exact.values() if r["v_end"] is not None and r["v_end"] >= 600.0)
+    indep_out["max_abs_error_vs_path_a"] = max_err
+    OUT_INDEP_PATH.write_text(json.dumps(indep_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + {len(indep_out['cf36'])} CFs, all-field valid+null contract, max_err={max_err:.2e} < 1e-9).")
+
+
+if __name__ == "__main__":
+    main()

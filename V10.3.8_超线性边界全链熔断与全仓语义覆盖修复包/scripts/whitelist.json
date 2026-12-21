@@ -1,0 +1,57 @@
+{
+  "schema_version": "V10.3.8",
+  "policy": {
+    "allow_file_scope": false,
+    "allow_wildcard_paths": false,
+    "require_unique_heading_anchor": true,
+    "require_rule_id_binding": true,
+    "require_expiry_condition": true,
+    "forbid_multi_rule_wildcard": true
+  },
+  "exemptions": [
+    {
+      "id": "WL-02",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "## V10.3.6独立审计结论",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "当前任务指针中引用 GPT 第 20 号审计历史缺陷原文，用于追责定位而非现行公式定义",
+      "decision_gate_id": "GATE-V1038-RELEASE",
+      "expiry_condition": "当 V10.3.8 通过独立终审并移出 V10.3.6 历史缺陷摘要时自动失效",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "WL-03",
+      "file": "任务中心/任务书/V10.3.8_超线性边界全链熔断与全仓语义覆盖修复总攻任务书.md",
+      "scope": "section",
+      "anchor": "### R11｜Markdown公式规则覆盖所有现行目录",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "V10.3.8 任务书在 R11 中显式列出被禁止的公式模式名称作为规则定义",
+      "decision_gate_id": "GATE-V1038-RELEASE",
+      "expiry_condition": "V10.3.8 封版归档至历史任务书目录后自动转入只读分类",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "WL-04",
+      "file": "任务中心/任务书/V10.3.8_超线性边界全链熔断与全仓语义覆盖修复总攻任务书.md",
+      "scope": "section",
+      "anchor": "### R32｜CF-35货币交易模型重建",
+      "rule_id": "MD-CURRENCY-UNDECIDED-LOCK",
+      "reason": "任务书讨论 100/10 碎灵砂双候选对比要求，并非锁定定稿",
+      "decision_gate_id": "AUTHOR-DECISION-CURRENCY",
+      "expiry_condition": "作者在终裁单完成 100/10 货币终裁后立即失效",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "WL-05",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "## 权限与禁止事项",
+      "rule_id": "MD-VALVE-UNDECIDED-LOCK",
+      "reason": "权限节显式声明 13/18 万方由作者终裁，非擅自定稿",
+      "decision_gate_id": "AUTHOR-DECISION-VALVE",
+      "expiry_condition": "作者完成 13/18 万方终裁后立即失效",
+      "status": "ACTIVE"
+    }
+  ]
+}
