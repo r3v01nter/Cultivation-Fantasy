@@ -1,0 +1,1415 @@
+{
+  "schema_version": "V10.3.8",
+  "baseline_commit": "363c6c617e85ab741f9d7c4fc7966ceef4c90791",
+  "total_substantive_rounds": 54,
+  "maintenance_steps_excluded_from_54": [
+    "M00",
+    "M01",
+    "M02",
+    "M03",
+    "M04"
+  ],
+  "rounds": [
+    {
+      "round_id": "R01",
+      "stage": "Stage A",
+      "title": "建立年度模型完整数据依赖图与失效传播表",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "af2ca203a470a0b8f4627b90765cacaa57c75859",
+      "parent_commit_sha": "363c6c617e85ab741f9d7c4fc7966ceef4c90791",
+      "diff_sha256": "dd44c48e42071f87f1aee3344897162bed511c55f4a395a113600938fbf24cf4",
+      "files": [
+        {
+          "path": "04_D07变量字典、单位体系与模型边界.md",
+          "before_sha256": "8ec76e4c7c209b649249b95d4ff405aff2382256811c4db369526e984e0ce8d6",
+          "after_sha256": "e22b94270da9ce3f2cacad7256963aaec0553a6892114bfa066ec25c19693331",
+          "before_git_blob": "2314353b5a3d69cd76df5e8b952865d000613131",
+          "after_git_blob": "e495f51279246d3fb1d0d0b861d7eba904a7893c"
+        }
+      ],
+      "problem": "V10.3.7 仅标注 600 万方下界，未建立储量→压头→自然泄流→弹簧迟滞→年度递推→主潮→灾害分级的完整有向依赖图。",
+      "semantic_change": "在 04_ 中新增 L0–L5 完整数据依赖图与越界后逐层失效传播契约，明确首次越界年与后续年份的合法/未知状态边界。",
+      "not_maintenance_reason": "建立了物理与数学模型的状态依赖语义契约，直接约束所有模拟器与验证器实现，非格式或报告维护。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R02",
+      "stage": "Stage A",
+      "title": "在统一配置源建立模型有效性契约与失效传播枚举",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "7f645534e4db6c269f695c5fed508a1aadd7a10d",
+      "parent_commit_sha": "af2ca203a470a0b8f4627b90765cacaa57c75859",
+      "diff_sha256": "fc220a3dd71572f6d41e761fb7515159348897badb49be9e6767092be29ca534",
+      "files": [
+        {
+          "path": "scripts/d07_config.json",
+          "before_sha256": "a5e52f6e18e17eb2636c2c5a991b38f51b37163122ba4beca8244b5c7681f08e",
+          "after_sha256": "f856122c3f0c7db28049f1c0f911c7ee323907f5d672f1fb24dff9978a2f7fd7",
+          "before_git_blob": "dcaaf6411584ec4f4731a3587b4653ffb3c45c52",
+          "after_git_blob": "258b9be1cfea0f2730285683e5783f8688ba46d1"
+        }
+      ],
+      "problem": "d07_config.json 缺少机器可读的失效传播契约字段，导致路径 A/B/C 各自决定哪些字段置 null。",
+      "semantic_change": "新增 model_validity_contract 配置节，统一定义闭区间 [600.0, 1000.0]、首次越界与后续传播置空字段清单及状态枚举。",
+      "not_maintenance_reason": "新增唯一配置源的核心模型边界契约参数，供三路径程序直接读取。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R03",
+      "stage": "Stage A",
+      "title": "彻底清除线性外推压头赋值并引入 ExtrapolatedValue 隔离类型",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "e26eb0de1b285e140122e30496cce4163a7ff8fd",
+      "parent_commit_sha": "7f645534e4db6c269f695c5fed508a1aadd7a10d",
+      "diff_sha256": "8cb97819a5d84e96184d70c458fec66c96058138d916947bbe7ead3cd0c810e9",
+      "files": [
+        {
+          "path": "scripts/d07_primary_sim.py",
+          "before_sha256": "819c6440a573fa85b0aa62c822ebe5285605d58e0ba4d324991d571ac4b6f722",
+          "after_sha256": "dcc66bd9c8b05de4d0abe2ac524e310ef046d6bbf30a73afb2d24295f5e62279",
+          "before_git_blob": "90165989a36d328a41c221283c688f1b22ed4ee4",
+          "after_git_blob": "5a33732a0808f63dc76503e1ee20926ac0c5c984"
+        }
+      ],
+      "problem": "V10.3.7 主模拟器存在 `p_end = p_linear_calc if in_linear_range else p_linear_calc` 致命缺陷，导致越界压头继续进入下游。",
+      "semantic_change": "引入 ModelBoundaryViolationError 与禁止算术/比较运算的 ExtrapolatedValue 包装器，越界年 p_end 严格为 None，诊断外推隔离于 extrapolation_only。",
+      "not_maintenance_reason": "修复主模拟器核心物理边界缺陷并改变程序运行时行为。",
+      "regression_cmd": "python3 scripts/d07_primary_sim.py",
+      "regression_output": "ALL V10.3.8 PRIMARY SIMULATOR ASSERTIONS PASSED (overlinear_fault_injections=0/6)."
+    },
+    {
+      "round_id": "R04",
+      "stage": "Stage A",
+      "title": "重构自然泄流与弹簧迟滞守卫强制校验上游有效态与类型边界",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "4d1aae4688b03026d134a76c003115819fb80189",
+      "parent_commit_sha": "e26eb0de1b285e140122e30496cce4163a7ff8fd",
+      "diff_sha256": "798adb97a8c1058d57b9f39fcaaaa2abf801af19946f59cfb9d2ec49fd2fdf91",
+      "files": [
+        {
+          "path": "scripts/d07_primary_sim.py",
+          "before_sha256": "dcc66bd9c8b05de4d0abe2ac524e310ef046d6bbf30a73afb2d24295f5e62279",
+          "after_sha256": "45db40ed0f1c08fc2faac0112638f0e0beca766eed0b20faede0e0662b1f94a0",
+          "before_git_blob": "5a33732a0808f63dc76503e1ee20926ac0c5c984",
+          "after_git_blob": "686cba06551c3633026c046dddf05684a2b08784"
+        }
+      ],
+      "problem": "自然泄流与弹簧启停迟滞依赖上游压头与弹簧态，需强制传入 upstream_valid 并在非布尔/非数值/失效态时抛出异常。",
+      "semantic_change": "为 compute_spring_and_q_nat_guarded 增加 upstream_valid 参数及严格类型校验，杜绝未知状态隐式转为 False 或 0.0。",
+      "not_maintenance_reason": "修改核心水文迟滞计算守卫逻辑，消除隐式类型转换风险。",
+      "regression_cmd": "python3 scripts/d07_primary_sim.py",
+      "regression_output": "ALL V10.3.8 PRIMARY SIMULATOR ASSERTIONS PASSED (overlinear_fault_injections=0/6)."
+    },
+    {
+      "round_id": "R05",
+      "stage": "Stage A",
+      "title": "确立越界后年度递推停止规则并同步主模拟器轨迹有效性摘要接口",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "58a0bcfeb7e296c8af6f6050a97691b372796b63",
+      "parent_commit_sha": "4d1aae4688b03026d134a76c003115819fb80189",
+      "diff_sha256": "d8c7c3b4960888ee18f66d2dffb06e8a574a087a1f012d255c5697bbf7694892",
+      "files": [
+        {
+          "path": "05_D07年度物质守恒与压力状态模型.md",
+          "before_sha256": "8df0063b9cb31cc6a2ceef37d09494b09a969859ccb925a73ccd42d3a046963e",
+          "after_sha256": "2a4bf9f175638eeb0dfd543a2ada0229774f9c076897bc4a7440e05e673f1e96",
+          "before_git_blob": "66e6fd96cea726c5056aa24d74b593162534b1f2",
+          "after_git_blob": "5c0c9cfeade634b32350369e8149444d3e797afc"
+        },
+        {
+          "path": "scripts/d07_primary_sim.py",
+          "before_sha256": "45db40ed0f1c08fc2faac0112638f0e0beca766eed0b20faede0e0662b1f94a0",
+          "after_sha256": "620f7e2ea9a7eb2b89b187e3f8224b39295fe33e501354ab89642755936b41f0",
+          "before_git_blob": "686cba06551c3633026c046dddf05684a2b08784",
+          "after_git_blob": "8e9960f429a600ff2234cc076af70f272d3461de"
+        }
+      ],
+      "problem": "V10.3.7 越界后仍继续递推至 Year +15 并输出确定性恢复压头与溢流量，制造虚假复涌结论。",
+      "semantic_change": "明确首次越界年与后续传播年的递推分界（CF-13 在 Year 0 越界、CF-14 在 Year -4 越界），并在主模拟器新增 get_trajectory_validity_summary 接口。",
+      "not_maintenance_reason": "改变年度递推物理边界定义与程序摘要接口，直接修复虚假复涌结论。",
+      "regression_cmd": "python3 scripts/d07_primary_sim.py",
+      "regression_output": "ALL V10.3.8 PRIMARY SIMULATOR ASSERTIONS PASSED (overlinear_fault_injections=0/6)."
+    },
+    {
+      "round_id": "R06",
+      "stage": "Stage A",
+      "title": "重构 CF-13/14 全部越界派生字段为全链失效传播 None 契约",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "f1c39cf80d47329031a3b132e75978da7af974fb",
+      "parent_commit_sha": "58a0bcfeb7e296c8af6f6050a97691b372796b63",
+      "diff_sha256": "16b670754c876b4fca7d8a5c4b7769b32b0b0e62d2f608afce7f391b44b2d1e3",
+      "files": [
+        {
+          "path": "scripts/cf_batch_runner.py",
+          "before_sha256": "d37fb926bda9f957d2a397dd806ba6ebe2f312a55f0fdd046cecfcaee72b449b",
+          "after_sha256": "de8cbc92f8133927f57ace12bde2873a475ab8cde47d792ab25c6417105cd214",
+          "before_git_blob": "d29c6c7849fb68dd0d1c8921673e269622de2552",
+          "after_git_blob": "5d0b5d9b49c0ca2cb8825de22e26e5f8913034bb"
+        }
+      ],
+      "problem": "V10.3.7 中 CF-13/14 在越界后仍输出确定性 vol1_p、yr8_q_nat、yr8_q_overflow 与 yr15_p。",
+      "semantic_change": "在 cf_batch_runner.py 引入全链失效传播字段 (first_invalid_year, first_invalid_v, validity_status)，彻底消除越界后确定性派生值并更新 CF-13/14 断言。",
+      "not_maintenance_reason": "重构反事实模拟器的核心边界输出语义与断言逻辑。",
+      "regression_cmd": "python3 scripts/cf_batch_runner.py",
+      "regression_output": "ALL 36 COUNTERFACTUAL SIMULATIONS & EXPECTED ASSERTIONS PASSED (36/36, out-of-linear circuit-broken: 2)."
+    },
+    {
+      "round_id": "R07",
+      "stage": "Stage A",
+      "title": "路径 B 独立重建超线性失效传播状态机与全字段 None 契约比对",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "62fccd1194dd5512940c4210415a65c088e5e610",
+      "parent_commit_sha": "f1c39cf80d47329031a3b132e75978da7af974fb",
+      "diff_sha256": "21de9db1822b97287a6431ab587e7eefb5bccb0755ff26c07a23a3d00b9af309",
+      "files": [
+        {
+          "path": "scripts/d07_independent_verifier.py",
+          "before_sha256": "0d477ba816d3a95d0813971ed4362c039670804664a1d259ca2d62942a61665b",
+          "after_sha256": "5e138bdaf57f624c0ace043f7d401a3d1a6114ef6ed8568480f140aa0123ec89",
+          "before_git_blob": "186eefc1571946dfca75108ac3180b7d2f4eb549",
+          "after_git_blob": "9a2ebba00d2ce4c44f8b41df9e392e94b6951bb6"
+        }
+      ],
+      "problem": "V10.3.7 路径 B 仍复现越界外推并写出 yr8_q_overflow/yr15_p，且未对越界字段执行全字段比对。",
+      "semantic_change": "路径 B 独立实现 INVALID_FIRST_CROSSING -> INVALID_PROPAGATED 状态机，并在 36 项反事实中逐字段比对所有有效值与 None 失效字段。",
+      "not_maintenance_reason": "重构独立验证引擎的物理状态机与全字段交叉核验逻辑。",
+      "regression_cmd": "python3 scripts/d07_independent_verifier.py",
+      "regression_output": "ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + 36 CFs, all-field valid+null contract, max_err=0.00e+00 < 1e-9)."
+    },
+    {
+      "round_id": "R08",
+      "stage": "Stage A",
+      "title": "路径 C 新增全字段边界契约核验与 6 项故障注入测试",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "dbb28d107355df7183cc3a8cccd9f9fe2f6e50ba",
+      "parent_commit_sha": "62fccd1194dd5512940c4210415a65c088e5e610",
+      "diff_sha256": "b5d54dc7c1899ad9466181db504c5aeb381d078ba51f8f85aa83986e8e837584",
+      "files": [
+        {
+          "path": "scripts/path_c_doc_verifier.py",
+          "before_sha256": "a6eaaa7b467874860fc712b351cef6d7d6464cb8d015612a7d39bbec0700a88b",
+          "after_sha256": "1e70d9199a2cf6ba7d5616f23fcf68c756804a54e9faab743e0a5ca57671b7f9",
+          "before_git_blob": "bbefe9b0c42e4d1bdc69335c29f5dba3f8eaa81d",
+          "after_git_blob": "0e725812119f5476b210882a78245051b75637c9"
+        }
+      ],
+      "problem": "V10.3.7 路径 C 未校验 CF-13/14 的 vol1_p/yr8_q_nat/yr8_q_overflow/yr15_p 是否全部严格为 None。",
+      "semantic_change": "重构 path_c_doc_verifier.py，强制核验三路径全字段失效契约并内置 6 项路径 C 故障注入测试。",
+      "not_maintenance_reason": "强化路径 C 独立交叉验证器代码逻辑与负向拦截能力。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R09",
+      "stage": "Stage A",
+      "title": "启用超线性区 6 项全链故障注入并强制拦截越权外推读取",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "71723e4571bdd0f0435c77ad35eb4302129bd8b1",
+      "parent_commit_sha": "dbb28d107355df7183cc3a8cccd9f9fe2f6e50ba",
+      "diff_sha256": "3b28b1a6ef378423dd7b9415b87bb87e21df7967a71df9c09a2cbfa1a124765b",
+      "files": [
+        {
+          "path": "scripts/d07_primary_sim.py",
+          "before_sha256": "620f7e2ea9a7eb2b89b187e3f8224b39295fe33e501354ab89642755936b41f0",
+          "after_sha256": "4669b017c1591308408a25a19e87d97d9e276866068c9bf9573aaa7348b22c60",
+          "before_git_blob": "8e9960f429a600ff2234cc076af70f272d3461de",
+          "after_git_blob": "429808ac1661179b1942a3648177da24c53d35f2"
+        }
+      ],
+      "problem": "需在主模拟器运行链路中实测验证任何越权读取 ExtrapolatedValue 或 None 压头的行为均抛出 ModelBoundaryViolationError。",
+      "semantic_change": "在 d07_primary_sim.py 主流程正式启用 6 项超线性全链故障注入与 CF-13/14 传播断言。",
+      "not_maintenance_reason": "激活主模拟器核心边界故障注入守卫，确保越界外推无法绕过。",
+      "regression_cmd": "python3 scripts/d07_primary_sim.py",
+      "regression_output": "ALL V10.3.8 PRIMARY SIMULATOR ASSERTIONS PASSED (overlinear_fault_injections=6/6)."
+    },
+    {
+      "round_id": "R10",
+      "stage": "Stage B",
+      "title": "建立 7 类现行目录分类与 DIRECTORY_RULE_MATRIX 解耦框架",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "96ec010c0fb111f1de06f8a5bea15c30f278550b",
+      "parent_commit_sha": "71723e4571bdd0f0435c77ad35eb4302129bd8b1",
+      "diff_sha256": "fde3118512fc3a7ea20554a58286f2be4f197246c0b7760dcb393418b2d42626",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "8c04c0cb3f7de3f9781a0e526c577b3f002850dfcf98f3656a7262ebe8c92245",
+          "after_sha256": "8468c62f8aa66aa240a79fcf9ffe59ec36dbcc7b9cb833328b31a04c7a2f14be",
+          "before_git_blob": "0a27834087ab2313d51e0709fb2f91d9ce807acd",
+          "after_git_blob": "88fe280e533e222bce92eca1720159d3482ef6c7"
+        }
+      ],
+      "problem": "V10.3.7 扫描器将目录分类与硬编码路径前缀混在一起，导致现行目录规则覆盖不透明。",
+      "semantic_change": "重构 repo_consistency_scanner.py，建立 7 类现行目录分类器、DIRECTORY_RULE_MATRIX、逐目录覆盖率账本与精确 Anchor 解析器框架。",
+      "not_maintenance_reason": "重构全仓扫描器核心架构与目录分类引擎。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R11",
+      "stage": "Stage B",
+      "title": "将禁用绝对值公式规则扩展至全部 7 类现行目录",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "77be27202f5103c160c178a410d1fdb05edb39e5",
+      "parent_commit_sha": "96ec010c0fb111f1de06f8a5bea15c30f278550b",
+      "diff_sha256": "ce25df0c9dc454fa9d12146f38cb1cf335149ea59197511d1c926b7b913a7074",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "8468c62f8aa66aa240a79fcf9ffe59ec36dbcc7b9cb833328b31a04c7a2f14be",
+          "after_sha256": "a0dcccba2fa8f4b326418cdbca9012142e881c425e3399ed357ea1d9c52b8a8a",
+          "before_git_blob": "88fe280e533e222bce92eca1720159d3482ef6c7",
+          "after_git_blob": "ff4f343934d4d8dc434dd903f44230c7d43efe51"
+        }
+      ],
+      "problem": "F-21-02 指出 |ΔP| 规则仅覆盖包件与 docs/，遗漏 manuscript/、characters/、任务中心/、创作素材库/ 与根入口。",
+      "semantic_change": "将 MD-FORMULA-ABS-DP 适用集合扩展为全部 ACTIVE_CATEGORIES (7类现行目录)。",
+      "not_maintenance_reason": "直接修复 F-21-02 全仓 Markdown 公式规则盲区。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R12",
+      "stage": "Stage B",
+      "title": "强化正文/人物卡/素材/根简介的后台工程参数防泄露规则",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "5da01f631951ad3b7e311e1606aa66447b70ea1c",
+      "parent_commit_sha": "77be27202f5103c160c178a410d1fdb05edb39e5",
+      "diff_sha256": "300562150ccec5a5b4cc75667184225f46e2ad59f40e58d946dae9f44ca72d51",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "a0dcccba2fa8f4b326418cdbca9012142e881c425e3399ed357ea1d9c52b8a8a",
+          "after_sha256": "0e36d5e85681dd1fcea27182a5c386dc7b23d5e523c8e6b9e26e25643f040f81",
+          "before_git_blob": "ff4f343934d4d8dc434dd903f44230c7d43efe51",
+          "after_git_blob": "a6c5f1bb244e6d49ee2b39e1809b9253da01a31f"
+        }
+      ],
+      "problem": "现行正文与人物资料需防止新增的 model_validity_contract 等后台工程标识越权渗入。",
+      "semantic_change": "在 MD-BACKEND-PARAM-LEAK 正则中纳入 model_validity_contract，并与未裁决候选定稿规则协同覆盖全部 7 类现行目录。",
+      "not_maintenance_reason": "扩展现行内容语义防泄露规则集。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R13",
+      "stage": "Stage B",
+      "title": "扩展 Python 跨文件扫描规则覆盖 abs(dp) 与越界外推反模式",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "3c3d8f66ecd1901cea0cbe5e212961046c71c7ab",
+      "parent_commit_sha": "5da01f631951ad3b7e311e1606aa66447b70ea1c",
+      "diff_sha256": "b90e661a00f46b57df83acfe5a9a36040ff8ee37a5edab9ccb1d77351c90de6a",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "0e36d5e85681dd1fcea27182a5c386dc7b23d5e523c8e6b9e26e25643f040f81",
+          "after_sha256": "c8d49f7bbbbdb8582733cddd4323601407474e0a6d1053acf2260a1fcf64aa5b",
+          "before_git_blob": "a6c5f1bb244e6d49ee2b39e1809b9253da01a31f",
+          "after_git_blob": "c2f38bb91feebfd7bede62aad286c2694aced43c"
+        }
+      ],
+      "problem": "Python 扫描需同时拦截 abs(delta_p) 与缩写形式 abs(dp)，防止配置旁路与失效值传播反模式。",
+      "semantic_change": "扩展 PY-FORBIDDEN-ABS-DP 匹配规则覆盖 abs(dp)，配合 AST 校验全量现行 Python 脚本。",
+      "not_maintenance_reason": "增强 Python 跨文件静态语义检测能力。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R14",
+      "stage": "Stage B",
+      "title": "扩展 JSON 语义规则检查全部越界派生字段与重复键",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "ee74752cca445aefd2507a3af68f855cea4cd99c",
+      "parent_commit_sha": "3c3d8f66ecd1901cea0cbe5e212961046c71c7ab",
+      "diff_sha256": "da0eb28846b88fc278086c78afe0b4fb325711ac8c7053f5bbb011932a1f5245",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "c8d49f7bbbbdb8582733cddd4323601407474e0a6d1053acf2260a1fcf64aa5b",
+          "after_sha256": "631465ad3c3ecce28b31282f387840b116ef8602d04afdb674dad9ddd4c29381",
+          "before_git_blob": "c2f38bb91feebfd7bede62aad286c2694aced43c",
+          "after_git_blob": "2207a243374d68f11751889af8f2d5227e0c8eda"
+        }
+      ],
+      "problem": "JSON 扫描需对 cf36_results.json 越界情景检查全部 8 个禁止非空的派生字段。",
+      "semantic_change": "在 JSON-SEMANTIC-INTEGRITY 中将越界非空拦截清单扩展至 overflow_m3、valley_settling_m3 与 grades。",
+      "not_maintenance_reason": "增强 JSON 语义与失效传播一致性拦截规则。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R15",
+      "stage": "Stage B",
+      "title": "强化 README、任务中心与根入口的版本权限防越权锁定规则",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "0f00e9092c295a0cc72b0ff2cdfef46587b85887",
+      "parent_commit_sha": "ee74752cca445aefd2507a3af68f855cea4cd99c",
+      "diff_sha256": "0309ccf20e8a22d307cf9c7507239c9b59112c44abb5e1ee12bf22d89f21a544",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "631465ad3c3ecce28b31282f387840b116ef8602d04afdb674dad9ddd4c29381",
+          "after_sha256": "f26060c17dbd2fa76a5ec7153d8c2c893e16487b2e5ba5f36264fff0665a5d5c",
+          "before_git_blob": "2207a243374d68f11751889af8f2d5227e0c8eda",
+          "after_git_blob": "8b5e036dd87f8d7bf96c3ece03adbe10eb5c5fb7"
+        }
+      ],
+      "problem": "需在仓库根入口与任务中心阻断任何将总纲误标为已定稿锁定或声称正文试写已全面启动的表述。",
+      "semantic_change": "扩充 MD-OUTLINE-PREMATURE-LOCK 语义模式并覆盖 active_root_entry 与 active_task_center。",
+      "not_maintenance_reason": "增强作者权限与版本状态保护规则。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R16",
+      "stage": "Stage B",
+      "title": "在扫描结果输出中固化现行目录清单与逐目录跳过策略账本",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "411891eca37552f3591cc40753babc701d868a9a",
+      "parent_commit_sha": "0f00e9092c295a0cc72b0ff2cdfef46587b85887",
+      "diff_sha256": "6fce10171f459bc77af11fdf8b2069e1ae464816ed7f7d60c9584219f71ae88f",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "f26060c17dbd2fa76a5ec7153d8c2c893e16487b2e5ba5f36264fff0665a5d5c",
+          "after_sha256": "83cd51884f700ee8a9b26401f397a0e745c00eba3d22809bf8e772b4c0ec8ca2",
+          "before_git_blob": "8b5e036dd87f8d7bf96c3ece03adbe10eb5c5fb7",
+          "after_git_blob": "a48be4bf0bb1c17935d90b83791b40c32cba5987"
+        }
+      ],
+      "problem": "扫描输出需显式列明 active_categories 与每个目录的发现/执行/跳过账本，防止以总文件数冒充覆盖率。",
+      "semantic_change": "在 scan_repository 返回结构中固化 schema_version 与 active_categories 元数据，与 directory_coverage_ledger 联动。",
+      "not_maintenance_reason": "完善覆盖率可审计输出契约。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R17",
+      "stage": "Stage B",
+      "title": "固化全部 7 类现行目录逐目录负向故障注入强制门禁",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "536e00a6f4e3aa25089dcb29b57a8f07f888a14b",
+      "parent_commit_sha": "411891eca37552f3591cc40753babc701d868a9a",
+      "diff_sha256": "25e7580b4aba0fcfed6d67dce5a55a553aa3ead656fceebc080ca3d4d304de9d",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "83cd51884f700ee8a9b26401f397a0e745c00eba3d22809bf8e772b4c0ec8ca2",
+          "after_sha256": "09f8340e442c3ef01103ef4b5869bb317c592d9274634d39abd765dfe75b69d6",
+          "before_git_blob": "a48be4bf0bb1c17935d90b83791b40c32cba5987",
+          "after_git_blob": "be84ceae3d808997452e9d1a07e0db0625b06eec"
+        }
+      ],
+      "problem": "需强制断言 7 类现行目录均被逐目录注入禁用公式与错误候选参数且全部拦截。",
+      "semantic_change": "在故障注入套件中锁定 7 类现行目录全覆盖门禁，确保任意目录漏检即失败。",
+      "not_maintenance_reason": "完善逐目录负向故障注入代码门禁。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R18",
+      "stage": "Stage B",
+      "title": "基于真实完整仓库克隆校准节级白名单并消除任务中心误报",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "3c30790c1d5e6468b2bbc44bbde5a71961ab29ae",
+      "parent_commit_sha": "536e00a6f4e3aa25089dcb29b57a8f07f888a14b",
+      "diff_sha256": "8726cb7804b431673dd6e39cb1cc33959c843a4be7c3407a124248d679f1be98",
+      "files": [
+        {
+          "path": "scripts/whitelist.json",
+          "before_sha256": "7914b73e43e35674091e555fb1e6edee291a47cd9b6ecdbd5eda08b4deb1769f",
+          "after_sha256": "d642811f8b1f7d61f9a5bc2b7ea46bd8cecd86ca2ab9f077988aa1adb2270602",
+          "before_git_blob": "1f7940b244bf6958d1138127468dd91a65506f61",
+          "after_git_blob": "599282a29d0c20e72de6f9311041560ea0f43efb"
+        }
+      ],
+      "problem": "真实仓库的 任务中心/当前任务.md 与 V10.3.8 任务书在引用禁用公式与待裁决项时需精确节级锚点治理，不能放宽全局规则。",
+      "semantic_change": "重建 whitelist.json 为 V10.3.8 节级锚点白名单 (WL-01 至 WL-05)，全部绑定唯一标题、rule_id、decision_gate_id 与 expiry_condition。",
+      "not_maintenance_reason": "基于真实全仓扫描结果完成白名单语义治理重构，非简单抄录报告。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R19",
+      "stage": "Stage C",
+      "title": "重构 Markdown Anchor 标题规范化与唯一节范围解析器",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "5e6dc91601858cf357bb618566eac6bba3a97cb4",
+      "parent_commit_sha": "3c30790c1d5e6468b2bbc44bbde5a71961ab29ae",
+      "diff_sha256": "176dd28a05fe175191fd37b5abb0feb5a6a6bd214b93222dd7eef88c003cc725",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "09f8340e442c3ef01103ef4b5869bb317c592d9274634d39abd765dfe75b69d6",
+          "after_sha256": "0a03b04d1b88cada21221e04a2147236a6767cce7fefa0bae58b9eb702366023",
+          "before_git_blob": "be84ceae3d808997452e9d1a07e0db0625b06eec",
+          "after_git_blob": "fcf9f71c3bfb43af3a669607b949fa0cb2e0842c"
+        }
+      ],
+      "problem": "标题内部若含连续空格，Anchor 解析可能与白名单键失配或绕过重复标题检测。",
+      "semantic_change": "在 parse_markdown_sections 中对标题文本执行空白规范化，确保唯一性与精确行范围定位。",
+      "not_maintenance_reason": "修复 Anchor 解析器边界解析缺陷。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R20",
+      "stage": "Stage C",
+      "title": "在白名单策略层锁定禁止多规则通配并强化 rule_id 精确绑定",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "941b10f7594e33d93b0456810faaab1be172cb4d",
+      "parent_commit_sha": "5e6dc91601858cf357bb618566eac6bba3a97cb4",
+      "diff_sha256": "d8420bbed2978254a964a017348d5a61ee13482ce9b2629548a547c6059dbd1a",
+      "files": [
+        {
+          "path": "scripts/whitelist.json",
+          "before_sha256": "d642811f8b1f7d61f9a5bc2b7ea46bd8cecd86ca2ab9f077988aa1adb2270602",
+          "after_sha256": "a4fcdedef5c506acef2ffbf4274aeccbbbc6e3c1b2f5f1d05e0df66e9626b1d2",
+          "before_git_blob": "599282a29d0c20e72de6f9311041560ea0f43efb",
+          "after_git_blob": "a7af2f71c7395be124deabfab3771f2a7e6d9e8d"
+        }
+      ],
+      "problem": "需在策略元数据层显式禁止多规则通配豁免，保证每条白名单仅对单一 rule_id 生效。",
+      "semantic_change": "在 whitelist.json policy 中新增 forbid_multi_rule_wildcard=True 并与扫描器精确 rule_id 校验联动。",
+      "not_maintenance_reason": "强化白名单策略安全约束。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R21",
+      "stage": "Stage C",
+      "title": "拦截 Anchor 中的通配符注入并完善重复/缺失/改名/层级异常处理",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "d0084d9974d147180df434eff7722f3c53aacd9f",
+      "parent_commit_sha": "941b10f7594e33d93b0456810faaab1be172cb4d",
+      "diff_sha256": "9ff3a121e5631f21afcf4231feb688ee0fd93eeee0945b82f2fb01a8e8933896",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "0a03b04d1b88cada21221e04a2147236a6767cce7fefa0bae58b9eb702366023",
+          "after_sha256": "7a74d982695a160ad360ff871278c814bcf07cd5b9185625a23478eb21cb34c8",
+          "before_git_blob": "fcf9f71c3bfb43af3a669607b949fa0cb2e0842c",
+          "after_git_blob": "2c0e66088e4f529702f009d38f8031b70181868d"
+        }
+      ],
+      "problem": "白名单 anchor 字段若被注入通配符 * 可能引发模糊匹配风险。",
+      "semantic_change": "在 validate_whitelist 中显式拦截含通配符的 anchor，完善 5 类标题异常处理。",
+      "not_maintenance_reason": "修补 Anchor 校验安全边界漏洞。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R22",
+      "stage": "Stage C",
+      "title": "为白名单过期条件增加机器可核验的 decision_gate_id 强制校验",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "d06932396f4a1707a746b7c563fd606184888afc",
+      "parent_commit_sha": "d0084d9974d147180df434eff7722f3c53aacd9f",
+      "diff_sha256": "b2b805589ccb8865157369f0c86f9144a6457672f72e09bc13dc6f37b7e46cf9",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "7a74d982695a160ad360ff871278c814bcf07cd5b9185625a23478eb21cb34c8",
+          "after_sha256": "5ff165cbda6336edcfb382590a01116e831db4167908548673cfdabed2f18c46",
+          "before_git_blob": "2c0e66088e4f529702f009d38f8031b70181868d",
+          "after_git_blob": "69f7c6c575ecd99b0389d6ab8a9eac635162b038"
+        }
+      ],
+      "problem": "仅有自然语言过期说明不足以与作者终裁门禁联动，需强制绑定 decision_gate_id。",
+      "semantic_change": "在 validate_whitelist 中强制要求每条白名单具备 decision_gate_id，缺失即报错阻断。",
+      "not_maintenance_reason": "新增白名单生命周期门禁校验代码，非报告回填。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R23",
+      "stage": "Stage C",
+      "title": "阻断绝对路径与范围扩大白名单逃逸攻击",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "06f6a074e6372afa8fec354e795f65f4bb250457",
+      "parent_commit_sha": "d06932396f4a1707a746b7c563fd606184888afc",
+      "diff_sha256": "48a030917521e1532820ae4ae5541f825a9be469524172cb47c6c34a80744998",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "5ff165cbda6336edcfb382590a01116e831db4167908548673cfdabed2f18c46",
+          "after_sha256": "2a111476e1f2ae77a5eb1e454485831aa01c4ac735341cd50f4e11635f85076a",
+          "before_git_blob": "69f7c6c575ecd99b0389d6ab8a9eac635162b038",
+          "after_git_blob": "f2574bbcaf2a427ff4c2f990b8f03ce66770cea4"
+        }
+      ],
+      "problem": "白名单 file 字段若使用绝对路径前缀可能绕过相对路径匹配约束。",
+      "semantic_change": "在 validate_whitelist 中新增绝对路径拦截，与 scope=file/通配符/.. 拦截共同闭合范围扩大攻击面。",
+      "not_maintenance_reason": "加固白名单路径安全边界校验逻辑。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R24",
+      "stage": "Stage C",
+      "title": "收紧跨目录白名单路径匹配防止同名文件跨目录借用豁免",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "5a7457c1b09e7e5d42b014fe2289f400dd8e12ba",
+      "parent_commit_sha": "06f6a074e6372afa8fec354e795f65f4bb250457",
+      "diff_sha256": "994decd4486d5d2510f06af9d01093ecad911ba4baa9a32bb93af001633ee7c6",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "2a111476e1f2ae77a5eb1e454485831aa01c4ac735341cd50f4e11635f85076a",
+          "after_sha256": "c615d49ebfd70723329aa868acca6ce3b0d7e9f979036bda11b9f10e8d0961f0",
+          "before_git_blob": "f2574bbcaf2a427ff4c2f990b8f03ce66770cea4",
+          "after_git_blob": "40489119c82d46fb5817630597d68057392ac592"
+        }
+      ],
+      "problem": "旧版 k.endswith('/' + fpath) 允许其他目录中恰好同名的文件借用包件内白名单。",
+      "semantic_change": "将路径匹配收紧为全路径精确相等或仅允许当前 V10.3.8 包件内无斜杠基名匹配，杜绝跨目录同名逃逸。",
+      "not_maintenance_reason": "修复跨目录 Anchor 白名单同名借用漏洞。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R25",
+      "stage": "Stage C",
+      "title": "完善历史版本与 Diff 归档只读边界分类防止误判或借词逃逸",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "62ccfeb39d7d519fc3372474604179d77a7fdc0b",
+      "parent_commit_sha": "5a7457c1b09e7e5d42b014fe2289f400dd8e12ba",
+      "diff_sha256": "8a58e3ed9161fb6bae2a6d3ec0afbeae795b207642d3ac11485cce8682dfbf53",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "c615d49ebfd70723329aa868acca6ce3b0d7e9f979036bda11b9f10e8d0961f0",
+          "after_sha256": "676cfbf48ccb1d9abf89425c37f6db242186bcaff82c32b36f2a761013e59e5b",
+          "before_git_blob": "40489119c82d46fb5817630597d68057392ac592",
+          "after_git_blob": "54b13a044e46ad9a25e777414e907e58837ee722"
+        }
+      ],
+      "problem": "需统一覆盖 V6–V9 及 V10.2–V10.3.7 历史只读目录分类，同时保持现行目录中“历史对比”字样不可免检。",
+      "semantic_change": "扩展 historical_version 分类规则覆盖历史大版本前缀，并维持现行目录零豁免逃逸语义。",
+      "not_maintenance_reason": "完善历史与现行分类边界逻辑。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R26",
+      "stage": "Stage C",
+      "title": "在路径 C 新增扫描器与自身工具盲区独立交叉审计逻辑",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "27184e4d4a684e9b1d7ae391f5a24428375a8e92",
+      "parent_commit_sha": "62ccfeb39d7d519fc3372474604179d77a7fdc0b",
+      "diff_sha256": "bfd3c4dd63314afd9e18102e9db130483358091104d14468c2d5972016e7742c",
+      "files": [
+        {
+          "path": "scripts/path_c_doc_verifier.py",
+          "before_sha256": "1e70d9199a2cf6ba7d5616f23fcf68c756804a54e9faab743e0a5ca57671b7f9",
+          "after_sha256": "e3455852e776ad49c82434586d114b20c345d4067b3816d3fe42c6ecbbf161ec",
+          "before_git_blob": "0e725812119f5476b210882a78245051b75637c9",
+          "after_git_blob": "23c4eb40db511b51da2df41788936519b106cebb"
+        }
+      ],
+      "problem": "扫描器跳过自身字面量正则检测可能形成永久盲区，必须由独立路径 C 显式交叉覆盖并审计跳过策略。",
+      "semantic_change": "在 path_c_doc_verifier.py 新增 audit_scanner_and_self_blindspots，独立核验扫描器 7 目录规则、JSON 覆盖与跳过透明度。",
+      "not_maintenance_reason": "新增跨工具独立审计代码逻辑，消除工具自身盲区。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R27",
+      "stage": "Stage C",
+      "title": "修正历史与审计归档命中统计由文件计数改为精确出现次数统计",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "ce03309f40b8264d3dd3b13303c16d427c8cd074",
+      "parent_commit_sha": "27184e4d4a684e9b1d7ae391f5a24428375a8e92",
+      "diff_sha256": "c2700670047434b20c324a45315a72bec2573bc28f3a804fa90a64eee0829240",
+      "files": [
+        {
+          "path": "scripts/repo_consistency_scanner.py",
+          "before_sha256": "676cfbf48ccb1d9abf89425c37f6db242186bcaff82c32b36f2a761013e59e5b",
+          "after_sha256": "6bd71052a175805e98056c4b53ede3fc06d04d701df6ebcee42fe9727c9f4af2",
+          "before_git_blob": "54b13a044e46ad9a25e777414e907e58837ee722",
+          "after_git_blob": "e36571454dcfc8461bbfa218114812e3e9d57dcf"
+        }
+      ],
+      "problem": "全仓回归发现旧版对历史/审计文件仅按文件布尔值加 1，无法准确反映同文件多处历史引用数量。",
+      "semantic_change": "改为使用 RE_ABS_DP.findall(txt) 精确统计历史/审计归档中的出现总次数，提升全仓回归账本精度。",
+      "not_maintenance_reason": "修复扫描器统计引擎代码缺陷并在真实克隆上完成回归。",
+      "regression_cmd": "python3 scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "regression_output": "ALL 12 PROPERTY & BOUNDARY TESTS PASSED (12/12)."
+    },
+    {
+      "round_id": "R28",
+      "stage": "Stage D",
+      "title": "同步 CF-13 越界起点后的自然泄流、溢流与灾后恢复全链失效文档",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "02801d534c907dd30d96dadc6371a5529e79423a",
+      "parent_commit_sha": "ce03309f40b8264d3dd3b13303c16d427c8cd074",
+      "diff_sha256": "cd41d19d078bc359afd53011bb58fa20fcef21fb2641b041df2e5cf2b97b3543",
+      "files": [
+        {
+          "path": "06_自然泄流、储层封顶与溢流独立模型.md",
+          "before_sha256": "e16c7d7915999d25ea0eca5782308eb3eff6fd1b4e0fea0b58704fd071e65468",
+          "after_sha256": "c334eb8d13d1ac91b65793ae8110ab824da2d509e2c1baeec1c94bdd30b38ff5",
+          "before_git_blob": "bcef5e3d6220f7ba839213db51f0edbb79d80249",
+          "after_git_blob": "5d3af752f1afa785edc5ff6b38ab720c5bd60885"
+        },
+        {
+          "path": "08_灾后0至15年恢复模型.md",
+          "before_sha256": "4ad615f303c6cea847ab499b5a9a5c9835fdd1a7488883c6378ea36e22838512",
+          "after_sha256": "893367fcb620feda9f21d2005588c39b32d1d37f0608681a96abc91c7ad24c6e",
+          "before_git_blob": "7d498107512e6847c8894b0d1c507fb1d6b11766",
+          "after_git_blob": "1c8399a822e1bf609bb6bf56908f842f32c4a026"
+        }
+      ],
+      "problem": "06_ 与 08_ 尚未明确 CF-13 于 Year 0 越界 (596.375) 后 Year +1 至 +15 必须终止确定性自然泄流与恢复推演。",
+      "semantic_change": "在 06_ 和 08_ 中固化 CF-13 越界后 yr8_q_nat/yr8_q_overflow/yr15_p 统一传播为 None 的物理边界声明。",
+      "not_maintenance_reason": "修正水文恢复与溢流模型的物理有效边界定义。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R29",
+      "stage": "Stage D",
+      "title": "统一 CF-14 与 CF-13 同口径全链熔断及三闸灾害分级硬阻断规则",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "d7dc41a3f6c33d2b4b7579c17d676334a355d77e",
+      "parent_commit_sha": "02801d534c907dd30d96dadc6371a5529e79423a",
+      "diff_sha256": "2f3f3863e91f79696a00926781a50aff76389ff74bb1ba8a51471d97134a6c2d",
+      "files": [
+        {
+          "path": "10_年度水文、冷脉倒灌与主潮因果耦合.md",
+          "before_sha256": "215af9a0406758bd78752356c7054a233cc0c0dce0de3b660a83a9949bb283f2",
+          "after_sha256": "cdbf8b90e20fa7269bc6860c4191680c5b4c5995c9f51305645db946c9fa5ab4",
+          "before_git_blob": "eed65a6283c07de30f691ad40f27517dcca552eb",
+          "after_git_blob": "a01018b019ff0da0d56a807db6258cb263a75bfd"
+        },
+        {
+          "path": "11_三闸、调蓄池与灾害分级模型.md",
+          "before_sha256": "655203400df263d7d298ffc4581e72b776bd333eede0d5769c2610b8e7004767",
+          "after_sha256": "b8e495df11e10a646e645df15e73d6d1ea982e0f99dd51d6e5bebcda0fdbcbca",
+          "before_git_blob": "a1a610f92138932aaeb95e39ff0e87d39a010250",
+          "after_git_blob": "82e2d83f142909406ba18c4ce660c2ac889b56e8"
+        }
+      ],
+      "problem": "CF-14 于 Year -4 即已越界，须与 CF-13 采用完全一致的首次越界+后续传播契约，避免两套熔断口径。",
+      "semantic_change": "在 10_ 与 11_ 中固化 CF-14 (Year -4, 581.750) 导致 vol1_p/node9_v/主潮/灾级全链置空的统一契约。",
+      "not_maintenance_reason": "统一因果耦合与灾害分级模型的失效阻断规范。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R30",
+      "stage": "Stage D",
+      "title": "为 36 项反事实统一补充 scenario_category 与 invalidated_fields 机器字段",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "981bd48698fecad92d664c2b5bd35b204b30352d",
+      "parent_commit_sha": "d7dc41a3f6c33d2b4b7579c17d676334a355d77e",
+      "diff_sha256": "779abee3aec833ddd3806a2d6c20eaaf6de7a6231db8b2c9b71796b8f3e93de1",
+      "files": [
+        {
+          "path": "scripts/cf_batch_runner.py",
+          "before_sha256": "de8cbc92f8133927f57ace12bde2873a475ab8cde47d792ab25c6417105cd214",
+          "after_sha256": "842b507d3b6e2195fb83aa51cd8de7057500229ebb560ea0865c538949d34391",
+          "before_git_blob": "5d0b5d9b49c0ca2cb8825de22e26e5f8913034bb",
+          "after_git_blob": "24afae2ccbec214c0e3313afc245fe299943fac2"
+        }
+      ],
+      "problem": "36 项反事实结果 JSON 缺少显式情景类别标注与逐项失效字段清单，不利于三路径全字段自动比对。",
+      "semantic_change": "在 cf_batch_runner.py 输出中新增 scenario_category 与 invalidated_fields 列表，精确标识每项的数值/稳健/货币/熔断属性。",
+      "not_maintenance_reason": "升级反事实批处理器输出数据结构与语义分类能力。",
+      "regression_cmd": "python3 scripts/cf_batch_runner.py",
+      "regression_output": "ALL 36 COUNTERFACTUAL SIMULATIONS & EXPECTED ASSERTIONS PASSED (36/36, out-of-linear circuit-broken: 2)."
+    },
+    {
+      "round_id": "R31",
+      "stage": "Stage D",
+      "title": "为 CF-31 响应延迟因果模型全部参数补充来源标签与结论等级",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "ab5f7d2d977fc7af4f47f4841761e416107f4a1a",
+      "parent_commit_sha": "981bd48698fecad92d664c2b5bd35b204b30352d",
+      "diff_sha256": "815a0f5daf89a5bd0936f2bf52f3ed7ad365e92b0a1b23e1b26b6ccd1182bf03",
+      "files": [
+        {
+          "path": "scripts/d07_config.json",
+          "before_sha256": "f856122c3f0c7db28049f1c0f911c7ee323907f5d672f1fb24dff9978a2f7fd7",
+          "after_sha256": "623b3164e32aa85952787ca3f5d966290787f51e221d073e2833e324ed46bf8c",
+          "before_git_blob": "258b9be1cfea0f2730285683e5783f8688ba46d1",
+          "after_git_blob": "ef931a4c91dded831a0e966270a78aa3d112d34d"
+        }
+      ],
+      "problem": "CF-31 虽输出溢流 6300 方，但各延迟参数缺少明确的来源/研究假设标注与结论等级界定。",
+      "semantic_change": "在 d07_config.json 的 response_delay_model_cf31 中逐项标注预警、峰移、到岗、启闸、半开折算与预泄残留的假设来源与条件结论等级。",
+      "not_maintenance_reason": "完善 CF-31 因果模型参数溯源与结论置信度边界。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R32",
+      "stage": "Stage D",
+      "title": "重建 CF-35 真实多币种交易、铜钱找零贴水与宗门专柜找零断层模型",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "b21b09e64b190599f9097a927db70c9af75dabc7",
+      "parent_commit_sha": "ab5f7d2d977fc7af4f47f4841761e416107f4a1a",
+      "diff_sha256": "f4f0d3162a846f662540e0a7a563e378b288ae570bc8ba0567ee8925bacfc638",
+      "files": [
+        {
+          "path": "scripts/d07_config.json",
+          "before_sha256": "623b3164e32aa85952787ca3f5d966290787f51e221d073e2833e324ed46bf8c",
+          "after_sha256": "d21736d6a65840acf93a36bc3e37c2795590989c579321c7f5528355ce2b90ff",
+          "before_git_blob": "ef931a4c91dded831a0e966270a78aa3d112d34d",
+          "after_git_blob": "62f95f18a268dc6e8c00ba00365d99465b6cd177"
+        },
+        {
+          "path": "scripts/cf_batch_runner.py",
+          "before_sha256": "842b507d3b6e2195fb83aa51cd8de7057500229ebb560ea0865c538949d34391",
+          "after_sha256": "31856a03daea00c2e77d937355783f919c810ee03ea93af99f9f276a7db016ad",
+          "before_git_blob": "24afae2ccbec214c0e3313afc245fe299943fac2",
+          "after_git_blob": "2f99cc73fc72ddf169fc91ded7f5c15b5f7a8ad9"
+        },
+        {
+          "path": "scripts/d07_independent_verifier.py",
+          "before_sha256": "5e138bdaf57f624c0ace043f7d401a3d1a6114ef6ed8568480f140aa0123ec89",
+          "after_sha256": "288dd028262483ac4b7c56811a291e810db5b6eaf25011768f6b4b1e9d7f7b61",
+          "before_git_blob": "9a2ebba00d2ce4c44f8b41df9e392e94b6951bb6",
+          "after_git_blob": "6a0dc0ac09f4dc919ca808e8ea0853cc6a5af6f1"
+        }
+      ],
+      "problem": "F-21-05 指出旧版 CF-35 仅做名义面额换算，未说明铜钱可否找零、跨币种贴水、专柜拒收及三类群体购买力篮子。",
+      "semantic_change": "在配置、路径 A 与路径 B 同步建立真实交易与找零机制：区分坊市铜钱可找零+5%兑换贴水（无交易中断）与宗门专柜拒收铜钱找零断层（10进制下灵炭+20%、符纸+33.3%），核算 3 类月例群体 5 商品篮子。",
+      "not_maintenance_reason": "彻底重建经济交易模型并在双路径独立实现，直接闭环 F-21-05。",
+      "regression_cmd": "python3 scripts/cf_batch_runner.py && python3 scripts/d07_independent_verifier.py",
+      "regression_output": "ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + 36 CFs, all-field valid+null contract, max_err=0.00e+00 < 1e-9)."
+    },
+    {
+      "round_id": "R33",
+      "stage": "Stage D",
+      "title": "补全 CF-23 周小满安全判断到人力器材窗口与溢流后果的逐层因果链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "111c8ff494673882901218ce7253c2d7e357faad",
+      "parent_commit_sha": "b21b09e64b190599f9097a927db70c9af75dabc7",
+      "diff_sha256": "9f9e5c907ea92e40eaeffff43dc890aede2ed104c305f7378ff79c3d27e5af61",
+      "files": [
+        {
+          "path": "13_反事实人物行动与组织因果变化.md",
+          "before_sha256": "072024edab49f3f73ac376ac8b69a4c022faaff176984f9493ad448aec4349c5",
+          "after_sha256": "48589f0c868bbc1c2eb2c791be3bc26deafe90be3031b541810f11b57c37ad63",
+          "before_git_blob": "e4c59df0f65b3b819210552d5760e54ea05e6fb4",
+          "after_git_blob": "fed7f4a0f860ff11d2c5caf7a6cdd6ced73c19b7"
+        }
+      ],
+      "problem": "需避免将人物决定直接替换为泄流数字，必须显式展开人员、器材、窗口、完成率与工程后果的中间链。",
+      "semantic_change": "在 13_ 中固化 CF-23 从周小满纯战友安全底线到 4/8 人力、1 套器材、4 时辰 50% 完成率及 140 方/时辰泄流的完整因果链。",
+      "not_maintenance_reason": "完善人物决策到工程后果的中间因果论证。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R34",
+      "stage": "Stage D",
+      "title": "拆分 CF-24 四位核心女主各自独立行动来源、代价与工程因果贡献",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "eaeee6146265c347d5109ff1571c3d7f6ce17641",
+      "parent_commit_sha": "111c8ff494673882901218ce7253c2d7e357faad",
+      "diff_sha256": "3bb00b1017eabc4519b363d310c59017113049f922bfe27fb694b517053509c9",
+      "files": [
+        {
+          "path": "13_反事实人物行动与组织因果变化.md",
+          "before_sha256": "48589f0c868bbc1c2eb2c791be3bc26deafe90be3031b541810f11b57c37ad63",
+          "after_sha256": "800cc01d30fb7e06a8fdfc6a651b21cceb351a09637b25deb16a97e7ec4b6462",
+          "before_git_blob": "fed7f4a0f860ff11d2c5caf7a6cdd6ced73c19b7",
+          "after_git_blob": "8e2793067258f6980abc36b3f66fc669f4dbf81c"
+        }
+      ],
+      "problem": "四女主在 CF-24 中的工程改善需拆分为各自独立的来源、能力、资源、代价与后果，严禁打包为无来源的“女主团队增益”。",
+      "semantic_change": "在 13_ 中逐一拆解温见微、曲红袖、苏泠、许知微四条独立因果贡献与代价，精确闭合至 240 方/时辰与 900 方库容。",
+      "not_maintenance_reason": "重构四女主独立因果链，落实主体性与人物真实代价约束。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R35",
+      "stage": "Stage D",
+      "title": "强化 CF-35 交易机制断言（区分坊市铜钱不断流与专柜找零断层溢价）",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "da5d8eaba26d34eb833822772344f443abf86475",
+      "parent_commit_sha": "eaeee6146265c347d5109ff1571c3d7f6ce17641",
+      "diff_sha256": "4a382ca78c37b01c729d9969ce84eae0b89b9ca484e79d713b2d1be896a16121",
+      "files": [
+        {
+          "path": "scripts/cf_batch_runner.py",
+          "before_sha256": "31856a03daea00c2e77d937355783f919c810ee03ea93af99f9f276a7db016ad",
+          "after_sha256": "20a72597693b6116f7e89a5d0d4d5cbd193a7b129c5525eb0f6880b0d275e898",
+          "before_git_blob": "2f99cc73fc72ddf169fc91ded7f5c15b5f7a8ad9",
+          "after_git_blob": "fbc1bc126fa2c087d97fdf5836fac882c041d750"
+        }
+      ],
+      "problem": "旧断言仅检查单一布尔值 currency_cliff，未验证坊市铜钱不断流与宗门专柜篮子溢价差为正。",
+      "semantic_change": "升级 CF-35 预期断言，同时校验 sect_counter_granularity_cliff_detected、outer_market_copper_prevents_halt 与 basket_premium_delta_pct > 0。",
+      "not_maintenance_reason": "强化经济反事实模型行为断言。",
+      "regression_cmd": "python3 scripts/cf_batch_runner.py",
+      "regression_output": "ALL 36 COUNTERFACTUAL SIMULATIONS & EXPECTED ASSERTIONS PASSED (36/36, out-of-linear circuit-broken: 2)."
+    },
+    {
+      "round_id": "R36",
+      "stage": "Stage D",
+      "title": "升级路径 B 与路径 C 同步交叉核验全部 36 项反事实及 CF-35 交易篮子",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "1c3690e6389df77ff494851acf40caee51d83cbf",
+      "parent_commit_sha": "da5d8eaba26d34eb833822772344f443abf86475",
+      "diff_sha256": "5d9c40e54ce018355721369180bd6453ceda70543f8e157fac5983065d094db5",
+      "files": [
+        {
+          "path": "scripts/d07_independent_verifier.py",
+          "before_sha256": "288dd028262483ac4b7c56811a291e810db5b6eaf25011768f6b4b1e9d7f7b61",
+          "after_sha256": "806dce87cbf3c283f5d5476fb9f533af37fc74945f28bb5dc26991c973db81ac",
+          "before_git_blob": "6a0dc0ac09f4dc919ca808e8ea0853cc6a5af6f1",
+          "after_git_blob": "9724b2e195a59a757dbc8c03e540de454b46e4b3"
+        },
+        {
+          "path": "scripts/path_c_doc_verifier.py",
+          "before_sha256": "e3455852e776ad49c82434586d114b20c345d4067b3816d3fe42c6ecbbf161ec",
+          "after_sha256": "c3ab95e3efead6b5468c2ed908c4b8e167331c22a7e4e5313e51694c8ab77b1b",
+          "before_git_blob": "23c4eb40db511b51da2df41788936519b106cebb",
+          "after_git_blob": "e7b7b8fb8b0574cdcf2c1e82243ef62286495af2"
+        }
+      ],
+      "problem": "路径 B 与路径 C 尚未对 CF-35 的双币购买力篮子有效成本与溢价差执行跨路径数值一致性断言。",
+      "semantic_change": "在路径 B 与路径 C 新增 CF-35 篮子有效成本、专柜断层与溢价差三路交叉核验。",
+      "not_maintenance_reason": "扩展三路径交叉验证范围至经济交易反事实模型。",
+      "regression_cmd": "python3 scripts/d07_independent_verifier.py",
+      "regression_output": "ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + 36 CFs, all-field valid+null contract, max_err=0.00e+00 < 1e-9)."
+    },
+    {
+      "round_id": "R37",
+      "stage": "Stage E",
+      "title": "废除一人一行跨卷概述，重建 11 名关键人物 5 阶段知情矩阵架构",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "a8773a4b0676785389b51503bfcf5c637a44c28b",
+      "parent_commit_sha": "1c3690e6389df77ff494851acf40caee51d83cbf",
+      "diff_sha256": "6a5d7ca405f5096896db36a840e36d0d38e47a5b25633999994b834d523b90a6",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "a18b81492fcd8634675322808807245b8bff4a16a6428b482c200587f54267ad",
+          "after_sha256": "42cd30dac91221f3e90504fc77c419a699de7f5222646dded3e8d0b1130634e1",
+          "before_git_blob": "70d50b4cc1053d51572888cf38ccb5c91ec52136",
+          "after_git_blob": "2dbc2b643377483faa8df7932f1a3a5eaeaec5b8"
+        }
+      ],
+      "problem": "F-21-04 指出 V10.3.7 人物矩阵仅一人一行、阶段笼统写“卷一至卷五”，未实现真正的逐阶段知情展开。",
+      "semantic_change": "重构 21_ 顶层标尺与 11×5=55 行逐阶段矩阵框架，明确未登场/无新增认知标注规范与防后台参数泄露边界。",
+      "not_maintenance_reason": "重构核心人物知情证据链结构，直接闭环 F-21-04。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R38",
+      "stage": "Stage E",
+      "title": "完成沈梦天 5 阶段认知、信息来源、误判与行动代价链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "29681bd844948cf99300efe40f29501b5cddb764",
+      "parent_commit_sha": "a8773a4b0676785389b51503bfcf5c637a44c28b",
+      "diff_sha256": "ec142a4c5f51122bd90f1541211bb72e362816a10f79a32cf1bdf4782ae5cfd2",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "42cd30dac91221f3e90504fc77c419a699de7f5222646dded3e8d0b1130634e1",
+          "after_sha256": "15c0324ca5b9e89a91aac53b77c77ff76d49f06df5346e75e14a39a3f9758f39",
+          "before_git_blob": "2dbc2b643377483faa8df7932f1a3a5eaeaec5b8",
+          "after_git_blob": "39a2a40e1af43342c2d1d0b1e5fc9589820b0340"
+        }
+      ],
+      "problem": "需逐阶段追踪沈梦天从底层求生、异常观测、取证、抢险、制度改革到卷五长期选择的完整认知演变。",
+      "semantic_change": "写入沈梦天 5 阶段 × 10 字段知情与行动表，杜绝提前知晓后台精确数值。",
+      "not_maintenance_reason": "深化主角五卷逐阶段认知与因果链。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R39",
+      "stage": "Stage E",
+      "title": "完成温见微 5 阶段阵道边界、专业误判与独立事业链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "cb9cdbd2a60657d535d5c8bc4c5af3d160b90375",
+      "parent_commit_sha": "29681bd844948cf99300efe40f29501b5cddb764",
+      "diff_sha256": "cbb0f1075a51290a163abcf94102665c1bca6e8a1f15d0a6d1970291346ed4e2",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "15c0324ca5b9e89a91aac53b77c77ff76d49f06df5346e75e14a39a3f9758f39",
+          "after_sha256": "a39a2fb37b252aa2e51ea309e83c802ecdf76aadf1bf1d83627bf323cf78813a",
+          "before_git_blob": "39a2a40e1af43342c2d1d0b1e5fc9589820b0340",
+          "after_git_blob": "e0cb8fb59b90b7fb8d4255c31417f455ad8d843e"
+        }
+      ],
+      "problem": "需明确温见微在各阶段的阵道实测边界、技术代价与独立事业弧光，防止全知后台工程参数。",
+      "semantic_change": "写入温见微 5 阶段 × 10 字段知情与独立事业表。",
+      "not_maintenance_reason": "深化温见微逐阶段专业认知与独立事业主线。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R40",
+      "stage": "Stage E",
+      "title": "完成周小满 5 阶段矿坑安全、抢修决策与永久纯战友边界链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "e1da35e910e50c1544feee928f19f812544e0a55",
+      "parent_commit_sha": "cb9cdbd2a60657d535d5c8bc4c5af3d160b90375",
+      "diff_sha256": "7836ba49837a2124de58464a0ce4e93d3768cb29488814e202d579fbdc5c4cdd",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "a39a2fb37b252aa2e51ea309e83c802ecdf76aadf1bf1d83627bf323cf78813a",
+          "after_sha256": "eebf0d9b86c1a6ecfc26c463855674c7da96843eb34dd865447903e0fb546411",
+          "before_git_blob": "e0cb8fb59b90b7fb8d4255c31417f455ad8d843e",
+          "after_git_blob": "0bd481441996e087923ed1180c7dfe8c6ba5893b"
+        }
+      ],
+      "problem": "需完整追踪周小满从矿坑安全、CF-23 工程理性到灾后安监事业的独立轨迹并锁死纯战友边界。",
+      "semantic_change": "写入周小满 5 阶段 × 10 字段知情与行动表，明确永久纯战友定位与安监传承。",
+      "not_maintenance_reason": "深化周小满逐阶段工程行动与纯战友边界。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R41",
+      "stage": "Stage E",
+      "title": "完成许知微、苏泠、曲红袖 3 人共 15 阶段独立事业与冲突代价链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "344d72e833f7fb17212a03583284ba2c24c738c2",
+      "parent_commit_sha": "e1da35e910e50c1544feee928f19f812544e0a55",
+      "diff_sha256": "eba16ce17da347c8e7217bc4371768b0551c3491c1cb6a730f9418b6b050f7ab",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "eebf0d9b86c1a6ecfc26c463855674c7da96843eb34dd865447903e0fb546411",
+          "after_sha256": "dd279418cdf757d7e7d5216e99889d15c1f00e4b99bd07a3b0a373c4824ab858",
+          "before_git_blob": "0bd481441996e087923ed1180c7dfe8c6ba5893b",
+          "after_git_blob": "ed33ed9b6429774a18f2cf72b23b7b0838b53e29"
+        }
+      ],
+      "problem": "需分别建立医农、商贸、情报三条独立事业线的逐阶段认知、利益冲突与代价，杜绝主角附属工具化。",
+      "semantic_change": "写入许知微、苏泠、曲红袖共 15 阶段 × 10 字段完整知情与独立事业表。",
+      "not_maintenance_reason": "深化三位核心女主独立事业线与跨阶段因果。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R42",
+      "stage": "Stage E",
+      "title": "完成老石叔 5 阶段守闸经验、风险认知与三分支结局留白接口",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "1427e08c6fc513651517b7703340361614c57a7e",
+      "parent_commit_sha": "344d72e833f7fb17212a03583284ba2c24c738c2",
+      "diff_sha256": "67a53826ea1375cec82c71042852525d65d7f3dafe3b9734d9571694cb2d0c2f",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "dd279418cdf757d7e7d5216e99889d15c1f00e4b99bd07a3b0a373c4824ab858",
+          "after_sha256": "f5688c56aae486532d8be95e0ff0bf8bf361eef383e9b2ea27f2bfa9038ee4f5",
+          "before_git_blob": "ed33ed9b6429774a18f2cf72b23b7b0838b53e29",
+          "after_git_blob": "45562c11c0dc36c2330ad2c82d2d0afbf868df3b"
+        }
+      ],
+      "problem": "需逐阶段明确老石叔经验直觉来源与抢险代价，并在卷四/卷五严格保持牺牲/幸存/归隐三候选留白。",
+      "semantic_change": "写入老石叔 5 阶段 × 10 字段知情与结局留白接口表。",
+      "not_maintenance_reason": "深化老石叔逐阶段人物弧光并严守作者结局裁决权。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R43",
+      "stage": "Stage E",
+      "title": "完成陆闻、张平、林岳、顾衡 4 人共 20 阶段政治与制度行动链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "96b136cbaac3959bdd6ab0f06599531265f95074",
+      "parent_commit_sha": "1427e08c6fc513651517b7703340361614c57a7e",
+      "diff_sha256": "4191b172db261170e043636e1dbfd9d4fd21189f549a932760255ede4a168019",
+      "files": [
+        {
+          "path": "21_人物逐阶段知情矩阵与证据链.md",
+          "before_sha256": "f5688c56aae486532d8be95e0ff0bf8bf361eef383e9b2ea27f2bfa9038ee4f5",
+          "after_sha256": "1b00e793fe67db0c857e48b54b14e6e1997f01efeed5f0667e69491b7e2d8723",
+          "before_git_blob": "45562c11c0dc36c2330ad2c82d2d0afbf868df3b",
+          "after_git_blob": "428314a0cfec4bcfe97129dcca7b87d384da7f70"
+        }
+      ],
+      "problem": "需逐阶段追踪四位宗门制度/利益关键人物的权限、判断演变与责任边界，避免善恶脸谱化（含顾衡卷一未登场显式标注）。",
+      "semantic_change": "写入陆闻、张平、林岳、顾衡共 20 阶段 × 10 字段完整表，至此 11 人 × 5 阶段 = 55 行全部闭合。",
+      "not_maintenance_reason": "完成全量 11 名关键人物逐阶段群像知情与政治博弈矩阵。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R44",
+      "stage": "Stage E",
+      "title": "完成卷二至卷五 48 个规划节点的跨卷知情、时间与资源因果回归",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "a99bfb72ba6bb28fad266a16cbdfc636915bb49f",
+      "parent_commit_sha": "96b136cbaac3959bdd6ab0f06599531265f95074",
+      "diff_sha256": "93642e9225e0abdcfb34f2c81b3ad5d9fd2da42afbfa3a33f01c192c48854d23",
+      "files": [
+        {
+          "path": "17_卷二剧情阶段与关键章节因果矩阵.md",
+          "before_sha256": "dc26a13884e8b96b8023d57e01ad1741054e6a2a8279b58c5ba2e65b5ef76597",
+          "after_sha256": "f6202ee19d964d3762e412e2a6d00b49c58c641337145b72a9c4b3351fc6f4c5",
+          "before_git_blob": "d4bfe94fbb0dace9d4d542753b7fe34b87e3b719",
+          "after_git_blob": "a70dde12456064ed5ac1d39dcd0687f8fd05249e"
+        },
+        {
+          "path": "18_卷三剧情阶段与关键章节因果矩阵.md",
+          "before_sha256": "974ff08ae99976cbef95cb0f7db2d177663b19fd57e7e9463ee2979580ac1d73",
+          "after_sha256": "39484dc5b018342e942670cf465522eb05835a7fb0f8ab4ac9a1c2acc39c09c4",
+          "before_git_blob": "9102f2910c3d1beeb033fb0a38f3bc21bb7c3041",
+          "after_git_blob": "6b1247cca732b9d7e4e2bd27c7d4968d8146e05e"
+        },
+        {
+          "path": "19_卷四剧情阶段与关键章节因果矩阵.md",
+          "before_sha256": "988f3e93642365c32ae5b415a872a7041d15fc4e9483e8690e74513eefbc665a",
+          "after_sha256": "82e01e91061025278530b996a26c365733cc12e86509f74fa8f103310e19a5d5",
+          "before_git_blob": "2e90f4f4fb1405712fec47d63769681191793134",
+          "after_git_blob": "249f4f4845f2e9036bc7aeb42ed323f96d171251"
+        },
+        {
+          "path": "20_卷五剧情阶段与关键章节因果矩阵.md",
+          "before_sha256": "18ae3f0bc0cb29b37da264973314af9a102c3adbad016fcbc8bddbebebcabb47",
+          "after_sha256": "570f1baca57ef32ab7212d15264f96bd52362615fa43c7a4b9fc23135d5ed96f",
+          "before_git_blob": "6c4f7495d913648cafe19a40c6b4a765f8168411",
+          "after_git_blob": "590f051aaed165757f03d77761757c72ac612f82"
+        }
+      ],
+      "problem": "需确保 48 个跨卷规划节点与重构后的 55 行人物知情矩阵之间无前置知情跳跃、资源断层或结局越权锁定。",
+      "semantic_change": "在 17_–20_ 逐卷写入跨卷因果接口核验结论，显式闭合卷一至卷五时间、知情、资源与作者终裁留白接口。",
+      "not_maintenance_reason": "完成五卷跨卷叙事因果一致性回归修订。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R45",
+      "stage": "Stage E",
+      "title": "深化主角缺席条件下四女主独立事业冲突回归与周小满纯战友审计",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "58c4b906a9f9bcb7a660a1c7d469bbcf431f5952",
+      "parent_commit_sha": "a99bfb72ba6bb28fad266a16cbdfc636915bb49f",
+      "diff_sha256": "e1726d1c120549bc63c59167397a0d71eba02ac01165756db9e915e0d650e59f",
+      "files": [
+        {
+          "path": "22_人物动机、四女主独立事业与关系边界审计.md",
+          "before_sha256": "6b4ed88104194438968a69446a917a994fd5a0431a69dc3035f631a80aa1c647",
+          "after_sha256": "175b07889f00b6ca6fe93180cfebbb5172c56958963255cd502c8e6b61096e9d",
+          "before_git_blob": "3d19d20224c41954c414482e7b4ed03ca88be61d",
+          "after_git_blob": "2c0cee3a7bedbc436bbc17046a6aa8f12c29ef9d"
+        }
+      ],
+      "problem": "需显式验证四位核心女主在主角缺席时是否仍具备独立目标、冲突与行动后果，防止隐性工具人化。",
+      "semantic_change": "在 22_ 中逐一补充四女主主角缺席独立行动回归结论，并再次锚定周小满永久纯战友与关系格局留白边界。",
+      "not_maintenance_reason": "强化群像独立性与角色边界叙事审计。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R46",
+      "stage": "Stage F",
+      "title": "补全水权、地理交通、矿坑通风与药田生态前提—行动—成本—结果链",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "1a647238df4c85112b52e558e6374422bcaac204",
+      "parent_commit_sha": "58c4b906a9f9bcb7a660a1c7d469bbcf431f5952",
+      "diff_sha256": "92b541f8edec51b9bf18548d97b2bc827b7173e988626ea99754575bc5acae77",
+      "files": [
+        {
+          "path": "14_全卷地理生态与资源系统回归.md",
+          "before_sha256": "c8395865e9b2761a2762d72ea67e4a034e032cbd40fdaa7741092a44f3242046",
+          "after_sha256": "928c574377c02ed552034ce63a2042ce9c7a900172a1399634a033c189bfa741",
+          "before_git_blob": "08763471295bc08c7ce0741884de3418042af083",
+          "after_git_blob": "68a510a9cc244ed3ab86a94948656477d1ca4de7"
+        }
+      ],
+      "problem": "需将地理生态与资源系统各子环落实为可追溯的前提—行动—成本—结果链。",
+      "semantic_change": "在 14_ 补齐水权交通、矿坑防潮安监与药田分期休耕三条可追溯系统因果链。",
+      "not_maintenance_reason": "完善世界观地理与生态系统因果闭合。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R47",
+      "stage": "Stage F",
+      "title": "同步 CF-35 双币交易找零机制与三类群体购买力生计后果",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "edfb73130b76fff2c2f9315c2eb0a5d0e073f4fb",
+      "parent_commit_sha": "1a647238df4c85112b52e558e6374422bcaac204",
+      "diff_sha256": "0326dc0059292d4c0e4758315dfc53a87e9aa0810f589f2e103d657b403147e1",
+      "files": [
+        {
+          "path": "15_宗门制度、水权、经济与灾后财政回归.md",
+          "before_sha256": "1f235ef1664b4802a671b37aad39040e66071c3290118124b35b234a21db772f",
+          "after_sha256": "63d3c4a6f2d02f25a6bde8b85c3fbae3f5b6200d1562e371e80b81c5d59c9575",
+          "before_git_blob": "b74e14fddb191ff42219d77095bbdc378974d797",
+          "after_git_blob": "587e1f241e9d1aa2f8fb55b2a839b0374eccd542"
+        }
+      ],
+      "problem": "15_ 需与重构后的 CF-35 真实双币交易与找零断层模型保持 100% 经济逻辑一致。",
+      "semantic_change": "在 15_ 补齐坊市铜钱可找零+5%贴水 vs 宗门专柜拒收铜钱找零断层及三类月例群体购买力差异分析。",
+      "not_maintenance_reason": "同步宗门经济与财政回归模型结论。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R48",
+      "stage": "Stage F",
+      "title": "深化暗阀八维责任边界、证据上限与反方制度辩解空间",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "c9c4cb33a6ab48416f5c992b44f08009a14b5428",
+      "parent_commit_sha": "edfb73130b76fff2c2f9315c2eb0a5d0e073f4fb",
+      "diff_sha256": "9739c606e941a359c0c28dcad0e047b8c8240ee9793660e81beb9cf0cd4211c2",
+      "files": [
+        {
+          "path": "23_暗阀责任、宗门责任与证据可支持结论.md",
+          "before_sha256": "e6f14486b34f50d1223d10945a1bf52cfc81921a1b65294e173240141f42ab6a",
+          "after_sha256": "ee1f5ea704ae627cbcaaac6209651c4472cccc621e963cfc91fabce6189aee02",
+          "before_git_blob": "bc5ded2601bf53db6276f57884b0c4f2b39a713c",
+          "after_git_blob": "8b5ccb97d590fdc6e5bc649aead36e8db0270207"
+        }
+      ],
+      "problem": "需严格区分现有物证能证明与不能证明的责任层级，避免将制度性获益与书面授意混为一谈。",
+      "semantic_change": "在 23_ 明确可证事实与不可越界断言分界，保留林岳派系制度反方辩解与顾衡有限追责的真实政治张力。",
+      "not_maintenance_reason": "深化证据链与责任归属逻辑边界。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R49",
+      "stage": "Stage F",
+      "title": "强化历法平均朔望算术边界声明与五卷时间连续性审计",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "4ce03512cd7e3ec25f393dedcee5cd7fac307a3d",
+      "parent_commit_sha": "c9c4cb33a6ab48416f5c992b44f08009a14b5428",
+      "diff_sha256": "eeda2e71e15e2bcb89f561b8c3afabf9231b2d2556bb9b7f9c6af12fb52d2f98",
+      "files": [
+        {
+          "path": "24_历法年龄货币与全局时间连续性回归.md",
+          "before_sha256": "196efc4d986364a050fcb2c89560f203371a3572beacc8d3c73acb3f5b643a24",
+          "after_sha256": "acc9d04697d077efa36cd670fad47bf31bbcaff2c3a5f6ea5ae258fd611b2daa",
+          "before_git_blob": "6ce88e7462738845b45013ddc7d7308b04fb9ffd",
+          "after_git_blob": "a3fbefaf896a5441c5852eb6569a8c67c02daea2"
+        },
+        {
+          "path": "scripts/calendar_age_audit.py",
+          "before_sha256": "04c6a0e348615217ac5a9a423b44ffdaf7e3a585931a08e1baf758fd3458a6ee",
+          "after_sha256": "0e2db02e038b4d824d66fb8b5f8000c3d64a8bd294e3d5f7a7c6b9f6004e5e5b",
+          "before_git_blob": "6f9f419725b6edb56bf5a33d5069afa84342c7f7",
+          "after_git_blob": "39b537baadb6ca52e1b88e21896a01f8df9c2678"
+        }
+      ],
+      "problem": "需在文档与历法审计脚本输出中双重显式标注平均朔望算术边界与未决出生分支并行保留原则。",
+      "semantic_change": "同步更新 24_ 与 calendar_age_audit.py 的算术边界声明，确保不冒充真实天文星历。",
+      "not_maintenance_reason": "校准时间与历法模型置信度边界。",
+      "regression_cmd": "python3 scripts/calendar_age_audit.py",
+      "regression_output": "ALL V10.3.8 CALENDAR & AGE ASSERTIONS PASSED (mean-synodic arithmetic boundary verified)."
+    },
+    {
+      "round_id": "R50",
+      "stage": "Stage F",
+      "title": "同步 V10.3.8 注册表、未决候选状态与风险闭环说明（严格保持 25 项终裁空白）",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "734fff5674101ad2fe7b903c6c7397e8c6d73896",
+      "parent_commit_sha": "4ce03512cd7e3ec25f393dedcee5cd7fac307a3d",
+      "diff_sha256": "5f2b2b53aeec259cf77873a22e8a16706a93d1e00ece56f0476bf90c986dbd9b",
+      "files": [
+        {
+          "path": "02_全局设定注册表与ID完整性审计.md",
+          "before_sha256": "a08854a9b3952339de6d65331ed9c298816fedde8444badd79d25de51ceca39c",
+          "after_sha256": "6647a967715079f7ab2d8531afb8ac93e00780ed41c9ab1dd3ebf6c0efe9f55b",
+          "before_git_blob": "8de85d6cb82ea93198dfc4764aba014efa4af50d",
+          "after_git_blob": "fdcbb79271c959d91440ed2aa92d6ce75152d00f"
+        },
+        {
+          "path": "scripts/registry.json",
+          "before_sha256": "fc4a20b5813840ee2120a6c9b59834f162151eb20ad2afb110a6aff584bc2bbe",
+          "after_sha256": "6c8fecd7352fdd78b3a9fa4e8224ba5330ce6d48d6173b0ad8382d780968421c",
+          "before_git_blob": "398afc61d93cbf74423b2c5515f1ebd806710e14",
+          "after_git_blob": "990bd1b77ec3e86334d6a392741e57c9de7a92ba"
+        },
+        {
+          "path": "29_风险登记、未决事项与作者终裁单.md",
+          "before_sha256": "798290ab46bf0647dae663b946c2668c75e0b02e1ec1aa64bbdfb7c263ec3a64",
+          "after_sha256": "3026bec44c6a060c6d9ed086e4959292462a53bdef3ae6022f2cbdd83e3ea506",
+          "before_git_blob": "5e9f4a19bb85e12ce0b9123c07a9888aef52bf63",
+          "after_git_blob": "08dd07bbe27d4ba2c3f4066ae49d6e4cd4e5216a"
+        }
+      ],
+      "problem": "需将 V10.3.8 全链边界闭环同步至注册表与风险登记，同时确保 25 项作者终裁空白零变动。",
+      "semantic_change": "更新 02_、registry.json 版本与 29_ 风险闭环注记，实测保持 25 项空白 / 0 项已选。",
+      "not_maintenance_reason": "维护全局设定注册表与作者终裁权限一致性。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R51",
+      "stage": "Stage F",
+      "title": "更新总执行报告与 13/18 证据谱系以承接 GPT 第 21 号审计结论",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "3de3ce91dd3fa93c9b3edcd296a6e12f9b6bf75d",
+      "parent_commit_sha": "734fff5674101ad2fe7b903c6c7397e8c6d73896",
+      "diff_sha256": "4c00f54ebcc4bb0bc673e96bf78ad3cc2f0fd62a5d1f5d4a7a266754ba0fb3ff",
+      "files": [
+        {
+          "path": "00_总执行报告、审计结论承接与版本继承.md",
+          "before_sha256": "5c059d7b1457bd0d609055f1dce6783f2a1401def9d5836a140f3f6d7080d1b4",
+          "after_sha256": "2215d5089ba3ef6aef66b250c2599ec9de596d95e6fcd124bc768f71727c38a6",
+          "before_git_blob": "c0f3b742b7481b8cded7e9299c343346fad7d0b0",
+          "after_git_blob": "a528c8272c5d32dae4968f2f737bb73c32acf930"
+        },
+        {
+          "path": "03_暗阀13与18参数证据谱系及作者终裁建议.md",
+          "before_sha256": "2efbac55ed978119c1a2e636ba14dcc0b4251f76cf1687b817248b39ad9d9092",
+          "after_sha256": "a08eecabe3dbc947de361765a176ba683a3544947b780828141dc28a7a08cff5",
+          "before_git_blob": "0d23bbc69a64ab8584732da5776e4516f18badbb",
+          "after_git_blob": "5dfc8f28e037b304a7ea232f0b2e75d24cac643a"
+        }
+      ],
+      "problem": "总执行报告与暗阀证据谱系需准确记录 V10.3.7 基线、第 21 号审计 6 项根因闭环及超线性边界对方案评估的影响。",
+      "semantic_change": "在 00_ 与 03_ 补充 V10.3.8 承接基线、六项根因闭环映射与补给下降情景下的方案中立评估。",
+      "not_maintenance_reason": "完善版本继承链与方案裁决决策依据。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R52",
+      "stage": "Stage F",
+      "title": "重构修订验收器实现 54 轮加密反向 Unified Diff 重放与哈希链校验",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "7d0cd70c6552c63b3c5eb48d923d6a6accc5278b",
+      "parent_commit_sha": "3de3ce91dd3fa93c9b3edcd296a6e12f9b6bf75d",
+      "diff_sha256": "16e697b23d938ef1617cc919955bd12d024cfb1fc323c22ec6044a67145f593d",
+      "files": [
+        {
+          "path": "scripts/verify_package_manifest.py",
+          "before_sha256": "a962f094f6a65b8fe0d4c8e5f073b92d875d5b6cab036ff9a5b109d5729305b9",
+          "after_sha256": "859c55651acee6ff7361d9d25c57bb058ab2d15a7b16be5badc2246c4aefdc73",
+          "before_git_blob": "af396550c93b27269d1e6e3e4b575dc4bc4ab77b",
+          "after_git_blob": "6502ca69364a67efe9fd2deb625dc7eb20147e97"
+        }
+      ],
+      "problem": "F-21-03 指出旧版验收器只检查 substantive=true 与哈希格式，无法证明 Diff 与真实文件内容及跨轮哈希链一致。",
+      "semantic_change": "重写 verify_package_manifest.py，新增父子 Commit 链验证、禁止维护报告文件混入校验，以及从磁盘最终文件沿 R54->R01 反向重放每轮 Unified Diff 重算全部 64 位 SHA-256 的加密核验。",
+      "not_maintenance_reason": "实现任务书 R52 指定的加密级修订证据链验收器重构。",
+      "regression_cmd": "python3 inline assertion",
+      "regression_output": "targeted check passed"
+    },
+    {
+      "round_id": "R53",
+      "stage": "Stage F",
+      "title": "独立盲审后加固 600.0 万方闭区间精确边界断言并同步双路径模型",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "aacbf2960c98716550a426ad06c0c9f3f5924575",
+      "parent_commit_sha": "7d0cd70c6552c63b3c5eb48d923d6a6accc5278b",
+      "diff_sha256": "2aba8da8eac0c9616f7c386f3f10868fff12b83e58dc4b03b7854abc31162a02",
+      "files": [
+        {
+          "path": "scripts/d07_primary_sim.py",
+          "before_sha256": "4669b017c1591308408a25a19e87d97d9e276866068c9bf9573aaa7348b22c60",
+          "after_sha256": "e08ef1ee2d3a73ec26364f4fdee89f8be3c9d29ecb063c248e8dd064a1fdba13",
+          "before_git_blob": "429808ac1661179b1942a3648177da24c53d35f2",
+          "after_git_blob": "e166e93e503e3d5c25995874ac48a303623ee43a"
+        },
+        {
+          "path": "scripts/d07_independent_verifier.py",
+          "before_sha256": "806dce87cbf3c283f5d5476fb9f533af37fc74945f28bb5dc26991c973db81ac",
+          "after_sha256": "a92fc21826db606fd4fdf8c46e6e653ab3eccb5687de4765306a585d40b146b3",
+          "before_git_blob": "9724b2e195a59a757dbc8c03e540de454b46e4b3",
+          "after_git_blob": "6cbbb0b21ff58e3865af0f7c3b26b2d3d9b18063"
+        }
+      ],
+      "problem": "独立盲审发现双路径虽覆盖 CF-13 (596.375) 与 CF-14 (581.750)，但缺少对精确闭区间下界 v_end == 600.0 仍保持 VALID_LINEAR 的专项边界断言。",
+      "semantic_change": "在路径 A 与路径 B 同步新增 FI-OL-07 精确闭区间边界校验并刷新全量基准模拟数据。",
+      "not_maintenance_reason": "基于独立盲审发现执行真实的模型边界断言加固。",
+      "regression_cmd": "python3 scripts/d07_primary_sim.py && python3 scripts/cf_batch_runner.py && python3 scripts/d07_independent_verifier.py",
+      "regression_output": "ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + 36 CFs, all-field valid+null contract, max_err=0.00e+00 < 1e-9)."
+    },
+    {
+      "round_id": "R54",
+      "stage": "Stage F",
+      "title": "同源固化 12_ 全量 36 项反事实与 CF-35 交易篮子并补齐 25_ 正文表达分层",
+      "substantive": true,
+      "counted_in_54": true,
+      "git_commit_sha": "f0266cdb700b5f635a3b3e874052fa5d6da80d41",
+      "parent_commit_sha": "aacbf2960c98716550a426ad06c0c9f3f5924575",
+      "diff_sha256": "2ce7eac90f48621f0c39feb52b7d8811cbf1c8c46c2d236f37624283296a419f",
+      "files": [
+        {
+          "path": "12_至少36项反事实总表与分组报告.md",
+          "before_sha256": "a77d3f9d80ea84f1b48ae76a135fde49772318715a050c3e5dee833aa75a9215",
+          "after_sha256": "f30b5f990ea9cf4068a3125894ee46d362323f4d98d2315b44b80ca967412062",
+          "before_git_blob": "240eaed2dcc99a0f6ab265ca99c6c9e1004c8c08",
+          "after_git_blob": "e9e657863909b61934e2d2164b224eba8dde2a20"
+        },
+        {
+          "path": "25_工程后台规则与正文可表达信息分层.md",
+          "before_sha256": "a2b7d09f00805e641bc90c75abadb44098c89c4269be3eff4a6970db18f87320",
+          "after_sha256": "852b5febae8bd43e15455c2a621cec2f2ad9a4572564409eccd7482d4f0a8805",
+          "before_git_blob": "d6b20c3877c335132a05b333eeebdd2f5ec24064",
+          "after_git_blob": "dff03c80cf21f0670dc350602cb72dbac5c2e34c"
+        }
+      ],
+      "problem": "12_ 须与 V10.3.8 最新全链熔断及 CF-35 双币交易篮子 100% 同源同步，25_ 须补齐新增机制的正文防泄露分层规则。",
+      "semantic_change": "由最新 cf36_results.json 同源重写 12_（含 CF-13/14 熔断传播与 CF-35 渠道对照表），并在 25_ 补齐超线性失效与双币找零的正文表达分层规范。",
+      "not_maintenance_reason": "最后一轮实质内容与表达边界修订，非测试或封版维护。",
+      "regression_cmd": "python3 scripts/path_c_doc_verifier.py",
+      "regression_output": "ALL PATH-C DOC/CONFIG/JSON CROSS-CHECKS & 6 FAULT INJECTIONS PASSED (cfs=36, out_of_linear=['CF-13', 'CF-14'], blank_boxes=25)."
+    }
+  ]
+}
