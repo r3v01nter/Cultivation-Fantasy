@@ -1,0 +1,295 @@
+{
+  "schema_version": "V10.4.2",
+  "description": "Formal full-field output contract for all 36 counterfactuals across Path A, Path B, and Path C.",
+  "required_fields": {
+    "model_valid": {
+      "type": "bool",
+      "unit": "boolean",
+      "nullable": false,
+      "independently_verified_by_path_b": true
+    },
+    "validity_status": {
+      "type": "enum",
+      "enum": [
+        "VALID_LINEAR",
+        "INVALID_FIRST_CROSSING",
+        "INVALID_PROPAGATED"
+      ],
+      "unit": "enum",
+      "nullable": false,
+      "independently_verified_by_path_b": true
+    },
+    "first_invalid_year": {
+      "type": "int",
+      "unit": "year",
+      "nullable": true,
+      "nullable_when": "model_valid == True",
+      "independently_verified_by_path_b": true
+    },
+    "first_invalid_v": {
+      "type": "float",
+      "unit": "万方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == True",
+      "independently_verified_by_path_b": true
+    },
+    "vol1_p": {
+      "type": "float",
+      "unit": "LP",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "first_invalid_year <= -2",
+      "independently_verified_by_path_b": true
+    },
+    "node9_v": {
+      "type": "float",
+      "unit": "万方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "first_invalid_year < 0",
+      "independently_verified_by_path_b": true
+    },
+    "node9_p": {
+      "type": "float",
+      "unit": "LP",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "spring_active": {
+      "type": "bool",
+      "unit": "boolean",
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "available_storage": {
+      "type": "float",
+      "unit": "万方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "first_invalid_year < 0",
+      "independently_verified_by_path_b": true
+    },
+    "actual_extraction": {
+      "type": "float",
+      "unit": "万方/年",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "first_invalid_year < 0",
+      "independently_verified_by_path_b": true
+    },
+    "unmet_demand": {
+      "type": "float",
+      "unit": "万方/年",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "first_invalid_year < 0",
+      "independently_verified_by_path_b": true
+    },
+    "system_collapse": {
+      "type": "bool",
+      "unit": "boolean",
+      "nullable": true,
+      "nullable_when": "first_invalid_year < 0",
+      "independently_verified_by_path_b": true
+    },
+    "tide_inflow_m3": {
+      "type": "float",
+      "unit": "方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "overflow_m3": {
+      "type": "float",
+      "unit": "方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "valley_settling_m3": {
+      "type": "float",
+      "unit": "方",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "yr8_q_nat": {
+      "type": "float",
+      "unit": "万方/年",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "yr8_q_overflow": {
+      "type": "float",
+      "unit": "万方/年",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "yr15_p": {
+      "type": "float",
+      "unit": "LP",
+      "tolerance": 1e-09,
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "grades": {
+      "type": "dict",
+      "keys": [
+        "A_spring_stopped",
+        "B_low_pressure_warning",
+        "C_cold_backflow_triggered",
+        "D_basin_overflow",
+        "E_valley_frost_damage",
+        "F_infrastructure_crisis",
+        "G_catastrophic_cold_tide"
+      ],
+      "unit": "boolean_map",
+      "nullable": true,
+      "nullable_when": "model_valid == False",
+      "independently_verified_by_path_b": true
+    },
+    "invalidated_fields": {
+      "type": "list_str",
+      "unit": "field_names",
+      "nullable": false,
+      "independently_verified_by_path_b": true
+    },
+    "diagnostic_state": {
+      "type": "dict",
+      "keys": [
+        "status",
+        "first_crossing_year",
+        "first_crossing_v_wanfang",
+        "non_binding_extrapolated_p"
+      ],
+      "unit": "diagnostic_object",
+      "nullable": false,
+      "independently_verified_by_path_b": true
+    }
+  },
+  "total_fields": 21,
+  "field_units": {
+    "first_invalid_v": "wan_m3",
+    "vol1_p": "LP",
+    "node9_v": "wan_m3",
+    "node9_p": "LP",
+    "available_storage": "wan_m3",
+    "actual_extraction": "wan_m3",
+    "unmet_demand": "wan_m3",
+    "tide_inflow_m3": "m3",
+    "overflow_m3": "m3",
+    "valley_settling_m3": "m3",
+    "yr8_q_nat": "wan_m3_per_year",
+    "yr8_q_overflow": "wan_m3_per_year",
+    "yr15_p": "LP"
+  },
+  "nested_schemas": {
+    "diagnostic_state": {
+      "required_keys": [
+        "reason",
+        "circuit_broken"
+      ],
+      "types": {
+        "reason": "str_or_null",
+        "circuit_broken": "bool"
+      }
+    },
+    "grades": {
+      "allowed_values": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "order": "monotonic_severity"
+    }
+  },
+  "cross_field_dependencies": [
+    {
+      "if": "model_valid == false",
+      "then": "first_invalid_year != null and first_invalid_v != null"
+    },
+    {
+      "if": "model_valid == false",
+      "then": "node9_p == null and tide_inflow_m3 == null and overflow_m3 == null"
+    },
+    {
+      "if": "model_valid == true",
+      "then": "first_invalid_year == null and first_invalid_v == null"
+    },
+    {
+      "if": "overflow_m3 != null",
+      "then": "valley_settling_m3 == round(overflow_m3 * 0.15, 6)"
+    }
+  ],
+  "acceptance_binding": {
+    "verified_by": "scripts/verify_package_manifest.py",
+    "required_version": "V10.4.1",
+    "required_cf_count": 36
+  },
+  "require_context_window_binding": true,
+  "min_context_window_chars": 320,
+  "scanner_binding": {
+    "scanner_script": "scripts/repo_consistency_scanner.py",
+    "active_class": "active_v1041"
+  },
+  "behavior_evidence_enum": [
+    "CODE_EXECUTION",
+    "SCHEMA_CONTRACT",
+    "UNIT_MUTATION_TEST",
+    "VERSION_HYGIENE_TEST",
+    "CROSS_FILE_CONTRACT",
+    "INDEPENDENT_AUDIT",
+    "MODEL_MATH_ASSERT",
+    "PLOT_CAUSALITY_LOCK"
+  ],
+  "dual_hash_fields": {
+    "sha256": "64-hex content hash",
+    "git_blob_sha1": "40-hex git blob hash"
+  },
+  "parity_report_schema": {
+    "fields": [
+      "file_count",
+      "git_tree_status",
+      "git_tree_verified",
+      "three_way_paths_equal",
+      "fault_injections_passed"
+    ]
+  },
+  "cf35_gate_binding": {
+    "cf_id": "CF-35",
+    "canonical_locked": false,
+    "bound_gates": [
+      "GATE-11",
+      "GATE-12"
+    ]
+  },
+  "v1041_final_schema_lock": {
+    "version": "V10.4.1",
+    "cf_count": 36,
+    "circuit_broken_expected": [
+      "CF-13",
+      "CF-14"
+    ]
+  },
+  "valley_settling_ratio_lock": {
+    "valley_ratio": 0.15,
+    "sea_ratio": 0.85,
+    "sum_must_equal": 1.0
+  }
+}

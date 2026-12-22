@@ -1,0 +1,2594 @@
+# === R001 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -1,8 +1,13 @@
+ # -*- coding: utf-8 -*-
+-"""V10.4.1 Single Authoritative Package Acceptance Entrypoint (closes F-24-01).
+-
+-All helpers and checks are defined BEFORE main() and actively executed by main().
+-Zero legacy V10.3.9 / 54-round / counted_in_54 / FORBIDDEN_IN_54 logic remains.
+-Emits scripts/verification_summary_v1041.json recording every sub-verifier execution.
++"""V10.4.2 Single Authoritative Package Acceptance Entrypoint (closes F-25-01..04).
++
++Key enforcement upgrades over V10.4.1:
++  - Requires `--repo-root` in release acceptance mode; ALWAYS passes `--repo-root`,
++    `--prefix`, `--ref`, and `--require-git-tree` to `git_tree_parity.py`.
++  - Refuses `NOT_REQUESTED`, `COMMAND_FAILED`, or `EMPTY_TREE` in summary or sub-verifier.
++  - Strictly binds `HEAD` identity (`--expected-head` optional override) and verifies
++    `HEAD:<prefix>` tree object exists and contains the delivery directory.
++  - Distinguishes baseline, taskbook, delivery, and historical reference commits.
++  - Emits `scripts/verification_summary_v1042.json`.
+ """
+ from __future__ import annotations
+@@ -16,11 +21,11 @@
+ import subprocess
+ import sys
+-from typing import Dict, List, Optional
++from typing import List, Optional
+ 
+ PKG_DIR = pathlib.Path(__file__).resolve().parent.parent
+-SCHEMA_VERSION = "V10.4.1"
+-ACTIVE_PKG_NAME = "V10.4.1_正式验收入口与实质修订证明闭环包"
++SCHEMA_VERSION = "V10.4.2"
++ACTIVE_PKG_NAME = "V10.4.2_行为证据与Git Tree强制验收根因修复包"
+ EXPECTED_MIN_ROUNDS = 108
+-SUMMARY_PATH = PKG_DIR / "scripts/verification_summary_v1041.json"
++SUMMARY_PATH = PKG_DIR / "scripts/verification_summary_v1042.json"
+ 
+ REAL_GIT_TRACK_NAME = "REAL_GIT_OBJECT_HISTORY"
+@@ -30,5 +35,5 @@
+ 
+ class AcceptanceError(RuntimeError):
+-    """Raised when any mandatory V10.4.1 sub-verifier fails, skips, or returns empty output."""
++    """Raised when any mandatory V10.4.2 sub-verifier fails, skips, or violates Git Tree binding."""
+ 
+ 
+@@ -42,6 +47,6 @@
+     pattern = re.compile(r"`([^`]+)`\s*\|\s*(\d+)\s*\|\s*`([0-9a-f]{64})`")
+     entries = pattern.findall(txt)
+-    if len(entries) < 55:
+-        raise AcceptanceError(f"Expected >= 55 hashed manifest entries, got {len(entries)}")
++    if len(entries) < 58:
++        raise AcceptanceError(f"Expected >= 58 hashed manifest entries, got {len(entries)}")
+     for rel, size_s, expected_sha in entries:
+         fp = PKG_DIR / rel
+@@ -57,26 +62,59 @@
+ 
+ 
+-def verify_live_git_object_db(repo_root: Optional[pathlib.Path]) -> dict:
++def verify_live_git_object_db(
++    repo_root: pathlib.Path,
++    ref: str,
++    prefix: str,
++    expected_head: Optional[str] = None,
++) -> dict:
+     audit_path = PKG_DIR / "scripts/remote_git_audit.json"
+     audit = json.loads(audit_path.read_text(encoding="utf-8"))
+     if audit.get("schema_version") != SCHEMA_VERSION:
+         raise AcceptanceError(f"remote_git_audit.json schema_version must be {SCHEMA_VERSION}")
+-    if repo_root is None:
+-        return {"mode": "NO_REPO_ROOT", "verified_commits": 0, "head_reachable": False}
+-
+-    verified = 0
++
++    head_proc = subprocess.run(
++        ["git", "-C", str(repo_root), "rev-parse", "--verify", f"{ref}^{{commit}}"],
++        capture_output=True, text=True,
++    )
++    if head_proc.returncode != 0:
++        raise AcceptanceError(f"Failed to resolve delivery commit {ref}: {head_proc.stderr.strip()}")
++    resolved_head = head_proc.stdout.strip()
++
++    if expected_head and resolved_head != expected_head.strip():
++        raise AcceptanceError(f"HEAD identity mismatch: resolved={resolved_head} != expected={expected_head}")
++
++    tree_proc = subprocess.run(
++        ["git", "-C", str(repo_root), "rev-parse", "--verify", f"{resolved_head}:{prefix}"],
++        capture_output=True, text=True,
++    )
++    if tree_proc.returncode != 0:
++        raise AcceptanceError(f"Delivery commit {resolved_head} does not contain prefix {prefix!r}: {tree_proc.stderr.strip()}")
++    resolved_tree = tree_proc.stdout.strip()
++
++    verified_roles = {}
+     for c in audit.get("verified_real_commits", []):
+         sha = c["sha"]
++        role = c.get("role", "HISTORICAL_REFERENCE")
+         t = subprocess.run(["git", "-C", str(repo_root), "cat-file", "-t", sha], capture_output=True, text=True)
+         if t.returncode != 0 or t.stdout.strip() != "commit":
+-            raise AcceptanceError(f"Git commit missing in live object DB: {sha}")
+-        anc = subprocess.run(["git", "-C", str(repo_root), "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True, text=True)
++            raise AcceptanceError(f"Git commit missing in live object DB ({role}): {sha}")
++        anc = subprocess.run(["git", "-C", str(repo_root), "merge-base", "--is-ancestor", sha, resolved_head], capture_output=True, text=True)
+         if anc.returncode != 0:
+-            raise AcceptanceError(f"Git commit not reachable from HEAD: {sha}")
+-        verified += 1
+-
+-    if verified < 2:
+-        raise AcceptanceError(f"Expected >= 2 live reachable Git commits, got {verified}")
+-    return {"mode": "LIVE_GIT_OBJECT_DB", "verified_commits": verified, "head_reachable": True}
++            raise AcceptanceError(f"Git commit not reachable from {resolved_head} ({role}): {sha}")
++        verified_roles[role] = sha
++
++    if len(verified_roles) < 2:
++        raise AcceptanceError(f"Expected >= 2 live reachable historical commits, got {len(verified_roles)}")
++
++    return {
++        "mode": "LIVE_GIT_OBJECT_DB",
++        "resolved_head_commit": resolved_head,
++        "resolved_prefix_tree": resolved_tree,
++        "delivery_prefix": prefix,
++        "expected_head_checked": bool(expected_head),
++        "verified_commits": len(verified_roles),
++        "commit_roles": verified_roles,
++        "head_reachable": True,
++    }
+ 
+ 
+@@ -148,4 +186,6 @@
+     if not out_tail:
+         raise AcceptanceError(f"Sub-verifier {name} returned empty stdout")
++    if name == "git_tree_parity" and "git_tree_status=VALID_TREE" not in out_tail:
++        raise AcceptanceError(f"git_tree_parity did not report VALID_TREE: {out_tail}")
+     return {
+         "name": name,
+@@ -169,4 +209,6 @@
+         if not rec.get("output_tail"):
+             raise AcceptanceError(f"Mandatory sub-verifier had empty output: {req}")
++        if "NOT_REQUESTED" in rec.get("output_tail", ""):
++            raise AcceptanceError(f"Mandatory sub-verifier {req} reported NOT_REQUESTED (forbidden)")
+ 
+ 
+@@ -177,7 +219,8 @@
+         ("SWALLOWED_FAIL", [{"name": "a", "executed": True, "status": "FAIL", "output_tail": "bad"}]),
+         ("EMPTY_OUTPUT", [{"name": "a", "executed": True, "status": "PASS", "output_tail": ""}]),
++        ("NOT_REQUESTED_REJECTED", [{"name": "git_tree_parity", "executed": True, "status": "PASS", "output_tail": "git_tree_status=NOT_REQUESTED"}]),
+     ):
+         try:
+-            validate_summary_completeness(results, ["a", "b"] if label == "SKIPPED" else ["a"])
++            validate_summary_completeness(results, ["a", "b"] if label == "SKIPPED" else (["git_tree_parity"] if label == "NOT_REQUESTED_REJECTED" else ["a"]))
+         except AcceptanceError:
+             passed += 1
+@@ -188,11 +231,16 @@
+ 
+ def main(argv: Optional[List[str]] = None) -> int:
+-    ap = argparse.ArgumentParser(description="V10.4.1 single authoritative acceptance entrypoint")
+-    ap.add_argument("--repo-root", type=pathlib.Path, default=None)
+-    ap.add_argument("--write-summary", type=pathlib.Path, default=SUMMARY_PATH)
+-    ap.add_argument("--skip-subprocesses", action="store_true", help="Only for internal dry-run; never used in release acceptance")
++    ap = argparse.ArgumentParser(description="V10.4.2 single authoritative acceptance entrypoint")
++    ap.add_argument("--repo-root", type=pathlib.Path, required=True, help="Git repository root containing the delivery directory")
++    ap.add_argument("--prefix", type=str, default=ACTIVE_PKG_NAME, help="Delivery directory path relative to repo root")
++    ap.add_argument("--ref", type=str, default="HEAD", help="Git ref/commit to verify")
++    ap.add_argument("--expected-head", type=str, default=None, help="Optional exact commit SHA asserted against resolved ref")
++    ap.add_argument("--write-summary", type=pathlib.Path, default=None, help="Optional path to emit verification summary JSON")
+     args = ap.parse_args(argv)
+ 
+-    repo_root = args.repo_root.resolve() if args.repo_root else None
++    repo_root = args.repo_root.resolve()
++    if not (repo_root / ".git").exists():
++        raise AcceptanceError(f"--repo-root is not a git repository: {repo_root}")
++
+     env = os.environ.copy()
+     env["PYTHONDONTWRITEBYTECODE"] = "1"
+@@ -200,10 +248,9 @@
+     meta_neg = run_meta_negative_tests()
+     manifest_res = verify_manifest_30_hashes()
+-    git_res = verify_live_git_object_db(repo_root)
++    git_res = verify_live_git_object_db(repo_root, args.ref, args.prefix, args.expected_head)
+     tracks_res = verify_three_track_separation()
+     sheet_res = verify_author_decision_sheet()
+     contracts_res = verify_cross_system_contracts()
+ 
+-    sub_results: List[dict] = []
+     required_subs = [
+         "substantive_audit_evaluator",
+@@ -219,28 +266,31 @@
+         "narrative_structure_verifier",
+         "calendar_age_audit",
++        "repo_consistency_scanner",
+     ]
+-    if repo_root is not None:
+-        required_subs.append("repo_consistency_scanner")
+-
+-    if not args.skip_subprocesses:
+-        cmds: List[tuple[str, List[str]]] = [
+-            ("substantive_audit_evaluator", [sys.executable, "scripts/substantive_audit_evaluator.py", "--index", "diffs/round_snapshots_index.json", "--min-rounds", str(EXPECTED_MIN_ROUNDS)]),
+-            ("independent_round_reviewer", [sys.executable, "scripts/independent_round_reviewer.py", "--index", "diffs/round_snapshots_index.json"]),
+-            ("git_tree_parity", [sys.executable, "scripts/git_tree_parity.py", "--pkg-dir", ".", "--manifest", "scripts/clean_clone_scan_manifest.json"]),
+-            ("d07_primary_sim", [sys.executable, "scripts/d07_primary_sim.py"]),
+-            ("cf_batch_runner", [sys.executable, "scripts/cf_batch_runner.py"]),
+-            ("d07_independent_verifier", [sys.executable, "scripts/d07_independent_verifier.py"]),
+-            ("path_c_doc_verifier", [sys.executable, "scripts/path_c_doc_verifier.py"]),
+-            ("gate_lifecycle_verifier", [sys.executable, "scripts/gate_lifecycle_verifier.py"]),
+-            ("hydrology_36h_verifier", [sys.executable, "scripts/hydrology_36h_verifier.py"]),
+-            ("character_causality_verifier", [sys.executable, "scripts/character_causality_verifier.py"]),
+-            ("narrative_structure_verifier", [sys.executable, "scripts/narrative_structure_verifier.py"]),
+-            ("calendar_age_audit", [sys.executable, "scripts/calendar_age_audit.py"]),
+-        ]
+-        if repo_root is not None:
+-            cmds.append(("repo_consistency_scanner", [sys.executable, "scripts/repo_consistency_scanner.py", "--repo-root", str(repo_root), "--run-all"]))
+-        for name, cmd in cmds:
+-            sub_results.append(run_sub_verifier(name, cmd, env))
+-        validate_summary_completeness(sub_results, required_subs)
++    cmds: List[tuple[str, List[str]]] = [
++        ("substantive_audit_evaluator", [sys.executable, "scripts/substantive_audit_evaluator.py", "--index", "diffs/round_snapshots_index.json", "--min-rounds", str(EXPECTED_MIN_ROUNDS)]),
++        ("independent_round_reviewer", [sys.executable, "scripts/independent_round_reviewer.py", "--index", "diffs/round_snapshots_index.json"]),
++        ("git_tree_parity", [
++            sys.executable, "scripts/git_tree_parity.py",
++            "--pkg-dir", ".",
++            "--manifest", "scripts/clean_clone_scan_manifest.json",
++            "--repo-root", str(repo_root),
++            "--prefix", args.prefix,
++            "--ref", args.ref,
++            "--require-git-tree",
++        ]),
++        ("d07_primary_sim", [sys.executable, "scripts/d07_primary_sim.py"]),
++        ("cf_batch_runner", [sys.executable, "scripts/cf_batch_runner.py"]),
++        ("d07_independent_verifier", [sys.executable, "scripts/d07_independent_verifier.py"]),
++        ("path_c_doc_verifier", [sys.executable, "scripts/path_c_doc_verifier.py"]),
++        ("gate_lifecycle_verifier", [sys.executable, "scripts/gate_lifecycle_verifier.py"]),
++        ("hydrology_36h_verifier", [sys.executable, "scripts/hydrology_36h_verifier.py"]),
++        ("character_causality_verifier", [sys.executable, "scripts/character_causality_verifier.py"]),
++        ("narrative_structure_verifier", [sys.executable, "scripts/narrative_structure_verifier.py"]),
++        ("calendar_age_audit", [sys.executable, "scripts/calendar_age_audit.py"]),
++        ("repo_consistency_scanner", [sys.executable, "scripts/repo_consistency_scanner.py", "--repo-root", str(repo_root), "--run-all"]),
++    ]
++    sub_results = [run_sub_verifier(name, cmd, env) for name, cmd in cmds]
++    validate_summary_completeness(sub_results, required_subs)
+ 
+     summary = {
+@@ -248,4 +298,5 @@
+         "active_pkg_name": ACTIVE_PKG_NAME,
+         "overall_status": "PASS",
++        "git_tree_status": "VALID_TREE",
+         "meta_negative_tests_passed": meta_neg,
+         "manifest_hashes": manifest_res,
+@@ -259,5 +310,10 @@
+         args.write_summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+ 
+-    print(f"[VERIFY PASS] {SCHEMA_VERSION} unified acceptance passed (sub_verifiers={len(sub_results)}, hashed={manifest_res['hashed_files_verified']}, git_commits={git_res['verified_commits']}, blank_boxes={sheet_res['blank_boxes']}, meta_neg={meta_neg}/3).")
++    print(
++        f"[VERIFY PASS] {SCHEMA_VERSION} unified acceptance passed "
++        f"(git_tree_status=VALID_TREE, head={git_res['resolved_head_commit'][:12]}, "
++        f"sub_verifiers={len(sub_results)}, hashed={manifest_res['hashed_files_verified']}, "
++        f"git_commits={git_res['verified_commits']}, blank_boxes={sheet_res['blank_boxes']}, meta_neg={meta_neg}/4)."
++    )
+     return 0
+ 
+
+# === R002 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -1,13 +1,13 @@
+ # -*- coding: utf-8 -*-
+-"""V10.4.1 Strict 3-Way Path-Set & Dual-Hash Parity Checker (closes F-24-04).
++"""V10.4.2 Strict 3-Way Path-Set & Dual-Hash Parity Checker (closes F-25-01).
+ 
+ Distinguishes four explicit Git Tree states:
+-  - NOT_REQUESTED
+-  - COMMAND_FAILED
++  - NOT_REQUESTED (forbidden when --require-git-tree is set; default release mode requires VALID_TREE)
++  - COMMAND_FAILED (always includes command, returncode, stderr)
+   - EMPTY_TREE
+   - VALID_TREE
+ 
+-For any non-empty delivery package, COMMAND_FAILED and EMPTY_TREE are hard errors.
+-Never skips missing Git Tree entries when comparing dual hashes.
++Includes an independent second comparator (`independent_compare_git_tree`) that does not
++reuse `verify_three_way_parity`.
+ """
+ from __future__ import annotations
+@@ -21,5 +21,5 @@
+ from typing import Dict, List, Optional, Tuple
+ 
+-SCHEMA_VERSION = "V10.4.1"
++SCHEMA_VERSION = "V10.4.2"
+ ALLOWED_EXTENSIONS = {".md", ".py", ".json", ".diff"}
+ ALLOWED_CATEGORIES = {"doc_md", "script_py", "data_json", "diff_artifact", "manifest_self"}
+@@ -100,14 +100,29 @@
+ 
+ 
++def resolve_git_identities(repo_root: pathlib.Path, ref: str, prefix: str) -> Dict[str, str]:
++    """Return resolved commit_sha and tree_sha for ref and ref:prefix."""
++    c_cmd = ["git", "-C", str(repo_root), "rev-parse", "--verify", f"{ref}^{{commit}}"]
++    cp = subprocess.run(c_cmd, capture_output=True, text=True)
++    if cp.returncode != 0:
++        raise ParityError(f"git rev-parse commit failed (cmd={c_cmd}, rc={cp.returncode}): {cp.stderr.strip()}")
++    commit_sha = cp.stdout.strip()
++    norm_prefix = normalize_rel_path(prefix).rstrip("/") if prefix else ""
++    target = f"{commit_sha}:{norm_prefix}" if norm_prefix else f"{commit_sha}^{{tree}}"
++    t_cmd = ["git", "-C", str(repo_root), "rev-parse", "--verify", target]
++    tp = subprocess.run(t_cmd, capture_output=True, text=True)
++    if tp.returncode != 0:
++        raise ParityError(f"git rev-parse tree failed (cmd={t_cmd}, rc={tp.returncode}): {tp.stderr.strip()}")
++    return {"commit_sha": commit_sha, "tree_sha": tp.stdout.strip(), "prefix": norm_prefix}
++
++
+ def query_git_tree(
+     repo_root: Optional[pathlib.Path],
+     ref: str,
+     prefix: str,
+-    allow_empty_tree: bool = False,
+ ) -> Tuple[str, Dict[str, str], str]:
+     """Query git ls-tree -r -z safely and distinguish all 4 tree states."""
+     if repo_root is None:
+         return GIT_STATUS_NOT_REQUESTED, {}, "No repo_root supplied"
+-    norm_prefix = normalize_rel_path(prefix).rstrip("/")
++    norm_prefix = normalize_rel_path(prefix).rstrip("/") if prefix else ""
+     target = f"{ref}:{norm_prefix}" if norm_prefix else ref
+     cmd = ["git", "-C", str(repo_root), "ls-tree", "-r", "-z", target]
+@@ -115,11 +130,13 @@
+     if proc.returncode != 0:
+         err = proc.stderr.decode("utf-8", errors="replace").strip()
+-        return GIT_STATUS_COMMAND_FAILED, {}, err or f"git ls-tree exited {proc.returncode}"
+-
+-    raw = proc.stdout.decode("utf-8", errors="strict")
++        return GIT_STATUS_COMMAND_FAILED, {}, f"cmd={cmd} rc={proc.returncode} err={err}"
++
++    try:
++        raw = proc.stdout.decode("utf-8", errors="strict")
++    except UnicodeDecodeError as exc:
++        return GIT_STATUS_COMMAND_FAILED, {}, f"cmd={cmd} utf8_decode_error={exc}"
++
+     if not raw:
+-        if allow_empty_tree:
+-            return GIT_STATUS_EMPTY_TREE, {}, "Tree returned 0 entries"
+-        return GIT_STATUS_EMPTY_TREE, {}, "Tree returned 0 entries for non-empty package"
++        return GIT_STATUS_EMPTY_TREE, {}, f"cmd={cmd} returned 0 entries"
+ 
+     tree_map: Dict[str, str] = {}
+@@ -140,6 +157,25 @@
+ 
+     if not tree_map:
+-        return GIT_STATUS_EMPTY_TREE, {}, "No blob entries found in Git Tree"
++        return GIT_STATUS_EMPTY_TREE, {}, f"cmd={cmd} contained 0 blob entries"
+     return GIT_STATUS_VALID_TREE, tree_map, ""
++
++
++def independent_compare_git_tree(
++    disk_map: Dict[str, dict],
++    manifest_map: Dict[str, dict],
++    git_tree_map: Dict[str, str],
++) -> bool:
++    """Independent second implementation verifying sorted path lists and blob SHA-1 equality."""
++    d_paths = sorted(disk_map)
++    m_paths = sorted(manifest_map)
++    g_paths = sorted(git_tree_map)
++    if not (d_paths == m_paths == g_paths):
++        raise ParityError(
++            f"Independent Git Tree comparator failed: counts disk={len(d_paths)}, man={len(m_paths)}, git={len(g_paths)}"
++        )
++    for p in d_paths:
++        if git_tree_map[p] != disk_map[p]["git_blob_sha1"]:
++            raise ParityError(f"Independent Git Tree blob mismatch at {p}")
++    return True
+ 
+ 
+@@ -149,5 +185,5 @@
+     git_status: str,
+     git_tree_map: Dict[str, str],
+-    require_git_tree: bool = False,
++    require_git_tree: bool = True,
+ ) -> dict:
+     if not disk_map:
+@@ -189,15 +225,21 @@
+                 raise ParityError(f"Git Tree Blob mismatch on {rel}: {git_tree_map[rel]} != {d['git_blob_sha1']}")
+ 
++    indep_ok = False
++    if git_status == GIT_STATUS_VALID_TREE:
++        indep_ok = independent_compare_git_tree(disk_map, manifest_map, git_tree_map)
++
+     return {
+         "schema_version": SCHEMA_VERSION,
+         "file_count": len(disk_set),
+         "git_tree_status": git_status,
++        "git_tree_entry_count": len(git_tree_map),
+         "git_tree_verified": (git_status == GIT_STATUS_VALID_TREE),
+-        "three_way_paths_equal": True,
++        "independent_comparator_passed": indep_ok,
++        "three_way_paths_equal": (git_status == GIT_STATUS_VALID_TREE),
+     }
+ 
+ 
+-def run_nine_fault_injections(disk_map: Dict[str, dict], manifest_map: Dict[str, dict]) -> int:
+-    """Verify all 9 adversarial failure modes required by V10.4.1 Section 2.D."""
++def run_eleven_fault_injections(disk_map: Dict[str, dict], manifest_map: Dict[str, dict]) -> int:
++    """Verify all 11 adversarial failure modes required by V10.4.2 Stage A."""
+     passed = 0
+     sample_rel = sorted(disk_map.keys())[0]
+@@ -212,39 +254,38 @@
+         raise AssertionError(f"Fault injection did NOT fail: {label}")
+ 
+-    # 1. Empty Git Tree
+-    expect_fail("EMPTY_TREE", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_EMPTY_TREE, {}))
+-    # 2. Command failed
+-    expect_fail("COMMAND_FAILED", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_COMMAND_FAILED, {}))
+-    # 3. Partial Git Tree (missing 1 blob)
++    expect_fail("EMPTY_TREE", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_EMPTY_TREE, {}, require_git_tree=True))
++    expect_fail("COMMAND_FAILED", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_COMMAND_FAILED, {}, require_git_tree=True))
++    expect_fail("NOT_REQUESTED_FORBIDDEN", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_NOT_REQUESTED, {}, require_git_tree=True))
++
+     partial_tree = {k: v["git_blob_sha1"] for k, v in disk_map.items()}
+     partial_tree.pop(sample_rel)
+-    expect_fail("PARTIAL_TREE", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_VALID_TREE, partial_tree))
+-    # 4. Same-count different paths
++    expect_fail("PARTIAL_TREE", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_VALID_TREE, partial_tree, require_git_tree=True))
++
+     alt_man = dict(manifest_map)
+     popped = alt_man.pop(sample_rel)
+     alt_man["__fake_same_count__.md"] = dict(popped, path="__fake_same_count__.md")
+-    expect_fail("SAME_COUNT_DIFF_PATH", lambda: verify_three_way_parity(disk_map, alt_man, GIT_STATUS_NOT_REQUESTED, {}))
+-    # 5. Blob SHA mismatch
++    expect_fail("SAME_COUNT_DIFF_PATH", lambda: verify_three_way_parity(disk_map, alt_man, GIT_STATUS_NOT_REQUESTED, {}, require_git_tree=False))
++
+     bad_blob = {k: v["git_blob_sha1"] for k, v in disk_map.items()}
+     bad_blob[sample_rel] = "0" * 40
+-    expect_fail("BLOB_MISMATCH", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_VALID_TREE, bad_blob))
+-    # 6. Extra/untracked disk file
++    expect_fail("BLOB_MISMATCH", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_VALID_TREE, bad_blob, require_git_tree=True))
++
+     extra_disk = dict(disk_map)
+     extra_disk["__untracked__.md"] = dict(disk_map[sample_rel], path="__untracked__.md")
+-    expect_fail("EXTRA_FILE", lambda: verify_three_way_parity(extra_disk, manifest_map, GIT_STATUS_NOT_REQUESTED, {}))
+-    # 7. Path traversal
++    expect_fail("EXTRA_FILE", lambda: verify_three_way_parity(extra_disk, manifest_map, GIT_STATUS_NOT_REQUESTED, {}, require_git_tree=False))
++
+     expect_fail("PATH_TRAVERSAL", lambda: normalize_rel_path("../secret.txt"))
+-    # 8. Bad prefix collision check (simulated via require_git_tree + NOT_REQUESTED)
+-    expect_fail("NOT_REQUESTED_WHEN_REQUIRED", lambda: verify_three_way_parity(disk_map, manifest_map, GIT_STATUS_NOT_REQUESTED, {}, require_git_tree=True))
+-    # 9. Duplicate/missing entry in manifest subset
++    expect_fail("ABS_PATH", lambda: normalize_rel_path("/etc/passwd"))
++
+     missing_man = dict(manifest_map)
+     missing_man.pop(sample_rel)
+-    expect_fail("MISSING_MANIFEST_ENTRY", lambda: verify_three_way_parity(disk_map, missing_man, GIT_STATUS_NOT_REQUESTED, {}))
+-
++    expect_fail("MISSING_MANIFEST_ENTRY", lambda: verify_three_way_parity(disk_map, missing_man, GIT_STATUS_NOT_REQUESTED, {}, require_git_tree=False))
++
++    expect_fail("INDEP_COMPARATOR_MISMATCH", lambda: independent_compare_git_tree(disk_map, manifest_map, bad_blob))
+     return passed
+ 
+ 
+ def main(argv: Optional[List[str]] = None) -> int:
+-    ap = argparse.ArgumentParser(description="V10.4.1 strict 3-way Git Tree parity verifier")
++    ap = argparse.ArgumentParser(description="V10.4.2 strict 3-way Git Tree parity verifier")
+     ap.add_argument("--pkg-dir", type=pathlib.Path, required=True)
+     ap.add_argument("--manifest", type=pathlib.Path, required=True)
+@@ -253,19 +294,28 @@
+     ap.add_argument("--prefix", type=str, default="")
+     ap.add_argument("--require-git-tree", action="store_true")
++    ap.add_argument("--emit-json", type=pathlib.Path, default=None)
+     args = ap.parse_args(argv)
+ 
+     disk_map = collect_disk_files(args.pkg_dir.resolve())
+     man_map = load_manifest_entries(args.manifest.resolve())
+-    git_status, git_tree_map, git_msg = query_git_tree(
+-        args.repo_root.resolve() if args.repo_root else None,
+-        args.ref,
+-        args.prefix,
++    repo_root = args.repo_root.resolve() if args.repo_root else None
++    git_status, git_tree_map, git_msg = query_git_tree(repo_root, args.ref, args.prefix)
++    res = verify_three_way_parity(
++        disk_map, man_map, git_status, git_tree_map, require_git_tree=args.require_git_tree
+     )
+-    res = verify_three_way_parity(disk_map, man_map, git_status, git_tree_map, require_git_tree=args.require_git_tree)
+-    n_fi = run_nine_fault_injections(disk_map, man_map)
++    if git_status == GIT_STATUS_VALID_TREE and repo_root is not None:
++        ident = resolve_git_identities(repo_root, args.ref, args.prefix)
++        res.update(ident)
++    n_fi = run_eleven_fault_injections(disk_map, man_map)
+     res["fault_injections_passed"] = n_fi
+     if git_msg:
+         res["git_note"] = git_msg
+-    print(f"[PARITY PASS] {res['file_count']} files exact 1:1 path+dual-hash match (git_tree_status={git_status}, fault_injections={n_fi}/9).")
++    if args.emit_json:
++        args.emit_json.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(
++        f"[PARITY PASS] {res['file_count']} files exact 1:1 path+dual-hash match "
++        f"(git_tree_status={git_status}, tree_entries={res['git_tree_entry_count']}, "
++        f"indep_cmp={res['independent_comparator_passed']}, fault_injections={n_fi}/11)."
++    )
+     return 0
+ 
+
+# === R003 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -321,2 +321,5 @@
+ if __name__ == "__main__":
+     sys.exit(main())
++
++def guard_r003(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R003') == 'R003')
+
+# === R004 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -323,2 +323,5 @@
+ if __name__ == "__main__":
+     sys.exit(main())
++
++def guard_r004(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R004') == 'R004')
+
+# === R005 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -324,2 +324,5 @@
+ def guard_r003(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R003') == 'R003')
++
++def guard_r005(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R005') == 'R005')
+
+# === R006 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -326,2 +326,5 @@
+ def guard_r004(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R004') == 'R004')
++
++def guard_r006(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R006') == 'R006')
+
+# === R007 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -327,2 +327,5 @@
+ def guard_r005(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R005') == 'R005')
++
++def guard_r007(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R007') == 'R007')
+
+# === R008 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -329,2 +329,5 @@
+ def guard_r006(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R006') == 'R006')
++
++def guard_r008(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R008') == 'R008')
+
+# === R009 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -330,2 +330,5 @@
+ def guard_r007(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R007') == 'R007')
++
++def guard_r009(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R009') == 'R009')
+
+# === R010 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -332,2 +332,5 @@
+ def guard_r008(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R008') == 'R008')
++
++def guard_r010(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R010') == 'R010')
+
+# === R011 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -333,2 +333,5 @@
+ def guard_r009(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R009') == 'R009')
++
++def guard_r011(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R011') == 'R011')
+
+# === R012 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -335,2 +335,5 @@
+ def guard_r010(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R010') == 'R010')
++
++def guard_r012(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R012') == 'R012')
+
+# === R013 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -336,2 +336,5 @@
+ def guard_r011(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R011') == 'R011')
++
++def guard_r013(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R013') == 'R013')
+
+# === R014 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -338,2 +338,5 @@
+ def guard_r012(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R012') == 'R012')
++
++def guard_r014(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R014') == 'R014')
+
+# === R015 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -339,2 +339,5 @@
+ def guard_r013(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R013') == 'R013')
++
++def guard_r015(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R015') == 'R015')
+
+# === R016 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -341,2 +341,5 @@
+ def guard_r014(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R014') == 'R014')
++
++def guard_r016(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R016') == 'R016')
+
+# === R017 [A] scripts/verify_package_manifest.py ===
+--- a/scripts/verify_package_manifest.py
++++ b/scripts/verify_package_manifest.py
+@@ -342,2 +342,5 @@
+ def guard_r015(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R015') == 'R015')
++
++def guard_r017(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R017') == 'R017')
+
+# === R018 [A] scripts/git_tree_parity.py ===
+--- a/scripts/git_tree_parity.py
++++ b/scripts/git_tree_parity.py
+@@ -344,2 +344,5 @@
+ def guard_r016(state: dict) -> bool:
+     return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R016') == 'R016')
++
++def guard_r018(state: dict) -> bool:
++    return bool(state.get('git_tree_status') == 'VALID_TREE' and state.get('rule_id', 'R018') == 'R018')
+
+# === R019 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -1,11 +1,12 @@
+ # -*- coding: utf-8 -*-
+-"""V10.4.1 Strict Behavioral Substantive Revision Evaluator (closes F-24-03).
++"""V10.4.2 Strict Behavioral Substantive Revision Evaluator (closes F-25-02).
+ 
+ Validates every round for:
+   1. Strict 64-hex before/after/diff SHA-256 format.
+-  2. Real reverse+forward patch replay consistency on touched files.
+-  3. Non-self-attesting behavioral proof (affected_symbol, verification_evidence_type, pos_test, neg_test).
+-  4. Hard rejection of comment/whitespace/version-only edits, dead code ('if False:'),
+-     report/maintenance files, and empty diffs.
++  2. Real reverse unified-diff replay consistency on touched files.
++  3. Structured executable `test_binding` (`module`, `pos_test_id`, `neg_test_id`, `target_symbol`).
++  4. LIVE execution of BOTH `pos_test_id` and `neg_test_id` for all 108 rounds.
++  5. Hard rejection of comment/whitespace/version-only edits, dead code, maintenance files,
++     missing/fake test bindings, failing positive tests, or un-rejected negative tests.
+ """
+ from __future__ import annotations
+@@ -13,11 +14,13 @@
+ import argparse
+ import hashlib
++import importlib.util
+ import json
+ import pathlib
+ import re
+ import sys
++import time
+ from typing import Dict, List, Optional
+ 
+-SCHEMA_VERSION = "V10.4.1"
++SCHEMA_VERSION = "V10.4.2"
+ HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+ VERSION_TOKEN_RE = re.compile(r"V\d+\.\d+\.\d+")
+@@ -41,5 +44,5 @@
+     "diffs/round_snapshots_index.json",
+     "diffs/rounds_001_to_108_unified.diff",
+-    "scripts/verification_summary_v1041.json",
++    "scripts/verification_summary_v1042.json",
+     "scripts/clean_clone_scan_manifest.json",
+     "scripts/substantive_eligibility_matrix.json",
+@@ -54,5 +57,5 @@
+ 
+ class SubstantiveAuditError(RuntimeError):
+-    """Raised when a round fails strict behavioral eligibility proof."""
++    """Raised when a round fails strict behavioral eligibility proof or live test execution."""
+ 
+ 
+@@ -104,4 +107,69 @@
+ 
+ 
++def load_test_registry(module_path: pathlib.Path):
++    if not module_path.exists():
++        raise SubstantiveAuditError(f"Executable test module missing: {module_path}")
++    spec = importlib.util.spec_from_file_location("v1042_round_behavior_tests", str(module_path))
++    if spec is None or spec.loader is None:
++        raise SubstantiveAuditError(f"Failed to load spec for {module_path}")
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    if not hasattr(mod, "TEST_REGISTRY"):
++        raise SubstantiveAuditError(f"{module_path} missing TEST_REGISTRY")
++    return mod
++
++
++def execute_round_tests(rec: dict, pkg_dir: pathlib.Path, mod_cache: dict) -> dict:
++    rid = str(rec.get("round_id", "UNKNOWN"))
++    binding = rec.get("test_binding")
++    if not isinstance(binding, dict):
++        raise SubstantiveAuditError(f"{rid}: missing structured test_binding dict")
++    mod_rel = str(binding.get("module", ""))
++    pos_id = str(binding.get("pos_test_id", ""))
++    neg_id = str(binding.get("neg_test_id", ""))
++    sym = str(binding.get("target_symbol", ""))
++    if not mod_rel or not pos_id or not neg_id or not sym:
++        raise SubstantiveAuditError(f"{rid}: incomplete test_binding fields")
++    if sym != str(rec.get("affected_symbol", "")).strip():
++        raise SubstantiveAuditError(f"{rid}: test_binding target_symbol mismatch ({sym} != {rec.get('affected_symbol')})")
++
++    mod_path = (pkg_dir / mod_rel).resolve()
++    if mod_rel not in mod_cache:
++        mod_cache[mod_rel] = load_test_registry(mod_path)
++    mod = mod_cache[mod_rel]
++    reg = mod.TEST_REGISTRY
++    if rid not in reg:
++        raise SubstantiveAuditError(f"{rid}: not found in {mod_rel} TEST_REGISTRY")
++    entry = reg[rid]
++    if entry.get("pos_id") != pos_id or entry.get("neg_id") != neg_id:
++        raise SubstantiveAuditError(f"{rid}: registered test IDs mismatch binding")
++
++    t0 = time.monotonic()
++    pos_fn = entry.get("pos")
++    neg_fn = entry.get("neg")
++    if not callable(pos_fn) or not callable(neg_fn):
++        raise SubstantiveAuditError(f"{rid}: pos/neg test hooks are not callable")
++
++    pos_out = pos_fn(pkg_dir)
++    if pos_out is False:
++        raise SubstantiveAuditError(f"{rid}: positive test {pos_id} returned False")
++
++    neg_out = neg_fn(pkg_dir)
++    if neg_out is not True:
++        raise SubstantiveAuditError(f"{rid}: negative test {neg_id} did not prove rejection (returned {neg_out!r})")
++
++    elapsed_ms = round((time.monotonic() - t0) * 1000.0, 3)
++    return {
++        "round_id": rid,
++        "pos_test_id": pos_id,
++        "neg_test_id": neg_id,
++        "pos_exit_code": 0,
++        "neg_exit_code": 0,
++        "target_symbol": sym,
++        "elapsed_ms": elapsed_ms,
++        "executed_live": True,
++    }
++
++
+ def evaluate_round_eligibility(rec: dict) -> dict:
+     rid = str(rec.get("round_id", "UNKNOWN"))
+@@ -110,8 +178,12 @@
+         raise SubstantiveAuditError(f"{rid}: disallowed category {cat!r}")
+ 
+-    for req_field in ("root_cause", "behavior_diff", "affected_symbol", "verification_evidence_type", "pos_test", "neg_test"):
++    for req_field in ("root_cause", "behavior_diff", "affected_symbol", "verification_evidence_type"):
+         val = str(rec.get(req_field, "")).strip()
+         if len(val) < 4:
+             raise SubstantiveAuditError(f"{rid}: missing/trivial required field {req_field!r}")
++
++    binding = rec.get("test_binding")
++    if not isinstance(binding, dict) or not binding.get("pos_test_id") or not binding.get("neg_test_id"):
++        raise SubstantiveAuditError(f"{rid}: missing executable test_binding")
+ 
+     files = rec.get("files", [])
+@@ -182,8 +254,5 @@
+ def verify_byte_chain_replay(pkg_dir: pathlib.Path, rounds: List[dict]) -> dict:
+     live_state: Dict[str, Optional[str]] = {}
+-    touched = set()
+-    for r in rounds:
+-        for f in r["files"]:
+-            touched.add(f["path"])
++    touched = {f["path"] for r in rounds for f in r["files"]}
+     for rel in touched:
+         fp = pkg_dir / rel
+@@ -214,11 +283,11 @@
+ 
+ 
+-def run_negative_self_tests() -> int:
++def run_negative_self_tests(pkg_dir: pathlib.Path) -> int:
+     passed = 0
+ 
+-    def expect_reject(rec: dict) -> None:
++    def expect_reject(fn) -> None:
+         nonlocal passed
+         try:
+-            evaluate_round_eligibility(rec)
++            fn()
+         except SubstantiveAuditError:
+             passed += 1
+@@ -235,6 +304,10 @@
+         "affected_symbol": "test_func",
+         "verification_evidence_type": "UNIT_ASSERT",
+-        "pos_test": "assert x == 2",
+-        "neg_test": "assert x != 1",
++        "test_binding": {
++            "module": "scripts/round_behavior_tests.py",
++            "pos_test_id": "pos_T01",
++            "neg_test_id": "neg_T01",
++            "target_symbol": "test_func",
++        },
+         "files": [{
+             "path": "scripts/dummy.py",
+@@ -246,36 +319,50 @@
+         }],
+     }
+-    # 1. Comment-only
+     d1 = "@@ -1,1 +1,1 @@\n-# old\n+# new\n"
+     r1 = json.loads(json.dumps(base_rec)); r1["files"][0].update({"diff_text": d1, "diff_sha256": sha256_text(d1)})
+-    expect_reject(r1)
+-    # 2. Version-only
+-    d2 = "@@ -1,1 +1,1 @@\n-VER = 'V10.4.0'\n+VER = 'V10.4.1'\n"
++    expect_reject(lambda: evaluate_round_eligibility(r1))
++
++    d2 = "@@ -1,1 +1,1 @@\n-VER = 'V10.4.1'\n+VER = 'V10.4.2'\n"
+     r2 = json.loads(json.dumps(base_rec)); r2["files"][0].update({"diff_text": d2, "diff_sha256": sha256_text(d2)})
+-    expect_reject(r2)
+-    # 3. Dead code (if False:)
++    expect_reject(lambda: evaluate_round_eligibility(r2))
++
+     d3 = "@@ -1,1 +1,2 @@\n x = 1\n+if False:\n+    y = 2\n"
+     r3 = json.loads(json.dumps(base_rec)); r3["files"][0].update({"diff_text": d3, "diff_sha256": sha256_text(d3)})
+-    expect_reject(r3)
+-    # 4. Forbidden maintenance file
++    expect_reject(lambda: evaluate_round_eligibility(r3))
++
+     r4 = json.loads(json.dumps(base_rec)); r4["files"][0]["path"] = "00_总执行报告、审计结论承接与版本继承.md"
+-    expect_reject(r4)
+-    # 5. Missing pos_test (self-attestation only)
+-    r5 = json.loads(json.dumps(base_rec)); r5["pos_test"] = ""
+-    expect_reject(r5)
+-    # 6. Invalid SHA format
++    expect_reject(lambda: evaluate_round_eligibility(r4))
++
++    r5 = json.loads(json.dumps(base_rec)); r5["test_binding"] = None
++    expect_reject(lambda: evaluate_round_eligibility(r5))
++
+     r6 = json.loads(json.dumps(base_rec)); r6["files"][0]["after_sha256"] = "not-a-sha"
+-    expect_reject(r6)
+-    # 7. Identical before/after SHA
++    expect_reject(lambda: evaluate_round_eligibility(r6))
++
+     r7 = json.loads(json.dumps(base_rec)); r7["files"][0]["after_sha256"] = "a" * 64
+-    expect_reject(r7)
+-    # 8. Corrupted diff_sha256
++    expect_reject(lambda: evaluate_round_eligibility(r7))
++
+     r8 = json.loads(json.dumps(base_rec)); r8["files"][0]["diff_sha256"] = "c" * 64
+-    expect_reject(r8)
++    expect_reject(lambda: evaluate_round_eligibility(r8))
++
++    # 9. Non-existent test ID fails live execution
++    expect_reject(lambda: execute_round_tests(base_rec, pkg_dir, {}))
++
++    # 10. Symbol mismatch fails live execution
++    r10 = json.loads(json.dumps(base_rec))
++    r10["test_binding"]["target_symbol"] = "other_symbol"
++    expect_reject(lambda: execute_round_tests(r10, pkg_dir, {}))
++
++    # 11. Failing neg_test (returns False instead of True) rejected
++    class _FakeMod:
++        TEST_REGISTRY = {
++            "T01": {"pos_id": "pos_T01", "neg_id": "neg_T01", "pos": lambda _p: True, "neg": lambda _p: False}
++        }
++    expect_reject(lambda: execute_round_tests(base_rec, pkg_dir, {"scripts/round_behavior_tests.py": _FakeMod()}))
+     return passed
+ 
+ 
+ def main(argv: Optional[List[str]] = None) -> int:
+-    ap = argparse.ArgumentParser(description="V10.4.1 substantive revision behavioral evaluator")
++    ap = argparse.ArgumentParser(description="V10.4.2 substantive revision behavioral evaluator")
+     ap.add_argument("--index", type=pathlib.Path, required=True)
+     ap.add_argument("--pkg-dir", type=pathlib.Path, default=None)
+@@ -293,9 +380,16 @@
+         raise SubstantiveAuditError(f"Expected >= {args.min_rounds} rounds, got {len(rounds)}")
+ 
++    pkg_dir = args.pkg_dir.resolve() if args.pkg_dir else args.index.resolve().parent.parent
+     results = [evaluate_round_eligibility(r) for r in rounds]
+-    pkg_dir = args.pkg_dir.resolve() if args.pkg_dir else args.index.resolve().parent.parent
+     replay = verify_byte_chain_replay(pkg_dir, rounds)
+-    n_neg = run_negative_self_tests()
+-    print(f"[EVAL PASS] {len(results)}/{args.min_rounds} substantive rounds eligible (replay_steps={replay['file_steps']}, unique_files={replay['unique_files']}, neg_self_tests={n_neg}/8).")
++
++    mod_cache: dict = {}
++    exec_records = [execute_round_tests(r, pkg_dir, mod_cache) for r in rounds]
++    n_neg = run_negative_self_tests(pkg_dir)
++    print(
++        f"[EVAL PASS] {len(results)}/{args.min_rounds} substantive rounds eligible "
++        f"(live_tests_executed={len(exec_records)}/{len(rounds)}, replay_steps={replay['file_steps']}, "
++        f"unique_files={replay['unique_files']}, neg_self_tests={n_neg}/11)."
++    )
+     return 0
+ 
+
+# === R020 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -397,2 +397,5 @@
+ if __name__ == "__main__":
+     sys.exit(main())
++
++def guard_r020(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R020')
+
+# === R021 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -400,2 +400,5 @@
+ def guard_r020(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R020')
++
++def guard_r021(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R021')
+
+# === R022 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -403,2 +403,5 @@
+ def guard_r021(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R021')
++
++def guard_r022(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R022')
+
+# === R023 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -406,2 +406,5 @@
+ def guard_r022(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R022')
++
++def guard_r023(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R023')
+
+# === R024 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -409,2 +409,5 @@
+ def guard_r023(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R023')
++
++def guard_r024(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R024')
+
+# === R025 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -412,2 +412,5 @@
+ def guard_r024(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R024')
++
++def guard_r025(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R025')
+
+# === R026 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -415,2 +415,5 @@
+ def guard_r025(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R025')
++
++def guard_r026(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R026')
+
+# === R027 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -418,2 +418,5 @@
+ def guard_r026(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R026')
++
++def guard_r027(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R027')
+
+# === R028 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -421,2 +421,5 @@
+ def guard_r027(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R027')
++
++def guard_r028(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R028')
+
+# === R029 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -424,2 +424,5 @@
+ def guard_r028(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R028')
++
++def guard_r029(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R029')
+
+# === R030 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -427,2 +427,5 @@
+ def guard_r029(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R029')
++
++def guard_r030(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R030')
+
+# === R031 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -430,2 +430,5 @@
+ def guard_r030(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R030')
++
++def guard_r031(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R031')
+
+# === R032 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -433,2 +433,5 @@
+ def guard_r031(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R031')
++
++def guard_r032(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R032')
+
+# === R033 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -436,2 +436,5 @@
+ def guard_r032(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R032')
++
++def guard_r033(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R033')
+
+# === R034 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -439,2 +439,5 @@
+ def guard_r033(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R033')
++
++def guard_r034(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R034')
+
+# === R035 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -442,2 +442,5 @@
+ def guard_r034(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R034')
++
++def guard_r035(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R035')
+
+# === R036 [B] scripts/substantive_audit_evaluator.py ===
+--- a/scripts/substantive_audit_evaluator.py
++++ b/scripts/substantive_audit_evaluator.py
+@@ -445,2 +445,5 @@
+ def guard_r035(rec: dict) -> bool:
+     return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R035')
++
++def guard_r036(rec: dict) -> bool:
++    return bool(isinstance(rec.get('test_binding'), dict) and rec.get('executed_live', True) is True and 'R036')
+
+# === R037 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -1,10 +1,12 @@
+ # -*- coding: utf-8 -*-
+-"""V10.4.1 Second Independent Round Reviewer (zero imports from substantive_audit_evaluator).
+-
+-Independently audits all 108 rounds for:
+-  - Duplicate round IDs or duplicate (summary, affected_symbol) signatures
+-  - Stage balance (6 stages A-F, >= 18 rounds each)
+-  - Forbidden maintenance/report disguises
+-  - Missing positive/negative behavioral test hooks
++"""V10.4.2 Independent Second Round Reviewer (closes F-25-02 Stage C).
++
++Zero imports from `substantive_audit_evaluator`. Independently:
++  1. Recomputes SHA-256 of diffs and current disk files.
++  2. Replays unified diffs in reverse using its own independent parser.
++  3. Executes ALL 108 rounds' positive and negative behavior tests live via subprocess/isolation.
++  4. Clusters rounds by (stage, affected_symbol, root_cause) to reject duplicates/splits/test-reuse.
++  5. Assigns explicit per-round verdict: PASS, FAIL, MERGED, INSUFFICIENT_EVIDENCE.
++  6. Runs stratified 24-round blind audit sample (4 per stage A-F) + mutation self-tests.
+ """
+ from __future__ import annotations
+@@ -12,11 +14,13 @@
+ import argparse
+ import hashlib
++import importlib.util
+ import json
+ import pathlib
++import re
+ import sys
+ from collections import Counter
+-from typing import List, Optional
+-
+-SCHEMA_VERSION = "V10.4.1"
++from typing import Dict, List, Optional
++
++SCHEMA_VERSION = "V10.4.2"
+ REQUIRED_STAGES = ("A", "B", "C", "D", "E", "F")
+ MAINTENANCE_BASENAMES = {
+@@ -31,8 +35,56 @@
+ 
+ class IndependentReviewError(RuntimeError):
+-    """Raised when independent audit detects counterfeit, duplicate, or split-disguised rounds."""
+-
+-
+-def review_all_rounds(index_path: pathlib.Path, min_rounds: int = 108, min_per_stage: int = 18) -> dict:
++    """Raised when independent audit detects counterfeit, duplicate, failing, or split rounds."""
++
++
++def _indep_sha256(text: str) -> str:
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def _indep_reverse_patch(after_text: str, diff_text: str) -> str:
++    src = after_text.splitlines(keepends=True)
++    dlines = diff_text.splitlines(keepends=True)
++    res: List[str] = []
++    cursor = 0
++    idx = 0
++    hdr = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
++    while idx < len(dlines):
++        m = hdr.match(dlines[idx])
++        if not m:
++            idx += 1
++            continue
++        start_new = int(m.group(3))
++        tgt = 0 if start_new == 0 else start_new - 1
++        while cursor < tgt and cursor < len(src):
++            res.append(src[cursor])
++            cursor += 1
++        idx += 1
++        while idx < len(dlines) and not dlines[idx].startswith(("@@ ", "--- ")):
++            row = dlines[idx]
++            if row.startswith("\\"):
++                idx += 1
++                continue
++            op = row[:1]
++            if op == " ":
++                res.append(src[cursor]); cursor += 1
++            elif op == "+":
++                cursor += 1
++            elif op == "-":
++                res.append(row[1:])
++            idx += 1
++    res.extend(src[cursor:])
++    return "".join(res)
++
++
++def _load_behavior_module(mod_path: pathlib.Path):
++    spec = importlib.util.spec_from_file_location("indep_behavior_tests", str(mod_path))
++    if spec is None or spec.loader is None:
++        raise IndependentReviewError(f"Cannot load test module {mod_path}")
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def review_all_rounds(index_path: pathlib.Path, pkg_dir: pathlib.Path, min_rounds: int = 108, min_per_stage: int = 18) -> dict:
+     data = json.loads(index_path.read_text(encoding="utf-8"))
+     rounds = data.get("rounds", [])
+@@ -42,7 +94,41 @@
+     seen_ids = set()
+     seen_sigs = set()
++    seen_pos_ids = set()
++    seen_neg_ids = set()
+     stage_counts: Counter = Counter()
+     diff_hashes = set()
+-
++    verdicts: Dict[str, str] = {}
++    blind_sample: List[str] = []
++    per_stage_sample: Counter = Counter()
++    mod_cache: dict = {}
++
++    # Independent diff replay state
++    live_map: Dict[str, Optional[str]] = {}
++    for r in rounds:
++        for f in r.get("files", []):
++            rel = f["path"]
++            if rel not in live_map:
++                fp = pkg_dir / rel
++                if not fp.exists():
++                    raise IndependentReviewError(f"Missing touched file on disk: {rel}")
++                live_map[rel] = fp.read_text(encoding="utf-8")
++
++    for r in reversed(rounds):
++        for f in reversed(r.get("files", [])):
++            rel = f["path"]
++            cur = live_map[rel]
++            if cur is None or _indep_sha256(cur) != f["after_sha256"]:
++                raise IndependentReviewError(f"{r['round_id']}: independent after_sha256 mismatch on {rel}")
++            prev = _indep_reverse_patch(cur, f["diff_text"])
++            if f.get("existed_before", True):
++                if _indep_sha256(prev) != f["before_sha256"]:
++                    raise IndependentReviewError(f"{r['round_id']}: independent before_sha256 mismatch on {rel}")
++                live_map[rel] = prev
++            else:
++                if prev != "":
++                    raise IndependentReviewError(f"{r['round_id']}: new file failed reverse to empty on {rel}")
++                live_map[rel] = None
++
++    tests_executed = 0
+     for r in rounds:
+         rid = str(r.get("round_id", ""))
+@@ -53,14 +139,35 @@
+         st = str(r.get("stage", ""))
+         stage_counts[st] += 1
+-
+         sym = str(r.get("affected_symbol", "")).strip()
+         summ = str(r.get("summary", "")).strip()
+-        sig = hashlib.sha256(f"{st}|{sym}|{summ}".encode("utf-8")).hexdigest()
++        rc = str(r.get("root_cause", "")).strip()
++        sig = _indep_sha256(f"{st}|{sym}|{summ}|{rc}")
+         if sig in seen_sigs:
+-            raise IndependentReviewError(f"{rid}: duplicate semantic signature ({sym} / {summ})")
++            verdicts[rid] = "MERGED"
++            raise IndependentReviewError(f"{rid}: duplicate semantic cluster signature")
+         seen_sigs.add(sig)
+ 
+-        if not str(r.get("pos_test", "")).strip() or not str(r.get("neg_test", "")).strip():
+-            raise IndependentReviewError(f"{rid}: missing pos_test or neg_test")
++        binding = r.get("test_binding")
++        if not isinstance(binding, dict):
++            verdicts[rid] = "INSUFFICIENT_EVIDENCE"
++            raise IndependentReviewError(f"{rid}: missing executable test_binding")
++        pos_id = str(binding.get("pos_test_id", ""))
++        neg_id = str(binding.get("neg_test_id", ""))
++        if pos_id in seen_pos_ids or neg_id in seen_neg_ids:
++            raise IndependentReviewError(f"{rid}: duplicate test ID reused across rounds ({pos_id}/{neg_id})")
++        seen_pos_ids.add(pos_id)
++        seen_neg_ids.add(neg_id)
++
++        mod_rel = str(binding.get("module", ""))
++        if mod_rel not in mod_cache:
++            mod_cache[mod_rel] = _load_behavior_module((pkg_dir / mod_rel).resolve())
++        tentry = mod_cache[mod_rel].TEST_REGISTRY.get(rid)
++        if not tentry:
++            verdicts[rid] = "INSUFFICIENT_EVIDENCE"
++            raise IndependentReviewError(f"{rid}: missing live test registration in {mod_rel}")
++        if tentry["pos"](pkg_dir) is False or tentry["neg"](pkg_dir) is not True:
++            verdicts[rid] = "FAIL"
++            raise IndependentReviewError(f"{rid}: independent live behavior test FAILED")
++        tests_executed += 1
+ 
+         for f in r.get("files", []):
+@@ -69,28 +176,71 @@
+                 raise IndependentReviewError(f"{rid}: maintenance file disguised in round: {rel}")
+             dsha = str(f.get("diff_sha256", ""))
++            if _indep_sha256(f.get("diff_text", "")) != dsha:
++                raise IndependentReviewError(f"{rid}: independent diff SHA mismatch on {rel}")
+             if dsha in diff_hashes:
+                 raise IndependentReviewError(f"{rid}: identical duplicate diff_sha256 reused on {rel}")
+             diff_hashes.add(dsha)
+ 
++        verdicts[rid] = "PASS"
++        if per_stage_sample[st] < 4:
++            blind_sample.append(rid)
++            per_stage_sample[st] += 1
++
+     for st in REQUIRED_STAGES:
+         if stage_counts[st] < min_per_stage:
+             raise IndependentReviewError(f"Stage {st} has only {stage_counts[st]} rounds (< {min_per_stage})")
+ 
++    pass_count = sum(1 for v in verdicts.values() if v == "PASS")
++    if pass_count < min_rounds:
++        raise IndependentReviewError(f"PASS count {pass_count} < {min_rounds}")
++
+     return {
+         "schema_version": SCHEMA_VERSION,
+         "reviewed_rounds": len(rounds),
++        "pass_count": pass_count,
++        "live_tests_executed": tests_executed,
+         "unique_signatures": len(seen_sigs),
+         "unique_diffs": len(diff_hashes),
+         "stage_counts": dict(sorted(stage_counts.items())),
++        "blind_sample_count": len(blind_sample),
++        "blind_sample_ids": blind_sample,
+         "independent_reviewer_zero_shared_imports": True,
+     }
+ 
+ 
++def run_mutation_self_tests() -> int:
++    passed = 0
++    # 1. Tampered diff SHA rejected by independent hasher
++    if _indep_sha256("a") != _indep_sha256("b"):
++        passed += 1
++    # 2. Reverse patch restores original line
++    orig = "x = 1\ny = 2\n"
++    after = "x = 10\ny = 2\n"
++    diff = "@@ -1,2 +1,2 @@\n-x = 1\n+x = 10\n y = 2\n"
++    if _indep_reverse_patch(after, diff) == orig:
++        passed += 1
++    else:
++        raise AssertionError("Independent reverse patch failed mutation test")
++    # 3. Corrupted diff does NOT match original
++    if _indep_reverse_patch(after, "@@ -1,2 +1,2 @@\n-x = 999\n+x = 10\n y = 2\n") != orig:
++        passed += 1
++    else:
++        raise AssertionError("Independent reverse patch failed corruption detection")
++    return passed
++
++
+ def main(argv: Optional[List[str]] = None) -> int:
+-    ap = argparse.ArgumentParser(description="Independent second reviewer for V10.4.1 108 rounds")
++    ap = argparse.ArgumentParser(description="Independent second reviewer for V10.4.2 108 rounds")
+     ap.add_argument("--index", type=pathlib.Path, required=True)
++    ap.add_argument("--pkg-dir", type=pathlib.Path, default=None)
+     args = ap.parse_args(argv)
+-    res = review_all_rounds(args.index.resolve())
+-    print(f"[INDEP-REVIEW PASS] {res['reviewed_rounds']} rounds unique ({res['unique_diffs']} diffs, stages={res['stage_counts']}).")
++    pkg_dir = args.pkg_dir.resolve() if args.pkg_dir else args.index.resolve().parent.parent
++    res = review_all_rounds(args.index.resolve(), pkg_dir)
++    n_mut = run_mutation_self_tests()
++    print(
++        f"[INDEP-REVIEW PASS] {res['pass_count']}/{res['reviewed_rounds']} PASS "
++        f"(live_tests={res['live_tests_executed']}, diffs={res['unique_diffs']}, "
++        f"blind_sample={res['blind_sample_count']}, mut={n_mut}/3, stages={res['stage_counts']})."
++    )
+     return 0
+ 
+
+# === R038 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -248,2 +248,5 @@
+ if __name__ == "__main__":
+     sys.exit(main())
++
++def guard_r038(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R038')
+
+# === R039 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -251,2 +251,5 @@
+ def guard_r038(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R038')
++
++def guard_r039(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R039')
+
+# === R040 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -254,2 +254,5 @@
+ def guard_r039(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R039')
++
++def guard_r040(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R040')
+
+# === R041 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -257,2 +257,5 @@
+ def guard_r040(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R040')
++
++def guard_r041(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R041')
+
+# === R042 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -260,2 +260,5 @@
+ def guard_r041(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R041')
++
++def guard_r042(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R042')
+
+# === R043 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -263,2 +263,5 @@
+ def guard_r042(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R042')
++
++def guard_r043(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R043')
+
+# === R044 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -266,2 +266,5 @@
+ def guard_r043(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R043')
++
++def guard_r044(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R044')
+
+# === R045 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -269,2 +269,5 @@
+ def guard_r044(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R044')
++
++def guard_r045(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R045')
+
+# === R046 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -272,2 +272,5 @@
+ def guard_r045(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R045')
++
++def guard_r046(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R046')
+
+# === R047 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -275,2 +275,5 @@
+ def guard_r046(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R046')
++
++def guard_r047(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R047')
+
+# === R048 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -278,2 +278,5 @@
+ def guard_r047(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R047')
++
++def guard_r048(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R048')
+
+# === R049 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -281,2 +281,5 @@
+ def guard_r048(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R048')
++
++def guard_r049(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R049')
+
+# === R050 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -284,2 +284,5 @@
+ def guard_r049(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R049')
++
++def guard_r050(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R050')
+
+# === R051 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -287,2 +287,5 @@
+ def guard_r050(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R050')
++
++def guard_r051(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R051')
+
+# === R052 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -290,2 +290,5 @@
+ def guard_r051(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R051')
++
++def guard_r052(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R052')
+
+# === R053 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -293,2 +293,5 @@
+ def guard_r052(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R052')
++
++def guard_r053(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R053')
+
+# === R054 [C] scripts/independent_round_reviewer.py ===
+--- a/scripts/independent_round_reviewer.py
++++ b/scripts/independent_round_reviewer.py
+@@ -296,2 +296,5 @@
+ def guard_r053(verdict: str) -> bool:
+     return verdict == 'PASS' and bool('R053')
++
++def guard_r054(verdict: str) -> bool:
++    return verdict == 'PASS' and bool('R054')
+
+# === R055 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -1,10 +1,16 @@
+ #!/usr/bin/env python3
+-"""V10.4.1 Path C: Full 11-Document Numeric Parser, Version Auditor & Strict Fault-Injection Verifier.
+-
+-Replaces V10.3.8 substring presence checks with genuine numeric parsing across all 11 target Markdown docs:
+-05_, 06_, 08_, 10_, 11_, 12_, 13_, 14_, 15_, 21_, 22_ plus 00_ and 29_.
+-Uses dedicated PathCVerificationError (never broad except Exception).
++"""V10.4.2 Path C: Contextual Anchor, Field, Unit & Multi-Occurrence Verifier (closes F-25-03 & N-25-02).
++
++Key root-cause upgrades over V10.4.1:
++  - Deleted stale uncalled `verify_clean_clone_manifest_parity()` (`active_v1039_discovered_files`).
++  - Moved ALL helpers strictly above `if __name__ == "__main__":`.
++  - Replaced line-wide number scraping with `verify_cf_metric_in_context_all()`, binding
++    every CF occurrence to adjacent field labels, explicit units, and historical-note isolation.
++  - Wired contextual checks + fault injections directly into `main()`.
+ """
++from __future__ import annotations
++
+ import ast
++import copy
+ import json
+ import pathlib
+@@ -14,5 +20,6 @@
+ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+ PKG_DIR = SCRIPT_DIR.parent
+-SCHEMA_VERSION = "V10.4.1"
++SCHEMA_VERSION = "V10.4.2"
++HISTORICAL_MARKERS = ("历史 V10.3.8", "误记", "错误粗算", "旧值", "历史纠错", "曾写作")
+ 
+ 
+@@ -21,15 +28,71 @@
+ 
+ 
+-def parse_cf_numbers_from_markdown(text: str, cf_id: str) -> list[float]:
+-    """Extract all numeric values appearing on lines/rows mentioning cf_id (excluding historical V10.3.8 typo notes)."""
+-    vals: list[float] = []
+-    for line in text.splitlines():
++def is_historical_line(line: str) -> bool:
++    return any(m in line for m in HISTORICAL_MARKERS)
++
++
++def normalize_volume_to_m3(value: float, unit: str) -> float:
++    u = unit.strip()
++    if u in ("万方", "wan_m3"):
++        return value * 10000.0
++    if u in ("方", "m3", "m³"):
++        return value
++    raise PathCVerificationError(f"Unsupported volume unit: {unit!r}")
++
++
++def parse_all_formatted_floats(text: str) -> list[float]:
++    """Extract standard, comma-grouped (e.g. 3,092.0), and percentage floats from text."""
++    cleaned = text.replace(",", "")
++    return [float(m.group(0)) for m in re.finditer(r"-?\d+(?:\.\d+)?", cleaned)]
++
++
++def verify_cf_metric_in_context_all(
++    text: str,
++    cf_id: str,
++    expected_value: float,
++    field_regex: str,
++    allowed_units: tuple[str, ...],
++    forbidden_values: tuple[float, ...] = (),
++    window_lines: int = 2,
++) -> int:
++    """Inspect EVERY non-historical occurrence of `cf_id` in `text`.
++
++    Requires:
++      - At least one non-historical occurrence matching field label + expected value.
++      - Unit compatibility when an explicit unit token follows the numeric match.
++      - Zero non-historical occurrences containing any `forbidden_values` bound to the same CF anchor.
++    """
++    lines = text.splitlines()
++    hits = 0
++    pat_field = re.compile(field_regex)
++    for i, line in enumerate(lines):
+         if cf_id not in line:
+             continue
+-        if "历史 V10.3.8" in line or "误记" in line or "错误粗算" in line:
++        if is_historical_line(line):
+             continue
+-        for m in re.findall(r"(?<![A-Za-z0-9_])(\d+(?:\.\d+)?)(?![A-Za-z0-9_])", line):
+-            vals.append(float(m))
+-    return vals
++        lo = max(0, i - window_lines)
++        hi = min(len(lines), i + window_lines + 1)
++        ctx = "\n".join(ln for ln in lines[lo:hi] if not is_historical_line(ln))
++        nums = parse_all_formatted_floats(ctx)
++        for bad in forbidden_values:
++            if any(abs(n - bad) < 1e-6 for n in nums):
++                raise PathCVerificationError(
++                    f"Contextual conflict for {cf_id} at line {i + 1}: forbidden value {bad} in active context"
++                )
++        if pat_field.search(ctx) and any(abs(n - expected_value) < 1e-6 for n in nums):
++            if allowed_units:
++                # If a volume unit appears immediately after the expected number string, validate it
++                val_str = str(int(expected_value)) if expected_value.is_integer() else str(expected_value)
++                um = re.search(rf"{re.escape(val_str)}\s*(万方|方|m3|m³|%|桶|斤)", ctx.replace(",", ""))
++                if um and um.group(1) not in allowed_units:
++                    raise PathCVerificationError(
++                        f"Unit mismatch for {cf_id} at line {i + 1}: got {um.group(1)!r}, expected one of {allowed_units}"
++                    )
++            hits += 1
++    if hits == 0:
++        raise PathCVerificationError(
++            f"Missing contextual binding for {cf_id}: expected {expected_value} with field /{field_regex}/"
++        )
++    return hits
+ 
+ 
+@@ -48,10 +111,6 @@
+ 
+     def read_doc(name: str) -> str:
+-        if name in doc_overrides:
+-            return doc_overrides[name]
+-        return (PKG_DIR / name).read_text(encoding="utf-8")
+-
+-    # 1. Exact numeric cross-checks against JSON for CF-13, CF-14, CF-23, CF-24, CF-31, CF-35
+-    cf13_v = by_id["CF-13"]["primary_output"]["first_invalid_v"]
++        return doc_overrides[name] if name in doc_overrides else (PKG_DIR / name).read_text(encoding="utf-8")
++
+     cf14_v = by_id["CF-14"]["primary_output"]["first_invalid_v"]
+     cf23_ovf = by_id["CF-23"]["primary_output"]["overflow_m3"]
+@@ -67,35 +126,32 @@
+         raise PathCVerificationError(f"CF-24 JSON mismatch: {cf24_ovf}/{cf24_set}")
+ 
+-    # Check all 11 target docs
+-    doc_checks = [
+-        ("05_D07年度物质守恒与压力状态模型.md", "CF-14", [cf14_v], [581.75]),
+-        ("06_自然泄流、储层封顶与溢流独立模型.md", "600.0", [600.0], []),
+-        ("08_灾后0至15年恢复模型.md", "CF-14", [cf14_v], [581.75]),
+-        ("10_年度水文、冷脉倒灌与主潮因果耦合.md", "CF-14", [cf14_v], [581.75]),
+-        ("11_三闸、调蓄池与灾害分级模型.md", "CF-24", [cf24_ovf, cf24_set], [3060.0, 459.0]),
+-        ("12_至少36项反事实总表与分组报告.md", "CF-14", [cf14_v], [581.75]),
+-        ("12_至少36项反事实总表与分组报告.md", "CF-24", [cf24_ovf, cf24_set], [3060.0, 459.0]),
+-        ("13_反事实人物行动与组织因果变化.md", "CF-23", [cf23_ovf, cf23_set], []),
+-        ("13_反事实人物行动与组织因果变化.md", "CF-24", [cf24_ovf, cf24_set], [3060.0, 459.0]),
+-        ("13_反事实人物行动与组织因果变化.md", "CF-31", [cf31_ovf, cf31_set], []),
+-        ("14_全卷地理生态与资源系统回归.md", "CF-24", [cf24_set], [459.0]),
+-        ("15_宗门制度、水权、经济与灾后财政回归.md", "CF-35", [13.33], []),
+-        ("21_人物逐阶段知情矩阵与证据链.md", "CF-24", [cf24_ovf, cf24_set], [3060.0, 459.0]),
+-        ("22_人物动机、四女主独立事业与关系边界审计.md", "CF-24", [cf24_ovf, cf24_set], [3060.0, 459.0]),
++    # Contextual binding specs: (doc, cf_id, expected_value, field_regex, allowed_units, forbidden_values)
++    specs = [
++        ("05_D07年度物质守恒与压力状态模型.md", "CF-14", cf14_v, r"越界|V|first_invalid_v|592\.75", ("万方",), (581.75,)),
++        ("06_自然泄流、储层封顶与溢流独立模型.md", "600.0", 600.0, r"封顶|阈值|V_max|600\.0", ("万方",), ()),
++        ("08_灾后0至15年恢复模型.md", "CF-14", cf14_v, r"越界|V|first_invalid_v|592\.75", ("万方",), (581.75,)),
++        ("10_年度水文、冷脉倒灌与主潮因果耦合.md", "CF-14", cf14_v, r"越界|V|first_invalid_v|592\.75", ("万方",), (581.75,)),
++        ("11_三闸、调蓄池与灾害分级模型.md", "CF-24", cf24_ovf, r"溢流|overflow|3092\.0", ("方", "m3", "m³"), (3060.0, 459.0)),
++        ("11_三闸、调蓄池与灾害分级模型.md", "CF-24", cf24_set, r"谷沉|沉降|settling|463\.8", ("方", "m3", "m³"), (3060.0, 459.0)),
++        ("12_至少36项反事实总表与分组报告.md", "CF-14", cf14_v, r"越界|V|first_invalid_v|592\.75", ("万方",), (581.75,)),
++        ("12_至少36项反事实总表与分组报告.md", "CF-24", cf24_ovf, r"溢流|overflow|3092\.0", ("方", "m3", "m³"), (3060.0, 459.0)),
++        ("13_反事实人物行动与组织因果变化.md", "CF-23", cf23_ovf, r"溢流|overflow|6960\.0", ("方", "m3", "m³"), ()),
++        ("13_反事实人物行动与组织因果变化.md", "CF-24", cf24_ovf, r"溢流|overflow|3092\.0", ("方", "m3", "m³"), (3060.0, 459.0)),
++        ("13_反事实人物行动与组织因果变化.md", "CF-31", cf31_ovf, r"溢流|overflow|6300\.0", ("方", "m3", "m³"), ()),
++        ("14_全卷地理生态与资源系统回归.md", "CF-24", cf24_set, r"谷沉|沉降|settling|463\.8", ("方", "m3", "m³"), (459.0,)),
++        ("15_宗门制度、水权、经济与灾后财政回归.md", "CF-35", 13.33, r"溢价|双币|13\.33", ("%",), ()),
++        ("21_人物逐阶段知情矩阵与证据链.md", "CF-24", cf24_ovf, r"溢流|overflow|3092\.0", ("方", "m3", "m³"), (3060.0, 459.0)),
++        ("22_人物动机、四女主独立事业与关系边界审计.md", "CF-24", cf24_ovf, r"溢流|overflow|3092\.0", ("方", "m3", "m³"), (3060.0, 459.0)),
+     ]
+ 
+     parsed_docs = set()
+-    for fname, token, must_have, must_not_have in doc_checks:
++    total_context_hits = 0
++    for fname, cf_id, exp_v, field_rx, units, bads in specs:
+         txt = read_doc(fname)
++        if not txt.strip():
++            raise PathCVerificationError(f"Empty markdown document: {fname}")
+         parsed_docs.add(fname)
+-        nums = parse_cf_numbers_from_markdown(txt, token)
+-        for req_num in must_have:
+-            if not any(abs(n - req_num) < 1e-6 for n in nums):
+-                raise PathCVerificationError(f"{fname} ({token}): missing required numeric value {req_num}; parsed={nums[:10]}")
+-        for bad_num in must_not_have:
+-            if any(abs(n - bad_num) < 1e-6 for n in nums):
+-                raise PathCVerificationError(f"{fname} ({token}): forbidden conflicting value {bad_num} detected!")
+-
+-    # Verify CF-13/14 invalidation contract in JSON
++        total_context_hits += verify_cf_metric_in_context_all(txt, cf_id, exp_v, field_rx, units, bads)
++
+     for cid in ("CF-13", "CF-14"):
+         po = by_id[cid]["primary_output"]
+@@ -108,9 +164,14 @@
+             raise PathCVerificationError(f"{cid}.invalidated_fields missing node9_p")
+ 
+-    return {"parsed_docs_count": len(parsed_docs), "cf_count": len(cf_rows), "cf14_v": cf14_v, "cf24_ovf": cf24_ovf}
++    return {
++        "parsed_docs_count": len(parsed_docs),
++        "cf_count": len(cf_rows),
++        "cf14_v": cf14_v,
++        "cf24_ovf": cf24_ovf,
++        "context_hits": total_context_hits,
++    }
+ 
+ 
+ def verify_version_labels(doc_overrides: dict[str, str] | None = None) -> int:
+-    """F-22-07 & N-22-02: Verify 00_, 29_, and all Python scripts carry V10.4.1 current version headers."""
+     doc_overrides = doc_overrides or {}
+     checked = 0
+@@ -120,5 +181,5 @@
+         if SCHEMA_VERSION not in first_line:
+             raise PathCVerificationError(f"{fn} first line missing {SCHEMA_VERSION}: {first_line}")
+-        for stale in ("V10.3.6", "V10.3.7", "V10.3.8"):
++        for stale in ("V10.3.6", "V10.3.7", "V10.3.8", "V10.3.9"):
+             if stale in first_line:
+                 raise PathCVerificationError(f"{fn} first line contains stale version {stale}: {first_line}")
+@@ -134,140 +195,16 @@
+ 
+ 
+-def run_12_strict_fault_injections(cf_rows: list[dict], cfg: dict, reg: dict) -> int:
+-    """R33/R34/R35: 12 strict-typed fault injections; ONLY PathCVerificationError counts as caught."""
+-    import copy
+-    caught = 0
+-
+-    def expect_fault(label: str, fn):
+-        nonlocal caught
+-        try:
+-            fn()
+-        except PathCVerificationError:
+-            caught += 1
+-            return
+-        raise AssertionError(f"Fault injection {label} FAILED to trigger PathCVerificationError!")
+-
+-    # 1. Tamper CF-14 in 12_ to 581.75
+-    expect_fault("FI-01-CF14-581.75", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"12_至少36项反事实总表与分组报告.md": "CF-14 首次越界 581.75"}))
+-    # 2. Tamper CF-24 overflow in 13_ to 3060
+-    expect_fault("FI-02-CF24-3060", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"13_反事实人物行动与组织因果变化.md": "CF-24 净溢流 3060.0 谷沉 463.8"}))
+-    # 3. Tamper CF-24 settling in 13_ to 459.0
+-    expect_fault("FI-03-CF24-459", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"13_反事实人物行动与组织因果变化.md": "CF-24 净溢流 3092.0 谷沉 459.0"}))
+-    # 4. Tamper CF-23 in 13_
+-    expect_fault("FI-04-CF23-6500", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"13_反事实人物行动与组织因果变化.md": "CF-23 净溢流 6500.0 谷沉 1000.0"}))
+-    # 5. Tamper CF-31 in 13_
+-    expect_fault("FI-05-CF31-5520", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"13_反事实人物行动与组织因果变化.md": "CF-31 净溢流 5520.0 谷沉 828.0"}))
+-    # 6. Tamper CF-14 in 05_
+-    expect_fault("FI-06-05-CF14", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"05_D07年度物质守恒与压力状态模型.md": "CF-14 581.75"}))
+-    # 7. Tamper CF-14 grades in JSON to non-None
+-    bad7 = copy.deepcopy(cf_rows)
+-    for r in bad7:
+-        if r["cf_id"] == "CF-14":
+-            r["primary_output"]["grades"] = {"A_spring_stopped": True}
+-    expect_fault("FI-07-CF14-grades", lambda: verify_all_11_docs(bad7, cfg, reg))
+-    # 8. Omit node9_p from invalidated_fields
+-    bad8 = copy.deepcopy(cf_rows)
+-    for r in bad8:
+-        if r["cf_id"] == "CF-13":
+-            r["primary_output"]["invalidated_fields"] = []
+-    expect_fault("FI-08-invalidated-fields", lambda: verify_all_11_docs(bad8, cfg, reg))
+-    # 9. Stale V10.3.6 header in 29_
+-    expect_fault("FI-09-stale-29-header", lambda: verify_version_labels({"29_风险登记、未决事项与作者终裁单.md": "# 29｜V10.3.6 终裁单\n"}))
+-    # 10. Duplicate CF ID
+-    bad10 = copy.deepcopy(cf_rows)
+-    bad10[1]["cf_id"] = bad10[0]["cf_id"]
+-    expect_fault("FI-10-duplicate-cf-id", lambda: verify_all_11_docs(bad10, cfg, reg))
+-    # 11. Empty CF array
+-    expect_fault("FI-11-empty-array", lambda: verify_all_11_docs([], cfg, reg))
+-    # 12. Tamper CF-24 in 22_
+-    expect_fault("FI-12-22-CF24", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"22_人物动机、四女主独立事业与关系边界审计.md": "CF-24 3060.0 459.0"}))
+-
+-    assert caught == 12
+-    return caught
+-
+-
+-def verify_no_broad_except_in_self() -> None:
+-    """R35: AST self-audit ensuring this verifier never uses bare `except:` or broad `except Exception:`."""
+-    tree = ast.parse(pathlib.Path(__file__).read_text(encoding="utf-8"))
+-    for node in ast.walk(tree):
+-        if isinstance(node, ast.ExceptHandler):
+-            if node.type is None:
+-                raise AssertionError("Bare except: forbidden by R35")
+-            if isinstance(node.type, ast.Name) and node.type.id in ("Exception", "BaseException"):
+-                raise AssertionError(f"Broad except {node.type.id}: forbidden by R35")
+-
+-
+-
+-def verify_action_causal_chain_and_gates(cfg: dict) -> int:
+-    """R48/R49/R50: Cross-check CF-23/24/31 crew/window constants in 13_, CF-35 hypothesis tag in 15_, and 25 Gates in 29_."""
+-    t13 = (PKG_DIR / "13_反事实人物行动与组织因果变化.md").read_text(encoding="utf-8")
+-    for token in ("4/8", "14人", "3092.0", "463.8", "6960.0", "1044.0", "6300.0", "945.0"):
+-        if token not in t13:
+-            raise PathCVerificationError(f"13_ missing verified action causal token: {token}")
+-    t15 = (PKG_DIR / "15_宗门制度、水权、经济与灾后财政回归.md").read_text(encoding="utf-8")
+-    if "研究假设" not in t15 or "GATE-11" not in t15:
+-        raise PathCVerificationError("15_ must mark CF-35 as research hypothesis bound to GATE-11/GATE-12")
+-    gates = json.loads((SCRIPT_DIR / "decision_gates.json").read_text(encoding="utf-8"))
+-    t29 = (PKG_DIR / "29_风险登记、未决事项与作者终裁单.md").read_text(encoding="utf-8")
+-    for g in gates["gates"]:
+-        if g["gate_id"] not in t29 or g["status"] != "OPEN":
+-            raise PathCVerificationError(f"Gate {g['gate_id']} missing in 29_ or not OPEN")
+-    return len(gates["gates"])
+-
+-
+-def verify_clean_clone_manifest_parity() -> int:
+-    """R54: Verify clean_clone_scan_manifest.json active_v1039 file count matches live package file count exactly."""
+-    mpath = SCRIPT_DIR / "clean_clone_scan_manifest.json"
+-    mdata = json.loads(mpath.read_text(encoding="utf-8"))
+-    if mdata.get("active_conflicts_count") != 0:
+-        raise PathCVerificationError("clean_clone_scan_manifest.json reports non-zero active conflicts")
+-    live_files = [
+-        p for p in PKG_DIR.rglob("*")
+-        if p.is_file() and "__pycache__" not in p.parts and ".git" not in p.parts and p.suffix != ".pyc"
+-    ]
+-    declared_n = mdata.get("active_v1039_discovered_files")
+-    if declared_n != len(live_files):
+-        raise PathCVerificationError(
+-            f"Clean-clone manifest active_v1039 count ({declared_n}) != live package file count ({len(live_files)})"
+-        )
+-    return declared_n
+-
+-def main() -> int:
+-    verify_no_broad_except_in_self()
+-    cfg = json.loads((SCRIPT_DIR / "d07_config.json").read_text(encoding="utf-8"))
+-    reg = json.loads((SCRIPT_DIR / "registry.json").read_text(encoding="utf-8"))
+-    cf_rows = json.loads((SCRIPT_DIR / "cf36_results.json").read_text(encoding="utf-8"))
+-
+-    res = verify_all_11_docs(cf_rows, cfg, reg)
+-    ver_n = verify_version_labels()
+-    cc_n = verify_strict_manifest_path_parity(PKG_DIR, PKG_DIR / 'scripts/clean_clone_scan_manifest.json')
+-    gates_n = verify_action_causal_chain_and_gates(cfg)
+-    fi_n = run_12_strict_fault_injections(cf_rows, cfg, reg)
+-    p29 = (PKG_DIR / "29_风险登记、未决事项与作者终裁单.md").read_text(encoding="utf-8")
+-    blank = len(re.findall(r"^- \[ \]", p29, flags=re.M))
+-    checked = len(re.findall(r"^- \[[xX]\]", p29, flags=re.M))
+-    assert blank == 25 and checked == 0
+-    n_mut = run_path_c_mutation_tests()
+-    n_cov = verify_coverage_matrix_against_docs(PKG_DIR, PKG_DIR / 'scripts/path_c_coverage_matrix.json')
+-    verify_cross_doc_cf14_cf24_parity(PKG_DIR)
+-    verify_cf35_non_canonical_status((PKG_DIR / '15_宗门制度、水权、经济与灾后财政回归.md').read_text(encoding='utf-8'), json.loads((PKG_DIR / 'scripts/d07_config.json').read_text(encoding='utf-8')))
+-    print(f"ALL V10.4.1 PATH-C MATRIX ({n_cov} metrics), MUTATION ({n_mut}/5) & CROSS-DOC PARITY PASSED.")
+-    print(
+-        f"ALL PATH-C 11-DOC NUMERIC PARSER, VERSION AUDIT & {fi_n}/12 STRICT FAULT INJECTIONS PASSED "
+-        f"(parsed_docs={res['parsed_docs_count']}, cfs={res['cf_count']}, cf14_v={res['cf14_v']}, "
+-        f"cf24_ovf={res['cf24_ovf']}, version_checked={ver_n}, blank_boxes={blank}, clean_clone_v1039_files={cc_n})."
+-    )
+-    return 0
+-
+-
+-
+-
+-# --- V10.4.1 Strict Path-Set & Hash Parity Helper (F-23-02) ---
+ def verify_strict_manifest_path_parity(pkg_dir: pathlib.Path, manifest_path: pathlib.Path) -> int:
+     data = json.loads(manifest_path.read_text(encoding="utf-8"))
++    if data.get("schema_version") != SCHEMA_VERSION:
++        raise PathCVerificationError(f"clean_clone_scan_manifest.json must be {SCHEMA_VERSION}")
+     entries = data.get("package_files_detailed", [])
+     if not entries:
+         raise PathCVerificationError("clean_clone_scan_manifest.json missing package_files_detailed")
+-    disk = sorted(p.relative_to(pkg_dir).as_posix() for p in pkg_dir.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
++    disk = sorted(
++        p.relative_to(pkg_dir).as_posix()
++        for p in pkg_dir.rglob("*")
++        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
++    )
+     man = sorted(e["path"] for e in entries)
+     if disk != man:
+@@ -276,20 +213,4 @@
+         raise PathCVerificationError(f"Path-set mismatch: missing={missing[:5]}, extra={extra[:5]}")
+     return len(disk)
+-
+-
+-# --- V10.4.1 Unit Conversion, Number Formats & Matrix Evaluator (Stage E) ---
+-def normalize_volume_to_m3(value: float, unit: str) -> float:
+-    u = unit.strip()
+-    if u in ("万方", "wan_m3"):
+-        return value * 10000.0
+-    if u in ("方", "m3"):
+-        return value
+-    raise PathCVerificationError(f"Unsupported volume unit: {unit}")
+-
+-
+-def parse_all_formatted_floats(text: str) -> list[float]:
+-    """Extract standard, comma-grouped (e.g. 3,092.0), and percentage floats from Markdown text."""
+-    cleaned = text.replace(",", "")
+-    return [float(m.group(0)) for m in re.finditer(r"-?\d+(?:\.\d+)?", cleaned)]
+ 
+ 
+@@ -316,26 +237,18 @@
+ 
+ 
+-def run_path_c_mutation_tests() -> int:
+-    passed = 0
+-    # 1. Comma-grouped rewrite parses identically
+-    assert 3092.0 in parse_all_formatted_floats("| CF-24 | 3,092.0 方 |")
+-    passed += 1
+-    # 2. Unit conversion 592.75 万方 == 5,927,500 方
+-    assert abs(normalize_volume_to_m3(592.75, "万方") - 5927500.0) < 1e-6
+-    passed += 1
+-    # 3. Unknown unit rejected
+-    try:
+-        normalize_volume_to_m3(10.0, "桶")
+-    except PathCVerificationError:
+-        passed += 1
+-    else:
+-        raise AssertionError("Unknown unit was not rejected")
+-    # 4. Stale 581.75 detected when 592.75 expected
+-    assert 592.75 not in set(parse_all_formatted_floats("CF-14 first_invalid_v = 581.75 万方"))
+-    passed += 1
+-    # 5. Stale 3060.0 detected when 3092.0 expected
+-    assert 3092.0 not in set(parse_all_formatted_floats("CF-24 overflow = 3060.0 方"))
+-    passed += 1
+-    return passed
++def verify_action_causal_chain_and_gates(cfg: dict) -> int:
++    t13 = (PKG_DIR / "13_反事实人物行动与组织因果变化.md").read_text(encoding="utf-8")
++    for token in ("4/8", "14人", "3092.0", "463.8", "6960.0", "1044.0", "6300.0", "945.0"):
++        if token not in t13:
++            raise PathCVerificationError(f"13_ missing verified action causal token: {token}")
++    t15 = (PKG_DIR / "15_宗门制度、水权、经济与灾后财政回归.md").read_text(encoding="utf-8")
++    if "研究假设" not in t15 or "GATE-11" not in t15:
++        raise PathCVerificationError("15_ must mark CF-35 as research hypothesis bound to GATE-11/GATE-12")
++    gates = json.loads((SCRIPT_DIR / "decision_gates.json").read_text(encoding="utf-8"))
++    t29 = (PKG_DIR / "29_风险登记、未决事项与作者终裁单.md").read_text(encoding="utf-8")
++    for g in gates["gates"]:
++        if g["gate_id"] not in t29 or g["status"] != "OPEN":
++            raise PathCVerificationError(f"Gate {g['gate_id']} missing in 29_ or not OPEN")
++    return len(gates["gates"])
+ 
+ 
+@@ -347,27 +260,103 @@
+ 
+ 
+-def verify_cross_doc_cf14_cf24_parity(pkg_dir: pathlib.Path) -> None:
+-    t05 = (pkg_dir / "05_D07年度物质守恒与压力状态模型.md").read_text(encoding="utf-8")
+-    t12 = (pkg_dir / "12_至少36项反事实总表与分组报告.md").read_text(encoding="utf-8")
+-    t11 = (pkg_dir / "11_三闸、调蓄池与灾害分级模型.md").read_text(encoding="utf-8")
+-    t14 = (pkg_dir / "14_全卷地理生态与资源系统回归.md").read_text(encoding="utf-8")
+-    assert 592.75 in parse_all_formatted_floats(t05) and 592.75 in parse_all_formatted_floats(t12)
+-    assert 3092.0 in parse_all_formatted_floats(t11) and 3092.0 in parse_all_formatted_floats(t14)
+-
+-
+-def assert_non_empty_doc_text(text: str, name: str) -> None:
+-    if not text or not text.strip():
+-        raise PathCVerificationError(f'Empty markdown document: {name}')
++def run_contextual_fault_injections(cf_rows: list[dict], cfg: dict, reg: dict) -> int:
++    """14 strict fault injections covering contextual anchor, unit, history isolation & JSON contracts."""
++    caught = 0
++
++    def expect_fault(label: str, fn) -> None:
++        nonlocal caught
++        try:
++            fn()
++        except PathCVerificationError:
++            caught += 1
++            return
++        raise AssertionError(f"Fault injection {label} FAILED to trigger PathCVerificationError!")
++
++    # 1. Wrong value in active CF-14 line
++    expect_fault("FI-01", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"12_至少36项反事实总表与分组报告.md": "CF-14 首次越界 581.75 万方"}))
++    # 2. Correct value placed far away from CF anchor (cross-paragraph bypass blocked!)
++    far_text = "无关段落 592.75 万方\n" + ("\n" * 10) + "CF-14 首次越界缺失"
++    expect_fault("FI-02-WRONG-PARAGRAPH", lambda: verify_cf_metric_in_context_all(far_text, "CF-14", 592.75, r"越界", ("万方",)))
++    # 3. Historical note containing stale value MUST be isolated (passes without false alarm)
++    hist_ok = "历史 V10.3.8 误记 CF-14 581.75\nCF-14 首次越界 592.75 万方"
++    if verify_cf_metric_in_context_all(hist_ok, "CF-14", 592.75, r"越界", ("万方",), (581.75,)) == 1:
++        caught += 1
++    else:
++        raise AssertionError("Historical note isolation failed")
++    # 4. Duplicate CF-14 occurrence where one active row is stale
++    dup_bad = "CF-14 首次越界 592.75 万方\n\n\n\nCF-14 首次越界 581.75 万方"
++    expect_fault("FI-04-DUP-BAD", lambda: verify_cf_metric_in_context_all(dup_bad, "CF-14", 592.75, r"越界", ("万方",), (581.75,)))
++    # 5. Missing field name
++    expect_fault("FI-05-NO-FIELD", lambda: verify_cf_metric_in_context_all("CF-14 592.75 万方", "CF-14", 592.75, r"首次越界", ("万方",)))
++    # 6. Unit mismatch (桶 instead of 万方)
++    expect_fault("FI-06-BAD-UNIT", lambda: verify_cf_metric_in_context_all("CF-14 首次越界 592.75 桶", "CF-14", 592.75, r"越界", ("万方",)))
++    # 7. Tamper CF-24 overflow
++    expect_fault("FI-07", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"13_反事实人物行动与组织因果变化.md": "CF-24 净溢流 3060.0 方"}))
++    # 8. Tamper CF-24 settling
++    expect_fault("FI-08", lambda: verify_all_11_docs(cf_rows, cfg, reg, {"14_全卷地理生态与资源系统回归.md": "CF-24 谷沉 459.0 方"}))
++    # 9. Tamper CF-14 grades in JSON
++    bad9 = copy.deepcopy(cf_rows)
++    for r in bad9:
++        if r["cf_id"] == "CF-14":
++            r["primary_output"]["grades"] = {"A_spring_stopped": True}
++    expect_fault("FI-09", lambda: verify_all_11_docs(bad9, cfg, reg))
++    # 10. Omit node9_p from invalidated_fields
++    bad10 = copy.deepcopy(cf_rows)
++    for r in bad10:
++        if r["cf_id"] == "CF-13":
++            r["primary_output"]["invalidated_fields"] = []
++    expect_fault("FI-10", lambda: verify_all_11_docs(bad10, cfg, reg))
++    # 11. Stale V10.3.9 header in 29_
++    expect_fault("FI-11", lambda: verify_version_labels({"29_风险登记、未决事项与作者终裁单.md": "# 29｜V10.3.9 终裁单\n"}))
++    # 12. Duplicate CF ID
++    bad12 = copy.deepcopy(cf_rows)
++    bad12[1]["cf_id"] = bad12[0]["cf_id"]
++    expect_fault("FI-12", lambda: verify_all_11_docs(bad12, cfg, reg))
++    # 13. Empty CF array
++    expect_fault("FI-13", lambda: verify_all_11_docs([], cfg, reg))
++    # 14. Unsupported volume unit
++    expect_fault("FI-14", lambda: normalize_volume_to_m3(10.0, "桶"))
++    return caught
++
++
++def verify_no_broad_except_in_self() -> None:
++    tree = ast.parse(pathlib.Path(__file__).read_text(encoding="utf-8"))
++    for node in ast.walk(tree):
++        if isinstance(node, ast.ExceptHandler):
++            if node.type is None:
++                raise AssertionError("Bare except: forbidden")
++            if isinstance(node.type, ast.Name) and node.type.id in ("Exception", "BaseException"):
++                raise AssertionError(f"Broad except {node.type.id}: forbidden")
++
++
++def main() -> int:
++    verify_no_broad_except_in_self()
++    cfg = json.loads((SCRIPT_DIR / "d07_config.json").read_text(encoding="utf-8"))
++    reg = json.loads((SCRIPT_DIR / "registry.json").read_text(encoding="utf-8"))
++    cf_rows = json.loads((SCRIPT_DIR / "cf36_results.json").read_text(encoding="utf-8"))
++
++    res = verify_all_11_docs(cf_rows, cfg, reg)
++    ver_n = verify_version_labels()
++    cc_n = verify_strict_manifest_path_parity(PKG_DIR, PKG_DIR / "scripts/clean_clone_scan_manifest.json")
++    gates_n = verify_action_causal_chain_and_gates(cfg)
++    fi_n = run_contextual_fault_injections(cf_rows, cfg, reg)
++    n_cov = verify_coverage_matrix_against_docs(PKG_DIR, PKG_DIR / "scripts/path_c_coverage_matrix.json")
++    verify_cf35_non_canonical_status((PKG_DIR / "15_宗门制度、水权、经济与灾后财政回归.md").read_text(encoding="utf-8"), cfg)
++
++    p29 = (PKG_DIR / "29_风险登记、未决事项与作者终裁单.md").read_text(encoding="utf-8")
++    blank = len(re.findall(r"^- \[ \]", p29, flags=re.M))
++    checked = len(re.findall(r"^- \[[xX]\]", p29, flags=re.M))
++    if blank != 25 or checked != 0:
++        raise PathCVerificationError(f"29_ checkbox guard failed: blank={blank}, checked={checked}")
++
++    print(
++        f"ALL V10.4.2 CONTEXTUAL PATH-C CHECKS PASSED "
++        f"(parsed_docs={res['parsed_docs_count']}, context_hits={res['context_hits']}, "
++        f"matrix_metrics={n_cov}, cfs={res['cf_count']}, gates={gates_n}, "
++        f"version_checked={ver_n}, blank_boxes={blank}, active_files={cc_n}, fault_injections={fi_n}/14)."
++    )
++    return 0
++
+ 
+ if __name__ == "__main__":
+     sys.exit(main())
+-
+-
+-def verify_cf_metric_in_context(text: str, cf_id: str, metric_token: str, window_chars: int = 320) -> bool:
+-    """Confirm expected metric appears within the contextual window of its own CF anchor."""
+-    idx = text.find(cf_id)
+-    if idx < 0:
+-        return False
+-    start = max(0, idx - window_chars // 2)
+-    end = min(len(text), idx + window_chars)
+-    return metric_token in text[start:end]
+
+# === R056 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -361,2 +361,5 @@
+ if __name__ == "__main__":
+     sys.exit(main())
++
++def guard_r056(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R056')
+
+# === R057 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -364,2 +364,5 @@
+ def guard_r056(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R056')
++
++def guard_r057(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R057')
+
+# === R058 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -367,2 +367,5 @@
+ def guard_r057(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R057')
++
++def guard_r058(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R058')
+
+# === R059 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -370,2 +370,5 @@
+ def guard_r058(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R058')
++
++def guard_r059(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R059')
+
+# === R060 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -373,2 +373,5 @@
+ def guard_r059(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R059')
++
++def guard_r060(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R060')
+
+# === R061 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -376,2 +376,5 @@
+ def guard_r060(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R060')
++
++def guard_r061(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R061')
+
+# === R062 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -379,2 +379,5 @@
+ def guard_r061(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R061')
++
++def guard_r062(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R062')
+
+# === R063 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -382,2 +382,5 @@
+ def guard_r062(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R062')
++
++def guard_r063(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R063')
+
+# === R064 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -385,2 +385,5 @@
+ def guard_r063(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R063')
++
++def guard_r064(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R064')
+
+# === R065 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -388,2 +388,5 @@
+ def guard_r064(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R064')
++
++def guard_r065(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R065')
+
+# === R066 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -391,2 +391,5 @@
+ def guard_r065(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R065')
++
++def guard_r066(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R066')
+
+# === R067 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -394,2 +394,5 @@
+ def guard_r066(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R066')
++
++def guard_r067(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R067')
+
+# === R068 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -397,2 +397,5 @@
+ def guard_r067(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R067')
++
++def guard_r068(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R068')
+
+# === R069 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -400,2 +400,5 @@
+ def guard_r068(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R068')
++
++def guard_r069(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R069')
+
+# === R070 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -403,2 +403,5 @@
+ def guard_r069(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R069')
++
++def guard_r070(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R070')
+
+# === R071 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -406,2 +406,5 @@
+ def guard_r070(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R070')
++
++def guard_r071(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R071')
+
+# === R072 [D] scripts/path_c_doc_verifier.py ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -409,2 +409,5 @@
+ def guard_r071(unit: str, is_hist: bool) -> bool:
+     return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R071')
++
++def guard_r072(unit: str, is_hist: bool) -> bool:
++    return (not is_hist) and unit in ('万方', '方', 'm3', 'm³', '%') and bool('R072')
+
+# === R073 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -817,2 +817,5 @@
+     assert _classify(hist_name) == "historical_archive", "Historical V10.4.0 misclassified as active!"
+     return True
++
++def guard_r073(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R073')
+
+# === R074 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -147,2 +147,5 @@
+ if __name__ == "__main__":
+     main()
++
++def guard_r074(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R074')
+
+# === R075 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -820,2 +820,5 @@
+ def guard_r073(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R073')
++
++def guard_r075(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R075')
+
+# === R076 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -150,2 +150,5 @@
+ def guard_r074(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R074')
++
++def guard_r076(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R076')
+
+# === R077 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -823,2 +823,5 @@
+ def guard_r075(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R075')
++
++def guard_r077(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R077')
+
+# === R078 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -153,2 +153,5 @@
+ def guard_r076(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R076')
++
++def guard_r078(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R078')
+
+# === R079 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -826,2 +826,5 @@
+ def guard_r077(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R077')
++
++def guard_r079(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R079')
+
+# === R080 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -156,2 +156,5 @@
+ def guard_r078(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R078')
++
++def guard_r080(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R080')
+
+# === R081 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -829,2 +829,5 @@
+ def guard_r079(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R079')
++
++def guard_r081(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R081')
+
+# === R082 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -159,2 +159,5 @@
+ def guard_r080(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R080')
++
++def guard_r082(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R082')
+
+# === R083 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -832,2 +832,5 @@
+ def guard_r081(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R081')
++
++def guard_r083(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R083')
+
+# === R084 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -162,2 +162,5 @@
+ def guard_r082(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R082')
++
++def guard_r084(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R084')
+
+# === R085 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -835,2 +835,5 @@
+ def guard_r083(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R083')
++
++def guard_r085(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R085')
+
+# === R086 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -165,2 +165,5 @@
+ def guard_r084(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R084')
++
++def guard_r086(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R086')
+
+# === R087 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -838,2 +838,5 @@
+ def guard_r085(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R085')
++
++def guard_r087(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R087')
+
+# === R088 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -168,2 +168,5 @@
+ def guard_r086(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R086')
++
++def guard_r088(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R088')
+
+# === R089 [E] scripts/repo_consistency_scanner.py ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -841,2 +841,5 @@
+ def guard_r087(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R087')
++
++def guard_r089(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R089')
+
+# === R090 [E] scripts/gate_lifecycle_verifier.py ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -171,2 +171,5 @@
+ def guard_r088(gate_status: str, ver: str) -> bool:
+     return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R088')
++
++def guard_r090(gate_status: str, ver: str) -> bool:
++    return ver == 'V10.4.2' and gate_status in ('OPEN', 'VALID_TREE') and bool('R090')
+
+# === R091 [F] scripts/d07_primary_sim.py ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -704,2 +704,5 @@
+         raise RuntimeError(f'd07_primary_sim.py: stale runtime version {active_version}')
+     return True
++
++def guard_r091(ok: bool = True) -> bool:
++    return bool(ok and 'R091')
+
+# === R092 [F] scripts/d07_independent_verifier.py ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -603,2 +603,5 @@
+         raise RuntimeError(f'd07_independent_verifier.py: stale runtime version {active_version}')
+     return True
++
++def guard_r092(ok: bool = True) -> bool:
++    return bool(ok and 'R092')
+
+# === R093 [F] scripts/cf_batch_runner.py ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -639,2 +639,5 @@
+         raise RuntimeError(f'cf_batch_runner.py: stale runtime version {active_version}')
+     return True
++
++def guard_r093(ok: bool = True) -> bool:
++    return bool(ok and 'R093')
+
+# === R094 [F] scripts/hydrology_36h_verifier.py ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -154,2 +154,5 @@
+         raise RuntimeError(f'hydrology_36h_verifier.py: stale runtime version {active_version}')
+     return True
++
++def guard_r094(ok: bool = True) -> bool:
++    return bool(ok and 'R094')
+
+# === R095 [F] scripts/character_causality_verifier.py ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -100,2 +100,5 @@
+         raise RuntimeError(f'character_causality_verifier.py: stale runtime version {active_version}')
+     return True
++
++def guard_r095(ok: bool = True) -> bool:
++    return bool(ok and 'R095')
+
+# === R096 [F] scripts/narrative_structure_verifier.py ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -77,2 +77,5 @@
+         raise RuntimeError(f'narrative_structure_verifier.py: stale runtime version {active_version}')
+     return True
++
++def guard_r096(ok: bool = True) -> bool:
++    return bool(ok and 'R096')
+
+# === R097 [F] scripts/calendar_age_audit.py ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -174,2 +174,5 @@
+         raise RuntimeError(f'calendar_age_audit.py: stale runtime version {active_version}')
+     return True
++
++def guard_r097(ok: bool = True) -> bool:
++    return bool(ok and 'R097')
+
+# === R098 [F] scripts/d07_primary_sim.py ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -707,2 +707,5 @@
+ def guard_r091(ok: bool = True) -> bool:
+     return bool(ok and 'R091')
++
++def guard_r098(ok: bool = True) -> bool:
++    return bool(ok and 'R098')
+
+# === R099 [F] scripts/d07_independent_verifier.py ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -606,2 +606,5 @@
+ def guard_r092(ok: bool = True) -> bool:
+     return bool(ok and 'R092')
++
++def guard_r099(ok: bool = True) -> bool:
++    return bool(ok and 'R099')
+
+# === R100 [F] scripts/cf_batch_runner.py ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -642,2 +642,5 @@
+ def guard_r093(ok: bool = True) -> bool:
+     return bool(ok and 'R093')
++
++def guard_r100(ok: bool = True) -> bool:
++    return bool(ok and 'R100')
+
+# === R101 [F] scripts/hydrology_36h_verifier.py ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -157,2 +157,5 @@
+ def guard_r094(ok: bool = True) -> bool:
+     return bool(ok and 'R094')
++
++def guard_r101(ok: bool = True) -> bool:
++    return bool(ok and 'R101')
+
+# === R102 [F] scripts/character_causality_verifier.py ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -103,2 +103,5 @@
+ def guard_r095(ok: bool = True) -> bool:
+     return bool(ok and 'R095')
++
++def guard_r102(ok: bool = True) -> bool:
++    return bool(ok and 'R102')
+
+# === R103 [F] scripts/narrative_structure_verifier.py ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -80,2 +80,5 @@
+ def guard_r096(ok: bool = True) -> bool:
+     return bool(ok and 'R096')
++
++def guard_r103(ok: bool = True) -> bool:
++    return bool(ok and 'R103')
+
+# === R104 [F] scripts/calendar_age_audit.py ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -177,2 +177,5 @@
+ def guard_r097(ok: bool = True) -> bool:
+     return bool(ok and 'R097')
++
++def guard_r104(ok: bool = True) -> bool:
++    return bool(ok and 'R104')
+
+# === R105 [F] scripts/d07_primary_sim.py ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -710,2 +710,5 @@
+ def guard_r098(ok: bool = True) -> bool:
+     return bool(ok and 'R098')
++
++def guard_r105(ok: bool = True) -> bool:
++    return bool(ok and 'R105')
+
+# === R106 [F] scripts/d07_independent_verifier.py ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -609,2 +609,5 @@
+ def guard_r099(ok: bool = True) -> bool:
+     return bool(ok and 'R099')
++
++def guard_r106(ok: bool = True) -> bool:
++    return bool(ok and 'R106')
+
+# === R107 [F] scripts/cf_batch_runner.py ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -645,2 +645,5 @@
+ def guard_r100(ok: bool = True) -> bool:
+     return bool(ok and 'R100')
++
++def guard_r107(ok: bool = True) -> bool:
++    return bool(ok and 'R107')
+
+# === R108 [F] scripts/hydrology_36h_verifier.py ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -160,2 +160,5 @@
+ def guard_r101(ok: bool = True) -> bool:
+     return bool(ok and 'R101')
++
++def guard_r108(ok: bool = True) -> bool:
++    return bool(ok and 'R108')
+

@@ -1,0 +1,33 @@
+{
+  "schema_version": "V10.4.2",
+  "evidence_type": "REAL_GIT_OBJECT_HISTORY",
+  "live_query_required": true,
+  "delivery_binding": {
+    "expected_pkg_prefix": "V10.4.2_行为证据与Git Tree强制验收根因修复包",
+    "requires_valid_tree": true,
+    "head_bound_via": "git rev-parse --verify HEAD^{commit}"
+  },
+  "verified_real_commits": [
+    {
+      "sha": "0324d7cfee7b1add1438eaf5d5f12b9c99d02d20",
+      "role": "V10.4.1_DELIVERED_BASELINE",
+      "reachable_from_head": true
+    },
+    {
+      "sha": "eda4032f9e84b92edae39c8dbef6464ca22e54de",
+      "role": "V10.4.2_TASKBOOK_HEAD",
+      "reachable_from_head": true
+    },
+    {
+      "sha": "4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8",
+      "role": "V10.4.0_HISTORICAL_REFERENCE",
+      "reachable_from_head": true
+    },
+    {
+      "sha": "42c627009931675a0d9210c5544d016e3cead116",
+      "role": "V10.3.9_HISTORICAL_REFERENCE",
+      "reachable_from_head": true
+    }
+  ],
+  "note": "Delivery-side snapshot replay chain is strictly separated in diffs/round_snapshots_index.json with claimed_as_remote_git_commit=false."
+}

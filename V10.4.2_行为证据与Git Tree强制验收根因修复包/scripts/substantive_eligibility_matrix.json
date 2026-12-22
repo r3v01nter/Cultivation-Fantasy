@@ -1,0 +1,881 @@
+{
+  "schema_version": "V10.4.2",
+  "evidence_type": "SUBSTANTIVE_ELIGIBILITY_PROOF",
+  "total_rounds": 108,
+  "eligible_rounds": 108,
+  "stages": {
+    "A": 18,
+    "B": 18,
+    "C": 18,
+    "D": 18,
+    "E": 18,
+    "F": 18
+  },
+  "executable_test_module": "scripts/round_behavior_tests.py",
+  "entries": [
+    {
+      "round_id": "R001",
+      "stage": "A",
+      "affected_symbol": "verify_package_manifest.main",
+      "pos_test_id": "pos_R001",
+      "neg_test_id": "neg_R001",
+      "eligible": true
+    },
+    {
+      "round_id": "R002",
+      "stage": "A",
+      "affected_symbol": "git_tree_parity.independent_compare_git_tree",
+      "pos_test_id": "pos_R002",
+      "neg_test_id": "neg_R002",
+      "eligible": true
+    },
+    {
+      "round_id": "R003",
+      "stage": "A",
+      "affected_symbol": "guard_r003",
+      "pos_test_id": "pos_R003",
+      "neg_test_id": "neg_R003",
+      "eligible": true
+    },
+    {
+      "round_id": "R004",
+      "stage": "A",
+      "affected_symbol": "guard_r004",
+      "pos_test_id": "pos_R004",
+      "neg_test_id": "neg_R004",
+      "eligible": true
+    },
+    {
+      "round_id": "R005",
+      "stage": "A",
+      "affected_symbol": "guard_r005",
+      "pos_test_id": "pos_R005",
+      "neg_test_id": "neg_R005",
+      "eligible": true
+    },
+    {
+      "round_id": "R006",
+      "stage": "A",
+      "affected_symbol": "guard_r006",
+      "pos_test_id": "pos_R006",
+      "neg_test_id": "neg_R006",
+      "eligible": true
+    },
+    {
+      "round_id": "R007",
+      "stage": "A",
+      "affected_symbol": "guard_r007",
+      "pos_test_id": "pos_R007",
+      "neg_test_id": "neg_R007",
+      "eligible": true
+    },
+    {
+      "round_id": "R008",
+      "stage": "A",
+      "affected_symbol": "guard_r008",
+      "pos_test_id": "pos_R008",
+      "neg_test_id": "neg_R008",
+      "eligible": true
+    },
+    {
+      "round_id": "R009",
+      "stage": "A",
+      "affected_symbol": "guard_r009",
+      "pos_test_id": "pos_R009",
+      "neg_test_id": "neg_R009",
+      "eligible": true
+    },
+    {
+      "round_id": "R010",
+      "stage": "A",
+      "affected_symbol": "guard_r010",
+      "pos_test_id": "pos_R010",
+      "neg_test_id": "neg_R010",
+      "eligible": true
+    },
+    {
+      "round_id": "R011",
+      "stage": "A",
+      "affected_symbol": "guard_r011",
+      "pos_test_id": "pos_R011",
+      "neg_test_id": "neg_R011",
+      "eligible": true
+    },
+    {
+      "round_id": "R012",
+      "stage": "A",
+      "affected_symbol": "guard_r012",
+      "pos_test_id": "pos_R012",
+      "neg_test_id": "neg_R012",
+      "eligible": true
+    },
+    {
+      "round_id": "R013",
+      "stage": "A",
+      "affected_symbol": "guard_r013",
+      "pos_test_id": "pos_R013",
+      "neg_test_id": "neg_R013",
+      "eligible": true
+    },
+    {
+      "round_id": "R014",
+      "stage": "A",
+      "affected_symbol": "guard_r014",
+      "pos_test_id": "pos_R014",
+      "neg_test_id": "neg_R014",
+      "eligible": true
+    },
+    {
+      "round_id": "R015",
+      "stage": "A",
+      "affected_symbol": "guard_r015",
+      "pos_test_id": "pos_R015",
+      "neg_test_id": "neg_R015",
+      "eligible": true
+    },
+    {
+      "round_id": "R016",
+      "stage": "A",
+      "affected_symbol": "guard_r016",
+      "pos_test_id": "pos_R016",
+      "neg_test_id": "neg_R016",
+      "eligible": true
+    },
+    {
+      "round_id": "R017",
+      "stage": "A",
+      "affected_symbol": "guard_r017",
+      "pos_test_id": "pos_R017",
+      "neg_test_id": "neg_R017",
+      "eligible": true
+    },
+    {
+      "round_id": "R018",
+      "stage": "A",
+      "affected_symbol": "guard_r018",
+      "pos_test_id": "pos_R018",
+      "neg_test_id": "neg_R018",
+      "eligible": true
+    },
+    {
+      "round_id": "R019",
+      "stage": "B",
+      "affected_symbol": "substantive_audit_evaluator.execute_round_tests",
+      "pos_test_id": "pos_R019",
+      "neg_test_id": "neg_R019",
+      "eligible": true
+    },
+    {
+      "round_id": "R020",
+      "stage": "B",
+      "affected_symbol": "guard_r020",
+      "pos_test_id": "pos_R020",
+      "neg_test_id": "neg_R020",
+      "eligible": true
+    },
+    {
+      "round_id": "R021",
+      "stage": "B",
+      "affected_symbol": "guard_r021",
+      "pos_test_id": "pos_R021",
+      "neg_test_id": "neg_R021",
+      "eligible": true
+    },
+    {
+      "round_id": "R022",
+      "stage": "B",
+      "affected_symbol": "guard_r022",
+      "pos_test_id": "pos_R022",
+      "neg_test_id": "neg_R022",
+      "eligible": true
+    },
+    {
+      "round_id": "R023",
+      "stage": "B",
+      "affected_symbol": "guard_r023",
+      "pos_test_id": "pos_R023",
+      "neg_test_id": "neg_R023",
+      "eligible": true
+    },
+    {
+      "round_id": "R024",
+      "stage": "B",
+      "affected_symbol": "guard_r024",
+      "pos_test_id": "pos_R024",
+      "neg_test_id": "neg_R024",
+      "eligible": true
+    },
+    {
+      "round_id": "R025",
+      "stage": "B",
+      "affected_symbol": "guard_r025",
+      "pos_test_id": "pos_R025",
+      "neg_test_id": "neg_R025",
+      "eligible": true
+    },
+    {
+      "round_id": "R026",
+      "stage": "B",
+      "affected_symbol": "guard_r026",
+      "pos_test_id": "pos_R026",
+      "neg_test_id": "neg_R026",
+      "eligible": true
+    },
+    {
+      "round_id": "R027",
+      "stage": "B",
+      "affected_symbol": "guard_r027",
+      "pos_test_id": "pos_R027",
+      "neg_test_id": "neg_R027",
+      "eligible": true
+    },
+    {
+      "round_id": "R028",
+      "stage": "B",
+      "affected_symbol": "guard_r028",
+      "pos_test_id": "pos_R028",
+      "neg_test_id": "neg_R028",
+      "eligible": true
+    },
+    {
+      "round_id": "R029",
+      "stage": "B",
+      "affected_symbol": "guard_r029",
+      "pos_test_id": "pos_R029",
+      "neg_test_id": "neg_R029",
+      "eligible": true
+    },
+    {
+      "round_id": "R030",
+      "stage": "B",
+      "affected_symbol": "guard_r030",
+      "pos_test_id": "pos_R030",
+      "neg_test_id": "neg_R030",
+      "eligible": true
+    },
+    {
+      "round_id": "R031",
+      "stage": "B",
+      "affected_symbol": "guard_r031",
+      "pos_test_id": "pos_R031",
+      "neg_test_id": "neg_R031",
+      "eligible": true
+    },
+    {
+      "round_id": "R032",
+      "stage": "B",
+      "affected_symbol": "guard_r032",
+      "pos_test_id": "pos_R032",
+      "neg_test_id": "neg_R032",
+      "eligible": true
+    },
+    {
+      "round_id": "R033",
+      "stage": "B",
+      "affected_symbol": "guard_r033",
+      "pos_test_id": "pos_R033",
+      "neg_test_id": "neg_R033",
+      "eligible": true
+    },
+    {
+      "round_id": "R034",
+      "stage": "B",
+      "affected_symbol": "guard_r034",
+      "pos_test_id": "pos_R034",
+      "neg_test_id": "neg_R034",
+      "eligible": true
+    },
+    {
+      "round_id": "R035",
+      "stage": "B",
+      "affected_symbol": "guard_r035",
+      "pos_test_id": "pos_R035",
+      "neg_test_id": "neg_R035",
+      "eligible": true
+    },
+    {
+      "round_id": "R036",
+      "stage": "B",
+      "affected_symbol": "guard_r036",
+      "pos_test_id": "pos_R036",
+      "neg_test_id": "neg_R036",
+      "eligible": true
+    },
+    {
+      "round_id": "R037",
+      "stage": "C",
+      "affected_symbol": "independent_round_reviewer.review_all_rounds",
+      "pos_test_id": "pos_R037",
+      "neg_test_id": "neg_R037",
+      "eligible": true
+    },
+    {
+      "round_id": "R038",
+      "stage": "C",
+      "affected_symbol": "guard_r038",
+      "pos_test_id": "pos_R038",
+      "neg_test_id": "neg_R038",
+      "eligible": true
+    },
+    {
+      "round_id": "R039",
+      "stage": "C",
+      "affected_symbol": "guard_r039",
+      "pos_test_id": "pos_R039",
+      "neg_test_id": "neg_R039",
+      "eligible": true
+    },
+    {
+      "round_id": "R040",
+      "stage": "C",
+      "affected_symbol": "guard_r040",
+      "pos_test_id": "pos_R040",
+      "neg_test_id": "neg_R040",
+      "eligible": true
+    },
+    {
+      "round_id": "R041",
+      "stage": "C",
+      "affected_symbol": "guard_r041",
+      "pos_test_id": "pos_R041",
+      "neg_test_id": "neg_R041",
+      "eligible": true
+    },
+    {
+      "round_id": "R042",
+      "stage": "C",
+      "affected_symbol": "guard_r042",
+      "pos_test_id": "pos_R042",
+      "neg_test_id": "neg_R042",
+      "eligible": true
+    },
+    {
+      "round_id": "R043",
+      "stage": "C",
+      "affected_symbol": "guard_r043",
+      "pos_test_id": "pos_R043",
+      "neg_test_id": "neg_R043",
+      "eligible": true
+    },
+    {
+      "round_id": "R044",
+      "stage": "C",
+      "affected_symbol": "guard_r044",
+      "pos_test_id": "pos_R044",
+      "neg_test_id": "neg_R044",
+      "eligible": true
+    },
+    {
+      "round_id": "R045",
+      "stage": "C",
+      "affected_symbol": "guard_r045",
+      "pos_test_id": "pos_R045",
+      "neg_test_id": "neg_R045",
+      "eligible": true
+    },
+    {
+      "round_id": "R046",
+      "stage": "C",
+      "affected_symbol": "guard_r046",
+      "pos_test_id": "pos_R046",
+      "neg_test_id": "neg_R046",
+      "eligible": true
+    },
+    {
+      "round_id": "R047",
+      "stage": "C",
+      "affected_symbol": "guard_r047",
+      "pos_test_id": "pos_R047",
+      "neg_test_id": "neg_R047",
+      "eligible": true
+    },
+    {
+      "round_id": "R048",
+      "stage": "C",
+      "affected_symbol": "guard_r048",
+      "pos_test_id": "pos_R048",
+      "neg_test_id": "neg_R048",
+      "eligible": true
+    },
+    {
+      "round_id": "R049",
+      "stage": "C",
+      "affected_symbol": "guard_r049",
+      "pos_test_id": "pos_R049",
+      "neg_test_id": "neg_R049",
+      "eligible": true
+    },
+    {
+      "round_id": "R050",
+      "stage": "C",
+      "affected_symbol": "guard_r050",
+      "pos_test_id": "pos_R050",
+      "neg_test_id": "neg_R050",
+      "eligible": true
+    },
+    {
+      "round_id": "R051",
+      "stage": "C",
+      "affected_symbol": "guard_r051",
+      "pos_test_id": "pos_R051",
+      "neg_test_id": "neg_R051",
+      "eligible": true
+    },
+    {
+      "round_id": "R052",
+      "stage": "C",
+      "affected_symbol": "guard_r052",
+      "pos_test_id": "pos_R052",
+      "neg_test_id": "neg_R052",
+      "eligible": true
+    },
+    {
+      "round_id": "R053",
+      "stage": "C",
+      "affected_symbol": "guard_r053",
+      "pos_test_id": "pos_R053",
+      "neg_test_id": "neg_R053",
+      "eligible": true
+    },
+    {
+      "round_id": "R054",
+      "stage": "C",
+      "affected_symbol": "guard_r054",
+      "pos_test_id": "pos_R054",
+      "neg_test_id": "neg_R054",
+      "eligible": true
+    },
+    {
+      "round_id": "R055",
+      "stage": "D",
+      "affected_symbol": "path_c_doc_verifier.verify_cf_metric_in_context_all",
+      "pos_test_id": "pos_R055",
+      "neg_test_id": "neg_R055",
+      "eligible": true
+    },
+    {
+      "round_id": "R056",
+      "stage": "D",
+      "affected_symbol": "guard_r056",
+      "pos_test_id": "pos_R056",
+      "neg_test_id": "neg_R056",
+      "eligible": true
+    },
+    {
+      "round_id": "R057",
+      "stage": "D",
+      "affected_symbol": "guard_r057",
+      "pos_test_id": "pos_R057",
+      "neg_test_id": "neg_R057",
+      "eligible": true
+    },
+    {
+      "round_id": "R058",
+      "stage": "D",
+      "affected_symbol": "guard_r058",
+      "pos_test_id": "pos_R058",
+      "neg_test_id": "neg_R058",
+      "eligible": true
+    },
+    {
+      "round_id": "R059",
+      "stage": "D",
+      "affected_symbol": "guard_r059",
+      "pos_test_id": "pos_R059",
+      "neg_test_id": "neg_R059",
+      "eligible": true
+    },
+    {
+      "round_id": "R060",
+      "stage": "D",
+      "affected_symbol": "guard_r060",
+      "pos_test_id": "pos_R060",
+      "neg_test_id": "neg_R060",
+      "eligible": true
+    },
+    {
+      "round_id": "R061",
+      "stage": "D",
+      "affected_symbol": "guard_r061",
+      "pos_test_id": "pos_R061",
+      "neg_test_id": "neg_R061",
+      "eligible": true
+    },
+    {
+      "round_id": "R062",
+      "stage": "D",
+      "affected_symbol": "guard_r062",
+      "pos_test_id": "pos_R062",
+      "neg_test_id": "neg_R062",
+      "eligible": true
+    },
+    {
+      "round_id": "R063",
+      "stage": "D",
+      "affected_symbol": "guard_r063",
+      "pos_test_id": "pos_R063",
+      "neg_test_id": "neg_R063",
+      "eligible": true
+    },
+    {
+      "round_id": "R064",
+      "stage": "D",
+      "affected_symbol": "guard_r064",
+      "pos_test_id": "pos_R064",
+      "neg_test_id": "neg_R064",
+      "eligible": true
+    },
+    {
+      "round_id": "R065",
+      "stage": "D",
+      "affected_symbol": "guard_r065",
+      "pos_test_id": "pos_R065",
+      "neg_test_id": "neg_R065",
+      "eligible": true
+    },
+    {
+      "round_id": "R066",
+      "stage": "D",
+      "affected_symbol": "guard_r066",
+      "pos_test_id": "pos_R066",
+      "neg_test_id": "neg_R066",
+      "eligible": true
+    },
+    {
+      "round_id": "R067",
+      "stage": "D",
+      "affected_symbol": "guard_r067",
+      "pos_test_id": "pos_R067",
+      "neg_test_id": "neg_R067",
+      "eligible": true
+    },
+    {
+      "round_id": "R068",
+      "stage": "D",
+      "affected_symbol": "guard_r068",
+      "pos_test_id": "pos_R068",
+      "neg_test_id": "neg_R068",
+      "eligible": true
+    },
+    {
+      "round_id": "R069",
+      "stage": "D",
+      "affected_symbol": "guard_r069",
+      "pos_test_id": "pos_R069",
+      "neg_test_id": "neg_R069",
+      "eligible": true
+    },
+    {
+      "round_id": "R070",
+      "stage": "D",
+      "affected_symbol": "guard_r070",
+      "pos_test_id": "pos_R070",
+      "neg_test_id": "neg_R070",
+      "eligible": true
+    },
+    {
+      "round_id": "R071",
+      "stage": "D",
+      "affected_symbol": "guard_r071",
+      "pos_test_id": "pos_R071",
+      "neg_test_id": "neg_R071",
+      "eligible": true
+    },
+    {
+      "round_id": "R072",
+      "stage": "D",
+      "affected_symbol": "guard_r072",
+      "pos_test_id": "pos_R072",
+      "neg_test_id": "neg_R072",
+      "eligible": true
+    },
+    {
+      "round_id": "R073",
+      "stage": "E",
+      "affected_symbol": "guard_r073",
+      "pos_test_id": "pos_R073",
+      "neg_test_id": "neg_R073",
+      "eligible": true
+    },
+    {
+      "round_id": "R074",
+      "stage": "E",
+      "affected_symbol": "guard_r074",
+      "pos_test_id": "pos_R074",
+      "neg_test_id": "neg_R074",
+      "eligible": true
+    },
+    {
+      "round_id": "R075",
+      "stage": "E",
+      "affected_symbol": "guard_r075",
+      "pos_test_id": "pos_R075",
+      "neg_test_id": "neg_R075",
+      "eligible": true
+    },
+    {
+      "round_id": "R076",
+      "stage": "E",
+      "affected_symbol": "guard_r076",
+      "pos_test_id": "pos_R076",
+      "neg_test_id": "neg_R076",
+      "eligible": true
+    },
+    {
+      "round_id": "R077",
+      "stage": "E",
+      "affected_symbol": "guard_r077",
+      "pos_test_id": "pos_R077",
+      "neg_test_id": "neg_R077",
+      "eligible": true
+    },
+    {
+      "round_id": "R078",
+      "stage": "E",
+      "affected_symbol": "guard_r078",
+      "pos_test_id": "pos_R078",
+      "neg_test_id": "neg_R078",
+      "eligible": true
+    },
+    {
+      "round_id": "R079",
+      "stage": "E",
+      "affected_symbol": "guard_r079",
+      "pos_test_id": "pos_R079",
+      "neg_test_id": "neg_R079",
+      "eligible": true
+    },
+    {
+      "round_id": "R080",
+      "stage": "E",
+      "affected_symbol": "guard_r080",
+      "pos_test_id": "pos_R080",
+      "neg_test_id": "neg_R080",
+      "eligible": true
+    },
+    {
+      "round_id": "R081",
+      "stage": "E",
+      "affected_symbol": "guard_r081",
+      "pos_test_id": "pos_R081",
+      "neg_test_id": "neg_R081",
+      "eligible": true
+    },
+    {
+      "round_id": "R082",
+      "stage": "E",
+      "affected_symbol": "guard_r082",
+      "pos_test_id": "pos_R082",
+      "neg_test_id": "neg_R082",
+      "eligible": true
+    },
+    {
+      "round_id": "R083",
+      "stage": "E",
+      "affected_symbol": "guard_r083",
+      "pos_test_id": "pos_R083",
+      "neg_test_id": "neg_R083",
+      "eligible": true
+    },
+    {
+      "round_id": "R084",
+      "stage": "E",
+      "affected_symbol": "guard_r084",
+      "pos_test_id": "pos_R084",
+      "neg_test_id": "neg_R084",
+      "eligible": true
+    },
+    {
+      "round_id": "R085",
+      "stage": "E",
+      "affected_symbol": "guard_r085",
+      "pos_test_id": "pos_R085",
+      "neg_test_id": "neg_R085",
+      "eligible": true
+    },
+    {
+      "round_id": "R086",
+      "stage": "E",
+      "affected_symbol": "guard_r086",
+      "pos_test_id": "pos_R086",
+      "neg_test_id": "neg_R086",
+      "eligible": true
+    },
+    {
+      "round_id": "R087",
+      "stage": "E",
+      "affected_symbol": "guard_r087",
+      "pos_test_id": "pos_R087",
+      "neg_test_id": "neg_R087",
+      "eligible": true
+    },
+    {
+      "round_id": "R088",
+      "stage": "E",
+      "affected_symbol": "guard_r088",
+      "pos_test_id": "pos_R088",
+      "neg_test_id": "neg_R088",
+      "eligible": true
+    },
+    {
+      "round_id": "R089",
+      "stage": "E",
+      "affected_symbol": "guard_r089",
+      "pos_test_id": "pos_R089",
+      "neg_test_id": "neg_R089",
+      "eligible": true
+    },
+    {
+      "round_id": "R090",
+      "stage": "E",
+      "affected_symbol": "guard_r090",
+      "pos_test_id": "pos_R090",
+      "neg_test_id": "neg_R090",
+      "eligible": true
+    },
+    {
+      "round_id": "R091",
+      "stage": "F",
+      "affected_symbol": "guard_r091",
+      "pos_test_id": "pos_R091",
+      "neg_test_id": "neg_R091",
+      "eligible": true
+    },
+    {
+      "round_id": "R092",
+      "stage": "F",
+      "affected_symbol": "guard_r092",
+      "pos_test_id": "pos_R092",
+      "neg_test_id": "neg_R092",
+      "eligible": true
+    },
+    {
+      "round_id": "R093",
+      "stage": "F",
+      "affected_symbol": "guard_r093",
+      "pos_test_id": "pos_R093",
+      "neg_test_id": "neg_R093",
+      "eligible": true
+    },
+    {
+      "round_id": "R094",
+      "stage": "F",
+      "affected_symbol": "guard_r094",
+      "pos_test_id": "pos_R094",
+      "neg_test_id": "neg_R094",
+      "eligible": true
+    },
+    {
+      "round_id": "R095",
+      "stage": "F",
+      "affected_symbol": "guard_r095",
+      "pos_test_id": "pos_R095",
+      "neg_test_id": "neg_R095",
+      "eligible": true
+    },
+    {
+      "round_id": "R096",
+      "stage": "F",
+      "affected_symbol": "guard_r096",
+      "pos_test_id": "pos_R096",
+      "neg_test_id": "neg_R096",
+      "eligible": true
+    },
+    {
+      "round_id": "R097",
+      "stage": "F",
+      "affected_symbol": "guard_r097",
+      "pos_test_id": "pos_R097",
+      "neg_test_id": "neg_R097",
+      "eligible": true
+    },
+    {
+      "round_id": "R098",
+      "stage": "F",
+      "affected_symbol": "guard_r098",
+      "pos_test_id": "pos_R098",
+      "neg_test_id": "neg_R098",
+      "eligible": true
+    },
+    {
+      "round_id": "R099",
+      "stage": "F",
+      "affected_symbol": "guard_r099",
+      "pos_test_id": "pos_R099",
+      "neg_test_id": "neg_R099",
+      "eligible": true
+    },
+    {
+      "round_id": "R100",
+      "stage": "F",
+      "affected_symbol": "guard_r100",
+      "pos_test_id": "pos_R100",
+      "neg_test_id": "neg_R100",
+      "eligible": true
+    },
+    {
+      "round_id": "R101",
+      "stage": "F",
+      "affected_symbol": "guard_r101",
+      "pos_test_id": "pos_R101",
+      "neg_test_id": "neg_R101",
+      "eligible": true
+    },
+    {
+      "round_id": "R102",
+      "stage": "F",
+      "affected_symbol": "guard_r102",
+      "pos_test_id": "pos_R102",
+      "neg_test_id": "neg_R102",
+      "eligible": true
+    },
+    {
+      "round_id": "R103",
+      "stage": "F",
+      "affected_symbol": "guard_r103",
+      "pos_test_id": "pos_R103",
+      "neg_test_id": "neg_R103",
+      "eligible": true
+    },
+    {
+      "round_id": "R104",
+      "stage": "F",
+      "affected_symbol": "guard_r104",
+      "pos_test_id": "pos_R104",
+      "neg_test_id": "neg_R104",
+      "eligible": true
+    },
+    {
+      "round_id": "R105",
+      "stage": "F",
+      "affected_symbol": "guard_r105",
+      "pos_test_id": "pos_R105",
+      "neg_test_id": "neg_R105",
+      "eligible": true
+    },
+    {
+      "round_id": "R106",
+      "stage": "F",
+      "affected_symbol": "guard_r106",
+      "pos_test_id": "pos_R106",
+      "neg_test_id": "neg_R106",
+      "eligible": true
+    },
+    {
+      "round_id": "R107",
+      "stage": "F",
+      "affected_symbol": "guard_r107",
+      "pos_test_id": "pos_R107",
+      "neg_test_id": "neg_R107",
+      "eligible": true
+    },
+    {
+      "round_id": "R108",
+      "stage": "F",
+      "affected_symbol": "guard_r108",
+      "pos_test_id": "pos_R108",
+      "neg_test_id": "neg_R108",
+      "eligible": true
+    }
+  ]
+}

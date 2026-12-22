@@ -1,0 +1,677 @@
+{
+  "schema_version": "V10.4.2",
+  "active_candidate_scheme": "scheme_a_13",
+  "status_tag": "[待作者裁决｜工程候选]",
+  "neutrality_note": "13.0与18.0均为待作者裁决的互斥候选方案；方案A在数学整洁度与卷一临界时点上更易对齐既有节点，但不能作为13是历史唯一真值的独立证明。",
+  "units": {
+    "volume": "万方 (1 万方 = 10,000 方)",
+    "annual_flow": "万方/年",
+    "monthly_flow": "万方/月",
+    "peak_flow": "方/时辰 (1 时辰 = 2 小时)",
+    "pressure": "LP (灵压帕, 绝对正压强)",
+    "heat": "LH (架空盆地宏观工程热能单位)"
+  },
+  "aquifer_common": {
+    "q_hot_in": 100.0,
+    "v_buf_eq": 1000.0,
+    "v_buf_max": 1000.0,
+    "v_buf_min_physical": 0.0,
+    "p_cold": 100.0,
+    "p_eq": 130.0,
+    "p_sill_stop": 128.0,
+    "p_sill_resume": 128.5,
+    "q_nat_max": 30.0,
+    "q_ext_legal_quota": 70.0,
+    "q_ext_normal": 70.0,
+    "q_ext_warn_y1": 87.0,
+    "q_ext_over": 105.0,
+    "q_ext_recovery": 60.0,
+    "q_other_baseline": 0.0,
+    "linear_valid_v_range": [
+      600.0,
+      1000.0
+    ],
+    "post_disaster_years": 15
+  },
+  "seasonal_sensitivity_weights": {
+    "status": "[研究假设｜敏感性研究，非正史]",
+    "q_in_monthly_weights": [
+      0.96,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.05,
+      1.06,
+      1.05,
+      1.02,
+      1.0,
+      0.96,
+      0.94
+    ],
+    "q_ext_monthly_weights": [
+      1.08,
+      1.06,
+      1.0,
+      0.96,
+      0.94,
+      0.92,
+      0.92,
+      0.95,
+      0.98,
+      1.02,
+      1.07,
+      1.1
+    ],
+    "q_valve_monthly_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "dark_valve_schemes": {
+    "scheme_a_13": {
+      "label": "方案A：13.0万方/年恒定暗阀（V10.3.9工程候选基线）",
+      "q_valve": 13.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -18.0,
+      "annual_dp_critical": -2.25,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 748.0,
+      "expected_vol1_p": 98.5,
+      "expected_vol2_v": 730.0,
+      "expected_vol2_p": 96.25,
+      "expected_node9_v": 712.0,
+      "expected_node9_p": 94.0,
+      "expected_t12_v": 725.0,
+      "expected_t12_p": 95.625,
+      "expected_yr8_q_nat": 15.0,
+      "expected_yr8_q_overflow": 17.0,
+      "expected_yr8_v_end": 1000.0
+    },
+    "scheme_b1_18": {
+      "label": "方案B1：18.0万方/年恒定暗阀（沿用k_P=0.125）",
+      "q_valve": 18.0,
+      "k_p": 0.125,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.875,
+      "expected_spring_stop_yr": -22,
+      "expected_node8_v": 928.0,
+      "expected_node8_p": 121.0,
+      "expected_vol1_v": 698.0,
+      "expected_vol1_p": 92.25,
+      "expected_vol2_v": 675.0,
+      "expected_vol2_p": 89.375,
+      "expected_node9_v": 652.0,
+      "expected_node9_p": 86.5,
+      "expected_t12_v": 670.0,
+      "expected_t12_p": 88.75,
+      "expected_yr8_q_nat": 0.0,
+      "expected_yr8_q_overflow": 0.0,
+      "expected_yr8_v_end": 972.0
+    },
+    "scheme_b2_18": {
+      "label": "方案B2：18.0万方/年恒定暗阀（重标定k_P=36/348≈0.103448）",
+      "q_valve": 18.0,
+      "k_p": 0.10344827586206896,
+      "annual_net_deficit_critical": -23.0,
+      "annual_dp_critical": -2.3793103448275863,
+      "expected_spring_stop_yr": -21,
+      "expected_node8_v": 924.3793103448276,
+      "expected_node8_p": 122.17717003567182,
+      "expected_vol1_v": 694.3793103448276,
+      "expected_vol1_p": 98.38406658739596,
+      "expected_vol2_v": 671.3793103448276,
+      "expected_vol2_p": 96.00475624256838,
+      "expected_node9_v": 648.3793103448276,
+      "expected_node9_p": 93.62544589774078,
+      "expected_t12_v": 666.3793103448276,
+      "expected_t12_p": 95.48751486325801,
+      "expected_yr8_q_nat": 0.0,
+      "expected_yr8_q_overflow": 0.0,
+      "expected_yr8_v_end": 968.3793103448276
+    }
+  },
+  "causal_interface_annual_to_36h": {
+    "status": "[研究假设｜因果耦合接口]",
+    "base_astronomical_tide_m3": 4200.0,
+    "pressure_amplification_threshold_lp": 100.0,
+    "cold_surge_coeff_m3_per_lp": 1400.0,
+    "explanation": "冬至后12年潮汐共振为独立天文/地脉外部强迫（基础涌量4,200方，正压下可被三闸完好态全量消化，仅构成普通季节涨水）；唯一压差定义为 ΔP = P_hot - P_cold（P_cold = 100.0 LP），仅在 ΔP < 0（负压）时按 max(0, -ΔP) × 1,400 方/LP 耦合叠加寒脉倒灌涌量（如 P_hot = 94.0 LP、ΔP = -6.0 LP 时为 4200 + 6 × 1400 = 12,600 方；正压 P_hot >= 100.0 LP 时放大项严格为 0）。严禁使用绝对值符号。",
+    "delta_p_definition": "ΔP = P_hot - P_cold (P_cold = 100.0 LP)",
+    "formula_canonical": "Q_36h = 4200 + 1400 * max(0, 100 - P_hot)",
+    "formula_equivalent": "Q_36h = Q_tide_base + k_cold * max(0, -ΔP)",
+    "forbidden_forms": [
+      "|ΔP|",
+      "abs(ΔP)",
+      "abs(delta_p)"
+    ]
+  },
+  "hydrograph_36_shichen": {
+    "duration_shichen": 36,
+    "baseline_total_inflow_m3": 12600.0,
+    "design_sluice_cap": 360.0,
+    "design_basin_max": 1500.0,
+    "degraded_sluice_cap": 180.0,
+    "degraded_basin_max": 600.0,
+    "valley_settling_ratio": 0.15,
+    "sea_outflow_ratio": 0.85,
+    "settling_ratio_status": "[研究假设]"
+  },
+  "thermal_research_hypothesis": {
+    "status": "[研究假设]",
+    "shichen_per_year": 4383.0,
+    "h_dot_geo_per_shichen": 1000.0,
+    "alpha_cold_per_m3": 4.0,
+    "c_eff_lh_per_c": 900.0,
+    "eta_ground_scenarios": [
+      {
+        "name": "严格禁采(ΔQ=45万方/年, η=0.25%)",
+        "dq_m3": 450000.0,
+        "eta": 0.0025
+      },
+      {
+        "name": "基准限采(ΔQ=40万方/年, η=0.22%)",
+        "dq_m3": 400000.0,
+        "eta": 0.0022
+      },
+      {
+        "name": "部分复产(ΔQ=35万方/年, η=0.20%)",
+        "dq_m3": 350000.0,
+        "eta": 0.002
+      }
+    ]
+  },
+  "package_manifest_rules": {
+    "expected_total_files": 46,
+    "expected_hashed_files": 45,
+    "expected_blank_checkboxes": 25,
+    "signoff_file": "29_风险登记、未决事项与作者终裁单.md",
+    "manifest_file": "30_最终验收、SHA256清单与上传批次说明.md"
+  },
+  "response_delay_model_cf31": {
+    "status": "[研究假设｜CF-31 预警响应延迟机制]",
+    "warning_lead_shichen_baseline": 8,
+    "peak_shift_shichen": -6,
+    "crew_arrival_delay_shichen": 4,
+    "gate_op_delay_shichen": 2,
+    "effective_unmanned_window_shichen": 6,
+    "unmanned_sluice_factor": 0.5,
+    "pre_drain_failed_residual_basin_m3": 240.0,
+    "parameter_provenance": {
+      "warning_lead_shichen_baseline": "[研究假设] 基准预警提前 8 时辰，由曲红袖快马+温见微阵盘提供",
+      "peak_shift_shichen": "[研究假设] 天文潮汐叠加寒锋导致洪峰提前 6 时辰",
+      "crew_arrival_delay_shichen": "[研究假设] 夜间跨矿区集结到岗需 4 时辰",
+      "gate_op_delay_shichen": "[研究假设] 老旧手动绞盘低温除冰启闸需 2 时辰",
+      "unmanned_sluice_factor": "[研究假设] 无人满员值守窗口按半开 50% 有效泄流能力折算",
+      "pre_drain_failed_residual_basin_m3": "[研究假设] 未能提前预泄导致调蓄池初始残留 240.0 方（占退化容积 40%）",
+      "conclusion_grade": "条件敏感性研究（结论随集结/启闸时延假设变化，非正史硬设定）"
+    }
+  },
+  "currency_model_cf35": {
+    "status": "[待作者裁决｜双货币真实交易与找零机制模型（含研究假设）]",
+    "scheme_a_sand_per_stone": 100,
+    "scheme_b_sand_per_stone": 10,
+    "silver_tael_per_stone": 10,
+    "copper_per_stone": 10000,
+    "copper_per_tael": 1000,
+    "market_rules_research_hypothesis": {
+      "status": "[研究假设｜待作者终裁]",
+      "copper_widely_circulated_in_outer_market": true,
+      "copper_min_unit": 1,
+      "free_exchange_between_sand_and_copper": true,
+      "outer_market_cross_currency_fee_pct": 0.05,
+      "sect_internal_counter_accepts_copper_change": false,
+      "sect_internal_counter_min_unit_sand": 1,
+      "sect_internal_counter_rounding_rule": "ceil_to_whole_sand_or_bundle",
+      "regional_discount_note": "偏远矿区坊市小额跨币种兑换按 5% 贴水计收；宗门丹堂/器堂/灵材专柜仅收灵石或整枚碎灵砂，拒收铜钱找零。"
+    },
+    "quicklime_cost_stone": 0.6,
+    "monthly_outer_stipend_stone": 2.0,
+    "monthly_mine_inspector_stipend_stone": 4.0,
+    "monthly_inner_stipend_stone": 10.0,
+    "spirit_charcoal_bag_stone": 0.25,
+    "warm_jade_piece_stone": 1.5,
+    "common_herb_bundle_stone": 0.08,
+    "basic_talisman_paper_stone": 0.15,
+    "goods_catalog": [
+      {
+        "id": "G1",
+        "name": "生石灰(矿坑防潮)",
+        "price_stone": 0.6,
+        "channel": "outer_market_copper_ok"
+      },
+      {
+        "id": "G2",
+        "name": "普通止血草药",
+        "price_stone": 0.08,
+        "channel": "outer_market_copper_ok"
+      },
+      {
+        "id": "G3",
+        "name": "低阶灵炭(袋)",
+        "price_stone": 0.25,
+        "channel": "sect_counter_sand_only"
+      },
+      {
+        "id": "G4",
+        "name": "基础符纸(叠)",
+        "price_stone": 0.15,
+        "channel": "sect_counter_sand_only"
+      },
+      {
+        "id": "G5",
+        "name": "防寒暖玉片",
+        "price_stone": 1.5,
+        "channel": "sect_counter_sand_only"
+      }
+    ],
+    "monthly_basket_quantities": {
+      "G1": 1,
+      "G2": 2,
+      "G3": 2,
+      "G4": 2,
+      "G5": 0
+    }
+  },
+  "causal_chain_models": {
+    "CF-23": {
+      "actor_decision": "周小满基于纯战友与工程安全理性拒绝自杀式副闸抢修",
+      "crew_available": 4,
+      "crew_required": 8,
+      "equipment_sets": 1,
+      "window_shichen": 4,
+      "completion_ratio": 0.5,
+      "base_degraded_cap": 180.0,
+      "secondary_gate_loss_m3_per_shichen": 40.0,
+      "resulting_sluice_cap": 140.0,
+      "resulting_basin_max": 600.0
+    },
+    "CF-24": {
+      "actor_decision": "温见微阵纹测算 + 许知微物资调配 + 苏泠商路灵材 + 曲红袖情报预警独立汇合加固三闸",
+      "crew_available": 14,
+      "equipment_sets": 4,
+      "extra_prep_shichen": 12,
+      "completion_ratio": 1.0,
+      "base_degraded_cap": 180.0,
+      "sluice_recovery_m3_per_shichen": 60.0,
+      "basin_dredge_gain_m3": 300.0,
+      "resulting_sluice_cap": 240.0,
+      "resulting_basin_max": 900.0
+    }
+  },
+  "model_validity_contract": {
+    "linear_v_min_wanfang": 600.0,
+    "linear_v_max_wanfang": 1000.0,
+    "boundary_inclusive": true,
+    "propagate_invalidity_to_subsequent_years": true,
+    "forbid_extrapolated_pressure_in_downstream": true,
+    "first_crossing_status": "INVALID_FIRST_CROSSING",
+    "propagated_status": "INVALID_PROPAGATED",
+    "valid_status": "VALID_LINEAR",
+    "nullified_on_first_crossing": [
+      "p_end",
+      "dp",
+      "spring_active",
+      "tide_inflow_m3",
+      "overflow_m3",
+      "valley_settling_m3",
+      "grades"
+    ],
+    "nullified_on_propagated_years": [
+      "v_end",
+      "dv",
+      "p_start",
+      "p_end",
+      "dp",
+      "q_nat",
+      "q_overflow",
+      "spring_active",
+      "available_storage",
+      "actual_extraction",
+      "unmet_demand"
+    ]
+  },
+  "verified_overlinear_boundaries": {
+    "linear_min_v_wanfang": 600.0,
+    "CF-13": {
+      "source_id": "SRC-CF13-V0",
+      "first_invalid_year": 0,
+      "first_invalid_v_wanfang": 596.375,
+      "vol1_p_lp": 85.297,
+      "post_crossing_fields": "NULL_PROPAGATED"
+    },
+    "CF-14": {
+      "source_id": "SRC-CF14-V-4",
+      "first_invalid_year": -4,
+      "first_invalid_v_wanfang": 592.75,
+      "deprecated_v1038_doc_typo": 581.75,
+      "post_crossing_fields": "NULL_PROPAGATED"
+    }
+  },
+  "verified_action_engineering_constants": {
+    "CF-23": {
+      "source_id": "SRC-CF23-OVF",
+      "crew_ratio": "4/8",
+      "equipment_sets": 1,
+      "window_shichen": 4,
+      "completion_rate": 0.5,
+      "sluice_cap_m3_per_shichen": 140.0,
+      "overflow_m3": 6960.0,
+      "valley_settling_m3": 1044.0
+    },
+    "CF-24": {
+      "source_id": "SRC-CF24-OVF",
+      "crew_total": 14,
+      "equipment_sets": 4,
+      "lead_window_shichen": 12,
+      "completion_rate": 1.0,
+      "sluice_cap_m3_per_shichen": 240.0,
+      "basin_max_m3": 900.0,
+      "overflow_m3": 3092.0,
+      "valley_settling_m3": 463.8,
+      "early_shichen_under_capacity_m3": 32.0,
+      "naive_flat_balance_rejected_m3": 3060.0
+    },
+    "CF-31": {
+      "source_id": "SRC-CF31-OVF",
+      "peak_shift_shichen": -6,
+      "response_delay_shichen": 6,
+      "unmanned_sluice_factor": 0.5,
+      "basin_init_m3": 240.0,
+      "overflow_m3": 6300.0,
+      "valley_settling_m3": 945.0
+    }
+  },
+  "cf35_currency_boundary": {
+    "status": "[研究假设｜待作者终裁]",
+    "decision_gates": [
+      "GATE-11",
+      "GATE-12"
+    ],
+    "outer_market_cross_currency_fee_pct": 5.0,
+    "sect_counter_rejects_copper_change": true,
+    "scheme_b_basket_premium_pct": 13.33,
+    "canonical_locked": false
+  },
+  "package_parity_contract": {
+    "require_three_way_set_equality": true,
+    "require_dual_hash_blob_and_sha256": true,
+    "forbid_count_only_check": true,
+    "allowed_extensions": [
+      ".md",
+      ".py",
+      ".json",
+      ".diff"
+    ],
+    "forbidden_archives": [
+      ".zip",
+      ".tar",
+      ".gz",
+      ".7z"
+    ]
+  },
+  "valid_domain_bounds": {
+    "storage_min_wan_m3": 0.0,
+    "storage_linear_cap_wan_m3": 580.0,
+    "pressure_valid_min_lp": 0.0,
+    "pressure_valid_max_lp": 160.0,
+    "demand_min_wan_m3": 0.0,
+    "adjacent_boundary_probes": {
+      "CF-13": {
+        "expected_first_invalid_year": 0,
+        "expected_first_invalid_v": 596.375
+      },
+      "CF-14": {
+        "expected_first_invalid_year": -4,
+        "expected_first_invalid_v": 592.75
+      }
+    }
+  },
+  "hourly_hydrology_invariants": {
+    "shichen_count": 36,
+    "valley_settling_ratio": 0.15,
+    "sea_discharge_ratio": 0.85,
+    "max_mass_balance_residual_m3": 1e-06,
+    "cf24_early_shichen_deficit_m3": 32.0
+  },
+  "v1040_independent_spot_check_18": [
+    "R001",
+    "R004",
+    "R010",
+    "R014",
+    "R019",
+    "R022",
+    "R028",
+    "R033",
+    "R037",
+    "R041",
+    "R046",
+    "R049",
+    "R055",
+    "R059",
+    "R064",
+    "R073",
+    "R082",
+    "R096"
+  ],
+  "unified_entrypoint_contract": {
+    "entrypoint": "scripts/verify_package_manifest.py",
+    "schema_version": "V10.4.1",
+    "min_sub_verifiers": 12,
+    "forbid_post_main_definitions": true,
+    "forbid_legacy_54_round_logic": true
+  },
+  "summary_output_contract": {
+    "summary_file": "scripts/verification_summary_v1041.json",
+    "required_keys": [
+      "name",
+      "executed",
+      "status",
+      "version",
+      "output_tail",
+      "failure_reason"
+    ]
+  },
+  "three_track_isolation_contract": {
+    "tracks": [
+      "DIFF_SNAPSHOT_BYTE_CHAIN",
+      "SUBSTANTIVE_ELIGIBILITY_PROOF",
+      "REAL_GIT_OBJECT_HISTORY"
+    ],
+    "allow_cross_track_claim": false
+  },
+  "skip_prevention_policy": {
+    "reject_skipped": true,
+    "reject_empty_stdout": true,
+    "reject_swallowed_exception": true
+  },
+  "reject_legacy_54_round_schema": true,
+  "min_supported_verifier_version": "V10.4.1",
+  "scanner_version_lock": {
+    "expected_schema_version": "V10.4.1",
+    "active_pkg_name": "V10.4.1_正式验收入口与实质修订证明闭环包",
+    "forbid_active_v1039_tag": true
+  },
+  "ast_attack_surface_v1041": {
+    "ast_attacks": 12,
+    "dynamic_eval_getattr": 1,
+    "dunder_abs": 1,
+    "fullwidth_markdown_formula": 1
+  },
+  "git_tree_export_policy": {
+    "export_full_tree_paths": true,
+    "export_active_paths": true,
+    "export_tracking_status": true
+  },
+  "script_header_audit_policy": {
+    "active_scripts_must_declare_v1041": true,
+    "historical_refs_must_be_explicit": true
+  },
+  "substantive_round_required_fields": [
+    "round_id",
+    "stage",
+    "category",
+    "root_cause",
+    "behavior_diff",
+    "affected_symbol",
+    "verification_evidence_type",
+    "pos_test",
+    "neg_test",
+    "files"
+  ],
+  "substantive_rejection_rules": {
+    "reject_comment_only": true,
+    "reject_whitespace_only": true,
+    "reject_version_only": true,
+    "reject_dead_code": true,
+    "reject_self_attestation": true
+  },
+  "sha256_format_invariant": {
+    "algorithm": "SHA-256",
+    "hex_length": 64,
+    "lowercase_only": true,
+    "require_byte_replay": true
+  },
+  "stage_balance_requirement": {
+    "stages": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "min_rounds_per_stage": 18,
+    "min_total_rounds": 108
+  },
+  "git_tree_state_enum": [
+    "NOT_REQUESTED",
+    "COMMAND_FAILED",
+    "EMPTY_TREE",
+    "VALID_TREE"
+  ],
+  "git_tree_hard_fail_states": [
+    "COMMAND_FAILED",
+    "EMPTY_TREE"
+  ],
+  "git_tree_required_fault_tests": [
+    "EMPTY_TREE",
+    "COMMAND_FAILED",
+    "PARTIAL_TREE",
+    "SAME_COUNT_DIFF_PATH",
+    "BLOB_MISMATCH",
+    "EXTRA_FILE",
+    "PATH_TRAVERSAL",
+    "NOT_REQUESTED_WHEN_REQUIRED",
+    "MISSING_MANIFEST_ENTRY"
+  ],
+  "path_normalization_rules": {
+    "separator": "/",
+    "forbid_parent_traversal": true,
+    "forbid_leading_slash": true,
+    "forbid_duplicates": true
+  },
+  "prefix_collision_guard": {
+    "strip_trailing_slash": true,
+    "exact_pkg_prefix_only": true
+  },
+  "git_ls_tree_encoding": {
+    "flag_z": true,
+    "strict_utf8": true
+  },
+  "non_empty_package_invariant": {
+    "min_files": 58,
+    "allow_empty_tree_for_delivery": false
+  },
+  "dual_hash_mismatch_action": {
+    "on_sha256_mismatch": "HARD_FAIL",
+    "on_blob_sha1_mismatch": "HARD_FAIL",
+    "on_size_mismatch": "HARD_FAIL"
+  },
+  "gate_legacy_compat_banned": {
+    "allow_global_v1039": false,
+    "require_per_entry_historical_allowlist": true
+  },
+  "spotlight_24_rounds_audit": [
+    "R001",
+    "R002",
+    "R010",
+    "R014",
+    "R019",
+    "R020",
+    "R021",
+    "R028",
+    "R037",
+    "R038",
+    "R039",
+    "R048",
+    "R055",
+    "R056",
+    "R058",
+    "R064",
+    "R073",
+    "R074",
+    "R075",
+    "R076",
+    "R091",
+    "R096",
+    "R101",
+    "R108"
+  ],
+  "cross_module_regression_matrix": {
+    "modules": [
+      "d07_primary_sim",
+      "cf_batch_runner",
+      "d07_independent_verifier",
+      "hydrology_36h_verifier",
+      "character_causality_verifier",
+      "narrative_structure_verifier",
+      "calendar_age_audit"
+    ]
+  },
+  "rollback_non_interference_check": {
+    "check_later_rounds_do_not_revert_earlier_locks": true,
+    "verified_by": "scripts/independent_round_reviewer.py"
+  },
+  "cf13_cf14_source_truth": {
+    "CF-13": {
+      "first_invalid_year": 0,
+      "first_invalid_v": 596.375
+    },
+    "CF-14": {
+      "first_invalid_year": -4,
+      "first_invalid_v": 592.75
+    }
+  },
+  "cf23_cf24_cf31_source_truth": {
+    "CF-23": {
+      "overflow": 6960.0,
+      "valley": 1044.0
+    },
+    "CF-24": {
+      "overflow": 3092.0,
+      "valley": 463.8
+    },
+    "CF-31": {
+      "overflow": 6300.0,
+      "valley": 945.0
+    }
+  },
+  "v1041_release_readiness_gate": {
+    "all_6_gpt24_blockers_addressed": true,
+    "requires_gpt25_independent_audit": true,
+    "auto_release_allowed": false
+  }
+}

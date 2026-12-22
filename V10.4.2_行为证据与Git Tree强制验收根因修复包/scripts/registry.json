@@ -1,0 +1,666 @@
+{
+  "schema_version": "V10.4.2",
+  "s_count": 30,
+  "c_count": 11,
+  "total_count": 41,
+  "entries": [
+    {
+      "id": "S-01",
+      "name": "地热自然补给 Q_in",
+      "definition": "盆地深层地热年稳态补给量",
+      "unit": "万方/年",
+      "value_or_range": "100.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "04_,05_"
+    },
+    {
+      "id": "S-02",
+      "name": "平衡态储层容积 V_eq",
+      "definition": "地脉满容封顶与平衡基准容积",
+      "unit": "万方",
+      "value_or_range": "1000.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "04_,05_,06_"
+    },
+    {
+      "id": "S-03",
+      "name": "储层线性有效区间",
+      "definition": "线性压力状态方程成立的容积下限与上限",
+      "unit": "万方",
+      "value_or_range": "[600.0, 1000.0]",
+      "source": "V10.3.5—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "04_,05_,12_"
+    },
+    {
+      "id": "S-04",
+      "name": "平衡态压头与冷脉参考压",
+      "definition": "P_eq=130.0 LP, P_cold=100.0 LP",
+      "unit": "LP",
+      "value_or_range": "130.0 / 100.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "04_,05_,10_"
+    },
+    {
+      "id": "S-05",
+      "name": "自然温泉停流与复涌迟滞",
+      "definition": "停流 <=128.0 LP, 复涌 >=128.5 LP, 上限 Q_nat_max=30.0",
+      "unit": "LP / 万方/年",
+      "value_or_range": "128.0 / 128.5 / 30.0",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "06_,14_"
+    },
+    {
+      "id": "S-06",
+      "name": "储层满容独立溢流 Q_overflow",
+      "definition": "V_raw > 1000 时经深层裂隙/暗河独立排泄量，严禁并入 Q_nat",
+      "unit": "万方/年",
+      "value_or_range": "Year+8=17.0, 稳态=10.0",
+      "source": "V10.3.7(修复F-19-01)",
+      "status": "[研究假设]",
+      "affected_files": "06_,08_"
+    },
+    {
+      "id": "S-07",
+      "name": "宗门合法抽采额度 Q_ext_normal",
+      "definition": "正常稳态期青岚宗合法开采配额",
+      "unit": "万方/年",
+      "value_or_range": "70.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "05_,15_"
+    },
+    {
+      "id": "S-08",
+      "name": "预警首年宗门抽采 Q_ext_warn_y1",
+      "definition": "Year -23 预警过渡年宗门抽采量",
+      "unit": "万方/年",
+      "value_or_range": "87.0",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "05_"
+    },
+    {
+      "id": "S-09",
+      "name": "宗门制度性超采 Q_ext_over",
+      "definition": "Year -22 起宗门实际总抽采（含+35制度性超采）",
+      "unit": "万方/年",
+      "value_or_range": "105.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "03_,05_,15_"
+    },
+    {
+      "id": "S-10",
+      "name": "灾后限采配额 Q_ext_recovery",
+      "definition": "Year +1 起《北陆水权公约》限采额度",
+      "unit": "万方/年",
+      "value_or_range": "60.0",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "08_,15_"
+    },
+    {
+      "id": "S-11",
+      "name": "崔氏暗阀方案A（工程候选）",
+      "definition": "13.0 万方/年恒定暗阀，k_P=0.125（须作者裁决）",
+      "unit": "万方/年",
+      "value_or_range": "13.0",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "03_,05_,29_"
+    },
+    {
+      "id": "S-12",
+      "name": "崔氏暗阀方案B1（备选互斥）",
+      "definition": "18.0 万方/年恒定暗阀，沿用 k_P=0.125（须作者裁决）",
+      "unit": "万方/年",
+      "value_or_range": "18.0",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[待作者裁决｜备选方案]",
+      "affected_files": "03_,05_,29_"
+    },
+    {
+      "id": "S-13",
+      "name": "崔氏暗阀方案B2（备选互斥）",
+      "definition": "18.0 万方/年恒定暗阀，重标定 k_P=36/348（温泉滞后1年）",
+      "unit": "万方/年",
+      "value_or_range": "18.0",
+      "source": "V10.3.5—V10.3.7",
+      "status": "[待作者裁决｜备选方案]",
+      "affected_files": "03_,06_,29_"
+    },
+    {
+      "id": "S-14",
+      "name": "方案C（名义18/回流5/净13）",
+      "definition": "全历史无文本与物理证据支撑",
+      "unit": "万方/年",
+      "value_or_range": "已否决",
+      "source": "V10.3.5—V10.3.7",
+      "status": "[已否决假设]",
+      "affected_files": "03_"
+    },
+    {
+      "id": "S-15",
+      "name": "年度-36时辰因果耦合接口",
+      "definition": "基础天文潮 4,200 方 + 负压放大 1,400 方/LP",
+      "unit": "方 / 方/LP",
+      "value_or_range": "4200 + 1400*max(0, -ΔP)",
+      "source": "V10.3.7(修复F-19-03)",
+      "status": "[研究假设]",
+      "affected_files": "09_,10_,11_"
+    },
+    {
+      "id": "S-16",
+      "name": "36时辰主潮基准总涌量",
+      "definition": "ΔP=-6.0 LP 时的36时辰（3.0日）总涌入量",
+      "unit": "方",
+      "value_or_range": "12600.0 (1.26万方)",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[已确认事实]",
+      "affected_files": "09_,11_"
+    },
+    {
+      "id": "S-17",
+      "name": "三闸设计态与战损态泄流上限",
+      "definition": "S1 完好 360 方/时辰；S2 半毁 180 方/时辰",
+      "unit": "方/时辰",
+      "value_or_range": "360 / 180",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "09_,11_"
+    },
+    {
+      "id": "S-18",
+      "name": "调蓄池完好与战损有效库容",
+      "definition": "S1 完好 1,500 方；S2 战损 600 方",
+      "unit": "方",
+      "value_or_range": "1500 / 600",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "09_,11_"
+    },
+    {
+      "id": "S-19",
+      "name": "净溢流断河谷与入海分流比",
+      "definition": "断河谷/北坡沉降 15% + 地下暗河入海 85%",
+      "unit": "比例",
+      "value_or_range": "15% / 85%",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "09_,11_,14_"
+    },
+    {
+      "id": "S-20",
+      "name": "七维灾害分级判定 (A—G)",
+      "definition": "区分负压倒灌/断流/主潮/超载/沉降/热损/剧情大灾",
+      "unit": "布尔七元组",
+      "value_or_range": "A..G",
+      "source": "V10.3.7(修复F-19-03)",
+      "status": "[研究假设]",
+      "affected_files": "10_,11_,12_"
+    },
+    {
+      "id": "S-21",
+      "name": "浅层热能恢复模型",
+      "definition": "h_geo=4.383 LH/方, C_eff=900 LH/℃, η=0.20%~0.25% -> 2.92~4.69年",
+      "unit": "年",
+      "value_or_range": "2.92~4.69",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "08_,14_"
+    },
+    {
+      "id": "S-22",
+      "name": "矿坑单路径简化 Atkinson 估算",
+      "definition": "ΔP=7.49 Pa, Q: 2.20->1.52 m³/s, 排散 102.4->148.1 s",
+      "unit": "m³/s / s",
+      "value_or_range": "1.52 / 148.1",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "14_,16_,25_"
+    },
+    {
+      "id": "S-23",
+      "name": "月度/季节敏感性权重",
+      "definition": "12个月补给与抽采波动权重（敏感性研究，非正史）",
+      "unit": "无量纲",
+      "value_or_range": "均值为1.0",
+      "source": "V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "07_"
+    },
+    {
+      "id": "S-24",
+      "name": "货币换算双方案",
+      "definition": "方案A: 1灵石=100碎灵砂；方案B: 1灵石=10碎灵砂",
+      "unit": "碎灵砂/灵石",
+      "value_or_range": "100 / 10",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "15_,24_,29_"
+    },
+    {
+      "id": "S-25",
+      "name": "生石灰应急采购成本明细",
+      "definition": "石灰0.16+脚力0.14+油布麻袋0.10+急运0.20",
+      "unit": "下品灵石",
+      "value_or_range": "0.60",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "15_,16_"
+    },
+    {
+      "id": "S-26",
+      "name": "周小满永久纯战友红线",
+      "definition": "零恋爱/暧昧线，纯器械战友与工程伙伴",
+      "unit": "关系约束",
+      "value_or_range": "永久纯战友",
+      "source": "全版本",
+      "status": "[已确认事实]",
+      "affected_files": "21_,22_"
+    },
+    {
+      "id": "S-27",
+      "name": "四位核心女主独立主体性",
+      "definition": "温见微(医)/许知微(阵)/苏泠(剑执法)/曲红袖(商情报)各自独立运行",
+      "unit": "人物约束",
+      "value_or_range": "独立事业线",
+      "source": "全版本",
+      "status": "[已确认事实]",
+      "affected_files": "21_,22_"
+    },
+    {
+      "id": "S-28",
+      "name": "老石叔第6节点年龄",
+      "definition": "前甲寅[51]年冬月满 18 周岁（虚岁 19）",
+      "unit": "周岁",
+      "value_or_range": "18",
+      "source": "全版本",
+      "status": "[已确认事实]",
+      "affected_files": "24_"
+    },
+    {
+      "id": "S-29",
+      "name": "温见微旧药囊动机链",
+      "definition": "早年误扫遗失 -> 卷一第40章晋升整理旧箱发现",
+      "unit": "剧情线索",
+      "value_or_range": "闭环回收",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "16_,17_,22_"
+    },
+    {
+      "id": "S-30",
+      "name": "旧 U 体系正式退役",
+      "definition": "V10.3.1 旧 U 单位彻底废止，统一采用万方/LP/LH",
+      "unit": "单位治理",
+      "value_or_range": "已退役",
+      "source": "V10.3.2—V10.3.7",
+      "status": "[已确认事实]",
+      "affected_files": "01_,04_"
+    },
+    {
+      "id": "C-01",
+      "name": "唯一民用日界",
+      "definition": "子时初 23:00 换日，废止 00:00 冲突口径",
+      "unit": "时辰",
+      "value_or_range": "23:00",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "24_"
+    },
+    {
+      "id": "C-02",
+      "name": "36时辰等值天数",
+      "definition": "36 时辰精确等于 3.0 整日（12时辰/日）",
+      "unit": "日",
+      "value_or_range": "3.0",
+      "source": "全版本",
+      "status": "[已确认事实]",
+      "affected_files": "09_,24_"
+    },
+    {
+      "id": "C-03",
+      "name": "平均朔望周期算术检查边界",
+      "definition": "29.530588 日算术一致性检查，非真实星历定朔/闰月",
+      "unit": "日",
+      "value_or_range": "29.530588",
+      "source": "V10.3.5—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "24_"
+    },
+    {
+      "id": "C-04",
+      "name": "19年7闰平均周期差",
+      "definition": "235 朔望月与 19 回归年差值 0.0866 日 (<0.1日)",
+      "unit": "日",
+      "value_or_range": "0.0866",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[研究假设]",
+      "affected_files": "24_"
+    },
+    {
+      "id": "C-05",
+      "name": "108年十节点寅年干支",
+      "definition": "第0节点壬寅(-108)至第9节点庚寅(0)，每12年一寅",
+      "unit": "干支",
+      "value_or_range": "10节点",
+      "source": "全版本",
+      "status": "[已确认事实]",
+      "affected_files": "24_"
+    },
+    {
+      "id": "C-06",
+      "name": "沈梦天出生干支三分支",
+      "definition": "R1戊辰/R2己巳/R3壬申均保持开放待作者裁决",
+      "unit": "干支",
+      "value_or_range": "R1/R2/R3",
+      "source": "全版本",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "24_,29_"
+    },
+    {
+      "id": "C-07",
+      "name": "温见微生日双分支",
+      "definition": "V10候选辛未六月十五 vs V8旧线壬申冬月十五",
+      "unit": "干支",
+      "value_or_range": "双分支保留",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "24_,29_"
+    },
+    {
+      "id": "C-08",
+      "name": "陆闻生年双分支",
+      "definition": "甲子冬月初三 vs 乙丑冬月初三",
+      "unit": "干支",
+      "value_or_range": "双分支保留",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "24_,29_"
+    },
+    {
+      "id": "C-09",
+      "name": "己丑冬至合朔历元",
+      "definition": "己丑冬月二十 04:30 合朔、10:30 冬至（间隔 6.0h）",
+      "unit": "小时",
+      "value_or_range": "6.0",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[待作者裁决｜工程候选]",
+      "affected_files": "17_,24_"
+    },
+    {
+      "id": "C-10",
+      "name": "角色证据强度上限原则",
+      "definition": "卷一第22章角色仅可推断“约一成多/十余万方级漏失”，不得上帝视角报出精确后台系数",
+      "unit": "叙事约束",
+      "value_or_range": "证据匹配",
+      "source": "V10.3.7",
+      "status": "[已确认事实]",
+      "affected_files": "16_,21_,23_,25_"
+    },
+    {
+      "id": "C-11",
+      "name": "正文现代工程禁词表",
+      "definition": "正文禁止出现 LP/LH/k_P/η_ground/Atkinson/JSON/S-ID",
+      "unit": "叙事约束",
+      "value_or_range": "零泄漏",
+      "source": "V10.3.4—V10.3.7",
+      "status": "[已确认事实]",
+      "affected_files": "25_"
+    }
+  ],
+  "source_id_mappings": [
+    {
+      "source_id": "SRC-CF13-V0",
+      "scenario": "CF-13",
+      "field": "first_invalid_v",
+      "value": 596.375,
+      "unit": "万方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF14-V-4",
+      "scenario": "CF-14",
+      "field": "first_invalid_v",
+      "value": 592.75,
+      "unit": "万方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF23-OVF",
+      "scenario": "CF-23",
+      "field": "overflow_m3",
+      "value": 6960.0,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF23-SET",
+      "scenario": "CF-23",
+      "field": "valley_settling_m3",
+      "value": 1044.0,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF24-OVF",
+      "scenario": "CF-24",
+      "field": "overflow_m3",
+      "value": 3092.0,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF24-SET",
+      "scenario": "CF-24",
+      "field": "valley_settling_m3",
+      "value": 463.8,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF31-OVF",
+      "scenario": "CF-31",
+      "field": "overflow_m3",
+      "value": 6300.0,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF31-SET",
+      "scenario": "CF-31",
+      "field": "valley_settling_m3",
+      "value": 945.0,
+      "unit": "方",
+      "status": "MODEL_VERIFIED_A_AND_B"
+    },
+    {
+      "source_id": "SRC-CF35-BASKET",
+      "scenario": "CF-35",
+      "field": "scheme_b_basket_premium_pct",
+      "value": 13.33,
+      "unit": "%",
+      "status": "RESEARCH_HYPOTHESIS_PENDING_AUTHOR"
+    }
+  ],
+  "ast_attack_surface_categories": [
+    "import_alias",
+    "operator_abs",
+    "var_alias",
+    "math_copysign",
+    "nested_pow_sqrt",
+    "lambda_abs",
+    "list_comp_abs",
+    "dict_comp_abs",
+    "gen_expr_abs",
+    "ternary_abs",
+    "list_wrap_abs",
+    "dict_wrap_abs",
+    "dynamic_eval_getattr",
+    "dunder_abs"
+  ],
+  "core_11_characters": [
+    "沈梦天",
+    "温见微",
+    "周小满",
+    "许知微",
+    "苏泠",
+    "曲红袖",
+    "老石叔",
+    "陆闻",
+    "张平",
+    "林岳",
+    "顾衡"
+  ],
+  "zhou_xiaoman_relationship_lock": "PURE_COMRADE_PERMANENT",
+  "v1041_entrypoint_registry": {
+    "schema_version": "V10.4.1",
+    "entrypoint": "scripts/verify_package_manifest.py",
+    "registered_verifiers": 13
+  },
+  "legacy_symbol_banlist": {
+    "banned_in_verify_entrypoint": [
+      "FORBIDDEN_IN_54",
+      "counted_in_54",
+      "DIFF_SNAPSHOT_REPLAY_CHAIN",
+      "R01-R54"
+    ]
+  },
+  "enforce_strict_version_equality": true,
+  "current_release_gate": "GATE-V1041-RELEASE",
+  "scanner_active_classification": {
+    "active_label": "active_v1041",
+    "active_dir": "V10.4.1_正式验收入口与实质修订证明闭环包",
+    "historical_archive_prefixes": [
+      "V10.4.0_",
+      "V10.3.9_",
+      "V10.3.8_",
+      "V10.3.7_",
+      "V10.3.6_",
+      "V10.3.5_",
+      "V10.3.4_"
+    ]
+  },
+  "historical_dir_readonly_lock": {
+    "readonly_dirs": [
+      "V10.3.4",
+      "V10.3.5",
+      "V10.3.6",
+      "V10.3.7",
+      "V10.3.8",
+      "V10.3.9",
+      "V10.4.0"
+    ],
+    "mutation_allowed": false
+  },
+  "unicode_path_policy": {
+    "use_nul_delimited_ls_tree": true,
+    "normalize_posix_slash": true
+  },
+  "scanner_zero_conflict_gate": {
+    "max_active_conflicts": 0,
+    "skip_syntax_error_py": false
+  },
+  "independent_reviewer_contract": {
+    "script": "scripts/independent_round_reviewer.py",
+    "zero_shared_imports_with_evaluator": true,
+    "min_per_stage": 18,
+    "min_total": 108
+  },
+  "split_commit_detection_policy": {
+    "check_unique_semantic_signature": true,
+    "check_unique_diff_sha256": true,
+    "forbid_maintenance_basename": true
+  },
+  "dead_code_banlist": [
+    "if False:",
+    "while False:",
+    "bare pass addition"
+  ],
+  "forbidden_in_108_manifest": [
+    "00_",
+    "26_",
+    "27_",
+    "28_",
+    "29_",
+    "30_",
+    "round_snapshots_index.json",
+    "rounds_001_to_108_unified.diff",
+    "verification_summary_v1041.json",
+    "clean_clone_scan_manifest.json"
+  ],
+  "git_tree_parity_policy": {
+    "strict_set_equality": true,
+    "skip_missing_blob_allowed": false,
+    "require_nul_delimiter": true,
+    "require_dual_hash": true
+  },
+  "manifest_allowed_extensions": [
+    ".md",
+    ".py",
+    ".json",
+    ".diff"
+  ],
+  "manifest_allowed_categories": [
+    "doc_md",
+    "script_py",
+    "data_json",
+    "diff_artifact",
+    "manifest_self"
+  ],
+  "manifest_allowed_skip_reasons": [
+    "NONE",
+    "SELF_MANIFEST_CYCLE",
+    "MUTUAL_MANIFEST_CYCLE"
+  ],
+  "untracked_file_policy": {
+    "fail_on_untracked_disk_file": true,
+    "fail_on_extra_manifest_file": true
+  },
+  "duplicate_path_policy": {
+    "fail_on_duplicate_manifest_path": true,
+    "fail_on_duplicate_git_tree_path": true
+  },
+  "cycle_exclusion_registry": {
+    "self_manifest": "scripts/clean_clone_scan_manifest.json",
+    "mutual_manifest": "30_最终验收、SHA256清单与上传批次说明.md"
+  },
+  "gate_version_binding_lock": {
+    "current_version": "V10.4.1",
+    "system_gate": "GATE-V1041-RELEASE",
+    "author_gate_count": 25
+  },
+  "delivery_vs_independent_separation": {
+    "delivery_side_label": "DELIVERY_SANDBOX_RUN",
+    "independent_audit_label": "GPT_INDEPENDENT_AUDIT",
+    "forbid_conflation": true
+  },
+  "clean_clone_repro_contract": {
+    "script": "scripts/clean_clone_reproduce.py",
+    "calls_single_entrypoint": "scripts/verify_package_manifest.py"
+  },
+  "self_exclusion_transparency": {
+    "self_excluded_files": [
+      "scripts/clean_clone_scan_manifest.json",
+      "30_最终验收、SHA256清单与上传批次说明.md",
+      "scripts/verification_summary_v1041.json"
+    ],
+    "reason": "Avoid cryptographic hash cycle"
+  },
+  "heroine_and_zhou_permanent_lock": {
+    "zhou_xiaoman": "PERMANENT_PURE_COMRADE",
+    "heroines_count": 4,
+    "independent_careers_required": true
+  },
+  "outline_and_prose_gate": {
+    "outline_locked": false,
+    "prose_drafting_started": false,
+    "author_checkboxes_blank": 25
+  }
+}
