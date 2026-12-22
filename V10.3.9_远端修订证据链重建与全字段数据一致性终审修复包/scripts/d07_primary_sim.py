@@ -291,7 +291,7 @@ def simulate_annual_trajectory(cfg: dict, scheme_key: str, overrides: dict | Non
             "q_ext": actual_ext,
             "q_valve_demand": q_valve_dem,
             "q_valve": actual_valve,
-            "q_other": q_other,
+            "q_other": actual_other,
             "q_nat": q_nat,
             "q_overflow": q_overflow,
             "available_storage": available_storage,
