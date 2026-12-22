@@ -1,0 +1,989 @@
+{
+  "schema_version": "V10.4.1",
+  "evidence_type": "SUBSTANTIVE_ELIGIBILITY_PROOF",
+  "total_rounds": 108,
+  "eligible_rounds": 108,
+  "rejected_rounds": 0,
+  "stage_counts": {
+    "A": 18,
+    "B": 18,
+    "C": 18,
+    "D": 18,
+    "E": 18,
+    "F": 18
+  },
+  "rounds": [
+    {
+      "round_id": "R001",
+      "stage": "A",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "verify_package_manifest.main",
+      "eligible": true,
+      "pos_test": "verify_package_manifest.py --repo-root <repo> 正常退出 0 且输出 [VERIFY PASS]",
+      "neg_test": "任意子验证器返回非 0 退出码时总验收立即抛 AcceptanceError"
+    },
+    {
+      "round_id": "R002",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "remote_git_audit.verified_real_commits",
+      "eligible": true,
+      "pos_test": "verify_live_git_object_db 在真实仓库查验 >=2 个 HEAD 可达提交",
+      "neg_test": "将不存在 SHA 注入 verified_real_commits 时抛 AcceptanceError"
+    },
+    {
+      "round_id": "R003",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.unified_entrypoint_contract",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/d07_config.json#unified_entrypoint_contract 字段完整通过",
+      "neg_test": "删除或篡改 scripts/d07_config.json#unified_entrypoint_contract 时触发契约异常"
+    },
+    {
+      "round_id": "R004",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.summary_output_contract",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/d07_config.json#summary_output_contract 字段完整通过",
+      "neg_test": "删除或篡改 scripts/d07_config.json#summary_output_contract 时触发契约异常"
+    },
+    {
+      "round_id": "R005",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.three_track_isolation_contract",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/d07_config.json#three_track_isolation_contract 字段完整通过",
+      "neg_test": "删除或篡改 scripts/d07_config.json#three_track_isolation_contract 时触发契约异常"
+    },
+    {
+      "round_id": "R006",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.skip_prevention_policy",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/d07_config.json#skip_prevention_policy 字段完整通过",
+      "neg_test": "删除或篡改 scripts/d07_config.json#skip_prevention_policy 时触发契约异常"
+    },
+    {
+      "round_id": "R007",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.v1041_entrypoint_registry",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/registry.json#v1041_entrypoint_registry 字段完整通过",
+      "neg_test": "删除或篡改 scripts/registry.json#v1041_entrypoint_registry 时触发契约异常"
+    },
+    {
+      "round_id": "R008",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.legacy_symbol_banlist",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/registry.json#legacy_symbol_banlist 字段完整通过",
+      "neg_test": "删除或篡改 scripts/registry.json#legacy_symbol_banlist 时触发契约异常"
+    },
+    {
+      "round_id": "R009",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.acceptance_binding",
+      "eligible": true,
+      "pos_test": "总验收器读取 scripts/cf_schema.json#acceptance_binding 字段完整通过",
+      "neg_test": "删除或篡改 scripts/cf_schema.json#acceptance_binding 时触发契约异常"
+    },
+    {
+      "round_id": "R010",
+      "stage": "A",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "clean_clone_reproduce.main",
+      "eligible": true,
+      "pos_test": "clean_clone_reproduce.py --repo-root <repo> 退出码 0",
+      "neg_test": "缺少 --repo-root 参数时严格退出非 0"
+    },
+    {
+      "round_id": "R011",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.reject_legacy_54_round_schema",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 scripts/d07_config.json 通过",
+      "neg_test": "回退 scripts/d07_config.json 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R012",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.enforce_strict_version_equality",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 scripts/registry.json 通过",
+      "neg_test": "回退 scripts/registry.json 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R013",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.require_context_window_binding",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 scripts/cf_schema.json 通过",
+      "neg_test": "回退 scripts/cf_schema.json 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R014",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "doc02.v1041_entrypoint",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 02_全局设定注册表与ID完整性审计.md 通过",
+      "neg_test": "回退 02_全局设定注册表与ID完整性审计.md 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R015",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "doc04.summary_fields",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 04_D07变量字典、单位体系与模型边界.md 通过",
+      "neg_test": "回退 04_D07变量字典、单位体系与模型边界.md 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R016",
+      "stage": "A",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "doc01.git_history_boundary",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 01_历史资料来源图谱与缺失材料登记.md 通过",
+      "neg_test": "回退 01_历史资料来源图谱与缺失材料登记.md 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R017",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "doc12.main_wiring",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 12_至少36项反事实总表与分组报告.md 通过",
+      "neg_test": "回退 12_至少36项反事实总表与分组报告.md 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R018",
+      "stage": "A",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "doc03.decision_isolation",
+      "eligible": true,
+      "pos_test": " verify_package_manifest.py 联检 03_暗阀13与18参数证据谱系及作者终裁建议.md 通过",
+      "neg_test": "回退 03_暗阀13与18参数证据谱系及作者终裁建议.md 至 V10.4.0 或 V10.3.9 时契约检查阻断"
+    },
+    {
+      "round_id": "R019",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "repo_consistency_scanner.ACTIVE_PKG_NAME",
+      "eligible": true,
+      "pos_test": "repo_consistency_scanner.py --repo-root <repo> --run-all 退出码 0",
+      "neg_test": "将 ACTIVE_PKG_NAME 误设为历史包名时归类变异测试失败"
+    },
+    {
+      "round_id": "R020",
+      "stage": "B",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "repo_consistency_scanner.verify_v1041_active_package_classification",
+      "eligible": true,
+      "pos_test": "active_name -> active_v1041 且 V10.4.0 -> historical_archive",
+      "neg_test": "互换分类条件时立即触发 AssertionError"
+    },
+    {
+      "round_id": "R021",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "d07_primary_sim.docstring_and_banner",
+      "eligible": true,
+      "pos_test": "运行 scripts/d07_primary_sim.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R022",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "calendar_age_audit.banner",
+      "eligible": true,
+      "pos_test": "运行 scripts/calendar_age_audit.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R023",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "cf_batch_runner.version_header",
+      "eligible": true,
+      "pos_test": "运行 scripts/cf_batch_runner.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R024",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "d07_independent_verifier.version_header",
+      "eligible": true,
+      "pos_test": "运行 scripts/d07_independent_verifier.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R025",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "hydrology_36h_verifier.version_header",
+      "eligible": true,
+      "pos_test": "运行 scripts/hydrology_36h_verifier.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R026",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "character_causality_verifier.version_header",
+      "eligible": true,
+      "pos_test": "运行 scripts/character_causality_verifier.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R027",
+      "stage": "B",
+      "category": "CODE_LOGIC",
+      "affected_symbol": "narrative_structure_verifier.version_header",
+      "eligible": true,
+      "pos_test": "运行 scripts/narrative_structure_verifier.py 输出不含误导性旧版本当前标签",
+      "neg_test": "注入旧版本常量时版本卫生断言阻断"
+    },
+    {
+      "round_id": "R028",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.scanner_active_classification",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 scanner_active_classification 有效",
+      "neg_test": "删除 scanner_active_classification 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R029",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.scanner_version_lock",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 scanner_version_lock 有效",
+      "neg_test": "删除 scanner_version_lock 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R030",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.scanner_binding",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 scanner_binding 有效",
+      "neg_test": "删除 scanner_binding 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R031",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.ast_attack_surface_v1041",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 ast_attack_surface_v1041 有效",
+      "neg_test": "删除 ast_attack_surface_v1041 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R032",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.historical_dir_readonly_lock",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 historical_dir_readonly_lock 有效",
+      "neg_test": "删除 historical_dir_readonly_lock 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R033",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.git_tree_export_policy",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 git_tree_export_policy 有效",
+      "neg_test": "删除 git_tree_export_policy 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R034",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.unicode_path_policy",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 unicode_path_policy 有效",
+      "neg_test": "删除 unicode_path_policy 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R035",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.script_header_audit_policy",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 script_header_audit_policy 有效",
+      "neg_test": "删除 script_header_audit_policy 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R036",
+      "stage": "B",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.scanner_zero_conflict_gate",
+      "eligible": true,
+      "pos_test": "扫描器配置联检读取 scanner_zero_conflict_gate 有效",
+      "neg_test": "删除 scanner_zero_conflict_gate 时配置完整性校验失败"
+    },
+    {
+      "round_id": "R037",
+      "stage": "C",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "substantive_audit_evaluator.evaluate_round_eligibility",
+      "eligible": true,
+      "pos_test": "substantive_audit_evaluator.py --index diffs/round_snapshots_index.json 退出 0 且 8/8 负向自检通过",
+      "neg_test": "注入死代码 if False:、纯注释、纯版本号或缺失 pos_test 时立即硬失败"
+    },
+    {
+      "round_id": "R038",
+      "stage": "C",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "independent_round_reviewer.review_all_rounds",
+      "eligible": true,
+      "pos_test": "independent_round_reviewer.py --index diffs/round_snapshots_index.json 退出 0",
+      "neg_test": "注入重复 semantic signature 或重复 diff_sha256 时立即抛 IndependentReviewError"
+    },
+    {
+      "round_id": "R039",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.substantive_round_required_fields",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/d07_config.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R040",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.substantive_rejection_rules",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/d07_config.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R041",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.independent_reviewer_contract",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/registry.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R042",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.split_commit_detection_policy",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/registry.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R043",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.behavior_evidence_enum",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/cf_schema.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R044",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.sha256_format_invariant",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/d07_config.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R045",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.dead_code_banlist",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/registry.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R046",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.stage_balance_requirement",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/d07_config.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R047",
+      "stage": "C",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.forbidden_in_108_manifest",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 scripts/registry.json 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R048",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "05_D07年度物质守恒与压力状态模型.### V10.4.1 模型修改行为差异验证口径",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 05_D07年度物质守恒与压力状态模型.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R049",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "06_自然泄流、储层封顶与溢流独立模型.### V10.4.1 线性上限 580 万方行为探针锁定",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 06_自然泄流、储层封顶与溢流独立模型.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R050",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "07_季节月度变化与参数敏感性分析.### V10.4.1 季节补给弹性边界回归锁",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 07_季节月度变化与参数敏感性分析.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R051",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "08_灾后0至15年恢复模型.### V10.4.1 灾后恢复期单步跳变上限锁",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 08_灾后0至15年恢复模型.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R052",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "09_36时辰主潮过程线与逐时守恒.### V10.4.1 逐时三分账守恒行为验证锁",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 09_36时辰主潮过程线与逐时守恒.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R053",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "10_年度水文、冷脉倒灌与主潮因果耦合.### V10.4.1 年度-主潮单向熔断接口行为锁",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 10_年度水文、冷脉倒灌与主潮因果耦合.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R054",
+      "stage": "C",
+      "category": "MODEL_MATH",
+      "affected_symbol": "11_三闸、调蓄池与灾害分级模型.### V10.4.1 CF-24 调蓄欠饱和差额行为验证锁",
+      "eligible": true,
+      "pos_test": "行为验证器与独立复审器校验 11_三闸、调蓄池与灾害分级模型.md 退出 0",
+      "neg_test": "移除对应行为断言字段时校验失败"
+    },
+    {
+      "round_id": "R055",
+      "stage": "D",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "git_tree_parity.query_git_tree",
+      "eligible": true,
+      "pos_test": "git_tree_parity.py --pkg-dir . --manifest scripts/clean_clone_scan_manifest.json 输出 9/9 fault_injections 通过",
+      "neg_test": "注入 EMPTY_TREE、COMMAND_FAILED、PARTIAL_TREE 或 BLOB_MISMATCH 立即抛 ParityError"
+    },
+    {
+      "round_id": "R056",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.git_tree_state_enum",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 git_tree_state_enum 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R057",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.git_tree_hard_fail_states",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 git_tree_hard_fail_states 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R058",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.git_tree_required_fault_tests",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 git_tree_required_fault_tests 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R059",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.git_tree_parity_policy",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 git_tree_parity_policy 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R060",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.manifest_allowed_extensions",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 manifest_allowed_extensions 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R061",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.manifest_allowed_categories",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 manifest_allowed_categories 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R062",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.manifest_allowed_skip_reasons",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 manifest_allowed_skip_reasons 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R063",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.dual_hash_fields",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 dual_hash_fields 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R064",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.path_normalization_rules",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 path_normalization_rules 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R065",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.prefix_collision_guard",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 prefix_collision_guard 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R066",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.untracked_file_policy",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 untracked_file_policy 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R067",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.duplicate_path_policy",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 duplicate_path_policy 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R068",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.git_ls_tree_encoding",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 git_ls_tree_encoding 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R069",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.non_empty_package_invariant",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 non_empty_package_invariant 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R070",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.cycle_exclusion_registry",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 cycle_exclusion_registry 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R071",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.parity_report_schema",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 parity_report_schema 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R072",
+      "stage": "D",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.dual_hash_mismatch_action",
+      "eligible": true,
+      "pos_test": "git_tree_parity 与总验收器读取 dual_hash_mismatch_action 校验通过",
+      "neg_test": "触发对应故障注入条件时抛 ParityError"
+    },
+    {
+      "round_id": "R073",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "decision_gates.gates",
+      "eligible": true,
+      "pos_test": "25 项作者门禁均为 OPEN 且绑定 V10.4.1",
+      "neg_test": "任意门禁若被 AI 置 DECIDED 或残留 V10.3.9 则验收阻断"
+    },
+    {
+      "round_id": "R074",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "whitelist.historical_reference_allowlist",
+      "eligible": true,
+      "pos_test": "gate_lifecycle_verifier.py 校验全部 3 条豁免通过",
+      "neg_test": "出现未登记历史引用或旧版本 target_version 时立即拒绝"
+    },
+    {
+      "round_id": "R075",
+      "stage": "E",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "gate_lifecycle_verifier.validate_whitelist_against_gates",
+      "eligible": true,
+      "pos_test": "全部 V10.4.1 绑定条目通过",
+      "neg_test": "将任意条目 target_version 改为 V10.3.9 或 V10.4.0 时立即抛 GateLifecycleError"
+    },
+    {
+      "round_id": "R076",
+      "stage": "E",
+      "category": "EXECUTABLE_CONSTRAINT",
+      "affected_symbol": "path_c_doc_verifier.verify_cf_metric_in_context",
+      "eligible": true,
+      "pos_test": "path_c_doc_verifier.py 全部 11 文档与 12/12 故障注入通过",
+      "neg_test": "正确数字仅出现在非对应 CF 段落时上下文绑定返回 False"
+    },
+    {
+      "round_id": "R077",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "path_c_coverage_matrix.exact_unit_match_policy",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/path_c_coverage_matrix.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R078",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "path_c_coverage_matrix.context_window_chars",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/path_c_coverage_matrix.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R079",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "path_c_coverage_matrix.forbid_cross_section_false_match",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/path_c_coverage_matrix.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R080",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.gate_legacy_compat_banned",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/d07_config.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R081",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.gate_version_binding_lock",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/registry.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R082",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.cf35_gate_binding",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 scripts/cf_schema.json 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R083",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "15_宗门制度、水权、经济与灾后财政回归.### V10.4.1 CF-35 非锁定与门禁版本绑定",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 15_宗门制度、水权、经济与灾后财政回归.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R084",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "14_全卷地理生态与资源系统回归.### V10.4.1 生态谷沉上下文锚点锁",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 14_全卷地理生态与资源系统回归.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R085",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "13_反事实人物行动与组织因果变化.### V10.4.1 人物行动门禁与版本锁定说明",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 13_反事实人物行动与组织因果变化.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R086",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "21_人物逐阶段知情矩阵与证据链.### V10.4.1 角色知情与后台数据版本隔离",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 21_人物逐阶段知情矩阵与证据链.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R087",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "22_人物动机、四女主独立事业与关系边界审计.### V10.4.1 关系与独立性不可逆锁",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 22_人物动机、四女主独立事业与关系边界审计.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R088",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "23_暗阀责任、宗门责任与证据可支持结论.### V10.4.1 三层责任归因版本对齐",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 23_暗阀责任、宗门责任与证据可支持结论.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R089",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "24_历法年龄货币与全局时间连续性回归.### V10.4.1 平均朔望周期与双币假设锁",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 24_历法年龄货币与全局时间连续性回归.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R090",
+      "stage": "E",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "25_工程后台规则与正文可表达信息分层.### V10.4.1 正文隔离与当前版本声明",
+      "eligible": true,
+      "pos_test": "Path C 与 Gate 验证器校验 25_工程后台规则与正文可表达信息分层.md 通过",
+      "neg_test": "引入未登记旧版本兼容声明时触发阻断"
+    },
+    {
+      "round_id": "R091",
+      "stage": "F",
+      "category": "PLOT_CAUSALITY",
+      "affected_symbol": "16_卷一40章逐章回归矩阵.### V10.4.1 跨模块回归锁（卷一）",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 16_卷一40章逐章回归矩阵.md 跨模块检查",
+      "neg_test": "回退或冲突写入 ### V10.4.1 跨模块回归锁（卷一） 时总验收失败"
+    },
+    {
+      "round_id": "R092",
+      "stage": "F",
+      "category": "PLOT_CAUSALITY",
+      "affected_symbol": "17_卷二剧情阶段与关键章节因果矩阵.### V10.4.1 跨模块回归锁（卷二）",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 17_卷二剧情阶段与关键章节因果矩阵.md 跨模块检查",
+      "neg_test": "回退或冲突写入 ### V10.4.1 跨模块回归锁（卷二） 时总验收失败"
+    },
+    {
+      "round_id": "R093",
+      "stage": "F",
+      "category": "PLOT_CAUSALITY",
+      "affected_symbol": "18_卷三剧情阶段与关键章节因果矩阵.### V10.4.1 跨模块回归锁（卷三）",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 18_卷三剧情阶段与关键章节因果矩阵.md 跨模块检查",
+      "neg_test": "回退或冲突写入 ### V10.4.1 跨模块回归锁（卷三） 时总验收失败"
+    },
+    {
+      "round_id": "R094",
+      "stage": "F",
+      "category": "PLOT_CAUSALITY",
+      "affected_symbol": "19_卷四剧情阶段与关键章节因果矩阵.### V10.4.1 跨模块回归锁（卷四）",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 19_卷四剧情阶段与关键章节因果矩阵.md 跨模块检查",
+      "neg_test": "回退或冲突写入 ### V10.4.1 跨模块回归锁（卷四） 时总验收失败"
+    },
+    {
+      "round_id": "R095",
+      "stage": "F",
+      "category": "PLOT_CAUSALITY",
+      "affected_symbol": "20_卷五剧情阶段与关键章节因果矩阵.### V10.4.1 跨模块回归锁（卷五）",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 20_卷五剧情阶段与关键章节因果矩阵.md 跨模块检查",
+      "neg_test": "回退或冲突写入 ### V10.4.1 跨模块回归锁（卷五） 时总验收失败"
+    },
+    {
+      "round_id": "R096",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.spotlight_24_rounds_audit",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 spotlight_24_rounds_audit 时总验收失败"
+    },
+    {
+      "round_id": "R097",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.delivery_vs_independent_separation",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/registry.json 跨模块检查",
+      "neg_test": "回退或冲突写入 delivery_vs_independent_separation 时总验收失败"
+    },
+    {
+      "round_id": "R098",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.cross_module_regression_matrix",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 cross_module_regression_matrix 时总验收失败"
+    },
+    {
+      "round_id": "R099",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.rollback_non_interference_check",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 rollback_non_interference_check 时总验收失败"
+    },
+    {
+      "round_id": "R100",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.clean_clone_repro_contract",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/registry.json 跨模块检查",
+      "neg_test": "回退或冲突写入 clean_clone_repro_contract 时总验收失败"
+    },
+    {
+      "round_id": "R101",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.self_exclusion_transparency",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/registry.json 跨模块检查",
+      "neg_test": "回退或冲突写入 self_exclusion_transparency 时总验收失败"
+    },
+    {
+      "round_id": "R102",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.v1041_final_schema_lock",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/cf_schema.json 跨模块检查",
+      "neg_test": "回退或冲突写入 v1041_final_schema_lock 时总验收失败"
+    },
+    {
+      "round_id": "R103",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "cf_schema.valley_settling_ratio_lock",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/cf_schema.json 跨模块检查",
+      "neg_test": "回退或冲突写入 valley_settling_ratio_lock 时总验收失败"
+    },
+    {
+      "round_id": "R104",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.cf13_cf14_source_truth",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 cf13_cf14_source_truth 时总验收失败"
+    },
+    {
+      "round_id": "R105",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.cf23_cf24_cf31_source_truth",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 cf23_cf24_cf31_source_truth 时总验收失败"
+    },
+    {
+      "round_id": "R106",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.heroine_and_zhou_permanent_lock",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/registry.json 跨模块检查",
+      "neg_test": "回退或冲突写入 heroine_and_zhou_permanent_lock 时总验收失败"
+    },
+    {
+      "round_id": "R107",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "registry.outline_and_prose_gate",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/registry.json 跨模块检查",
+      "neg_test": "回退或冲突写入 outline_and_prose_gate 时总验收失败"
+    },
+    {
+      "round_id": "R108",
+      "stage": "F",
+      "category": "DATA_CONTRACT",
+      "affected_symbol": "d07_config.v1041_release_readiness_gate",
+      "eligible": true,
+      "pos_test": "全量 13 项子验证器通过 scripts/d07_config.json 跨模块检查",
+      "neg_test": "回退或冲突写入 v1041_release_readiness_gate 时总验收失败"
+    }
+  ]
+}

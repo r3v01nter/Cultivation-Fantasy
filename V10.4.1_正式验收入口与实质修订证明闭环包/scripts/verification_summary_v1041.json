@@ -1,0 +1,150 @@
+{
+  "schema_version": "V10.4.1",
+  "active_pkg_name": "V10.4.1_正式验收入口与实质修订证明闭环包",
+  "overall_status": "PASS",
+  "meta_negative_tests_passed": 3,
+  "manifest_hashes": {
+    "hashed_files_verified": 58
+  },
+  "live_git_db": {
+    "mode": "LIVE_GIT_OBJECT_DB",
+    "verified_commits": 3,
+    "head_reachable": true
+  },
+  "three_track_evidence": {
+    "tracks": [
+      "DIFF_SNAPSHOT_BYTE_CHAIN",
+      "SUBSTANTIVE_ELIGIBILITY_PROOF",
+      "REAL_GIT_OBJECT_HISTORY"
+    ],
+    "strictly_separated": true
+  },
+  "author_decision_sheet": {
+    "blank_boxes": 25,
+    "checked_boxes": 0,
+    "author_gates_open": 25
+  },
+  "cross_system_contracts": {
+    "aligned_configs": 3,
+    "schema_version": "V10.4.1"
+  },
+  "sub_verifiers": [
+    {
+      "name": "substantive_audit_evaluator",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/substantive_audit_evaluator.py --index diffs/round_snapshots_index.json --min-rounds 108",
+      "output_tail": "[EVAL PASS] 108/108 substantive rounds eligible (replay_steps=108, unique_files=47, neg_self_tests=8/8).",
+      "failure_reason": null
+    },
+    {
+      "name": "independent_round_reviewer",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/independent_round_reviewer.py --index diffs/round_snapshots_index.json",
+      "output_tail": "[INDEP-REVIEW PASS] 108 rounds unique (108 diffs, stages={'A': 18, 'B': 18, 'C': 18, 'D': 18, 'E': 18, 'F': 18}).",
+      "failure_reason": null
+    },
+    {
+      "name": "git_tree_parity",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/git_tree_parity.py --pkg-dir . --manifest scripts/clean_clone_scan_manifest.json",
+      "output_tail": "[PARITY PASS] 61 files exact 1:1 path+dual-hash match (git_tree_status=NOT_REQUESTED, fault_injections=9/9).",
+      "failure_reason": null
+    },
+    {
+      "name": "d07_primary_sim",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/d07_primary_sim.py",
+      "output_tail": "ALL V10.4.1 PRIMARY SIMULATOR ASSERTIONS PASSED (overlinear_fault_injections=7/7).",
+      "failure_reason": null
+    },
+    {
+      "name": "cf_batch_runner",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/cf_batch_runner.py",
+      "output_tail": "ALL 36 COUNTERFACTUAL SIMULATIONS & EXPECTED ASSERTIONS PASSED (36/36, out-of-linear circuit-broken: 2).",
+      "failure_reason": null
+    },
+    {
+      "name": "d07_independent_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/d07_independent_verifier.py",
+      "output_tail": "ALL PATH-B INDEPENDENT MODEL CHECKS PASSED (3 schemes x 40 yrs + 36h + 36 CFs, 21/21 full-schema valid+null contract + 5/5 negative tests, max_err=0.00e+00 < 1e-9).",
+      "failure_reason": null
+    },
+    {
+      "name": "path_c_doc_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/path_c_doc_verifier.py",
+      "output_tail": "ALL PATH-C 11-DOC NUMERIC PARSER, VERSION AUDIT & 12/12 STRICT FAULT INJECTIONS PASSED (parsed_docs=11, cfs=36, cf14_v=592.75, cf24_ovf=3092.0, version_checked=17, blank_boxes=25, clean_clone_v1039_files=61).",
+      "failure_reason": null
+    },
+    {
+      "name": "gate_lifecycle_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/gate_lifecycle_verifier.py",
+      "output_tail": "[GATE PASS] gates=26, whitelist_checked=3, blank_boxes=25, lifecycle_attacks_blocked=10/10.",
+      "failure_reason": null
+    },
+    {
+      "name": "hydrology_36h_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/hydrology_36h_verifier.py",
+      "output_tail": "[HYDRO-36H PASS] verified=3 (CF-23/24/31), cf24_delta=+32.0m3, lag_monotonic=True, neg_test=True.",
+      "failure_reason": null
+    },
+    {
+      "name": "character_causality_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/character_causality_verifier.py",
+      "output_tail": "[CHAR-CAUSAL PASS] neg_tests=3/3, chars=11/11, heroines=4/4, zhou_pure_comrade=True, cf_anchors=3/3.",
+      "failure_reason": null
+    },
+    {
+      "name": "narrative_structure_verifier",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/narrative_structure_verifier.py",
+      "output_tail": "[NARRATIVE PASS] neg_test=True, volumes=5/5 verified, outline_unlocked=True, prose_unstarted=True.",
+      "failure_reason": null
+    },
+    {
+      "name": "calendar_age_audit",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/calendar_age_audit.py",
+      "output_tail": "ALL V10.4.1 CALENDAR & AGE ASSERTIONS PASSED (mean-synodic arithmetic boundary verified).",
+      "failure_reason": null
+    },
+    {
+      "name": "repo_consistency_scanner",
+      "executed": true,
+      "status": "PASS",
+      "version": "V10.4.1",
+      "command": "scripts/repo_consistency_scanner.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/repo_clone --run-all",
+      "output_tail": "ALL V10.4.0 DEEP SECURITY TESTS PASSED ({'ast_attacks_caught': 12, 'dynamic_caught': 1, 'dunder_caught': 1, 'unicode_md_caught': 1}).",
+      "failure_reason": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "V10.4.1",
+  "evidence_type": "REAL_GIT_OBJECT_HISTORY",
+  "live_query_required": true,
+  "verified_real_commits": [
+    {
+      "sha": "4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8",
+      "label": "V10.4.0_DELIVERED_BASELINE",
+      "reachable_from_head": true
+    },
+    {
+      "sha": "0f80426ff79acdc8883e21ec075a81812245b433",
+      "label": "V10.4.1_TASKBOOK_HEAD",
+      "reachable_from_head": true
+    },
+    {
+      "sha": "42c627009931675a0d9210c5544d016e3cead116",
+      "label": "V10.3.9_HISTORICAL_BASELINE",
+      "reachable_from_head": true
+    }
+  ],
+  "note": "Delivery-side snapshot replay chain is strictly separated in diffs/round_snapshots_index.json with claimed_as_remote_git_commit=false."
+}
