@@ -1,0 +1,78 @@
+{
+  "schema_version": "V10.4.0",
+  "gate_registry_file": "scripts/decision_gates.json",
+  "policy": {
+    "allow_file_scope": false,
+    "allow_wildcard_paths": false,
+    "require_unique_heading_anchor": true,
+    "require_rule_id_binding": true,
+    "require_registered_gate_id": true,
+    "require_machine_expiry_rule": true,
+    "forbid_multi_rule_wildcard": true
+  },
+  "exemptions": [
+    {
+      "id": "WL-01",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "## 最新交付与审计",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "当前任务指针中引用 GPT 第 20 号审计历史缺陷原文，用于追责定位而非现行公式定义",
+      "decision_gate_id": "GATE-V1039-RELEASE",
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE",
+      "target_version": "V10.4.0",
+      "active": true,
+      "auto_expire_on_decision": true
+    },
+    {
+      "id": "WL-02",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "### 固定边界",
+      "rule_id": "MD-VALVE-UNDECIDED-LOCK",
+      "reason": "权限节显式声明 13/18 万方由作者终裁，非擅自定稿",
+      "decision_gate_id": "GATE-01",
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE",
+      "target_version": "V10.4.0",
+      "active": true,
+      "auto_expire_on_decision": true
+    },
+    {
+      "id": "WL-03",
+      "file": "任务中心/任务书/V10.3.9_远端修订证据链重建与全字段数据一致性终审修复任务书.md",
+      "scope": "section",
+      "anchor": "# 10. 作者权限与创作边界",
+      "rule_id": "MD-CURRENCY-UNDECIDED-LOCK",
+      "reason": "V10.3.9 任务书第 10 节显式重申 100/10 碎灵砂由作者终裁，非擅自锁定",
+      "decision_gate_id": "GATE-11",
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE",
+      "target_version": "V10.4.0",
+      "active": true,
+      "auto_expire_on_decision": true
+    }
+  ]
+}

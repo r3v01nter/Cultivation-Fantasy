@@ -1,0 +1,659 @@
+{
+  "schema_version": "V10.4.0",
+  "evidence_type": "SUBSTANTIVE_ELIGIBILITY_PROOF",
+  "total_evaluated": 108,
+  "eligible_count": 108,
+  "ineligible_count": 0,
+  "min_required_rounds": 108,
+  "passed": true,
+  "rounds": [
+    {
+      "round_id": "R001",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R002",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R003",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R004",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R005",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R006",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R007",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R008",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R009",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R010",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R011",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R012",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R013",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R014",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R015",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R016",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R017",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R018",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R019",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R020",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R021",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R022",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R023",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R024",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R025",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R026",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R027",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 2
+    },
+    {
+      "round_id": "R028",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R029",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R030",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R031",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R032",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R033",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R034",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R035",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R036",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R037",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R038",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R039",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R040",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R041",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R042",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R043",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R044",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R045",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R046",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R047",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R048",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R049",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R050",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R051",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R052",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R053",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R054",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R055",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R056",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R057",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R058",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R059",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R060",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R061",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R062",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R063",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R064",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R065",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R066",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R067",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R068",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R069",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R070",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R071",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R072",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R073",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R074",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R075",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R076",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R077",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R078",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R079",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R080",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R081",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R082",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R083",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R084",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R085",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R086",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R087",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R088",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R089",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R090",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R091",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R092",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R093",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R094",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R095",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R096",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R097",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R098",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R099",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R100",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R101",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R102",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R103",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R104",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R105",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R106",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R107",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    },
+    {
+      "round_id": "R108",
+      "eligible": true,
+      "reasons": [],
+      "file_count": 1
+    }
+  ]
+}
