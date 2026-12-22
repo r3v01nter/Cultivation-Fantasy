@@ -1,0 +1,88 @@
+{
+  "schema_version": "V10.4.3",
+  "gate_registry_file": "scripts/decision_gates.json",
+  "policy": {
+    "allow_file_scope": false,
+    "allow_wildcard_paths": false,
+    "require_unique_heading_anchor": true,
+    "require_rule_id_binding": true,
+    "require_registered_gate_id": true,
+    "require_machine_expiry_rule": true,
+    "forbid_multi_rule_wildcard": true,
+    "allow_global_legacy_version_compat": false
+  },
+  "historical_reference_allowlist": [
+    {
+      "id": "HIST-REF-01",
+      "file": "任务中心/任务书/V10.3.9_远端修订证据链重建与全字段数据一致性终审修复任务书.md",
+      "purpose": "历史任务书只读溯源引用，非现行 V10.4.2 规则绑定",
+      "historical_version": "V10.3.9",
+      "readonly": true
+    }
+  ],
+  "exemptions": [
+    {
+      "id": "WL-01",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "## 最新交付与审计",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "当前任务指针中引用历史审计问题摘要，非现行公式定义",
+      "decision_gate_id": "GATE-V1042-RELEASE",
+      "target_version": "V10.4.2",
+      "active": true,
+      "auto_expire_on_decision": true,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "WL-02",
+      "file": "任务中心/当前任务.md",
+      "scope": "section",
+      "anchor": "## 固定边界",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "当前任务固定边界说明章节，仅做流程约束",
+      "decision_gate_id": "GATE-01",
+      "target_version": "V10.4.2",
+      "active": true,
+      "auto_expire_on_decision": true,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "WL-03",
+      "file": "任务中心/任务书/V10.3.9_远端修订证据链重建与全字段数据一致性终审修复任务书.md",
+      "scope": "section",
+      "anchor": "# 10. 作者权限与创作边界",
+      "rule_id": "MD-FORMULA-ABS-DP",
+      "reason": "历史任务书只读引用（已登记于 historical_reference_allowlist HIST-REF-01）",
+      "decision_gate_id": "GATE-11",
+      "target_version": "V10.4.2",
+      "active": true,
+      "auto_expire_on_decision": true,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      },
+      "status": "ACTIVE"
+    }
+  ]
+}

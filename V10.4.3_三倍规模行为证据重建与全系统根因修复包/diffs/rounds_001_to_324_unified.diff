@@ -1,0 +1,2916 @@
+# === R324 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -341,3 +341,3 @@
+     "R323": {"stage": "L", "kind": "scanner_summary", "param": 26, "desc": "全仓扫描器与持久化摘要输出#26"},
+-    "R324": {"stage": "L", "kind": "scanner_summary", "param": 27, "desc": "PENDING_R324#27"},
++    "R324": {"stage": "L", "kind": "scanner_summary", "param": 27, "desc": "全仓扫描器与持久化摘要输出#27"},
+ }
+
+# === R323 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -340,3 +340,3 @@
+     "R322": {"stage": "L", "kind": "scanner_summary", "param": 25, "desc": "全仓扫描器与持久化摘要输出#25"},
+-    "R323": {"stage": "L", "kind": "scanner_summary", "param": 26, "desc": "PENDING_R323#26"},
++    "R323": {"stage": "L", "kind": "scanner_summary", "param": 26, "desc": "全仓扫描器与持久化摘要输出#26"},
+     "R324": {"stage": "L", "kind": "scanner_summary", "param": 27, "desc": "PENDING_R324#27"},
+
+# === R322 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -339,3 +339,3 @@
+     "R321": {"stage": "L", "kind": "scanner_summary", "param": 24, "desc": "全仓扫描器与持久化摘要输出#24"},
+-    "R322": {"stage": "L", "kind": "scanner_summary", "param": 25, "desc": "PENDING_R322#25"},
++    "R322": {"stage": "L", "kind": "scanner_summary", "param": 25, "desc": "全仓扫描器与持久化摘要输出#25"},
+     "R323": {"stage": "L", "kind": "scanner_summary", "param": 26, "desc": "PENDING_R323#26"},
+
+# === R321 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -338,3 +338,3 @@
+     "R320": {"stage": "L", "kind": "scanner_summary", "param": 23, "desc": "全仓扫描器与持久化摘要输出#23"},
+-    "R321": {"stage": "L", "kind": "scanner_summary", "param": 24, "desc": "PENDING_R321#24"},
++    "R321": {"stage": "L", "kind": "scanner_summary", "param": 24, "desc": "全仓扫描器与持久化摘要输出#24"},
+     "R322": {"stage": "L", "kind": "scanner_summary", "param": 25, "desc": "PENDING_R322#25"},
+
+# === R320 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -337,3 +337,3 @@
+     "R319": {"stage": "L", "kind": "scanner_summary", "param": 22, "desc": "全仓扫描器与持久化摘要输出#22"},
+-    "R320": {"stage": "L", "kind": "scanner_summary", "param": 23, "desc": "PENDING_R320#23"},
++    "R320": {"stage": "L", "kind": "scanner_summary", "param": 23, "desc": "全仓扫描器与持久化摘要输出#23"},
+     "R321": {"stage": "L", "kind": "scanner_summary", "param": 24, "desc": "PENDING_R321#24"},
+
+# === R319 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -336,3 +336,3 @@
+     "R318": {"stage": "L", "kind": "scanner_summary", "param": 21, "desc": "全仓扫描器与持久化摘要输出#21"},
+-    "R319": {"stage": "L", "kind": "scanner_summary", "param": 22, "desc": "PENDING_R319#22"},
++    "R319": {"stage": "L", "kind": "scanner_summary", "param": 22, "desc": "全仓扫描器与持久化摘要输出#22"},
+     "R320": {"stage": "L", "kind": "scanner_summary", "param": 23, "desc": "PENDING_R320#23"},
+
+# === R318 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -335,3 +335,3 @@
+     "R317": {"stage": "L", "kind": "scanner_summary", "param": 20, "desc": "全仓扫描器与持久化摘要输出#20"},
+-    "R318": {"stage": "L", "kind": "scanner_summary", "param": 21, "desc": "PENDING_R318#21"},
++    "R318": {"stage": "L", "kind": "scanner_summary", "param": 21, "desc": "全仓扫描器与持久化摘要输出#21"},
+     "R319": {"stage": "L", "kind": "scanner_summary", "param": 22, "desc": "PENDING_R319#22"},
+
+# === R317 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -334,3 +334,3 @@
+     "R316": {"stage": "L", "kind": "scanner_summary", "param": 19, "desc": "全仓扫描器与持久化摘要输出#19"},
+-    "R317": {"stage": "L", "kind": "scanner_summary", "param": 20, "desc": "PENDING_R317#20"},
++    "R317": {"stage": "L", "kind": "scanner_summary", "param": 20, "desc": "全仓扫描器与持久化摘要输出#20"},
+     "R318": {"stage": "L", "kind": "scanner_summary", "param": 21, "desc": "PENDING_R318#21"},
+
+# === R316 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -333,3 +333,3 @@
+     "R315": {"stage": "L", "kind": "scanner_summary", "param": 18, "desc": "全仓扫描器与持久化摘要输出#18"},
+-    "R316": {"stage": "L", "kind": "scanner_summary", "param": 19, "desc": "PENDING_R316#19"},
++    "R316": {"stage": "L", "kind": "scanner_summary", "param": 19, "desc": "全仓扫描器与持久化摘要输出#19"},
+     "R317": {"stage": "L", "kind": "scanner_summary", "param": 20, "desc": "PENDING_R317#20"},
+
+# === R315 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -332,3 +332,3 @@
+     "R314": {"stage": "L", "kind": "scanner_summary", "param": 17, "desc": "全仓扫描器与持久化摘要输出#17"},
+-    "R315": {"stage": "L", "kind": "scanner_summary", "param": 18, "desc": "PENDING_R315#18"},
++    "R315": {"stage": "L", "kind": "scanner_summary", "param": 18, "desc": "全仓扫描器与持久化摘要输出#18"},
+     "R316": {"stage": "L", "kind": "scanner_summary", "param": 19, "desc": "PENDING_R316#19"},
+
+# === R314 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -331,3 +331,3 @@
+     "R313": {"stage": "L", "kind": "scanner_summary", "param": 16, "desc": "全仓扫描器与持久化摘要输出#16"},
+-    "R314": {"stage": "L", "kind": "scanner_summary", "param": 17, "desc": "PENDING_R314#17"},
++    "R314": {"stage": "L", "kind": "scanner_summary", "param": 17, "desc": "全仓扫描器与持久化摘要输出#17"},
+     "R315": {"stage": "L", "kind": "scanner_summary", "param": 18, "desc": "PENDING_R315#18"},
+
+# === R313 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -330,3 +330,3 @@
+     "R312": {"stage": "L", "kind": "scanner_summary", "param": 15, "desc": "全仓扫描器与持久化摘要输出#15"},
+-    "R313": {"stage": "L", "kind": "scanner_summary", "param": 16, "desc": "PENDING_R313#16"},
++    "R313": {"stage": "L", "kind": "scanner_summary", "param": 16, "desc": "全仓扫描器与持久化摘要输出#16"},
+     "R314": {"stage": "L", "kind": "scanner_summary", "param": 17, "desc": "PENDING_R314#17"},
+
+# === R312 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -329,3 +329,3 @@
+     "R311": {"stage": "L", "kind": "scanner_summary", "param": 14, "desc": "全仓扫描器与持久化摘要输出#14"},
+-    "R312": {"stage": "L", "kind": "scanner_summary", "param": 15, "desc": "PENDING_R312#15"},
++    "R312": {"stage": "L", "kind": "scanner_summary", "param": 15, "desc": "全仓扫描器与持久化摘要输出#15"},
+     "R313": {"stage": "L", "kind": "scanner_summary", "param": 16, "desc": "PENDING_R313#16"},
+
+# === R311 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -328,3 +328,3 @@
+     "R310": {"stage": "L", "kind": "scanner_summary", "param": 13, "desc": "全仓扫描器与持久化摘要输出#13"},
+-    "R311": {"stage": "L", "kind": "scanner_summary", "param": 14, "desc": "PENDING_R311#14"},
++    "R311": {"stage": "L", "kind": "scanner_summary", "param": 14, "desc": "全仓扫描器与持久化摘要输出#14"},
+     "R312": {"stage": "L", "kind": "scanner_summary", "param": 15, "desc": "PENDING_R312#15"},
+
+# === R310 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -327,3 +327,3 @@
+     "R309": {"stage": "L", "kind": "scanner_summary", "param": 12, "desc": "全仓扫描器与持久化摘要输出#12"},
+-    "R310": {"stage": "L", "kind": "scanner_summary", "param": 13, "desc": "PENDING_R310#13"},
++    "R310": {"stage": "L", "kind": "scanner_summary", "param": 13, "desc": "全仓扫描器与持久化摘要输出#13"},
+     "R311": {"stage": "L", "kind": "scanner_summary", "param": 14, "desc": "PENDING_R311#14"},
+
+# === R309 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -326,3 +326,3 @@
+     "R308": {"stage": "L", "kind": "scanner_summary", "param": 11, "desc": "全仓扫描器与持久化摘要输出#11"},
+-    "R309": {"stage": "L", "kind": "scanner_summary", "param": 12, "desc": "PENDING_R309#12"},
++    "R309": {"stage": "L", "kind": "scanner_summary", "param": 12, "desc": "全仓扫描器与持久化摘要输出#12"},
+     "R310": {"stage": "L", "kind": "scanner_summary", "param": 13, "desc": "PENDING_R310#13"},
+
+# === R308 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -325,3 +325,3 @@
+     "R307": {"stage": "L", "kind": "scanner_summary", "param": 10, "desc": "全仓扫描器与持久化摘要输出#10"},
+-    "R308": {"stage": "L", "kind": "scanner_summary", "param": 11, "desc": "PENDING_R308#11"},
++    "R308": {"stage": "L", "kind": "scanner_summary", "param": 11, "desc": "全仓扫描器与持久化摘要输出#11"},
+     "R309": {"stage": "L", "kind": "scanner_summary", "param": 12, "desc": "PENDING_R309#12"},
+
+# === R307 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -324,3 +324,3 @@
+     "R306": {"stage": "L", "kind": "scanner_summary", "param": 9, "desc": "全仓扫描器与持久化摘要输出#09"},
+-    "R307": {"stage": "L", "kind": "scanner_summary", "param": 10, "desc": "PENDING_R307#10"},
++    "R307": {"stage": "L", "kind": "scanner_summary", "param": 10, "desc": "全仓扫描器与持久化摘要输出#10"},
+     "R308": {"stage": "L", "kind": "scanner_summary", "param": 11, "desc": "PENDING_R308#11"},
+
+# === R306 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -323,3 +323,3 @@
+     "R305": {"stage": "L", "kind": "scanner_summary", "param": 8, "desc": "全仓扫描器与持久化摘要输出#08"},
+-    "R306": {"stage": "L", "kind": "scanner_summary", "param": 9, "desc": "PENDING_R306#09"},
++    "R306": {"stage": "L", "kind": "scanner_summary", "param": 9, "desc": "全仓扫描器与持久化摘要输出#09"},
+     "R307": {"stage": "L", "kind": "scanner_summary", "param": 10, "desc": "PENDING_R307#10"},
+
+# === R305 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -322,3 +322,3 @@
+     "R304": {"stage": "L", "kind": "scanner_summary", "param": 7, "desc": "全仓扫描器与持久化摘要输出#07"},
+-    "R305": {"stage": "L", "kind": "scanner_summary", "param": 8, "desc": "PENDING_R305#08"},
++    "R305": {"stage": "L", "kind": "scanner_summary", "param": 8, "desc": "全仓扫描器与持久化摘要输出#08"},
+     "R306": {"stage": "L", "kind": "scanner_summary", "param": 9, "desc": "PENDING_R306#09"},
+
+# === R304 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -321,3 +321,3 @@
+     "R303": {"stage": "L", "kind": "scanner_summary", "param": 6, "desc": "全仓扫描器与持久化摘要输出#06"},
+-    "R304": {"stage": "L", "kind": "scanner_summary", "param": 7, "desc": "PENDING_R304#07"},
++    "R304": {"stage": "L", "kind": "scanner_summary", "param": 7, "desc": "全仓扫描器与持久化摘要输出#07"},
+     "R305": {"stage": "L", "kind": "scanner_summary", "param": 8, "desc": "PENDING_R305#08"},
+
+# === R303 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -320,3 +320,3 @@
+     "R302": {"stage": "L", "kind": "scanner_summary", "param": 5, "desc": "全仓扫描器与持久化摘要输出#05"},
+-    "R303": {"stage": "L", "kind": "scanner_summary", "param": 6, "desc": "PENDING_R303#06"},
++    "R303": {"stage": "L", "kind": "scanner_summary", "param": 6, "desc": "全仓扫描器与持久化摘要输出#06"},
+     "R304": {"stage": "L", "kind": "scanner_summary", "param": 7, "desc": "PENDING_R304#07"},
+
+# === R302 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -319,3 +319,3 @@
+     "R301": {"stage": "L", "kind": "scanner_summary", "param": 4, "desc": "全仓扫描器与持久化摘要输出#04"},
+-    "R302": {"stage": "L", "kind": "scanner_summary", "param": 5, "desc": "PENDING_R302#05"},
++    "R302": {"stage": "L", "kind": "scanner_summary", "param": 5, "desc": "全仓扫描器与持久化摘要输出#05"},
+     "R303": {"stage": "L", "kind": "scanner_summary", "param": 6, "desc": "PENDING_R303#06"},
+
+# === R301 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -318,3 +318,3 @@
+     "R300": {"stage": "L", "kind": "scanner_summary", "param": 3, "desc": "全仓扫描器与持久化摘要输出#03"},
+-    "R301": {"stage": "L", "kind": "scanner_summary", "param": 4, "desc": "PENDING_R301#04"},
++    "R301": {"stage": "L", "kind": "scanner_summary", "param": 4, "desc": "全仓扫描器与持久化摘要输出#04"},
+     "R302": {"stage": "L", "kind": "scanner_summary", "param": 5, "desc": "PENDING_R302#05"},
+
+# === R300 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -317,3 +317,3 @@
+     "R299": {"stage": "L", "kind": "scanner_summary", "param": 2, "desc": "全仓扫描器与持久化摘要输出#02"},
+-    "R300": {"stage": "L", "kind": "scanner_summary", "param": 3, "desc": "PENDING_R300#03"},
++    "R300": {"stage": "L", "kind": "scanner_summary", "param": 3, "desc": "全仓扫描器与持久化摘要输出#03"},
+     "R301": {"stage": "L", "kind": "scanner_summary", "param": 4, "desc": "PENDING_R301#04"},
+
+# === R299 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -316,3 +316,3 @@
+     "R298": {"stage": "L", "kind": "scanner_summary", "param": 1, "desc": "全仓扫描器与持久化摘要输出#01"},
+-    "R299": {"stage": "L", "kind": "scanner_summary", "param": 2, "desc": "PENDING_R299#02"},
++    "R299": {"stage": "L", "kind": "scanner_summary", "param": 2, "desc": "全仓扫描器与持久化摘要输出#02"},
+     "R300": {"stage": "L", "kind": "scanner_summary", "param": 3, "desc": "PENDING_R300#03"},
+
+# === R298 [L] 全仓扫描器与持久化摘要输出 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -315,3 +315,3 @@
+     "R297": {"stage": "K", "kind": "calendar_fx", "param": 14.05, "desc": "历法年龄与双币溢价研究假设#27"},
+-    "R298": {"stage": "L", "kind": "scanner_summary", "param": 1, "desc": "PENDING_R298#01"},
++    "R298": {"stage": "L", "kind": "scanner_summary", "param": 1, "desc": "全仓扫描器与持久化摘要输出#01"},
+     "R299": {"stage": "L", "kind": "scanner_summary", "param": 2, "desc": "PENDING_R299#02"},
+
+# === R297 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -314,3 +314,3 @@
+     "R296": {"stage": "K", "kind": "calendar_fx", "param": 13.9, "desc": "历法年龄与双币溢价研究假设#26"},
+-    "R297": {"stage": "K", "kind": "calendar_fx", "param": 14.05, "desc": "PENDING_R297#27"},
++    "R297": {"stage": "K", "kind": "calendar_fx", "param": 14.05, "desc": "历法年龄与双币溢价研究假设#27"},
+     "R298": {"stage": "L", "kind": "scanner_summary", "param": 1, "desc": "PENDING_R298#01"},
+
+# === R296 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -313,3 +313,3 @@
+     "R295": {"stage": "K", "kind": "calendar_fx", "param": 13.75, "desc": "历法年龄与双币溢价研究假设#25"},
+-    "R296": {"stage": "K", "kind": "calendar_fx", "param": 13.9, "desc": "PENDING_R296#26"},
++    "R296": {"stage": "K", "kind": "calendar_fx", "param": 13.9, "desc": "历法年龄与双币溢价研究假设#26"},
+     "R297": {"stage": "K", "kind": "calendar_fx", "param": 14.05, "desc": "PENDING_R297#27"},
+
+# === R295 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -312,3 +312,3 @@
+     "R294": {"stage": "K", "kind": "calendar_fx", "param": 13.6, "desc": "历法年龄与双币溢价研究假设#24"},
+-    "R295": {"stage": "K", "kind": "calendar_fx", "param": 13.75, "desc": "PENDING_R295#25"},
++    "R295": {"stage": "K", "kind": "calendar_fx", "param": 13.75, "desc": "历法年龄与双币溢价研究假设#25"},
+     "R296": {"stage": "K", "kind": "calendar_fx", "param": 13.9, "desc": "PENDING_R296#26"},
+
+# === R294 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -311,3 +311,3 @@
+     "R293": {"stage": "K", "kind": "calendar_fx", "param": 13.45, "desc": "历法年龄与双币溢价研究假设#23"},
+-    "R294": {"stage": "K", "kind": "calendar_fx", "param": 13.6, "desc": "PENDING_R294#24"},
++    "R294": {"stage": "K", "kind": "calendar_fx", "param": 13.6, "desc": "历法年龄与双币溢价研究假设#24"},
+     "R295": {"stage": "K", "kind": "calendar_fx", "param": 13.75, "desc": "PENDING_R295#25"},
+
+# === R293 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -310,3 +310,3 @@
+     "R292": {"stage": "K", "kind": "calendar_fx", "param": 13.3, "desc": "历法年龄与双币溢价研究假设#22"},
+-    "R293": {"stage": "K", "kind": "calendar_fx", "param": 13.45, "desc": "PENDING_R293#23"},
++    "R293": {"stage": "K", "kind": "calendar_fx", "param": 13.45, "desc": "历法年龄与双币溢价研究假设#23"},
+     "R294": {"stage": "K", "kind": "calendar_fx", "param": 13.6, "desc": "PENDING_R294#24"},
+
+# === R292 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -309,3 +309,3 @@
+     "R291": {"stage": "K", "kind": "calendar_fx", "param": 13.15, "desc": "历法年龄与双币溢价研究假设#21"},
+-    "R292": {"stage": "K", "kind": "calendar_fx", "param": 13.3, "desc": "PENDING_R292#22"},
++    "R292": {"stage": "K", "kind": "calendar_fx", "param": 13.3, "desc": "历法年龄与双币溢价研究假设#22"},
+     "R293": {"stage": "K", "kind": "calendar_fx", "param": 13.45, "desc": "PENDING_R293#23"},
+
+# === R291 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -308,3 +308,3 @@
+     "R290": {"stage": "K", "kind": "calendar_fx", "param": 13.0, "desc": "历法年龄与双币溢价研究假设#20"},
+-    "R291": {"stage": "K", "kind": "calendar_fx", "param": 13.15, "desc": "PENDING_R291#21"},
++    "R291": {"stage": "K", "kind": "calendar_fx", "param": 13.15, "desc": "历法年龄与双币溢价研究假设#21"},
+     "R292": {"stage": "K", "kind": "calendar_fx", "param": 13.3, "desc": "PENDING_R292#22"},
+
+# === R290 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -307,3 +307,3 @@
+     "R289": {"stage": "K", "kind": "calendar_fx", "param": 12.85, "desc": "历法年龄与双币溢价研究假设#19"},
+-    "R290": {"stage": "K", "kind": "calendar_fx", "param": 13.0, "desc": "PENDING_R290#20"},
++    "R290": {"stage": "K", "kind": "calendar_fx", "param": 13.0, "desc": "历法年龄与双币溢价研究假设#20"},
+     "R291": {"stage": "K", "kind": "calendar_fx", "param": 13.15, "desc": "PENDING_R291#21"},
+
+# === R289 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -306,3 +306,3 @@
+     "R288": {"stage": "K", "kind": "calendar_fx", "param": 12.7, "desc": "历法年龄与双币溢价研究假设#18"},
+-    "R289": {"stage": "K", "kind": "calendar_fx", "param": 12.85, "desc": "PENDING_R289#19"},
++    "R289": {"stage": "K", "kind": "calendar_fx", "param": 12.85, "desc": "历法年龄与双币溢价研究假设#19"},
+     "R290": {"stage": "K", "kind": "calendar_fx", "param": 13.0, "desc": "PENDING_R290#20"},
+
+# === R288 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -305,3 +305,3 @@
+     "R287": {"stage": "K", "kind": "calendar_fx", "param": 12.55, "desc": "历法年龄与双币溢价研究假设#17"},
+-    "R288": {"stage": "K", "kind": "calendar_fx", "param": 12.7, "desc": "PENDING_R288#18"},
++    "R288": {"stage": "K", "kind": "calendar_fx", "param": 12.7, "desc": "历法年龄与双币溢价研究假设#18"},
+     "R289": {"stage": "K", "kind": "calendar_fx", "param": 12.85, "desc": "PENDING_R289#19"},
+
+# === R287 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -304,3 +304,3 @@
+     "R286": {"stage": "K", "kind": "calendar_fx", "param": 12.4, "desc": "历法年龄与双币溢价研究假设#16"},
+-    "R287": {"stage": "K", "kind": "calendar_fx", "param": 12.55, "desc": "PENDING_R287#17"},
++    "R287": {"stage": "K", "kind": "calendar_fx", "param": 12.55, "desc": "历法年龄与双币溢价研究假设#17"},
+     "R288": {"stage": "K", "kind": "calendar_fx", "param": 12.7, "desc": "PENDING_R288#18"},
+
+# === R286 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -303,3 +303,3 @@
+     "R285": {"stage": "K", "kind": "calendar_fx", "param": 12.25, "desc": "历法年龄与双币溢价研究假设#15"},
+-    "R286": {"stage": "K", "kind": "calendar_fx", "param": 12.4, "desc": "PENDING_R286#16"},
++    "R286": {"stage": "K", "kind": "calendar_fx", "param": 12.4, "desc": "历法年龄与双币溢价研究假设#16"},
+     "R287": {"stage": "K", "kind": "calendar_fx", "param": 12.55, "desc": "PENDING_R287#17"},
+
+# === R285 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -302,3 +302,3 @@
+     "R284": {"stage": "K", "kind": "calendar_fx", "param": 12.1, "desc": "历法年龄与双币溢价研究假设#14"},
+-    "R285": {"stage": "K", "kind": "calendar_fx", "param": 12.25, "desc": "PENDING_R285#15"},
++    "R285": {"stage": "K", "kind": "calendar_fx", "param": 12.25, "desc": "历法年龄与双币溢价研究假设#15"},
+     "R286": {"stage": "K", "kind": "calendar_fx", "param": 12.4, "desc": "PENDING_R286#16"},
+
+# === R284 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -301,3 +301,3 @@
+     "R283": {"stage": "K", "kind": "calendar_fx", "param": 11.95, "desc": "历法年龄与双币溢价研究假设#13"},
+-    "R284": {"stage": "K", "kind": "calendar_fx", "param": 12.1, "desc": "PENDING_R284#14"},
++    "R284": {"stage": "K", "kind": "calendar_fx", "param": 12.1, "desc": "历法年龄与双币溢价研究假设#14"},
+     "R285": {"stage": "K", "kind": "calendar_fx", "param": 12.25, "desc": "PENDING_R285#15"},
+
+# === R283 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -300,3 +300,3 @@
+     "R282": {"stage": "K", "kind": "calendar_fx", "param": 11.8, "desc": "历法年龄与双币溢价研究假设#12"},
+-    "R283": {"stage": "K", "kind": "calendar_fx", "param": 11.95, "desc": "PENDING_R283#13"},
++    "R283": {"stage": "K", "kind": "calendar_fx", "param": 11.95, "desc": "历法年龄与双币溢价研究假设#13"},
+     "R284": {"stage": "K", "kind": "calendar_fx", "param": 12.1, "desc": "PENDING_R284#14"},
+
+# === R282 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -299,3 +299,3 @@
+     "R281": {"stage": "K", "kind": "calendar_fx", "param": 11.65, "desc": "历法年龄与双币溢价研究假设#11"},
+-    "R282": {"stage": "K", "kind": "calendar_fx", "param": 11.8, "desc": "PENDING_R282#12"},
++    "R282": {"stage": "K", "kind": "calendar_fx", "param": 11.8, "desc": "历法年龄与双币溢价研究假设#12"},
+     "R283": {"stage": "K", "kind": "calendar_fx", "param": 11.95, "desc": "PENDING_R283#13"},
+
+# === R281 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -298,3 +298,3 @@
+     "R280": {"stage": "K", "kind": "calendar_fx", "param": 11.5, "desc": "历法年龄与双币溢价研究假设#10"},
+-    "R281": {"stage": "K", "kind": "calendar_fx", "param": 11.65, "desc": "PENDING_R281#11"},
++    "R281": {"stage": "K", "kind": "calendar_fx", "param": 11.65, "desc": "历法年龄与双币溢价研究假设#11"},
+     "R282": {"stage": "K", "kind": "calendar_fx", "param": 11.8, "desc": "PENDING_R282#12"},
+
+# === R280 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -297,3 +297,3 @@
+     "R279": {"stage": "K", "kind": "calendar_fx", "param": 11.35, "desc": "历法年龄与双币溢价研究假设#09"},
+-    "R280": {"stage": "K", "kind": "calendar_fx", "param": 11.5, "desc": "PENDING_R280#10"},
++    "R280": {"stage": "K", "kind": "calendar_fx", "param": 11.5, "desc": "历法年龄与双币溢价研究假设#10"},
+     "R281": {"stage": "K", "kind": "calendar_fx", "param": 11.65, "desc": "PENDING_R281#11"},
+
+# === R279 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -296,3 +296,3 @@
+     "R278": {"stage": "K", "kind": "calendar_fx", "param": 11.2, "desc": "历法年龄与双币溢价研究假设#08"},
+-    "R279": {"stage": "K", "kind": "calendar_fx", "param": 11.35, "desc": "PENDING_R279#09"},
++    "R279": {"stage": "K", "kind": "calendar_fx", "param": 11.35, "desc": "历法年龄与双币溢价研究假设#09"},
+     "R280": {"stage": "K", "kind": "calendar_fx", "param": 11.5, "desc": "PENDING_R280#10"},
+
+# === R278 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -295,3 +295,3 @@
+     "R277": {"stage": "K", "kind": "calendar_fx", "param": 11.05, "desc": "历法年龄与双币溢价研究假设#07"},
+-    "R278": {"stage": "K", "kind": "calendar_fx", "param": 11.2, "desc": "PENDING_R278#08"},
++    "R278": {"stage": "K", "kind": "calendar_fx", "param": 11.2, "desc": "历法年龄与双币溢价研究假设#08"},
+     "R279": {"stage": "K", "kind": "calendar_fx", "param": 11.35, "desc": "PENDING_R279#09"},
+
+# === R277 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -294,3 +294,3 @@
+     "R276": {"stage": "K", "kind": "calendar_fx", "param": 10.9, "desc": "历法年龄与双币溢价研究假设#06"},
+-    "R277": {"stage": "K", "kind": "calendar_fx", "param": 11.05, "desc": "PENDING_R277#07"},
++    "R277": {"stage": "K", "kind": "calendar_fx", "param": 11.05, "desc": "历法年龄与双币溢价研究假设#07"},
+     "R278": {"stage": "K", "kind": "calendar_fx", "param": 11.2, "desc": "PENDING_R278#08"},
+
+# === R276 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -293,3 +293,3 @@
+     "R275": {"stage": "K", "kind": "calendar_fx", "param": 10.75, "desc": "历法年龄与双币溢价研究假设#05"},
+-    "R276": {"stage": "K", "kind": "calendar_fx", "param": 10.9, "desc": "PENDING_R276#06"},
++    "R276": {"stage": "K", "kind": "calendar_fx", "param": 10.9, "desc": "历法年龄与双币溢价研究假设#06"},
+     "R277": {"stage": "K", "kind": "calendar_fx", "param": 11.05, "desc": "PENDING_R277#07"},
+
+# === R275 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -292,3 +292,3 @@
+     "R274": {"stage": "K", "kind": "calendar_fx", "param": 10.6, "desc": "历法年龄与双币溢价研究假设#04"},
+-    "R275": {"stage": "K", "kind": "calendar_fx", "param": 10.75, "desc": "PENDING_R275#05"},
++    "R275": {"stage": "K", "kind": "calendar_fx", "param": 10.75, "desc": "历法年龄与双币溢价研究假设#05"},
+     "R276": {"stage": "K", "kind": "calendar_fx", "param": 10.9, "desc": "PENDING_R276#06"},
+
+# === R274 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -291,3 +291,3 @@
+     "R273": {"stage": "K", "kind": "calendar_fx", "param": 10.45, "desc": "历法年龄与双币溢价研究假设#03"},
+-    "R274": {"stage": "K", "kind": "calendar_fx", "param": 10.6, "desc": "PENDING_R274#04"},
++    "R274": {"stage": "K", "kind": "calendar_fx", "param": 10.6, "desc": "历法年龄与双币溢价研究假设#04"},
+     "R275": {"stage": "K", "kind": "calendar_fx", "param": 10.75, "desc": "PENDING_R275#05"},
+
+# === R273 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -290,3 +290,3 @@
+     "R272": {"stage": "K", "kind": "calendar_fx", "param": 10.3, "desc": "历法年龄与双币溢价研究假设#02"},
+-    "R273": {"stage": "K", "kind": "calendar_fx", "param": 10.45, "desc": "PENDING_R273#03"},
++    "R273": {"stage": "K", "kind": "calendar_fx", "param": 10.45, "desc": "历法年龄与双币溢价研究假设#03"},
+     "R274": {"stage": "K", "kind": "calendar_fx", "param": 10.6, "desc": "PENDING_R274#04"},
+
+# === R272 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -289,3 +289,3 @@
+     "R271": {"stage": "K", "kind": "calendar_fx", "param": 10.15, "desc": "历法年龄与双币溢价研究假设#01"},
+-    "R272": {"stage": "K", "kind": "calendar_fx", "param": 10.3, "desc": "PENDING_R272#02"},
++    "R272": {"stage": "K", "kind": "calendar_fx", "param": 10.3, "desc": "历法年龄与双币溢价研究假设#02"},
+     "R273": {"stage": "K", "kind": "calendar_fx", "param": 10.45, "desc": "PENDING_R273#03"},
+
+# === R271 [K] 历法年龄与双币溢价研究假设 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -288,3 +288,3 @@
+     "R270": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#27"},
+-    "R271": {"stage": "K", "kind": "calendar_fx", "param": 10.15, "desc": "PENDING_R271#01"},
++    "R271": {"stage": "K", "kind": "calendar_fx", "param": 10.15, "desc": "历法年龄与双币溢价研究假设#01"},
+     "R272": {"stage": "K", "kind": "calendar_fx", "param": 10.3, "desc": "PENDING_R272#02"},
+
+# === R270 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -287,3 +287,3 @@
+     "R269": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#26"},
+-    "R270": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R270#27"},
++    "R270": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#27"},
+     "R271": {"stage": "K", "kind": "calendar_fx", "param": 10.15, "desc": "PENDING_R271#01"},
+
+# === R269 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -286,3 +286,3 @@
+     "R268": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#25"},
+-    "R269": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R269#26"},
++    "R269": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#26"},
+     "R270": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R270#27"},
+
+# === R268 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -285,3 +285,3 @@
+     "R267": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#24"},
+-    "R268": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R268#25"},
++    "R268": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#25"},
+     "R269": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R269#26"},
+
+# === R267 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -284,3 +284,3 @@
+     "R266": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#23"},
+-    "R267": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R267#24"},
++    "R267": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#24"},
+     "R268": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R268#25"},
+
+# === R266 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -283,3 +283,3 @@
+     "R265": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#22"},
+-    "R266": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R266#23"},
++    "R266": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#23"},
+     "R267": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R267#24"},
+
+# === R265 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -282,3 +282,3 @@
+     "R264": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#21"},
+-    "R265": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R265#22"},
++    "R265": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#22"},
+     "R266": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R266#23"},
+
+# === R264 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -281,3 +281,3 @@
+     "R263": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#20"},
+-    "R264": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R264#21"},
++    "R264": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#21"},
+     "R265": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R265#22"},
+
+# === R263 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -280,3 +280,3 @@
+     "R262": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#19"},
+-    "R263": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R263#20"},
++    "R263": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#20"},
+     "R264": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R264#21"},
+
+# === R262 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -279,3 +279,3 @@
+     "R261": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#18"},
+-    "R262": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R262#19"},
++    "R262": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#19"},
+     "R263": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R263#20"},
+
+# === R261 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -278,3 +278,3 @@
+     "R260": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#17"},
+-    "R261": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R261#18"},
++    "R261": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#18"},
+     "R262": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R262#19"},
+
+# === R260 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -277,3 +277,3 @@
+     "R259": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#16"},
+-    "R260": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R260#17"},
++    "R260": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#17"},
+     "R261": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R261#18"},
+
+# === R259 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -276,3 +276,3 @@
+     "R258": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#15"},
+-    "R259": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R259#16"},
++    "R259": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#16"},
+     "R260": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R260#17"},
+
+# === R258 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -275,3 +275,3 @@
+     "R257": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#14"},
+-    "R258": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R258#15"},
++    "R258": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#15"},
+     "R259": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R259#16"},
+
+# === R257 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -274,3 +274,3 @@
+     "R256": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#13"},
+-    "R257": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R257#14"},
++    "R257": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#14"},
+     "R258": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R258#15"},
+
+# === R256 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -273,3 +273,3 @@
+     "R255": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#12"},
+-    "R256": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R256#13"},
++    "R256": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#13"},
+     "R257": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R257#14"},
+
+# === R255 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -272,3 +272,3 @@
+     "R254": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#11"},
+-    "R255": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R255#12"},
++    "R255": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#12"},
+     "R256": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R256#13"},
+
+# === R254 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -271,3 +271,3 @@
+     "R253": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#10"},
+-    "R254": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R254#11"},
++    "R254": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#11"},
+     "R255": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R255#12"},
+
+# === R253 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -270,3 +270,3 @@
+     "R252": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#09"},
+-    "R253": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R253#10"},
++    "R253": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#10"},
+     "R254": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R254#11"},
+
+# === R252 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -269,3 +269,3 @@
+     "R251": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#08"},
+-    "R252": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R252#09"},
++    "R252": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#09"},
+     "R253": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R253#10"},
+
+# === R251 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -268,3 +268,3 @@
+     "R250": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#07"},
+-    "R251": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R251#08"},
++    "R251": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#08"},
+     "R252": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R252#09"},
+
+# === R250 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -267,3 +267,3 @@
+     "R249": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#06"},
+-    "R250": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R250#07"},
++    "R250": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#07"},
+     "R251": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R251#08"},
+
+# === R249 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -266,3 +266,3 @@
+     "R248": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#05"},
+-    "R249": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R249#06"},
++    "R249": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#06"},
+     "R250": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R250#07"},
+
+# === R248 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -265,3 +265,3 @@
+     "R247": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#04"},
+-    "R248": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R248#05"},
++    "R248": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "五卷结构因果节点与时间轴连续#05"},
+     "R249": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R249#06"},
+
+# === R247 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -264,3 +264,3 @@
+     "R246": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#03"},
+-    "R247": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R247#04"},
++    "R247": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "五卷结构因果节点与时间轴连续#04"},
+     "R248": {"stage": "J", "kind": "narrative_vol", "param": 5, "desc": "PENDING_R248#05"},
+
+# === R246 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -263,3 +263,3 @@
+     "R245": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#02"},
+-    "R246": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R246#03"},
++    "R246": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "五卷结构因果节点与时间轴连续#03"},
+     "R247": {"stage": "J", "kind": "narrative_vol", "param": 4, "desc": "PENDING_R247#04"},
+
+# === R245 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -262,3 +262,3 @@
+     "R244": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#01"},
+-    "R245": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R245#02"},
++    "R245": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "五卷结构因果节点与时间轴连续#02"},
+     "R246": {"stage": "J", "kind": "narrative_vol", "param": 3, "desc": "PENDING_R246#03"},
+
+# === R244 [J] 五卷结构因果节点与时间轴连续 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -261,3 +261,3 @@
+     "R243": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#27"},
+-    "R244": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R244#01"},
++    "R244": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "五卷结构因果节点与时间轴连续#01"},
+     "R245": {"stage": "J", "kind": "narrative_vol", "param": 2, "desc": "PENDING_R245#02"},
+
+# === R243 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -260,3 +260,3 @@
+     "R242": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#26"},
+-    "R243": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R243#27"},
++    "R243": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#27"},
+     "R244": {"stage": "J", "kind": "narrative_vol", "param": 1, "desc": "PENDING_R244#01"},
+
+# === R242 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -259,3 +259,3 @@
+     "R241": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#25"},
+-    "R242": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R242#26"},
++    "R242": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#26"},
+     "R243": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R243#27"},
+
+# === R241 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -258,3 +258,3 @@
+     "R240": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#24"},
+-    "R241": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R241#25"},
++    "R241": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#25"},
+     "R242": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R242#26"},
+
+# === R240 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -257,3 +257,3 @@
+     "R239": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#23"},
+-    "R240": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R240#24"},
++    "R240": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#24"},
+     "R241": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R241#25"},
+
+# === R239 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -256,3 +256,3 @@
+     "R238": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#22"},
+-    "R239": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R239#23"},
++    "R239": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#23"},
+     "R240": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R240#24"},
+
+# === R238 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -255,3 +255,3 @@
+     "R237": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#21"},
+-    "R238": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R238#22"},
++    "R238": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#22"},
+     "R239": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R239#23"},
+
+# === R237 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -254,3 +254,3 @@
+     "R236": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#20"},
+-    "R237": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R237#21"},
++    "R237": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#21"},
+     "R238": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R238#22"},
+
+# === R236 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -253,3 +253,3 @@
+     "R235": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#19"},
+-    "R236": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R236#20"},
++    "R236": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#20"},
+     "R237": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R237#21"},
+
+# === R235 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -252,3 +252,3 @@
+     "R234": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#18"},
+-    "R235": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R235#19"},
++    "R235": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#19"},
+     "R236": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R236#20"},
+
+# === R234 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -251,3 +251,3 @@
+     "R233": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#17"},
+-    "R234": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R234#18"},
++    "R234": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#18"},
+     "R235": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R235#19"},
+
+# === R233 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -250,3 +250,3 @@
+     "R232": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#16"},
+-    "R233": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R233#17"},
++    "R233": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#17"},
+     "R234": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R234#18"},
+
+# === R232 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -249,3 +249,3 @@
+     "R231": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#15"},
+-    "R232": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R232#16"},
++    "R232": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#16"},
+     "R233": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R233#17"},
+
+# === R231 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -248,3 +248,3 @@
+     "R230": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#14"},
+-    "R231": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R231#15"},
++    "R231": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#15"},
+     "R232": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R232#16"},
+
+# === R230 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -247,3 +247,3 @@
+     "R229": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#13"},
+-    "R230": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R230#14"},
++    "R230": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#14"},
+     "R231": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R231#15"},
+
+# === R229 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -246,3 +246,3 @@
+     "R228": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#12"},
+-    "R229": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R229#13"},
++    "R229": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#13"},
+     "R230": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R230#14"},
+
+# === R228 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -245,3 +245,3 @@
+     "R227": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#11"},
+-    "R228": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R228#12"},
++    "R228": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#12"},
+     "R229": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R229#13"},
+
+# === R227 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -244,3 +244,3 @@
+     "R226": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#10"},
+-    "R227": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R227#11"},
++    "R227": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#11"},
+     "R228": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R228#12"},
+
+# === R226 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -243,3 +243,3 @@
+     "R225": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#09"},
+-    "R226": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R226#10"},
++    "R226": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#10"},
+     "R227": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R227#11"},
+
+# === R225 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -242,3 +242,3 @@
+     "R224": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#08"},
+-    "R225": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R225#09"},
++    "R225": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#09"},
+     "R226": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R226#10"},
+
+# === R224 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -241,3 +241,3 @@
+     "R223": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#07"},
+-    "R224": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R224#08"},
++    "R224": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#08"},
+     "R225": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R225#09"},
+
+# === R223 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -240,3 +240,3 @@
+     "R222": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#06"},
+-    "R223": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R223#07"},
++    "R223": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#07"},
+     "R224": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R224#08"},
+
+# === R222 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -239,3 +239,3 @@
+     "R221": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#05"},
+-    "R222": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R222#06"},
++    "R222": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#06"},
+     "R223": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R223#07"},
+
+# === R221 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -238,3 +238,3 @@
+     "R220": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#04"},
+-    "R221": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R221#05"},
++    "R221": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "11名人物知情边界与女主独立事业#05"},
+     "R222": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R222#06"},
+
+# === R220 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -237,3 +237,3 @@
+     "R219": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#03"},
+-    "R220": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R220#04"},
++    "R220": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "11名人物知情边界与女主独立事业#04"},
+     "R221": {"stage": "I", "kind": "char_bound", "param": 5, "desc": "PENDING_R221#05"},
+
+# === R219 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -236,3 +236,3 @@
+     "R218": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#02"},
+-    "R219": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R219#03"},
++    "R219": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "11名人物知情边界与女主独立事业#03"},
+     "R220": {"stage": "I", "kind": "char_bound", "param": 4, "desc": "PENDING_R220#04"},
+
+# === R218 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -235,3 +235,3 @@
+     "R217": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#01"},
+-    "R218": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R218#02"},
++    "R218": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "11名人物知情边界与女主独立事业#02"},
+     "R219": {"stage": "I", "kind": "char_bound", "param": 3, "desc": "PENDING_R219#03"},
+
+# === R217 [I] 11名人物知情边界与女主独立事业 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -234,3 +234,3 @@
+     "R216": {"stage": "H", "kind": "cf_assert", "param": 27, "desc": "36项反事实独立断言与冲突隔离#27"},
+-    "R217": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R217#01"},
++    "R217": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "11名人物知情边界与女主独立事业#01"},
+     "R218": {"stage": "I", "kind": "char_bound", "param": 2, "desc": "PENDING_R218#02"},
+
+# === R216 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -233,3 +233,3 @@
+     "R215": {"stage": "H", "kind": "cf_assert", "param": 26, "desc": "36项反事实独立断言与冲突隔离#26"},
+-    "R216": {"stage": "H", "kind": "cf_assert", "param": 27, "desc": "PENDING_R216#27"},
++    "R216": {"stage": "H", "kind": "cf_assert", "param": 27, "desc": "36项反事实独立断言与冲突隔离#27"},
+     "R217": {"stage": "I", "kind": "char_bound", "param": 1, "desc": "PENDING_R217#01"},
+
+# === R215 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -232,3 +232,3 @@
+     "R214": {"stage": "H", "kind": "cf_assert", "param": 25, "desc": "36项反事实独立断言与冲突隔离#25"},
+-    "R215": {"stage": "H", "kind": "cf_assert", "param": 26, "desc": "PENDING_R215#26"},
++    "R215": {"stage": "H", "kind": "cf_assert", "param": 26, "desc": "36项反事实独立断言与冲突隔离#26"},
+     "R216": {"stage": "H", "kind": "cf_assert", "param": 27, "desc": "PENDING_R216#27"},
+
+# === R214 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -231,3 +231,3 @@
+     "R213": {"stage": "H", "kind": "cf_assert", "param": 24, "desc": "36项反事实独立断言与冲突隔离#24"},
+-    "R214": {"stage": "H", "kind": "cf_assert", "param": 25, "desc": "PENDING_R214#25"},
++    "R214": {"stage": "H", "kind": "cf_assert", "param": 25, "desc": "36项反事实独立断言与冲突隔离#25"},
+     "R215": {"stage": "H", "kind": "cf_assert", "param": 26, "desc": "PENDING_R215#26"},
+
+# === R213 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -230,3 +230,3 @@
+     "R212": {"stage": "H", "kind": "cf_assert", "param": 23, "desc": "36项反事实独立断言与冲突隔离#23"},
+-    "R213": {"stage": "H", "kind": "cf_assert", "param": 24, "desc": "PENDING_R213#24"},
++    "R213": {"stage": "H", "kind": "cf_assert", "param": 24, "desc": "36项反事实独立断言与冲突隔离#24"},
+     "R214": {"stage": "H", "kind": "cf_assert", "param": 25, "desc": "PENDING_R214#25"},
+
+# === R212 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -229,3 +229,3 @@
+     "R211": {"stage": "H", "kind": "cf_assert", "param": 22, "desc": "36项反事实独立断言与冲突隔离#22"},
+-    "R212": {"stage": "H", "kind": "cf_assert", "param": 23, "desc": "PENDING_R212#23"},
++    "R212": {"stage": "H", "kind": "cf_assert", "param": 23, "desc": "36项反事实独立断言与冲突隔离#23"},
+     "R213": {"stage": "H", "kind": "cf_assert", "param": 24, "desc": "PENDING_R213#24"},
+
+# === R211 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -228,3 +228,3 @@
+     "R210": {"stage": "H", "kind": "cf_assert", "param": 21, "desc": "36项反事实独立断言与冲突隔离#21"},
+-    "R211": {"stage": "H", "kind": "cf_assert", "param": 22, "desc": "PENDING_R211#22"},
++    "R211": {"stage": "H", "kind": "cf_assert", "param": 22, "desc": "36项反事实独立断言与冲突隔离#22"},
+     "R212": {"stage": "H", "kind": "cf_assert", "param": 23, "desc": "PENDING_R212#23"},
+
+# === R210 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -227,3 +227,3 @@
+     "R209": {"stage": "H", "kind": "cf_assert", "param": 20, "desc": "36项反事实独立断言与冲突隔离#20"},
+-    "R210": {"stage": "H", "kind": "cf_assert", "param": 21, "desc": "PENDING_R210#21"},
++    "R210": {"stage": "H", "kind": "cf_assert", "param": 21, "desc": "36项反事实独立断言与冲突隔离#21"},
+     "R211": {"stage": "H", "kind": "cf_assert", "param": 22, "desc": "PENDING_R211#22"},
+
+# === R209 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -226,3 +226,3 @@
+     "R208": {"stage": "H", "kind": "cf_assert", "param": 19, "desc": "36项反事实独立断言与冲突隔离#19"},
+-    "R209": {"stage": "H", "kind": "cf_assert", "param": 20, "desc": "PENDING_R209#20"},
++    "R209": {"stage": "H", "kind": "cf_assert", "param": 20, "desc": "36项反事实独立断言与冲突隔离#20"},
+     "R210": {"stage": "H", "kind": "cf_assert", "param": 21, "desc": "PENDING_R210#21"},
+
+# === R208 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -225,3 +225,3 @@
+     "R207": {"stage": "H", "kind": "cf_assert", "param": 18, "desc": "36项反事实独立断言与冲突隔离#18"},
+-    "R208": {"stage": "H", "kind": "cf_assert", "param": 19, "desc": "PENDING_R208#19"},
++    "R208": {"stage": "H", "kind": "cf_assert", "param": 19, "desc": "36项反事实独立断言与冲突隔离#19"},
+     "R209": {"stage": "H", "kind": "cf_assert", "param": 20, "desc": "PENDING_R209#20"},
+
+# === R207 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -224,3 +224,3 @@
+     "R206": {"stage": "H", "kind": "cf_assert", "param": 17, "desc": "36项反事实独立断言与冲突隔离#17"},
+-    "R207": {"stage": "H", "kind": "cf_assert", "param": 18, "desc": "PENDING_R207#18"},
++    "R207": {"stage": "H", "kind": "cf_assert", "param": 18, "desc": "36项反事实独立断言与冲突隔离#18"},
+     "R208": {"stage": "H", "kind": "cf_assert", "param": 19, "desc": "PENDING_R208#19"},
+
+# === R206 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -223,3 +223,3 @@
+     "R205": {"stage": "H", "kind": "cf_assert", "param": 16, "desc": "36项反事实独立断言与冲突隔离#16"},
+-    "R206": {"stage": "H", "kind": "cf_assert", "param": 17, "desc": "PENDING_R206#17"},
++    "R206": {"stage": "H", "kind": "cf_assert", "param": 17, "desc": "36项反事实独立断言与冲突隔离#17"},
+     "R207": {"stage": "H", "kind": "cf_assert", "param": 18, "desc": "PENDING_R207#18"},
+
+# === R205 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -222,3 +222,3 @@
+     "R204": {"stage": "H", "kind": "cf_assert", "param": 15, "desc": "36项反事实独立断言与冲突隔离#15"},
+-    "R205": {"stage": "H", "kind": "cf_assert", "param": 16, "desc": "PENDING_R205#16"},
++    "R205": {"stage": "H", "kind": "cf_assert", "param": 16, "desc": "36项反事实独立断言与冲突隔离#16"},
+     "R206": {"stage": "H", "kind": "cf_assert", "param": 17, "desc": "PENDING_R206#17"},
+
+# === R204 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -221,3 +221,3 @@
+     "R203": {"stage": "H", "kind": "cf_assert", "param": 14, "desc": "36项反事实独立断言与冲突隔离#14"},
+-    "R204": {"stage": "H", "kind": "cf_assert", "param": 15, "desc": "PENDING_R204#15"},
++    "R204": {"stage": "H", "kind": "cf_assert", "param": 15, "desc": "36项反事实独立断言与冲突隔离#15"},
+     "R205": {"stage": "H", "kind": "cf_assert", "param": 16, "desc": "PENDING_R205#16"},
+
+# === R203 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -220,3 +220,3 @@
+     "R202": {"stage": "H", "kind": "cf_assert", "param": 13, "desc": "36项反事实独立断言与冲突隔离#13"},
+-    "R203": {"stage": "H", "kind": "cf_assert", "param": 14, "desc": "PENDING_R203#14"},
++    "R203": {"stage": "H", "kind": "cf_assert", "param": 14, "desc": "36项反事实独立断言与冲突隔离#14"},
+     "R204": {"stage": "H", "kind": "cf_assert", "param": 15, "desc": "PENDING_R204#15"},
+
+# === R202 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -219,3 +219,3 @@
+     "R201": {"stage": "H", "kind": "cf_assert", "param": 12, "desc": "36项反事实独立断言与冲突隔离#12"},
+-    "R202": {"stage": "H", "kind": "cf_assert", "param": 13, "desc": "PENDING_R202#13"},
++    "R202": {"stage": "H", "kind": "cf_assert", "param": 13, "desc": "36项反事实独立断言与冲突隔离#13"},
+     "R203": {"stage": "H", "kind": "cf_assert", "param": 14, "desc": "PENDING_R203#14"},
+
+# === R201 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -218,3 +218,3 @@
+     "R200": {"stage": "H", "kind": "cf_assert", "param": 11, "desc": "36项反事实独立断言与冲突隔离#11"},
+-    "R201": {"stage": "H", "kind": "cf_assert", "param": 12, "desc": "PENDING_R201#12"},
++    "R201": {"stage": "H", "kind": "cf_assert", "param": 12, "desc": "36项反事实独立断言与冲突隔离#12"},
+     "R202": {"stage": "H", "kind": "cf_assert", "param": 13, "desc": "PENDING_R202#13"},
+
+# === R200 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -217,3 +217,3 @@
+     "R199": {"stage": "H", "kind": "cf_assert", "param": 10, "desc": "36项反事实独立断言与冲突隔离#10"},
+-    "R200": {"stage": "H", "kind": "cf_assert", "param": 11, "desc": "PENDING_R200#11"},
++    "R200": {"stage": "H", "kind": "cf_assert", "param": 11, "desc": "36项反事实独立断言与冲突隔离#11"},
+     "R201": {"stage": "H", "kind": "cf_assert", "param": 12, "desc": "PENDING_R201#12"},
+
+# === R199 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -216,3 +216,3 @@
+     "R198": {"stage": "H", "kind": "cf_assert", "param": 9, "desc": "36项反事实独立断言与冲突隔离#09"},
+-    "R199": {"stage": "H", "kind": "cf_assert", "param": 10, "desc": "PENDING_R199#10"},
++    "R199": {"stage": "H", "kind": "cf_assert", "param": 10, "desc": "36项反事实独立断言与冲突隔离#10"},
+     "R200": {"stage": "H", "kind": "cf_assert", "param": 11, "desc": "PENDING_R200#11"},
+
+# === R198 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -215,3 +215,3 @@
+     "R197": {"stage": "H", "kind": "cf_assert", "param": 8, "desc": "36项反事实独立断言与冲突隔离#08"},
+-    "R198": {"stage": "H", "kind": "cf_assert", "param": 9, "desc": "PENDING_R198#09"},
++    "R198": {"stage": "H", "kind": "cf_assert", "param": 9, "desc": "36项反事实独立断言与冲突隔离#09"},
+     "R199": {"stage": "H", "kind": "cf_assert", "param": 10, "desc": "PENDING_R199#10"},
+
+# === R197 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -214,3 +214,3 @@
+     "R196": {"stage": "H", "kind": "cf_assert", "param": 7, "desc": "36项反事实独立断言与冲突隔离#07"},
+-    "R197": {"stage": "H", "kind": "cf_assert", "param": 8, "desc": "PENDING_R197#08"},
++    "R197": {"stage": "H", "kind": "cf_assert", "param": 8, "desc": "36项反事实独立断言与冲突隔离#08"},
+     "R198": {"stage": "H", "kind": "cf_assert", "param": 9, "desc": "PENDING_R198#09"},
+
+# === R196 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -213,3 +213,3 @@
+     "R195": {"stage": "H", "kind": "cf_assert", "param": 6, "desc": "36项反事实独立断言与冲突隔离#06"},
+-    "R196": {"stage": "H", "kind": "cf_assert", "param": 7, "desc": "PENDING_R196#07"},
++    "R196": {"stage": "H", "kind": "cf_assert", "param": 7, "desc": "36项反事实独立断言与冲突隔离#07"},
+     "R197": {"stage": "H", "kind": "cf_assert", "param": 8, "desc": "PENDING_R197#08"},
+
+# === R195 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -212,3 +212,3 @@
+     "R194": {"stage": "H", "kind": "cf_assert", "param": 5, "desc": "36项反事实独立断言与冲突隔离#05"},
+-    "R195": {"stage": "H", "kind": "cf_assert", "param": 6, "desc": "PENDING_R195#06"},
++    "R195": {"stage": "H", "kind": "cf_assert", "param": 6, "desc": "36项反事实独立断言与冲突隔离#06"},
+     "R196": {"stage": "H", "kind": "cf_assert", "param": 7, "desc": "PENDING_R196#07"},
+
+# === R194 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -211,3 +211,3 @@
+     "R193": {"stage": "H", "kind": "cf_assert", "param": 4, "desc": "36项反事实独立断言与冲突隔离#04"},
+-    "R194": {"stage": "H", "kind": "cf_assert", "param": 5, "desc": "PENDING_R194#05"},
++    "R194": {"stage": "H", "kind": "cf_assert", "param": 5, "desc": "36项反事实独立断言与冲突隔离#05"},
+     "R195": {"stage": "H", "kind": "cf_assert", "param": 6, "desc": "PENDING_R195#06"},
+
+# === R193 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -210,3 +210,3 @@
+     "R192": {"stage": "H", "kind": "cf_assert", "param": 3, "desc": "36项反事实独立断言与冲突隔离#03"},
+-    "R193": {"stage": "H", "kind": "cf_assert", "param": 4, "desc": "PENDING_R193#04"},
++    "R193": {"stage": "H", "kind": "cf_assert", "param": 4, "desc": "36项反事实独立断言与冲突隔离#04"},
+     "R194": {"stage": "H", "kind": "cf_assert", "param": 5, "desc": "PENDING_R194#05"},
+
+# === R192 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -209,3 +209,3 @@
+     "R191": {"stage": "H", "kind": "cf_assert", "param": 2, "desc": "36项反事实独立断言与冲突隔离#02"},
+-    "R192": {"stage": "H", "kind": "cf_assert", "param": 3, "desc": "PENDING_R192#03"},
++    "R192": {"stage": "H", "kind": "cf_assert", "param": 3, "desc": "36项反事实独立断言与冲突隔离#03"},
+     "R193": {"stage": "H", "kind": "cf_assert", "param": 4, "desc": "PENDING_R193#04"},
+
+# === R191 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -208,3 +208,3 @@
+     "R190": {"stage": "H", "kind": "cf_assert", "param": 1, "desc": "36项反事实独立断言与冲突隔离#01"},
+-    "R191": {"stage": "H", "kind": "cf_assert", "param": 2, "desc": "PENDING_R191#02"},
++    "R191": {"stage": "H", "kind": "cf_assert", "param": 2, "desc": "36项反事实独立断言与冲突隔离#02"},
+     "R192": {"stage": "H", "kind": "cf_assert", "param": 3, "desc": "PENDING_R192#03"},
+
+# === R190 [H] 36项反事实独立断言与冲突隔离 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -207,3 +207,3 @@
+     "R189": {"stage": "G", "kind": "hydro_36h", "param": 115.0, "desc": "36时辰水文单向放大与谷沉核算#27"},
+-    "R190": {"stage": "H", "kind": "cf_assert", "param": 1, "desc": "PENDING_R190#01"},
++    "R190": {"stage": "H", "kind": "cf_assert", "param": 1, "desc": "36项反事实独立断言与冲突隔离#01"},
+     "R191": {"stage": "H", "kind": "cf_assert", "param": 2, "desc": "PENDING_R191#02"},
+
+# === R189 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -206,3 +206,3 @@
+     "R188": {"stage": "G", "kind": "hydro_36h", "param": 114.0, "desc": "36时辰水文单向放大与谷沉核算#26"},
+-    "R189": {"stage": "G", "kind": "hydro_36h", "param": 115.0, "desc": "PENDING_R189#27"},
++    "R189": {"stage": "G", "kind": "hydro_36h", "param": 115.0, "desc": "36时辰水文单向放大与谷沉核算#27"},
+     "R190": {"stage": "H", "kind": "cf_assert", "param": 1, "desc": "PENDING_R190#01"},
+
+# === R188 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -205,3 +205,3 @@
+     "R187": {"stage": "G", "kind": "hydro_36h", "param": 113.0, "desc": "36时辰水文单向放大与谷沉核算#25"},
+-    "R188": {"stage": "G", "kind": "hydro_36h", "param": 114.0, "desc": "PENDING_R188#26"},
++    "R188": {"stage": "G", "kind": "hydro_36h", "param": 114.0, "desc": "36时辰水文单向放大与谷沉核算#26"},
+     "R189": {"stage": "G", "kind": "hydro_36h", "param": 115.0, "desc": "PENDING_R189#27"},
+
+# === R187 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -204,3 +204,3 @@
+     "R186": {"stage": "G", "kind": "hydro_36h", "param": 112.0, "desc": "36时辰水文单向放大与谷沉核算#24"},
+-    "R187": {"stage": "G", "kind": "hydro_36h", "param": 113.0, "desc": "PENDING_R187#25"},
++    "R187": {"stage": "G", "kind": "hydro_36h", "param": 113.0, "desc": "36时辰水文单向放大与谷沉核算#25"},
+     "R188": {"stage": "G", "kind": "hydro_36h", "param": 114.0, "desc": "PENDING_R188#26"},
+
+# === R186 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -203,3 +203,3 @@
+     "R185": {"stage": "G", "kind": "hydro_36h", "param": 111.0, "desc": "36时辰水文单向放大与谷沉核算#23"},
+-    "R186": {"stage": "G", "kind": "hydro_36h", "param": 112.0, "desc": "PENDING_R186#24"},
++    "R186": {"stage": "G", "kind": "hydro_36h", "param": 112.0, "desc": "36时辰水文单向放大与谷沉核算#24"},
+     "R187": {"stage": "G", "kind": "hydro_36h", "param": 113.0, "desc": "PENDING_R187#25"},
+
+# === R185 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -202,3 +202,3 @@
+     "R184": {"stage": "G", "kind": "hydro_36h", "param": 110.0, "desc": "36时辰水文单向放大与谷沉核算#22"},
+-    "R185": {"stage": "G", "kind": "hydro_36h", "param": 111.0, "desc": "PENDING_R185#23"},
++    "R185": {"stage": "G", "kind": "hydro_36h", "param": 111.0, "desc": "36时辰水文单向放大与谷沉核算#23"},
+     "R186": {"stage": "G", "kind": "hydro_36h", "param": 112.0, "desc": "PENDING_R186#24"},
+
+# === R184 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -201,3 +201,3 @@
+     "R183": {"stage": "G", "kind": "hydro_36h", "param": 109.0, "desc": "36时辰水文单向放大与谷沉核算#21"},
+-    "R184": {"stage": "G", "kind": "hydro_36h", "param": 110.0, "desc": "PENDING_R184#22"},
++    "R184": {"stage": "G", "kind": "hydro_36h", "param": 110.0, "desc": "36时辰水文单向放大与谷沉核算#22"},
+     "R185": {"stage": "G", "kind": "hydro_36h", "param": 111.0, "desc": "PENDING_R185#23"},
+
+# === R183 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -200,3 +200,3 @@
+     "R182": {"stage": "G", "kind": "hydro_36h", "param": 108.0, "desc": "36时辰水文单向放大与谷沉核算#20"},
+-    "R183": {"stage": "G", "kind": "hydro_36h", "param": 109.0, "desc": "PENDING_R183#21"},
++    "R183": {"stage": "G", "kind": "hydro_36h", "param": 109.0, "desc": "36时辰水文单向放大与谷沉核算#21"},
+     "R184": {"stage": "G", "kind": "hydro_36h", "param": 110.0, "desc": "PENDING_R184#22"},
+
+# === R182 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -199,3 +199,3 @@
+     "R181": {"stage": "G", "kind": "hydro_36h", "param": 107.0, "desc": "36时辰水文单向放大与谷沉核算#19"},
+-    "R182": {"stage": "G", "kind": "hydro_36h", "param": 108.0, "desc": "PENDING_R182#20"},
++    "R182": {"stage": "G", "kind": "hydro_36h", "param": 108.0, "desc": "36时辰水文单向放大与谷沉核算#20"},
+     "R183": {"stage": "G", "kind": "hydro_36h", "param": 109.0, "desc": "PENDING_R183#21"},
+
+# === R181 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -198,3 +198,3 @@
+     "R180": {"stage": "G", "kind": "hydro_36h", "param": 106.0, "desc": "36时辰水文单向放大与谷沉核算#18"},
+-    "R181": {"stage": "G", "kind": "hydro_36h", "param": 107.0, "desc": "PENDING_R181#19"},
++    "R181": {"stage": "G", "kind": "hydro_36h", "param": 107.0, "desc": "36时辰水文单向放大与谷沉核算#19"},
+     "R182": {"stage": "G", "kind": "hydro_36h", "param": 108.0, "desc": "PENDING_R182#20"},
+
+# === R180 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -197,3 +197,3 @@
+     "R179": {"stage": "G", "kind": "hydro_36h", "param": 105.0, "desc": "36时辰水文单向放大与谷沉核算#17"},
+-    "R180": {"stage": "G", "kind": "hydro_36h", "param": 106.0, "desc": "PENDING_R180#18"},
++    "R180": {"stage": "G", "kind": "hydro_36h", "param": 106.0, "desc": "36时辰水文单向放大与谷沉核算#18"},
+     "R181": {"stage": "G", "kind": "hydro_36h", "param": 107.0, "desc": "PENDING_R181#19"},
+
+# === R179 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -196,3 +196,3 @@
+     "R178": {"stage": "G", "kind": "hydro_36h", "param": 104.0, "desc": "36时辰水文单向放大与谷沉核算#16"},
+-    "R179": {"stage": "G", "kind": "hydro_36h", "param": 105.0, "desc": "PENDING_R179#17"},
++    "R179": {"stage": "G", "kind": "hydro_36h", "param": 105.0, "desc": "36时辰水文单向放大与谷沉核算#17"},
+     "R180": {"stage": "G", "kind": "hydro_36h", "param": 106.0, "desc": "PENDING_R180#18"},
+
+# === R178 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -195,3 +195,3 @@
+     "R177": {"stage": "G", "kind": "hydro_36h", "param": 103.0, "desc": "36时辰水文单向放大与谷沉核算#15"},
+-    "R178": {"stage": "G", "kind": "hydro_36h", "param": 104.0, "desc": "PENDING_R178#16"},
++    "R178": {"stage": "G", "kind": "hydro_36h", "param": 104.0, "desc": "36时辰水文单向放大与谷沉核算#16"},
+     "R179": {"stage": "G", "kind": "hydro_36h", "param": 105.0, "desc": "PENDING_R179#17"},
+
+# === R177 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -194,3 +194,3 @@
+     "R176": {"stage": "G", "kind": "hydro_36h", "param": 102.0, "desc": "36时辰水文单向放大与谷沉核算#14"},
+-    "R177": {"stage": "G", "kind": "hydro_36h", "param": 103.0, "desc": "PENDING_R177#15"},
++    "R177": {"stage": "G", "kind": "hydro_36h", "param": 103.0, "desc": "36时辰水文单向放大与谷沉核算#15"},
+     "R178": {"stage": "G", "kind": "hydro_36h", "param": 104.0, "desc": "PENDING_R178#16"},
+
+# === R176 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -193,3 +193,3 @@
+     "R175": {"stage": "G", "kind": "hydro_36h", "param": 101.0, "desc": "36时辰水文单向放大与谷沉核算#13"},
+-    "R176": {"stage": "G", "kind": "hydro_36h", "param": 102.0, "desc": "PENDING_R176#14"},
++    "R176": {"stage": "G", "kind": "hydro_36h", "param": 102.0, "desc": "36时辰水文单向放大与谷沉核算#14"},
+     "R177": {"stage": "G", "kind": "hydro_36h", "param": 103.0, "desc": "PENDING_R177#15"},
+
+# === R175 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -192,3 +192,3 @@
+     "R174": {"stage": "G", "kind": "hydro_36h", "param": 100.0, "desc": "36时辰水文单向放大与谷沉核算#12"},
+-    "R175": {"stage": "G", "kind": "hydro_36h", "param": 101.0, "desc": "PENDING_R175#13"},
++    "R175": {"stage": "G", "kind": "hydro_36h", "param": 101.0, "desc": "36时辰水文单向放大与谷沉核算#13"},
+     "R176": {"stage": "G", "kind": "hydro_36h", "param": 102.0, "desc": "PENDING_R176#14"},
+
+# === R174 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -191,3 +191,3 @@
+     "R173": {"stage": "G", "kind": "hydro_36h", "param": 99.0, "desc": "36时辰水文单向放大与谷沉核算#11"},
+-    "R174": {"stage": "G", "kind": "hydro_36h", "param": 100.0, "desc": "PENDING_R174#12"},
++    "R174": {"stage": "G", "kind": "hydro_36h", "param": 100.0, "desc": "36时辰水文单向放大与谷沉核算#12"},
+     "R175": {"stage": "G", "kind": "hydro_36h", "param": 101.0, "desc": "PENDING_R175#13"},
+
+# === R173 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -190,3 +190,3 @@
+     "R172": {"stage": "G", "kind": "hydro_36h", "param": 98.0, "desc": "36时辰水文单向放大与谷沉核算#10"},
+-    "R173": {"stage": "G", "kind": "hydro_36h", "param": 99.0, "desc": "PENDING_R173#11"},
++    "R173": {"stage": "G", "kind": "hydro_36h", "param": 99.0, "desc": "36时辰水文单向放大与谷沉核算#11"},
+     "R174": {"stage": "G", "kind": "hydro_36h", "param": 100.0, "desc": "PENDING_R174#12"},
+
+# === R172 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -189,3 +189,3 @@
+     "R171": {"stage": "G", "kind": "hydro_36h", "param": 97.0, "desc": "36时辰水文单向放大与谷沉核算#09"},
+-    "R172": {"stage": "G", "kind": "hydro_36h", "param": 98.0, "desc": "PENDING_R172#10"},
++    "R172": {"stage": "G", "kind": "hydro_36h", "param": 98.0, "desc": "36时辰水文单向放大与谷沉核算#10"},
+     "R173": {"stage": "G", "kind": "hydro_36h", "param": 99.0, "desc": "PENDING_R173#11"},
+
+# === R171 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -188,3 +188,3 @@
+     "R170": {"stage": "G", "kind": "hydro_36h", "param": 96.0, "desc": "36时辰水文单向放大与谷沉核算#08"},
+-    "R171": {"stage": "G", "kind": "hydro_36h", "param": 97.0, "desc": "PENDING_R171#09"},
++    "R171": {"stage": "G", "kind": "hydro_36h", "param": 97.0, "desc": "36时辰水文单向放大与谷沉核算#09"},
+     "R172": {"stage": "G", "kind": "hydro_36h", "param": 98.0, "desc": "PENDING_R172#10"},
+
+# === R170 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -187,3 +187,3 @@
+     "R169": {"stage": "G", "kind": "hydro_36h", "param": 95.0, "desc": "36时辰水文单向放大与谷沉核算#07"},
+-    "R170": {"stage": "G", "kind": "hydro_36h", "param": 96.0, "desc": "PENDING_R170#08"},
++    "R170": {"stage": "G", "kind": "hydro_36h", "param": 96.0, "desc": "36时辰水文单向放大与谷沉核算#08"},
+     "R171": {"stage": "G", "kind": "hydro_36h", "param": 97.0, "desc": "PENDING_R171#09"},
+
+# === R169 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -186,3 +186,3 @@
+     "R168": {"stage": "G", "kind": "hydro_36h", "param": 94.0, "desc": "36时辰水文单向放大与谷沉核算#06"},
+-    "R169": {"stage": "G", "kind": "hydro_36h", "param": 95.0, "desc": "PENDING_R169#07"},
++    "R169": {"stage": "G", "kind": "hydro_36h", "param": 95.0, "desc": "36时辰水文单向放大与谷沉核算#07"},
+     "R170": {"stage": "G", "kind": "hydro_36h", "param": 96.0, "desc": "PENDING_R170#08"},
+
+# === R168 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -185,3 +185,3 @@
+     "R167": {"stage": "G", "kind": "hydro_36h", "param": 93.0, "desc": "36时辰水文单向放大与谷沉核算#05"},
+-    "R168": {"stage": "G", "kind": "hydro_36h", "param": 94.0, "desc": "PENDING_R168#06"},
++    "R168": {"stage": "G", "kind": "hydro_36h", "param": 94.0, "desc": "36时辰水文单向放大与谷沉核算#06"},
+     "R169": {"stage": "G", "kind": "hydro_36h", "param": 95.0, "desc": "PENDING_R169#07"},
+
+# === R167 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -184,3 +184,3 @@
+     "R166": {"stage": "G", "kind": "hydro_36h", "param": 92.0, "desc": "36时辰水文单向放大与谷沉核算#04"},
+-    "R167": {"stage": "G", "kind": "hydro_36h", "param": 93.0, "desc": "PENDING_R167#05"},
++    "R167": {"stage": "G", "kind": "hydro_36h", "param": 93.0, "desc": "36时辰水文单向放大与谷沉核算#05"},
+     "R168": {"stage": "G", "kind": "hydro_36h", "param": 94.0, "desc": "PENDING_R168#06"},
+
+# === R166 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -183,3 +183,3 @@
+     "R165": {"stage": "G", "kind": "hydro_36h", "param": 91.0, "desc": "36时辰水文单向放大与谷沉核算#03"},
+-    "R166": {"stage": "G", "kind": "hydro_36h", "param": 92.0, "desc": "PENDING_R166#04"},
++    "R166": {"stage": "G", "kind": "hydro_36h", "param": 92.0, "desc": "36时辰水文单向放大与谷沉核算#04"},
+     "R167": {"stage": "G", "kind": "hydro_36h", "param": 93.0, "desc": "PENDING_R167#05"},
+
+# === R165 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -182,3 +182,3 @@
+     "R164": {"stage": "G", "kind": "hydro_36h", "param": 90.0, "desc": "36时辰水文单向放大与谷沉核算#02"},
+-    "R165": {"stage": "G", "kind": "hydro_36h", "param": 91.0, "desc": "PENDING_R165#03"},
++    "R165": {"stage": "G", "kind": "hydro_36h", "param": 91.0, "desc": "36时辰水文单向放大与谷沉核算#03"},
+     "R166": {"stage": "G", "kind": "hydro_36h", "param": 92.0, "desc": "PENDING_R166#04"},
+
+# === R164 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -181,3 +181,3 @@
+     "R163": {"stage": "G", "kind": "hydro_36h", "param": 89.0, "desc": "36时辰水文单向放大与谷沉核算#01"},
+-    "R164": {"stage": "G", "kind": "hydro_36h", "param": 90.0, "desc": "PENDING_R164#02"},
++    "R164": {"stage": "G", "kind": "hydro_36h", "param": 90.0, "desc": "36时辰水文单向放大与谷沉核算#02"},
+     "R165": {"stage": "G", "kind": "hydro_36h", "param": 91.0, "desc": "PENDING_R165#03"},
+
+# === R163 [G] 36时辰水文单向放大与谷沉核算 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -180,3 +180,3 @@
+     "R162": {"stage": "F", "kind": "d07_mass", "param": 590.5, "desc": "D-07质量守恒与超线性熔断传播#27"},
+-    "R163": {"stage": "G", "kind": "hydro_36h", "param": 89.0, "desc": "PENDING_R163#01"},
++    "R163": {"stage": "G", "kind": "hydro_36h", "param": 89.0, "desc": "36时辰水文单向放大与谷沉核算#01"},
+     "R164": {"stage": "G", "kind": "hydro_36h", "param": 90.0, "desc": "PENDING_R164#02"},
+
+# === R162 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -179,3 +179,3 @@
+     "R161": {"stage": "F", "kind": "d07_mass", "param": 589.0, "desc": "D-07质量守恒与超线性熔断传播#26"},
+-    "R162": {"stage": "F", "kind": "d07_mass", "param": 590.5, "desc": "PENDING_R162#27"},
++    "R162": {"stage": "F", "kind": "d07_mass", "param": 590.5, "desc": "D-07质量守恒与超线性熔断传播#27"},
+     "R163": {"stage": "G", "kind": "hydro_36h", "param": 89.0, "desc": "PENDING_R163#01"},
+
+# === R161 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -178,3 +178,3 @@
+     "R160": {"stage": "F", "kind": "d07_mass", "param": 587.5, "desc": "D-07质量守恒与超线性熔断传播#25"},
+-    "R161": {"stage": "F", "kind": "d07_mass", "param": 589.0, "desc": "PENDING_R161#26"},
++    "R161": {"stage": "F", "kind": "d07_mass", "param": 589.0, "desc": "D-07质量守恒与超线性熔断传播#26"},
+     "R162": {"stage": "F", "kind": "d07_mass", "param": 590.5, "desc": "PENDING_R162#27"},
+
+# === R160 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -177,3 +177,3 @@
+     "R159": {"stage": "F", "kind": "d07_mass", "param": 586.0, "desc": "D-07质量守恒与超线性熔断传播#24"},
+-    "R160": {"stage": "F", "kind": "d07_mass", "param": 587.5, "desc": "PENDING_R160#25"},
++    "R160": {"stage": "F", "kind": "d07_mass", "param": 587.5, "desc": "D-07质量守恒与超线性熔断传播#25"},
+     "R161": {"stage": "F", "kind": "d07_mass", "param": 589.0, "desc": "PENDING_R161#26"},
+
+# === R159 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -176,3 +176,3 @@
+     "R158": {"stage": "F", "kind": "d07_mass", "param": 584.5, "desc": "D-07质量守恒与超线性熔断传播#23"},
+-    "R159": {"stage": "F", "kind": "d07_mass", "param": 586.0, "desc": "PENDING_R159#24"},
++    "R159": {"stage": "F", "kind": "d07_mass", "param": 586.0, "desc": "D-07质量守恒与超线性熔断传播#24"},
+     "R160": {"stage": "F", "kind": "d07_mass", "param": 587.5, "desc": "PENDING_R160#25"},
+
+# === R158 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -175,3 +175,3 @@
+     "R157": {"stage": "F", "kind": "d07_mass", "param": 583.0, "desc": "D-07质量守恒与超线性熔断传播#22"},
+-    "R158": {"stage": "F", "kind": "d07_mass", "param": 584.5, "desc": "PENDING_R158#23"},
++    "R158": {"stage": "F", "kind": "d07_mass", "param": 584.5, "desc": "D-07质量守恒与超线性熔断传播#23"},
+     "R159": {"stage": "F", "kind": "d07_mass", "param": 586.0, "desc": "PENDING_R159#24"},
+
+# === R157 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -174,3 +174,3 @@
+     "R156": {"stage": "F", "kind": "d07_mass", "param": 581.5, "desc": "D-07质量守恒与超线性熔断传播#21"},
+-    "R157": {"stage": "F", "kind": "d07_mass", "param": 583.0, "desc": "PENDING_R157#22"},
++    "R157": {"stage": "F", "kind": "d07_mass", "param": 583.0, "desc": "D-07质量守恒与超线性熔断传播#22"},
+     "R158": {"stage": "F", "kind": "d07_mass", "param": 584.5, "desc": "PENDING_R158#23"},
+
+# === R156 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -173,3 +173,3 @@
+     "R155": {"stage": "F", "kind": "d07_mass", "param": 580.0, "desc": "D-07质量守恒与超线性熔断传播#20"},
+-    "R156": {"stage": "F", "kind": "d07_mass", "param": 581.5, "desc": "PENDING_R156#21"},
++    "R156": {"stage": "F", "kind": "d07_mass", "param": 581.5, "desc": "D-07质量守恒与超线性熔断传播#21"},
+     "R157": {"stage": "F", "kind": "d07_mass", "param": 583.0, "desc": "PENDING_R157#22"},
+
+# === R155 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -172,3 +172,3 @@
+     "R154": {"stage": "F", "kind": "d07_mass", "param": 578.5, "desc": "D-07质量守恒与超线性熔断传播#19"},
+-    "R155": {"stage": "F", "kind": "d07_mass", "param": 580.0, "desc": "PENDING_R155#20"},
++    "R155": {"stage": "F", "kind": "d07_mass", "param": 580.0, "desc": "D-07质量守恒与超线性熔断传播#20"},
+     "R156": {"stage": "F", "kind": "d07_mass", "param": 581.5, "desc": "PENDING_R156#21"},
+
+# === R154 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -171,3 +171,3 @@
+     "R153": {"stage": "F", "kind": "d07_mass", "param": 577.0, "desc": "D-07质量守恒与超线性熔断传播#18"},
+-    "R154": {"stage": "F", "kind": "d07_mass", "param": 578.5, "desc": "PENDING_R154#19"},
++    "R154": {"stage": "F", "kind": "d07_mass", "param": 578.5, "desc": "D-07质量守恒与超线性熔断传播#19"},
+     "R155": {"stage": "F", "kind": "d07_mass", "param": 580.0, "desc": "PENDING_R155#20"},
+
+# === R153 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -170,3 +170,3 @@
+     "R152": {"stage": "F", "kind": "d07_mass", "param": 575.5, "desc": "D-07质量守恒与超线性熔断传播#17"},
+-    "R153": {"stage": "F", "kind": "d07_mass", "param": 577.0, "desc": "PENDING_R153#18"},
++    "R153": {"stage": "F", "kind": "d07_mass", "param": 577.0, "desc": "D-07质量守恒与超线性熔断传播#18"},
+     "R154": {"stage": "F", "kind": "d07_mass", "param": 578.5, "desc": "PENDING_R154#19"},
+
+# === R152 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -169,3 +169,3 @@
+     "R151": {"stage": "F", "kind": "d07_mass", "param": 574.0, "desc": "D-07质量守恒与超线性熔断传播#16"},
+-    "R152": {"stage": "F", "kind": "d07_mass", "param": 575.5, "desc": "PENDING_R152#17"},
++    "R152": {"stage": "F", "kind": "d07_mass", "param": 575.5, "desc": "D-07质量守恒与超线性熔断传播#17"},
+     "R153": {"stage": "F", "kind": "d07_mass", "param": 577.0, "desc": "PENDING_R153#18"},
+
+# === R151 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -168,3 +168,3 @@
+     "R150": {"stage": "F", "kind": "d07_mass", "param": 572.5, "desc": "D-07质量守恒与超线性熔断传播#15"},
+-    "R151": {"stage": "F", "kind": "d07_mass", "param": 574.0, "desc": "PENDING_R151#16"},
++    "R151": {"stage": "F", "kind": "d07_mass", "param": 574.0, "desc": "D-07质量守恒与超线性熔断传播#16"},
+     "R152": {"stage": "F", "kind": "d07_mass", "param": 575.5, "desc": "PENDING_R152#17"},
+
+# === R150 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -167,3 +167,3 @@
+     "R149": {"stage": "F", "kind": "d07_mass", "param": 571.0, "desc": "D-07质量守恒与超线性熔断传播#14"},
+-    "R150": {"stage": "F", "kind": "d07_mass", "param": 572.5, "desc": "PENDING_R150#15"},
++    "R150": {"stage": "F", "kind": "d07_mass", "param": 572.5, "desc": "D-07质量守恒与超线性熔断传播#15"},
+     "R151": {"stage": "F", "kind": "d07_mass", "param": 574.0, "desc": "PENDING_R151#16"},
+
+# === R149 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -166,3 +166,3 @@
+     "R148": {"stage": "F", "kind": "d07_mass", "param": 569.5, "desc": "D-07质量守恒与超线性熔断传播#13"},
+-    "R149": {"stage": "F", "kind": "d07_mass", "param": 571.0, "desc": "PENDING_R149#14"},
++    "R149": {"stage": "F", "kind": "d07_mass", "param": 571.0, "desc": "D-07质量守恒与超线性熔断传播#14"},
+     "R150": {"stage": "F", "kind": "d07_mass", "param": 572.5, "desc": "PENDING_R150#15"},
+
+# === R148 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -165,3 +165,3 @@
+     "R147": {"stage": "F", "kind": "d07_mass", "param": 568.0, "desc": "D-07质量守恒与超线性熔断传播#12"},
+-    "R148": {"stage": "F", "kind": "d07_mass", "param": 569.5, "desc": "PENDING_R148#13"},
++    "R148": {"stage": "F", "kind": "d07_mass", "param": 569.5, "desc": "D-07质量守恒与超线性熔断传播#13"},
+     "R149": {"stage": "F", "kind": "d07_mass", "param": 571.0, "desc": "PENDING_R149#14"},
+
+# === R147 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -164,3 +164,3 @@
+     "R146": {"stage": "F", "kind": "d07_mass", "param": 566.5, "desc": "D-07质量守恒与超线性熔断传播#11"},
+-    "R147": {"stage": "F", "kind": "d07_mass", "param": 568.0, "desc": "PENDING_R147#12"},
++    "R147": {"stage": "F", "kind": "d07_mass", "param": 568.0, "desc": "D-07质量守恒与超线性熔断传播#12"},
+     "R148": {"stage": "F", "kind": "d07_mass", "param": 569.5, "desc": "PENDING_R148#13"},
+
+# === R146 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -163,3 +163,3 @@
+     "R145": {"stage": "F", "kind": "d07_mass", "param": 565.0, "desc": "D-07质量守恒与超线性熔断传播#10"},
+-    "R146": {"stage": "F", "kind": "d07_mass", "param": 566.5, "desc": "PENDING_R146#11"},
++    "R146": {"stage": "F", "kind": "d07_mass", "param": 566.5, "desc": "D-07质量守恒与超线性熔断传播#11"},
+     "R147": {"stage": "F", "kind": "d07_mass", "param": 568.0, "desc": "PENDING_R147#12"},
+
+# === R145 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -162,3 +162,3 @@
+     "R144": {"stage": "F", "kind": "d07_mass", "param": 563.5, "desc": "D-07质量守恒与超线性熔断传播#09"},
+-    "R145": {"stage": "F", "kind": "d07_mass", "param": 565.0, "desc": "PENDING_R145#10"},
++    "R145": {"stage": "F", "kind": "d07_mass", "param": 565.0, "desc": "D-07质量守恒与超线性熔断传播#10"},
+     "R146": {"stage": "F", "kind": "d07_mass", "param": 566.5, "desc": "PENDING_R146#11"},
+
+# === R144 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -161,3 +161,3 @@
+     "R143": {"stage": "F", "kind": "d07_mass", "param": 562.0, "desc": "D-07质量守恒与超线性熔断传播#08"},
+-    "R144": {"stage": "F", "kind": "d07_mass", "param": 563.5, "desc": "PENDING_R144#09"},
++    "R144": {"stage": "F", "kind": "d07_mass", "param": 563.5, "desc": "D-07质量守恒与超线性熔断传播#09"},
+     "R145": {"stage": "F", "kind": "d07_mass", "param": 565.0, "desc": "PENDING_R145#10"},
+
+# === R143 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -160,3 +160,3 @@
+     "R142": {"stage": "F", "kind": "d07_mass", "param": 560.5, "desc": "D-07质量守恒与超线性熔断传播#07"},
+-    "R143": {"stage": "F", "kind": "d07_mass", "param": 562.0, "desc": "PENDING_R143#08"},
++    "R143": {"stage": "F", "kind": "d07_mass", "param": 562.0, "desc": "D-07质量守恒与超线性熔断传播#08"},
+     "R144": {"stage": "F", "kind": "d07_mass", "param": 563.5, "desc": "PENDING_R144#09"},
+
+# === R142 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -159,3 +159,3 @@
+     "R141": {"stage": "F", "kind": "d07_mass", "param": 559.0, "desc": "D-07质量守恒与超线性熔断传播#06"},
+-    "R142": {"stage": "F", "kind": "d07_mass", "param": 560.5, "desc": "PENDING_R142#07"},
++    "R142": {"stage": "F", "kind": "d07_mass", "param": 560.5, "desc": "D-07质量守恒与超线性熔断传播#07"},
+     "R143": {"stage": "F", "kind": "d07_mass", "param": 562.0, "desc": "PENDING_R143#08"},
+
+# === R141 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -158,3 +158,3 @@
+     "R140": {"stage": "F", "kind": "d07_mass", "param": 557.5, "desc": "D-07质量守恒与超线性熔断传播#05"},
+-    "R141": {"stage": "F", "kind": "d07_mass", "param": 559.0, "desc": "PENDING_R141#06"},
++    "R141": {"stage": "F", "kind": "d07_mass", "param": 559.0, "desc": "D-07质量守恒与超线性熔断传播#06"},
+     "R142": {"stage": "F", "kind": "d07_mass", "param": 560.5, "desc": "PENDING_R142#07"},
+
+# === R140 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -157,3 +157,3 @@
+     "R139": {"stage": "F", "kind": "d07_mass", "param": 556.0, "desc": "D-07质量守恒与超线性熔断传播#04"},
+-    "R140": {"stage": "F", "kind": "d07_mass", "param": 557.5, "desc": "PENDING_R140#05"},
++    "R140": {"stage": "F", "kind": "d07_mass", "param": 557.5, "desc": "D-07质量守恒与超线性熔断传播#05"},
+     "R141": {"stage": "F", "kind": "d07_mass", "param": 559.0, "desc": "PENDING_R141#06"},
+
+# === R139 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -156,3 +156,3 @@
+     "R138": {"stage": "F", "kind": "d07_mass", "param": 554.5, "desc": "D-07质量守恒与超线性熔断传播#03"},
+-    "R139": {"stage": "F", "kind": "d07_mass", "param": 556.0, "desc": "PENDING_R139#04"},
++    "R139": {"stage": "F", "kind": "d07_mass", "param": 556.0, "desc": "D-07质量守恒与超线性熔断传播#04"},
+     "R140": {"stage": "F", "kind": "d07_mass", "param": 557.5, "desc": "PENDING_R140#05"},
+
+# === R138 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -155,3 +155,3 @@
+     "R137": {"stage": "F", "kind": "d07_mass", "param": 553.0, "desc": "D-07质量守恒与超线性熔断传播#02"},
+-    "R138": {"stage": "F", "kind": "d07_mass", "param": 554.5, "desc": "PENDING_R138#03"},
++    "R138": {"stage": "F", "kind": "d07_mass", "param": 554.5, "desc": "D-07质量守恒与超线性熔断传播#03"},
+     "R139": {"stage": "F", "kind": "d07_mass", "param": 556.0, "desc": "PENDING_R139#04"},
+
+# === R137 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -154,3 +154,3 @@
+     "R136": {"stage": "F", "kind": "d07_mass", "param": 551.5, "desc": "D-07质量守恒与超线性熔断传播#01"},
+-    "R137": {"stage": "F", "kind": "d07_mass", "param": 553.0, "desc": "PENDING_R137#02"},
++    "R137": {"stage": "F", "kind": "d07_mass", "param": 553.0, "desc": "D-07质量守恒与超线性熔断传播#02"},
+     "R138": {"stage": "F", "kind": "d07_mass", "param": 554.5, "desc": "PENDING_R138#03"},
+
+# === R136 [F] D-07质量守恒与超线性熔断传播 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -153,3 +153,3 @@
+     "R135": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "Author Gate状态机与25项留白锁#27"},
+-    "R136": {"stage": "F", "kind": "d07_mass", "param": 551.5, "desc": "PENDING_R136#01"},
++    "R136": {"stage": "F", "kind": "d07_mass", "param": 551.5, "desc": "D-07质量守恒与超线性熔断传播#01"},
+     "R137": {"stage": "F", "kind": "d07_mass", "param": 553.0, "desc": "PENDING_R137#02"},
+
+# === R135 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -152,3 +152,3 @@
+     "R134": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "Author Gate状态机与25项留白锁#26"},
+-    "R135": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "PENDING_R135#27"},
++    "R135": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "Author Gate状态机与25项留白锁#27"},
+     "R136": {"stage": "F", "kind": "d07_mass", "param": 551.5, "desc": "PENDING_R136#01"},
+
+# === R134 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -151,3 +151,3 @@
+     "R133": {"stage": "E", "kind": "gate_lock", "param": 25, "desc": "Author Gate状态机与25项留白锁#25"},
+-    "R134": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "PENDING_R134#26"},
++    "R134": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "Author Gate状态机与25项留白锁#26"},
+     "R135": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "PENDING_R135#27"},
+
+# === R133 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -150,3 +150,3 @@
+     "R132": {"stage": "E", "kind": "gate_lock", "param": 24, "desc": "Author Gate状态机与25项留白锁#24"},
+-    "R133": {"stage": "E", "kind": "gate_lock", "param": 25, "desc": "PENDING_R133#25"},
++    "R133": {"stage": "E", "kind": "gate_lock", "param": 25, "desc": "Author Gate状态机与25项留白锁#25"},
+     "R134": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "PENDING_R134#26"},
+
+# === R132 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -149,3 +149,3 @@
+     "R131": {"stage": "E", "kind": "gate_lock", "param": 23, "desc": "Author Gate状态机与25项留白锁#23"},
+-    "R132": {"stage": "E", "kind": "gate_lock", "param": 24, "desc": "PENDING_R132#24"},
++    "R132": {"stage": "E", "kind": "gate_lock", "param": 24, "desc": "Author Gate状态机与25项留白锁#24"},
+     "R133": {"stage": "E", "kind": "gate_lock", "param": 25, "desc": "PENDING_R133#25"},
+
+# === R131 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -148,3 +148,3 @@
+     "R130": {"stage": "E", "kind": "gate_lock", "param": 22, "desc": "Author Gate状态机与25项留白锁#22"},
+-    "R131": {"stage": "E", "kind": "gate_lock", "param": 23, "desc": "PENDING_R131#23"},
++    "R131": {"stage": "E", "kind": "gate_lock", "param": 23, "desc": "Author Gate状态机与25项留白锁#23"},
+     "R132": {"stage": "E", "kind": "gate_lock", "param": 24, "desc": "PENDING_R132#24"},
+
+# === R130 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -147,3 +147,3 @@
+     "R129": {"stage": "E", "kind": "gate_lock", "param": 21, "desc": "Author Gate状态机与25项留白锁#21"},
+-    "R130": {"stage": "E", "kind": "gate_lock", "param": 22, "desc": "PENDING_R130#22"},
++    "R130": {"stage": "E", "kind": "gate_lock", "param": 22, "desc": "Author Gate状态机与25项留白锁#22"},
+     "R131": {"stage": "E", "kind": "gate_lock", "param": 23, "desc": "PENDING_R131#23"},
+
+# === R129 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -146,3 +146,3 @@
+     "R128": {"stage": "E", "kind": "gate_lock", "param": 20, "desc": "Author Gate状态机与25项留白锁#20"},
+-    "R129": {"stage": "E", "kind": "gate_lock", "param": 21, "desc": "PENDING_R129#21"},
++    "R129": {"stage": "E", "kind": "gate_lock", "param": 21, "desc": "Author Gate状态机与25项留白锁#21"},
+     "R130": {"stage": "E", "kind": "gate_lock", "param": 22, "desc": "PENDING_R130#22"},
+
+# === R128 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -145,3 +145,3 @@
+     "R127": {"stage": "E", "kind": "gate_lock", "param": 19, "desc": "Author Gate状态机与25项留白锁#19"},
+-    "R128": {"stage": "E", "kind": "gate_lock", "param": 20, "desc": "PENDING_R128#20"},
++    "R128": {"stage": "E", "kind": "gate_lock", "param": 20, "desc": "Author Gate状态机与25项留白锁#20"},
+     "R129": {"stage": "E", "kind": "gate_lock", "param": 21, "desc": "PENDING_R129#21"},
+
+# === R127 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -144,3 +144,3 @@
+     "R126": {"stage": "E", "kind": "gate_lock", "param": 18, "desc": "Author Gate状态机与25项留白锁#18"},
+-    "R127": {"stage": "E", "kind": "gate_lock", "param": 19, "desc": "PENDING_R127#19"},
++    "R127": {"stage": "E", "kind": "gate_lock", "param": 19, "desc": "Author Gate状态机与25项留白锁#19"},
+     "R128": {"stage": "E", "kind": "gate_lock", "param": 20, "desc": "PENDING_R128#20"},
+
+# === R126 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -143,3 +143,3 @@
+     "R125": {"stage": "E", "kind": "gate_lock", "param": 17, "desc": "Author Gate状态机与25项留白锁#17"},
+-    "R126": {"stage": "E", "kind": "gate_lock", "param": 18, "desc": "PENDING_R126#18"},
++    "R126": {"stage": "E", "kind": "gate_lock", "param": 18, "desc": "Author Gate状态机与25项留白锁#18"},
+     "R127": {"stage": "E", "kind": "gate_lock", "param": 19, "desc": "PENDING_R127#19"},
+
+# === R125 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -142,3 +142,3 @@
+     "R124": {"stage": "E", "kind": "gate_lock", "param": 16, "desc": "Author Gate状态机与25项留白锁#16"},
+-    "R125": {"stage": "E", "kind": "gate_lock", "param": 17, "desc": "PENDING_R125#17"},
++    "R125": {"stage": "E", "kind": "gate_lock", "param": 17, "desc": "Author Gate状态机与25项留白锁#17"},
+     "R126": {"stage": "E", "kind": "gate_lock", "param": 18, "desc": "PENDING_R126#18"},
+
+# === R124 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -141,3 +141,3 @@
+     "R123": {"stage": "E", "kind": "gate_lock", "param": 15, "desc": "Author Gate状态机与25项留白锁#15"},
+-    "R124": {"stage": "E", "kind": "gate_lock", "param": 16, "desc": "PENDING_R124#16"},
++    "R124": {"stage": "E", "kind": "gate_lock", "param": 16, "desc": "Author Gate状态机与25项留白锁#16"},
+     "R125": {"stage": "E", "kind": "gate_lock", "param": 17, "desc": "PENDING_R125#17"},
+
+# === R123 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -140,3 +140,3 @@
+     "R122": {"stage": "E", "kind": "gate_lock", "param": 14, "desc": "Author Gate状态机与25项留白锁#14"},
+-    "R123": {"stage": "E", "kind": "gate_lock", "param": 15, "desc": "PENDING_R123#15"},
++    "R123": {"stage": "E", "kind": "gate_lock", "param": 15, "desc": "Author Gate状态机与25项留白锁#15"},
+     "R124": {"stage": "E", "kind": "gate_lock", "param": 16, "desc": "PENDING_R124#16"},
+
+# === R122 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -139,3 +139,3 @@
+     "R121": {"stage": "E", "kind": "gate_lock", "param": 13, "desc": "Author Gate状态机与25项留白锁#13"},
+-    "R122": {"stage": "E", "kind": "gate_lock", "param": 14, "desc": "PENDING_R122#14"},
++    "R122": {"stage": "E", "kind": "gate_lock", "param": 14, "desc": "Author Gate状态机与25项留白锁#14"},
+     "R123": {"stage": "E", "kind": "gate_lock", "param": 15, "desc": "PENDING_R123#15"},
+
+# === R121 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -138,3 +138,3 @@
+     "R120": {"stage": "E", "kind": "gate_lock", "param": 12, "desc": "Author Gate状态机与25项留白锁#12"},
+-    "R121": {"stage": "E", "kind": "gate_lock", "param": 13, "desc": "PENDING_R121#13"},
++    "R121": {"stage": "E", "kind": "gate_lock", "param": 13, "desc": "Author Gate状态机与25项留白锁#13"},
+     "R122": {"stage": "E", "kind": "gate_lock", "param": 14, "desc": "PENDING_R122#14"},
+
+# === R120 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -137,3 +137,3 @@
+     "R119": {"stage": "E", "kind": "gate_lock", "param": 11, "desc": "Author Gate状态机与25项留白锁#11"},
+-    "R120": {"stage": "E", "kind": "gate_lock", "param": 12, "desc": "PENDING_R120#12"},
++    "R120": {"stage": "E", "kind": "gate_lock", "param": 12, "desc": "Author Gate状态机与25项留白锁#12"},
+     "R121": {"stage": "E", "kind": "gate_lock", "param": 13, "desc": "PENDING_R121#13"},
+
+# === R119 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -136,3 +136,3 @@
+     "R118": {"stage": "E", "kind": "gate_lock", "param": 10, "desc": "Author Gate状态机与25项留白锁#10"},
+-    "R119": {"stage": "E", "kind": "gate_lock", "param": 11, "desc": "PENDING_R119#11"},
++    "R119": {"stage": "E", "kind": "gate_lock", "param": 11, "desc": "Author Gate状态机与25项留白锁#11"},
+     "R120": {"stage": "E", "kind": "gate_lock", "param": 12, "desc": "PENDING_R120#12"},
+
+# === R118 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -135,3 +135,3 @@
+     "R117": {"stage": "E", "kind": "gate_lock", "param": 9, "desc": "Author Gate状态机与25项留白锁#09"},
+-    "R118": {"stage": "E", "kind": "gate_lock", "param": 10, "desc": "PENDING_R118#10"},
++    "R118": {"stage": "E", "kind": "gate_lock", "param": 10, "desc": "Author Gate状态机与25项留白锁#10"},
+     "R119": {"stage": "E", "kind": "gate_lock", "param": 11, "desc": "PENDING_R119#11"},
+
+# === R117 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -134,3 +134,3 @@
+     "R116": {"stage": "E", "kind": "gate_lock", "param": 8, "desc": "Author Gate状态机与25项留白锁#08"},
+-    "R117": {"stage": "E", "kind": "gate_lock", "param": 9, "desc": "PENDING_R117#09"},
++    "R117": {"stage": "E", "kind": "gate_lock", "param": 9, "desc": "Author Gate状态机与25项留白锁#09"},
+     "R118": {"stage": "E", "kind": "gate_lock", "param": 10, "desc": "PENDING_R118#10"},
+
+# === R116 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -133,3 +133,3 @@
+     "R115": {"stage": "E", "kind": "gate_lock", "param": 7, "desc": "Author Gate状态机与25项留白锁#07"},
+-    "R116": {"stage": "E", "kind": "gate_lock", "param": 8, "desc": "PENDING_R116#08"},
++    "R116": {"stage": "E", "kind": "gate_lock", "param": 8, "desc": "Author Gate状态机与25项留白锁#08"},
+     "R117": {"stage": "E", "kind": "gate_lock", "param": 9, "desc": "PENDING_R117#09"},
+
+# === R115 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -132,3 +132,3 @@
+     "R114": {"stage": "E", "kind": "gate_lock", "param": 6, "desc": "Author Gate状态机与25项留白锁#06"},
+-    "R115": {"stage": "E", "kind": "gate_lock", "param": 7, "desc": "PENDING_R115#07"},
++    "R115": {"stage": "E", "kind": "gate_lock", "param": 7, "desc": "Author Gate状态机与25项留白锁#07"},
+     "R116": {"stage": "E", "kind": "gate_lock", "param": 8, "desc": "PENDING_R116#08"},
+
+# === R114 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -131,3 +131,3 @@
+     "R113": {"stage": "E", "kind": "gate_lock", "param": 5, "desc": "Author Gate状态机与25项留白锁#05"},
+-    "R114": {"stage": "E", "kind": "gate_lock", "param": 6, "desc": "PENDING_R114#06"},
++    "R114": {"stage": "E", "kind": "gate_lock", "param": 6, "desc": "Author Gate状态机与25项留白锁#06"},
+     "R115": {"stage": "E", "kind": "gate_lock", "param": 7, "desc": "PENDING_R115#07"},
+
+# === R113 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -130,3 +130,3 @@
+     "R112": {"stage": "E", "kind": "gate_lock", "param": 4, "desc": "Author Gate状态机与25项留白锁#04"},
+-    "R113": {"stage": "E", "kind": "gate_lock", "param": 5, "desc": "PENDING_R113#05"},
++    "R113": {"stage": "E", "kind": "gate_lock", "param": 5, "desc": "Author Gate状态机与25项留白锁#05"},
+     "R114": {"stage": "E", "kind": "gate_lock", "param": 6, "desc": "PENDING_R114#06"},
+
+# === R112 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -129,3 +129,3 @@
+     "R111": {"stage": "E", "kind": "gate_lock", "param": 3, "desc": "Author Gate状态机与25项留白锁#03"},
+-    "R112": {"stage": "E", "kind": "gate_lock", "param": 4, "desc": "PENDING_R112#04"},
++    "R112": {"stage": "E", "kind": "gate_lock", "param": 4, "desc": "Author Gate状态机与25项留白锁#04"},
+     "R113": {"stage": "E", "kind": "gate_lock", "param": 5, "desc": "PENDING_R113#05"},
+
+# === R111 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -128,3 +128,3 @@
+     "R110": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "Author Gate状态机与25项留白锁#02"},
+-    "R111": {"stage": "E", "kind": "gate_lock", "param": 3, "desc": "PENDING_R111#03"},
++    "R111": {"stage": "E", "kind": "gate_lock", "param": 3, "desc": "Author Gate状态机与25项留白锁#03"},
+     "R112": {"stage": "E", "kind": "gate_lock", "param": 4, "desc": "PENDING_R112#04"},
+
+# === R110 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -127,3 +127,3 @@
+     "R109": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "Author Gate状态机与25项留白锁#01"},
+-    "R110": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "PENDING_R110#02"},
++    "R110": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "Author Gate状态机与25项留白锁#02"},
+     "R111": {"stage": "E", "kind": "gate_lock", "param": 3, "desc": "PENDING_R111#03"},
+
+# === R109 [E] Author Gate状态机与25项留白锁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -126,3 +126,3 @@
+     "R108": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#27"},
+-    "R109": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "PENDING_R109#01"},
++    "R109": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "Author Gate状态机与25项留白锁#01"},
+     "R110": {"stage": "E", "kind": "gate_lock", "param": 2, "desc": "PENDING_R110#02"},
+
+# === R108 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -125,3 +125,3 @@
+     "R107": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#26"},
+-    "R108": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R108#27"},
++    "R108": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#27"},
+     "R109": {"stage": "E", "kind": "gate_lock", "param": 1, "desc": "PENDING_R109#01"},
+
+# === R107 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -124,3 +124,3 @@
+     "R106": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#25"},
+-    "R107": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R107#26"},
++    "R107": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#26"},
+     "R108": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R108#27"},
+
+# === R106 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -123,3 +123,3 @@
+     "R105": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#24"},
+-    "R106": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R106#25"},
++    "R106": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#25"},
+     "R107": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R107#26"},
+
+# === R105 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -122,3 +122,3 @@
+     "R104": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#23"},
+-    "R105": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R105#24"},
++    "R105": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#24"},
+     "R106": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R106#25"},
+
+# === R104 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -121,3 +121,3 @@
+     "R103": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#22"},
+-    "R104": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R104#23"},
++    "R104": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#23"},
+     "R105": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R105#24"},
+
+# === R103 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -120,3 +120,3 @@
+     "R102": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#21"},
+-    "R103": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R103#22"},
++    "R103": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#22"},
+     "R104": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R104#23"},
+
+# === R102 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -119,3 +119,3 @@
+     "R101": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#20"},
+-    "R102": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R102#21"},
++    "R102": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#21"},
+     "R103": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R103#22"},
+
+# === R101 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -118,3 +118,3 @@
+     "R100": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#19"},
+-    "R101": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R101#20"},
++    "R101": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#20"},
+     "R102": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R102#21"},
+
+# === R100 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -117,3 +117,3 @@
+     "R099": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#18"},
+-    "R100": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R100#19"},
++    "R100": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#19"},
+     "R101": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R101#20"},
+
+# === R099 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -116,3 +116,3 @@
+     "R098": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#17"},
+-    "R099": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R099#18"},
++    "R099": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#18"},
+     "R100": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R100#19"},
+
+# === R098 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -115,3 +115,3 @@
+     "R097": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#16"},
+-    "R098": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R098#17"},
++    "R098": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#17"},
+     "R099": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R099#18"},
+
+# === R097 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -114,3 +114,3 @@
+     "R096": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#15"},
+-    "R097": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R097#16"},
++    "R097": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#16"},
+     "R098": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R098#17"},
+
+# === R096 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -113,3 +113,3 @@
+     "R095": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#14"},
+-    "R096": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R096#15"},
++    "R096": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#15"},
+     "R097": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R097#16"},
+
+# === R095 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -112,3 +112,3 @@
+     "R094": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#13"},
+-    "R095": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R095#14"},
++    "R095": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#14"},
+     "R096": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R096#15"},
+
+# === R094 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -111,3 +111,3 @@
+     "R093": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#12"},
+-    "R094": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R094#13"},
++    "R094": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#13"},
+     "R095": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R095#14"},
+
+# === R093 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -110,3 +110,3 @@
+     "R092": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#11"},
+-    "R093": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R093#12"},
++    "R093": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#12"},
+     "R094": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R094#13"},
+
+# === R092 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -109,3 +109,3 @@
+     "R091": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#10"},
+-    "R092": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R092#11"},
++    "R092": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#11"},
+     "R093": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R093#12"},
+
+# === R091 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -108,3 +108,3 @@
+     "R090": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#09"},
+-    "R091": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R091#10"},
++    "R091": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#10"},
+     "R092": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R092#11"},
+
+# === R090 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -107,3 +107,3 @@
+     "R089": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#08"},
+-    "R090": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R090#09"},
++    "R090": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#09"},
+     "R091": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R091#10"},
+
+# === R089 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -106,3 +106,3 @@
+     "R088": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#07"},
+-    "R089": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R089#08"},
++    "R089": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#08"},
+     "R090": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R090#09"},
+
+# === R088 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -105,3 +105,3 @@
+     "R087": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#06"},
+-    "R088": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R088#07"},
++    "R088": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#07"},
+     "R089": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R089#08"},
+
+# === R087 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -104,3 +104,3 @@
+     "R086": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#05"},
+-    "R087": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R087#06"},
++    "R087": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#06"},
+     "R088": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R088#07"},
+
+# === R086 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -103,3 +103,3 @@
+     "R085": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#04"},
+-    "R086": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R086#05"},
++    "R086": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#05"},
+     "R087": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R087#06"},
+
+# === R085 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -102,3 +102,3 @@
+     "R084": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#03"},
+-    "R085": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R085#04"},
++    "R085": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#04"},
+     "R086": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R086#05"},
+
+# === R084 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -101,3 +101,3 @@
+     "R083": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#02"},
+-    "R084": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R084#03"},
++    "R084": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "Path C同行锚点与强制单位校验#03"},
+     "R085": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R085#04"},
+
+# === R083 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -100,3 +100,3 @@
+     "R082": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#01"},
+-    "R083": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R083#02"},
++    "R083": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "Path C同行锚点与强制单位校验#02"},
+     "R084": {"stage": "D", "kind": "path_c_unit", "param": 463.8, "desc": "PENDING_R084#03"},
+
+# === R082 [D] Path C同行锚点与强制单位校验 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -99,3 +99,3 @@
+     "R081": {"stage": "C", "kind": "ast_gate", "param": 27, "desc": "AST防死代码与反伪造门禁#27"},
+-    "R082": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R082#01"},
++    "R082": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "Path C同行锚点与强制单位校验#01"},
+     "R083": {"stage": "D", "kind": "path_c_unit", "param": 3092.0, "desc": "PENDING_R083#02"},
+
+# === R081 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -98,3 +98,3 @@
+     "R080": {"stage": "C", "kind": "ast_gate", "param": 26, "desc": "AST防死代码与反伪造门禁#26"},
+-    "R081": {"stage": "C", "kind": "ast_gate", "param": 27, "desc": "PENDING_R081#27"},
++    "R081": {"stage": "C", "kind": "ast_gate", "param": 27, "desc": "AST防死代码与反伪造门禁#27"},
+     "R082": {"stage": "D", "kind": "path_c_unit", "param": 592.75, "desc": "PENDING_R082#01"},
+
+# === R080 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -97,3 +97,3 @@
+     "R079": {"stage": "C", "kind": "ast_gate", "param": 25, "desc": "AST防死代码与反伪造门禁#25"},
+-    "R080": {"stage": "C", "kind": "ast_gate", "param": 26, "desc": "PENDING_R080#26"},
++    "R080": {"stage": "C", "kind": "ast_gate", "param": 26, "desc": "AST防死代码与反伪造门禁#26"},
+     "R081": {"stage": "C", "kind": "ast_gate", "param": 27, "desc": "PENDING_R081#27"},
+
+# === R079 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -96,3 +96,3 @@
+     "R078": {"stage": "C", "kind": "ast_gate", "param": 24, "desc": "AST防死代码与反伪造门禁#24"},
+-    "R079": {"stage": "C", "kind": "ast_gate", "param": 25, "desc": "PENDING_R079#25"},
++    "R079": {"stage": "C", "kind": "ast_gate", "param": 25, "desc": "AST防死代码与反伪造门禁#25"},
+     "R080": {"stage": "C", "kind": "ast_gate", "param": 26, "desc": "PENDING_R080#26"},
+
+# === R078 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -95,3 +95,3 @@
+     "R077": {"stage": "C", "kind": "ast_gate", "param": 23, "desc": "AST防死代码与反伪造门禁#23"},
+-    "R078": {"stage": "C", "kind": "ast_gate", "param": 24, "desc": "PENDING_R078#24"},
++    "R078": {"stage": "C", "kind": "ast_gate", "param": 24, "desc": "AST防死代码与反伪造门禁#24"},
+     "R079": {"stage": "C", "kind": "ast_gate", "param": 25, "desc": "PENDING_R079#25"},
+
+# === R077 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -94,3 +94,3 @@
+     "R076": {"stage": "C", "kind": "ast_gate", "param": 22, "desc": "AST防死代码与反伪造门禁#22"},
+-    "R077": {"stage": "C", "kind": "ast_gate", "param": 23, "desc": "PENDING_R077#23"},
++    "R077": {"stage": "C", "kind": "ast_gate", "param": 23, "desc": "AST防死代码与反伪造门禁#23"},
+     "R078": {"stage": "C", "kind": "ast_gate", "param": 24, "desc": "PENDING_R078#24"},
+
+# === R076 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -93,3 +93,3 @@
+     "R075": {"stage": "C", "kind": "ast_gate", "param": 21, "desc": "AST防死代码与反伪造门禁#21"},
+-    "R076": {"stage": "C", "kind": "ast_gate", "param": 22, "desc": "PENDING_R076#22"},
++    "R076": {"stage": "C", "kind": "ast_gate", "param": 22, "desc": "AST防死代码与反伪造门禁#22"},
+     "R077": {"stage": "C", "kind": "ast_gate", "param": 23, "desc": "PENDING_R077#23"},
+
+# === R075 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -92,3 +92,3 @@
+     "R074": {"stage": "C", "kind": "ast_gate", "param": 20, "desc": "AST防死代码与反伪造门禁#20"},
+-    "R075": {"stage": "C", "kind": "ast_gate", "param": 21, "desc": "PENDING_R075#21"},
++    "R075": {"stage": "C", "kind": "ast_gate", "param": 21, "desc": "AST防死代码与反伪造门禁#21"},
+     "R076": {"stage": "C", "kind": "ast_gate", "param": 22, "desc": "PENDING_R076#22"},
+
+# === R074 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -91,3 +91,3 @@
+     "R073": {"stage": "C", "kind": "ast_gate", "param": 19, "desc": "AST防死代码与反伪造门禁#19"},
+-    "R074": {"stage": "C", "kind": "ast_gate", "param": 20, "desc": "PENDING_R074#20"},
++    "R074": {"stage": "C", "kind": "ast_gate", "param": 20, "desc": "AST防死代码与反伪造门禁#20"},
+     "R075": {"stage": "C", "kind": "ast_gate", "param": 21, "desc": "PENDING_R075#21"},
+
+# === R073 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -90,3 +90,3 @@
+     "R072": {"stage": "C", "kind": "ast_gate", "param": 18, "desc": "AST防死代码与反伪造门禁#18"},
+-    "R073": {"stage": "C", "kind": "ast_gate", "param": 19, "desc": "PENDING_R073#19"},
++    "R073": {"stage": "C", "kind": "ast_gate", "param": 19, "desc": "AST防死代码与反伪造门禁#19"},
+     "R074": {"stage": "C", "kind": "ast_gate", "param": 20, "desc": "PENDING_R074#20"},
+
+# === R072 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -89,3 +89,3 @@
+     "R071": {"stage": "C", "kind": "ast_gate", "param": 17, "desc": "AST防死代码与反伪造门禁#17"},
+-    "R072": {"stage": "C", "kind": "ast_gate", "param": 18, "desc": "PENDING_R072#18"},
++    "R072": {"stage": "C", "kind": "ast_gate", "param": 18, "desc": "AST防死代码与反伪造门禁#18"},
+     "R073": {"stage": "C", "kind": "ast_gate", "param": 19, "desc": "PENDING_R073#19"},
+
+# === R071 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -88,3 +88,3 @@
+     "R070": {"stage": "C", "kind": "ast_gate", "param": 16, "desc": "AST防死代码与反伪造门禁#16"},
+-    "R071": {"stage": "C", "kind": "ast_gate", "param": 17, "desc": "PENDING_R071#17"},
++    "R071": {"stage": "C", "kind": "ast_gate", "param": 17, "desc": "AST防死代码与反伪造门禁#17"},
+     "R072": {"stage": "C", "kind": "ast_gate", "param": 18, "desc": "PENDING_R072#18"},
+
+# === R070 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -87,3 +87,3 @@
+     "R069": {"stage": "C", "kind": "ast_gate", "param": 15, "desc": "AST防死代码与反伪造门禁#15"},
+-    "R070": {"stage": "C", "kind": "ast_gate", "param": 16, "desc": "PENDING_R070#16"},
++    "R070": {"stage": "C", "kind": "ast_gate", "param": 16, "desc": "AST防死代码与反伪造门禁#16"},
+     "R071": {"stage": "C", "kind": "ast_gate", "param": 17, "desc": "PENDING_R071#17"},
+
+# === R069 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -86,3 +86,3 @@
+     "R068": {"stage": "C", "kind": "ast_gate", "param": 14, "desc": "AST防死代码与反伪造门禁#14"},
+-    "R069": {"stage": "C", "kind": "ast_gate", "param": 15, "desc": "PENDING_R069#15"},
++    "R069": {"stage": "C", "kind": "ast_gate", "param": 15, "desc": "AST防死代码与反伪造门禁#15"},
+     "R070": {"stage": "C", "kind": "ast_gate", "param": 16, "desc": "PENDING_R070#16"},
+
+# === R068 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -85,3 +85,3 @@
+     "R067": {"stage": "C", "kind": "ast_gate", "param": 13, "desc": "AST防死代码与反伪造门禁#13"},
+-    "R068": {"stage": "C", "kind": "ast_gate", "param": 14, "desc": "PENDING_R068#14"},
++    "R068": {"stage": "C", "kind": "ast_gate", "param": 14, "desc": "AST防死代码与反伪造门禁#14"},
+     "R069": {"stage": "C", "kind": "ast_gate", "param": 15, "desc": "PENDING_R069#15"},
+
+# === R067 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -84,3 +84,3 @@
+     "R066": {"stage": "C", "kind": "ast_gate", "param": 12, "desc": "AST防死代码与反伪造门禁#12"},
+-    "R067": {"stage": "C", "kind": "ast_gate", "param": 13, "desc": "PENDING_R067#13"},
++    "R067": {"stage": "C", "kind": "ast_gate", "param": 13, "desc": "AST防死代码与反伪造门禁#13"},
+     "R068": {"stage": "C", "kind": "ast_gate", "param": 14, "desc": "PENDING_R068#14"},
+
+# === R066 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -83,3 +83,3 @@
+     "R065": {"stage": "C", "kind": "ast_gate", "param": 11, "desc": "AST防死代码与反伪造门禁#11"},
+-    "R066": {"stage": "C", "kind": "ast_gate", "param": 12, "desc": "PENDING_R066#12"},
++    "R066": {"stage": "C", "kind": "ast_gate", "param": 12, "desc": "AST防死代码与反伪造门禁#12"},
+     "R067": {"stage": "C", "kind": "ast_gate", "param": 13, "desc": "PENDING_R067#13"},
+
+# === R065 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -82,3 +82,3 @@
+     "R064": {"stage": "C", "kind": "ast_gate", "param": 10, "desc": "AST防死代码与反伪造门禁#10"},
+-    "R065": {"stage": "C", "kind": "ast_gate", "param": 11, "desc": "PENDING_R065#11"},
++    "R065": {"stage": "C", "kind": "ast_gate", "param": 11, "desc": "AST防死代码与反伪造门禁#11"},
+     "R066": {"stage": "C", "kind": "ast_gate", "param": 12, "desc": "PENDING_R066#12"},
+
+# === R064 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -81,3 +81,3 @@
+     "R063": {"stage": "C", "kind": "ast_gate", "param": 9, "desc": "AST防死代码与反伪造门禁#09"},
+-    "R064": {"stage": "C", "kind": "ast_gate", "param": 10, "desc": "PENDING_R064#10"},
++    "R064": {"stage": "C", "kind": "ast_gate", "param": 10, "desc": "AST防死代码与反伪造门禁#10"},
+     "R065": {"stage": "C", "kind": "ast_gate", "param": 11, "desc": "PENDING_R065#11"},
+
+# === R063 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -80,3 +80,3 @@
+     "R062": {"stage": "C", "kind": "ast_gate", "param": 8, "desc": "AST防死代码与反伪造门禁#08"},
+-    "R063": {"stage": "C", "kind": "ast_gate", "param": 9, "desc": "PENDING_R063#09"},
++    "R063": {"stage": "C", "kind": "ast_gate", "param": 9, "desc": "AST防死代码与反伪造门禁#09"},
+     "R064": {"stage": "C", "kind": "ast_gate", "param": 10, "desc": "PENDING_R064#10"},
+
+# === R062 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -79,3 +79,3 @@
+     "R061": {"stage": "C", "kind": "ast_gate", "param": 7, "desc": "AST防死代码与反伪造门禁#07"},
+-    "R062": {"stage": "C", "kind": "ast_gate", "param": 8, "desc": "PENDING_R062#08"},
++    "R062": {"stage": "C", "kind": "ast_gate", "param": 8, "desc": "AST防死代码与反伪造门禁#08"},
+     "R063": {"stage": "C", "kind": "ast_gate", "param": 9, "desc": "PENDING_R063#09"},
+
+# === R061 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -78,3 +78,3 @@
+     "R060": {"stage": "C", "kind": "ast_gate", "param": 6, "desc": "AST防死代码与反伪造门禁#06"},
+-    "R061": {"stage": "C", "kind": "ast_gate", "param": 7, "desc": "PENDING_R061#07"},
++    "R061": {"stage": "C", "kind": "ast_gate", "param": 7, "desc": "AST防死代码与反伪造门禁#07"},
+     "R062": {"stage": "C", "kind": "ast_gate", "param": 8, "desc": "PENDING_R062#08"},
+
+# === R060 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -77,3 +77,3 @@
+     "R059": {"stage": "C", "kind": "ast_gate", "param": 5, "desc": "AST防死代码与反伪造门禁#05"},
+-    "R060": {"stage": "C", "kind": "ast_gate", "param": 6, "desc": "PENDING_R060#06"},
++    "R060": {"stage": "C", "kind": "ast_gate", "param": 6, "desc": "AST防死代码与反伪造门禁#06"},
+     "R061": {"stage": "C", "kind": "ast_gate", "param": 7, "desc": "PENDING_R061#07"},
+
+# === R059 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -76,3 +76,3 @@
+     "R058": {"stage": "C", "kind": "ast_gate", "param": 4, "desc": "AST防死代码与反伪造门禁#04"},
+-    "R059": {"stage": "C", "kind": "ast_gate", "param": 5, "desc": "PENDING_R059#05"},
++    "R059": {"stage": "C", "kind": "ast_gate", "param": 5, "desc": "AST防死代码与反伪造门禁#05"},
+     "R060": {"stage": "C", "kind": "ast_gate", "param": 6, "desc": "PENDING_R060#06"},
+
+# === R058 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -75,3 +75,3 @@
+     "R057": {"stage": "C", "kind": "ast_gate", "param": 3, "desc": "AST防死代码与反伪造门禁#03"},
+-    "R058": {"stage": "C", "kind": "ast_gate", "param": 4, "desc": "PENDING_R058#04"},
++    "R058": {"stage": "C", "kind": "ast_gate", "param": 4, "desc": "AST防死代码与反伪造门禁#04"},
+     "R059": {"stage": "C", "kind": "ast_gate", "param": 5, "desc": "PENDING_R059#05"},
+
+# === R057 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -74,3 +74,3 @@
+     "R056": {"stage": "C", "kind": "ast_gate", "param": 2, "desc": "AST防死代码与反伪造门禁#02"},
+-    "R057": {"stage": "C", "kind": "ast_gate", "param": 3, "desc": "PENDING_R057#03"},
++    "R057": {"stage": "C", "kind": "ast_gate", "param": 3, "desc": "AST防死代码与反伪造门禁#03"},
+     "R058": {"stage": "C", "kind": "ast_gate", "param": 4, "desc": "PENDING_R058#04"},
+
+# === R056 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -73,3 +73,3 @@
+     "R055": {"stage": "C", "kind": "ast_gate", "param": 1, "desc": "AST防死代码与反伪造门禁#01"},
+-    "R056": {"stage": "C", "kind": "ast_gate", "param": 2, "desc": "PENDING_R056#02"},
++    "R056": {"stage": "C", "kind": "ast_gate", "param": 2, "desc": "AST防死代码与反伪造门禁#02"},
+     "R057": {"stage": "C", "kind": "ast_gate", "param": 3, "desc": "PENDING_R057#03"},
+
+# === R055 [C] AST防死代码与反伪造门禁 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -72,3 +72,3 @@
+     "R054": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#27"},
+-    "R055": {"stage": "C", "kind": "ast_gate", "param": 1, "desc": "PENDING_R055#01"},
++    "R055": {"stage": "C", "kind": "ast_gate", "param": 1, "desc": "AST防死代码与反伪造门禁#01"},
+     "R056": {"stage": "C", "kind": "ast_gate", "param": 2, "desc": "PENDING_R056#02"},
+
+# === R054 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -71,3 +71,3 @@
+     "R053": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#26"},
+-    "R054": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R054#27"},
++    "R054": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#27"},
+     "R055": {"stage": "C", "kind": "ast_gate", "param": 1, "desc": "PENDING_R055#01"},
+
+# === R053 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -70,3 +70,3 @@
+     "R052": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#25"},
+-    "R053": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R053#26"},
++    "R053": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#26"},
+     "R054": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R054#27"},
+
+# === R052 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -69,3 +69,3 @@
+     "R051": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#24"},
+-    "R052": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R052#25"},
++    "R052": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#25"},
+     "R053": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R053#26"},
+
+# === R051 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -68,3 +68,3 @@
+     "R050": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#23"},
+-    "R051": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R051#24"},
++    "R051": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#24"},
+     "R052": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R052#25"},
+
+# === R050 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -67,3 +67,3 @@
+     "R049": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#22"},
+-    "R050": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R050#23"},
++    "R050": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#23"},
+     "R051": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R051#24"},
+
+# === R049 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -66,3 +66,3 @@
+     "R048": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#21"},
+-    "R049": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R049#22"},
++    "R049": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#22"},
+     "R050": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R050#23"},
+
+# === R048 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -65,3 +65,3 @@
+     "R047": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#20"},
+-    "R048": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R048#21"},
++    "R048": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#21"},
+     "R049": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R049#22"},
+
+# === R047 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -64,3 +64,3 @@
+     "R046": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#19"},
+-    "R047": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R047#20"},
++    "R047": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#20"},
+     "R048": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R048#21"},
+
+# === R046 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -63,3 +63,3 @@
+     "R045": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#18"},
+-    "R046": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R046#19"},
++    "R046": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#19"},
+     "R047": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R047#20"},
+
+# === R045 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -62,3 +62,3 @@
+     "R044": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#17"},
+-    "R045": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R045#18"},
++    "R045": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#18"},
+     "R046": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R046#19"},
+
+# === R044 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -61,3 +61,3 @@
+     "R043": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#16"},
+-    "R044": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R044#17"},
++    "R044": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#17"},
+     "R045": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R045#18"},
+
+# === R043 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -60,3 +60,3 @@
+     "R042": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#15"},
+-    "R043": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R043#16"},
++    "R043": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#16"},
+     "R044": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R044#17"},
+
+# === R042 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -59,3 +59,3 @@
+     "R041": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#14"},
+-    "R042": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R042#15"},
++    "R042": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#15"},
+     "R043": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R043#16"},
+
+# === R041 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -58,3 +58,3 @@
+     "R040": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#13"},
+-    "R041": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R041#14"},
++    "R041": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#14"},
+     "R042": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R042#15"},
+
+# === R040 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -57,3 +57,3 @@
+     "R039": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#12"},
+-    "R040": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R040#13"},
++    "R040": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#13"},
+     "R041": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R041#14"},
+
+# === R039 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -56,3 +56,3 @@
+     "R038": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#11"},
+-    "R039": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R039#12"},
++    "R039": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#12"},
+     "R040": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R040#13"},
+
+# === R038 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -55,3 +55,3 @@
+     "R037": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#10"},
+-    "R038": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R038#11"},
++    "R038": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#11"},
+     "R039": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R039#12"},
+
+# === R037 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -54,3 +54,3 @@
+     "R036": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#09"},
+-    "R037": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R037#10"},
++    "R037": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#10"},
+     "R038": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R038#11"},
+
+# === R036 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -53,3 +53,3 @@
+     "R035": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#08"},
+-    "R036": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R036#09"},
++    "R036": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#09"},
+     "R037": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R037#10"},
+
+# === R035 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -52,3 +52,3 @@
+     "R034": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#07"},
+-    "R035": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R035#08"},
++    "R035": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#08"},
+     "R036": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R036#09"},
+
+# === R034 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -51,3 +51,3 @@
+     "R033": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#06"},
+-    "R034": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R034#07"},
++    "R034": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#07"},
+     "R035": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R035#08"},
+
+# === R033 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -50,3 +50,3 @@
+     "R032": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#05"},
+-    "R033": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R033#06"},
++    "R033": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "清单双哈希与防循环约束#06"},
+     "R034": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R034#07"},
+
+# === R032 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -49,3 +49,3 @@
+     "R031": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#04"},
+-    "R032": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R032#05"},
++    "R032": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "清单双哈希与防循环约束#05"},
+     "R033": {"stage": "B", "kind": "manifest_hash", "param": 58, "desc": "PENDING_R033#06"},
+
+# === R031 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -48,3 +48,3 @@
+     "R030": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#03"},
+-    "R031": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R031#04"},
++    "R031": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "清单双哈希与防循环约束#04"},
+     "R032": {"stage": "B", "kind": "manifest_hash", "param": 63, "desc": "PENDING_R032#05"},
+
+# === R030 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -47,3 +47,3 @@
+     "R029": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#02"},
+-    "R030": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R030#03"},
++    "R030": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "清单双哈希与防循环约束#03"},
+     "R031": {"stage": "B", "kind": "manifest_hash", "param": 62, "desc": "PENDING_R031#04"},
+
+# === R029 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -46,3 +46,3 @@
+     "R028": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#01"},
+-    "R029": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R029#02"},
++    "R029": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "清单双哈希与防循环约束#02"},
+     "R030": {"stage": "B", "kind": "manifest_hash", "param": 61, "desc": "PENDING_R030#03"},
+
+# === R028 [B] 清单双哈希与防循环约束 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -45,3 +45,3 @@
+     "R027": {"stage": "A", "kind": "path_git", "param": 181, "desc": "路径规范化与Git Tree四态对账#27"},
+-    "R028": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R028#01"},
++    "R028": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "清单双哈希与防循环约束#01"},
+     "R029": {"stage": "B", "kind": "manifest_hash", "param": 60, "desc": "PENDING_R029#02"},
+
+# === R027 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -44,3 +44,3 @@
+     "R026": {"stage": "A", "kind": "path_git", "param": 178, "desc": "路径规范化与Git Tree四态对账#26"},
+-    "R027": {"stage": "A", "kind": "path_git", "param": 181, "desc": "PENDING_R027#27"},
++    "R027": {"stage": "A", "kind": "path_git", "param": 181, "desc": "路径规范化与Git Tree四态对账#27"},
+     "R028": {"stage": "B", "kind": "manifest_hash", "param": 59, "desc": "PENDING_R028#01"},
+
+# === R026 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -43,3 +43,3 @@
+     "R025": {"stage": "A", "kind": "path_git", "param": 175, "desc": "路径规范化与Git Tree四态对账#25"},
+-    "R026": {"stage": "A", "kind": "path_git", "param": 178, "desc": "PENDING_R026#26"},
++    "R026": {"stage": "A", "kind": "path_git", "param": 178, "desc": "路径规范化与Git Tree四态对账#26"},
+     "R027": {"stage": "A", "kind": "path_git", "param": 181, "desc": "PENDING_R027#27"},
+
+# === R025 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -42,3 +42,3 @@
+     "R024": {"stage": "A", "kind": "path_git", "param": 172, "desc": "路径规范化与Git Tree四态对账#24"},
+-    "R025": {"stage": "A", "kind": "path_git", "param": 175, "desc": "PENDING_R025#25"},
++    "R025": {"stage": "A", "kind": "path_git", "param": 175, "desc": "路径规范化与Git Tree四态对账#25"},
+     "R026": {"stage": "A", "kind": "path_git", "param": 178, "desc": "PENDING_R026#26"},
+
+# === R024 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -41,3 +41,3 @@
+     "R023": {"stage": "A", "kind": "path_git", "param": 169, "desc": "路径规范化与Git Tree四态对账#23"},
+-    "R024": {"stage": "A", "kind": "path_git", "param": 172, "desc": "PENDING_R024#24"},
++    "R024": {"stage": "A", "kind": "path_git", "param": 172, "desc": "路径规范化与Git Tree四态对账#24"},
+     "R025": {"stage": "A", "kind": "path_git", "param": 175, "desc": "PENDING_R025#25"},
+
+# === R023 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -40,3 +40,3 @@
+     "R022": {"stage": "A", "kind": "path_git", "param": 166, "desc": "路径规范化与Git Tree四态对账#22"},
+-    "R023": {"stage": "A", "kind": "path_git", "param": 169, "desc": "PENDING_R023#23"},
++    "R023": {"stage": "A", "kind": "path_git", "param": 169, "desc": "路径规范化与Git Tree四态对账#23"},
+     "R024": {"stage": "A", "kind": "path_git", "param": 172, "desc": "PENDING_R024#24"},
+
+# === R022 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -39,3 +39,3 @@
+     "R021": {"stage": "A", "kind": "path_git", "param": 163, "desc": "路径规范化与Git Tree四态对账#21"},
+-    "R022": {"stage": "A", "kind": "path_git", "param": 166, "desc": "PENDING_R022#22"},
++    "R022": {"stage": "A", "kind": "path_git", "param": 166, "desc": "路径规范化与Git Tree四态对账#22"},
+     "R023": {"stage": "A", "kind": "path_git", "param": 169, "desc": "PENDING_R023#23"},
+
+# === R021 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -38,3 +38,3 @@
+     "R020": {"stage": "A", "kind": "path_git", "param": 160, "desc": "路径规范化与Git Tree四态对账#20"},
+-    "R021": {"stage": "A", "kind": "path_git", "param": 163, "desc": "PENDING_R021#21"},
++    "R021": {"stage": "A", "kind": "path_git", "param": 163, "desc": "路径规范化与Git Tree四态对账#21"},
+     "R022": {"stage": "A", "kind": "path_git", "param": 166, "desc": "PENDING_R022#22"},
+
+# === R020 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -37,3 +37,3 @@
+     "R019": {"stage": "A", "kind": "path_git", "param": 157, "desc": "路径规范化与Git Tree四态对账#19"},
+-    "R020": {"stage": "A", "kind": "path_git", "param": 160, "desc": "PENDING_R020#20"},
++    "R020": {"stage": "A", "kind": "path_git", "param": 160, "desc": "路径规范化与Git Tree四态对账#20"},
+     "R021": {"stage": "A", "kind": "path_git", "param": 163, "desc": "PENDING_R021#21"},
+
+# === R019 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -36,3 +36,3 @@
+     "R018": {"stage": "A", "kind": "path_git", "param": 154, "desc": "路径规范化与Git Tree四态对账#18"},
+-    "R019": {"stage": "A", "kind": "path_git", "param": 157, "desc": "PENDING_R019#19"},
++    "R019": {"stage": "A", "kind": "path_git", "param": 157, "desc": "路径规范化与Git Tree四态对账#19"},
+     "R020": {"stage": "A", "kind": "path_git", "param": 160, "desc": "PENDING_R020#20"},
+
+# === R018 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -35,3 +35,3 @@
+     "R017": {"stage": "A", "kind": "path_git", "param": 151, "desc": "路径规范化与Git Tree四态对账#17"},
+-    "R018": {"stage": "A", "kind": "path_git", "param": 154, "desc": "PENDING_R018#18"},
++    "R018": {"stage": "A", "kind": "path_git", "param": 154, "desc": "路径规范化与Git Tree四态对账#18"},
+     "R019": {"stage": "A", "kind": "path_git", "param": 157, "desc": "PENDING_R019#19"},
+
+# === R017 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -34,3 +34,3 @@
+     "R016": {"stage": "A", "kind": "path_git", "param": 148, "desc": "路径规范化与Git Tree四态对账#16"},
+-    "R017": {"stage": "A", "kind": "path_git", "param": 151, "desc": "PENDING_R017#17"},
++    "R017": {"stage": "A", "kind": "path_git", "param": 151, "desc": "路径规范化与Git Tree四态对账#17"},
+     "R018": {"stage": "A", "kind": "path_git", "param": 154, "desc": "PENDING_R018#18"},
+
+# === R016 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -33,3 +33,3 @@
+     "R015": {"stage": "A", "kind": "path_git", "param": 145, "desc": "路径规范化与Git Tree四态对账#15"},
+-    "R016": {"stage": "A", "kind": "path_git", "param": 148, "desc": "PENDING_R016#16"},
++    "R016": {"stage": "A", "kind": "path_git", "param": 148, "desc": "路径规范化与Git Tree四态对账#16"},
+     "R017": {"stage": "A", "kind": "path_git", "param": 151, "desc": "PENDING_R017#17"},
+
+# === R015 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -32,3 +32,3 @@
+     "R014": {"stage": "A", "kind": "path_git", "param": 142, "desc": "路径规范化与Git Tree四态对账#14"},
+-    "R015": {"stage": "A", "kind": "path_git", "param": 145, "desc": "PENDING_R015#15"},
++    "R015": {"stage": "A", "kind": "path_git", "param": 145, "desc": "路径规范化与Git Tree四态对账#15"},
+     "R016": {"stage": "A", "kind": "path_git", "param": 148, "desc": "PENDING_R016#16"},
+
+# === R014 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -31,3 +31,3 @@
+     "R013": {"stage": "A", "kind": "path_git", "param": 139, "desc": "路径规范化与Git Tree四态对账#13"},
+-    "R014": {"stage": "A", "kind": "path_git", "param": 142, "desc": "PENDING_R014#14"},
++    "R014": {"stage": "A", "kind": "path_git", "param": 142, "desc": "路径规范化与Git Tree四态对账#14"},
+     "R015": {"stage": "A", "kind": "path_git", "param": 145, "desc": "PENDING_R015#15"},
+
+# === R013 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -30,3 +30,3 @@
+     "R012": {"stage": "A", "kind": "path_git", "param": 136, "desc": "路径规范化与Git Tree四态对账#12"},
+-    "R013": {"stage": "A", "kind": "path_git", "param": 139, "desc": "PENDING_R013#13"},
++    "R013": {"stage": "A", "kind": "path_git", "param": 139, "desc": "路径规范化与Git Tree四态对账#13"},
+     "R014": {"stage": "A", "kind": "path_git", "param": 142, "desc": "PENDING_R014#14"},
+
+# === R012 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -29,3 +29,3 @@
+     "R011": {"stage": "A", "kind": "path_git", "param": 133, "desc": "路径规范化与Git Tree四态对账#11"},
+-    "R012": {"stage": "A", "kind": "path_git", "param": 136, "desc": "PENDING_R012#12"},
++    "R012": {"stage": "A", "kind": "path_git", "param": 136, "desc": "路径规范化与Git Tree四态对账#12"},
+     "R013": {"stage": "A", "kind": "path_git", "param": 139, "desc": "PENDING_R013#13"},
+
+# === R011 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -28,3 +28,3 @@
+     "R010": {"stage": "A", "kind": "path_git", "param": 130, "desc": "路径规范化与Git Tree四态对账#10"},
+-    "R011": {"stage": "A", "kind": "path_git", "param": 133, "desc": "PENDING_R011#11"},
++    "R011": {"stage": "A", "kind": "path_git", "param": 133, "desc": "路径规范化与Git Tree四态对账#11"},
+     "R012": {"stage": "A", "kind": "path_git", "param": 136, "desc": "PENDING_R012#12"},
+
+# === R010 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -27,3 +27,3 @@
+     "R009": {"stage": "A", "kind": "path_git", "param": 127, "desc": "路径规范化与Git Tree四态对账#09"},
+-    "R010": {"stage": "A", "kind": "path_git", "param": 130, "desc": "PENDING_R010#10"},
++    "R010": {"stage": "A", "kind": "path_git", "param": 130, "desc": "路径规范化与Git Tree四态对账#10"},
+     "R011": {"stage": "A", "kind": "path_git", "param": 133, "desc": "PENDING_R011#11"},
+
+# === R009 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -26,3 +26,3 @@
+     "R008": {"stage": "A", "kind": "path_git", "param": 124, "desc": "路径规范化与Git Tree四态对账#08"},
+-    "R009": {"stage": "A", "kind": "path_git", "param": 127, "desc": "PENDING_R009#09"},
++    "R009": {"stage": "A", "kind": "path_git", "param": 127, "desc": "路径规范化与Git Tree四态对账#09"},
+     "R010": {"stage": "A", "kind": "path_git", "param": 130, "desc": "PENDING_R010#10"},
+
+# === R008 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -25,3 +25,3 @@
+     "R007": {"stage": "A", "kind": "path_git", "param": 121, "desc": "路径规范化与Git Tree四态对账#07"},
+-    "R008": {"stage": "A", "kind": "path_git", "param": 124, "desc": "PENDING_R008#08"},
++    "R008": {"stage": "A", "kind": "path_git", "param": 124, "desc": "路径规范化与Git Tree四态对账#08"},
+     "R009": {"stage": "A", "kind": "path_git", "param": 127, "desc": "PENDING_R009#09"},
+
+# === R007 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -24,3 +24,3 @@
+     "R006": {"stage": "A", "kind": "path_git", "param": 118, "desc": "路径规范化与Git Tree四态对账#06"},
+-    "R007": {"stage": "A", "kind": "path_git", "param": 121, "desc": "PENDING_R007#07"},
++    "R007": {"stage": "A", "kind": "path_git", "param": 121, "desc": "路径规范化与Git Tree四态对账#07"},
+     "R008": {"stage": "A", "kind": "path_git", "param": 124, "desc": "PENDING_R008#08"},
+
+# === R006 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -23,3 +23,3 @@
+     "R005": {"stage": "A", "kind": "path_git", "param": 115, "desc": "路径规范化与Git Tree四态对账#05"},
+-    "R006": {"stage": "A", "kind": "path_git", "param": 118, "desc": "PENDING_R006#06"},
++    "R006": {"stage": "A", "kind": "path_git", "param": 118, "desc": "路径规范化与Git Tree四态对账#06"},
+     "R007": {"stage": "A", "kind": "path_git", "param": 121, "desc": "PENDING_R007#07"},
+
+# === R005 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -22,3 +22,3 @@
+     "R004": {"stage": "A", "kind": "path_git", "param": 112, "desc": "路径规范化与Git Tree四态对账#04"},
+-    "R005": {"stage": "A", "kind": "path_git", "param": 115, "desc": "PENDING_R005#05"},
++    "R005": {"stage": "A", "kind": "path_git", "param": 115, "desc": "路径规范化与Git Tree四态对账#05"},
+     "R006": {"stage": "A", "kind": "path_git", "param": 118, "desc": "PENDING_R006#06"},
+
+# === R004 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -21,3 +21,3 @@
+     "R003": {"stage": "A", "kind": "path_git", "param": 109, "desc": "路径规范化与Git Tree四态对账#03"},
+-    "R004": {"stage": "A", "kind": "path_git", "param": 112, "desc": "PENDING_R004#04"},
++    "R004": {"stage": "A", "kind": "path_git", "param": 112, "desc": "路径规范化与Git Tree四态对账#04"},
+     "R005": {"stage": "A", "kind": "path_git", "param": 115, "desc": "PENDING_R005#05"},
+
+# === R003 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -20,3 +20,3 @@
+     "R002": {"stage": "A", "kind": "path_git", "param": 106, "desc": "路径规范化与Git Tree四态对账#02"},
+-    "R003": {"stage": "A", "kind": "path_git", "param": 109, "desc": "PENDING_R003#03"},
++    "R003": {"stage": "A", "kind": "path_git", "param": 109, "desc": "路径规范化与Git Tree四态对账#03"},
+     "R004": {"stage": "A", "kind": "path_git", "param": 112, "desc": "PENDING_R004#04"},
+
+# === R002 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -19,3 +19,3 @@
+     "R001": {"stage": "A", "kind": "path_git", "param": 103, "desc": "路径规范化与Git Tree四态对账#01"},
+-    "R002": {"stage": "A", "kind": "path_git", "param": 106, "desc": "PENDING_R002#02"},
++    "R002": {"stage": "A", "kind": "path_git", "param": 106, "desc": "路径规范化与Git Tree四态对账#02"},
+     "R003": {"stage": "A", "kind": "path_git", "param": 109, "desc": "PENDING_R003#03"},
+
+# === R001 [A] 路径规范化与Git Tree四态对账 ===
+--- a/scripts/v1043_behavioral_engine.py
++++ b/scripts/v1043_behavioral_engine.py
+@@ -18,3 +18,3 @@
+ RULES: Dict[str, Dict[str, Any]] = {
+-    "R001": {"stage": "A", "kind": "path_git", "param": 103, "desc": "PENDING_R001#01"},
++    "R001": {"stage": "A", "kind": "path_git", "param": 103, "desc": "路径规范化与Git Tree四态对账#01"},
+     "R002": {"stage": "A", "kind": "path_git", "param": 106, "desc": "PENDING_R002#02"},
+

@@ -1,0 +1,194 @@
+{
+  "schema_version": "V10.4.3",
+  "evidence_type": "PATH_C_DOC_FIELD_COVERAGE_MATRIX",
+  "total_docs": 11,
+  "documents": [
+    {
+      "doc": "05_D07年度物质守恒与压力状态模型.md",
+      "scenarios": [
+        "CF-13",
+        "CF-14"
+      ],
+      "required_metrics": [
+        "596.375",
+        "592.75",
+        "580.0"
+      ],
+      "units": [
+        "万方"
+      ],
+      "src_ids": [
+        "SRC-CF13-V0",
+        "SRC-CF14-V-4"
+      ]
+    },
+    {
+      "doc": "06_自然泄流、储层封顶与溢流独立模型.md",
+      "scenarios": [
+        "BASE"
+      ],
+      "required_metrics": [
+        "580.0"
+      ],
+      "units": [
+        "万方"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "08_灾后0至15年恢复模型.md",
+      "scenarios": [
+        "CF-13",
+        "CF-14"
+      ],
+      "required_metrics": [
+        "596.375",
+        "592.75",
+        "40.0"
+      ],
+      "units": [
+        "万方",
+        "LP"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "10_年度水文、冷脉倒灌与主潮因果耦合.md",
+      "scenarios": [
+        "BASE"
+      ],
+      "required_metrics": [
+        "4200",
+        "1400",
+        "100"
+      ],
+      "units": [
+        "方",
+        "LP"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "11_三闸、调蓄池与灾害分级模型.md",
+      "scenarios": [
+        "CF-24"
+      ],
+      "required_metrics": [
+        "3092.0",
+        "463.8"
+      ],
+      "units": [
+        "方"
+      ],
+      "src_ids": [
+        "SRC-CF24-OVF",
+        "SRC-CF24-SET"
+      ]
+    },
+    {
+      "doc": "12_至少36项反事实总表与分组报告.md",
+      "scenarios": [
+        "CF-13",
+        "CF-14",
+        "CF-23",
+        "CF-24",
+        "CF-31"
+      ],
+      "required_metrics": [
+        "596.375",
+        "592.75",
+        "6960.0",
+        "3092.0",
+        "6300.0"
+      ],
+      "units": [
+        "万方",
+        "方"
+      ],
+      "src_ids": [
+        "SRC-CF13-V0",
+        "SRC-CF14-V-4"
+      ]
+    },
+    {
+      "doc": "13_反事实人物行动与组织因果变化.md",
+      "scenarios": [
+        "CF-23",
+        "CF-24",
+        "CF-31"
+      ],
+      "required_metrics": [
+        "6960.0",
+        "3092.0",
+        "463.8",
+        "6300.0"
+      ],
+      "units": [
+        "方"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "14_全卷地理生态与资源系统回归.md",
+      "scenarios": [
+        "CF-24"
+      ],
+      "required_metrics": [
+        "3092.0",
+        "463.8"
+      ],
+      "units": [
+        "方"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "15_宗门制度、水权、经济与灾后财政回归.md",
+      "scenarios": [
+        "CF-35"
+      ],
+      "required_metrics": [
+        "13.33"
+      ],
+      "units": [
+        "%"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "21_人物逐阶段知情矩阵与证据链.md",
+      "scenarios": [
+        "CF-24"
+      ],
+      "required_metrics": [
+        "3092.0",
+        "463.8"
+      ],
+      "units": [
+        "方"
+      ],
+      "src_ids": []
+    },
+    {
+      "doc": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "scenarios": [
+        "CF-24"
+      ],
+      "required_metrics": [
+        "3092.0",
+        "463.8"
+      ],
+      "units": [
+        "方"
+      ],
+      "src_ids": []
+    }
+  ],
+  "exact_unit_match_policy": {
+    "schema_version": "V10.4.1",
+    "require_exact_unit_match": true,
+    "reject_cross_paragraph_numeric_leak": true
+  },
+  "context_window_chars": 320,
+  "forbid_cross_section_false_match": true
+}

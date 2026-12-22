@@ -1,0 +1,28 @@
+{
+  "schema_version": "V10.4.3",
+  "repo": "https://github.com/r3v01nter/Cultivation-Fantasy",
+  "branch": "main",
+  "note": "Real Git commits verified live via git cat-file/merge-base; distinct from 324-round diff byte chain.",
+  "verified_real_commits": [
+    {
+      "sha": "4458960b903a4e5bfb876df666550d1f522f92af",
+      "role": "V10_4_3_TASKBOOK_AND_GPT26_REVIEW"
+    },
+    {
+      "sha": "2b8e252ebdcc72ceb560fe002019e6dbbe4069d8",
+      "role": "V10_4_2_DELIVERY_BASELINE"
+    },
+    {
+      "sha": "0324d7cfee7b1add1438eaf5d5f12b9c99d02d20",
+      "role": "V10_4_1_HISTORY"
+    },
+    {
+      "sha": "4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8",
+      "role": "V10_4_0_HISTORY"
+    },
+    {
+      "sha": "42c627009931675a0d9210c5544d016e3cead116",
+      "role": "V10_3_9_HISTORY"
+    }
+  ]
+}
