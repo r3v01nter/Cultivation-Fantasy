@@ -1,0 +1,540 @@
+# ROUND R163 | STAGE G | G01_MASS_RESIDUAL | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -642,4 +642,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if abs(require_finite_float(state, 'mass_residual')) >= 1e-6: return False, 'D07_MASS'
+     return True, "OK"
+ 
+
+# ROUND R164 | STAGE G | G02_STORAGE_NON_NEG | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -643,4 +643,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if abs(require_finite_float(state, 'mass_residual')) >= 1e-6: return False, 'D07_MASS'
++    if require_finite_float(state, 'v_end') < 0.0: return False, 'D07_V_NEG'
+     return True, "OK"
+ 
+
+# ROUND R165 | STAGE G | G03_STORAGE_CAP_1000 | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -644,4 +644,5 @@
+     if abs(require_finite_float(state, 'mass_residual')) >= 1e-6: return False, 'D07_MASS'
+     if require_finite_float(state, 'v_end') < 0.0: return False, 'D07_V_NEG'
++    if require_finite_float(state, 'v_end') > 1000.0 + 1e-9: return False, 'D07_V_CAP'
+     return True, "OK"
+ 
+
+# ROUND R166 | STAGE G | G04_OVERLINEAR_CIRCUIT | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -645,4 +645,5 @@
+     if require_finite_float(state, 'v_end') < 0.0: return False, 'D07_V_NEG'
+     if require_finite_float(state, 'v_end') > 1000.0 + 1e-9: return False, 'D07_V_CAP'
++    if require_finite_float(state, 'v_end') < 600.0 and not require_bool(state, 'circuit_broken'): return False, 'D07_OVERLIN'
+     return True, "OK"
+ 
+
+# ROUND R167 | STAGE G | G05_OVERFLOW_SEPARATED | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -646,4 +646,5 @@
+     if require_finite_float(state, 'v_end') > 1000.0 + 1e-9: return False, 'D07_V_CAP'
+     if require_finite_float(state, 'v_end') < 600.0 and not require_bool(state, 'circuit_broken'): return False, 'D07_OVERLIN'
++    if not require_bool(state, 'overflow_separated_from_qnat'): return False, 'D07_OVF_SEP'
+     return True, "OK"
+ 
+
+# ROUND R168 | STAGE G | G06_SCHEME_A_ISOLATED | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -647,4 +647,5 @@
+     if require_finite_float(state, 'v_end') < 600.0 and not require_bool(state, 'circuit_broken'): return False, 'D07_OVERLIN'
+     if not require_bool(state, 'overflow_separated_from_qnat'): return False, 'D07_OVF_SEP'
++    if not require_bool(state, 'scheme_a_isolated'): return False, 'D07_SCH_A'
+     return True, "OK"
+ 
+
+# ROUND R169 | STAGE G | G07_SCHEME_B1_ISOLATED | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -648,4 +648,5 @@
+     if not require_bool(state, 'overflow_separated_from_qnat'): return False, 'D07_OVF_SEP'
+     if not require_bool(state, 'scheme_a_isolated'): return False, 'D07_SCH_A'
++    if not require_bool(state, 'scheme_b1_isolated'): return False, 'D07_SCH_B1'
+     return True, "OK"
+ 
+
+# ROUND R170 | STAGE G | G08_SCHEME_B2_ISOLATED | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -649,4 +649,5 @@
+     if not require_bool(state, 'scheme_a_isolated'): return False, 'D07_SCH_A'
+     if not require_bool(state, 'scheme_b1_isolated'): return False, 'D07_SCH_B1'
++    if not require_bool(state, 'scheme_b2_isolated'): return False, 'D07_SCH_B2'
+     return True, "OK"
+ 
+
+# ROUND R171 | STAGE G | G09_HYSTERESIS_MONO | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -650,4 +650,5 @@
+     if not require_bool(state, 'scheme_b1_isolated'): return False, 'D07_SCH_B1'
+     if not require_bool(state, 'scheme_b2_isolated'): return False, 'D07_SCH_B2'
++    if not require_bool(state, 'hysteresis_monotone'): return False, 'D07_HYST'
+     return True, "OK"
+ 
+
+# ROUND R172 | STAGE G | G10_RECOVERY_15Y_MONO | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -651,4 +651,5 @@
+     if not require_bool(state, 'scheme_b2_isolated'): return False, 'D07_SCH_B2'
+     if not require_bool(state, 'hysteresis_monotone'): return False, 'D07_HYST'
++    if not require_bool(state, 'recovery_monotone_15y'): return False, 'D07_REC15'
+     return True, "OK"
+ 
+
+# ROUND R173 | STAGE G | G11_LEGAL_EXT_CLAMP | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -652,4 +652,5 @@
+     if not require_bool(state, 'hysteresis_monotone'): return False, 'D07_HYST'
+     if not require_bool(state, 'recovery_monotone_15y'): return False, 'D07_REC15'
++    if not require_bool(state, 'legal_extraction_clamped'): return False, 'D07_CLAMP'
+     return True, "OK"
+ 
+
+# ROUND R174 | STAGE G | G12_SEASONAL_WEIGHT_SUM | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -653,4 +653,5 @@
+     if not require_bool(state, 'recovery_monotone_15y'): return False, 'D07_REC15'
+     if not require_bool(state, 'legal_extraction_clamped'): return False, 'D07_CLAMP'
++    if abs(require_finite_float(state, 'seasonal_weight_sum') - 1.0) > 1e-9: return False, 'D07_SEAS'
+     return True, "OK"
+ 
+
+# ROUND R175 | STAGE G | G13_OVERLIN_FAULTS_7 | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -654,4 +654,5 @@
+     if not require_bool(state, 'legal_extraction_clamped'): return False, 'D07_CLAMP'
+     if abs(require_finite_float(state, 'seasonal_weight_sum') - 1.0) > 1e-9: return False, 'D07_SEAS'
++    if require_int(state, 'overlinear_faults_blocked') != 7: return False, 'D07_F7'
+     return True, "OK"
+ 
+
+# ROUND R176 | STAGE G | G14_V1039_REGR_WIRED | scripts/d07_primary_sim.py
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -655,4 +655,5 @@
+     if abs(require_finite_float(state, 'seasonal_weight_sum') - 1.0) > 1e-9: return False, 'D07_SEAS'
+     if require_int(state, 'overlinear_faults_blocked') != 7: return False, 'D07_F7'
++    if not require_bool(state, 'v1039_regressions_executed'): return False, 'D07_V1039'
+     return True, "OK"
+ 
+
+# ROUND R177 | STAGE G | G15_ZERO_PATHA_IMPORT | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -606,4 +606,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if not require_bool(state, 'zero_path_a_imports'): return False, 'PB_ZERO_IMP'
+     return True, "OK"
+ 
+
+# ROUND R178 | STAGE G | G16_MAX_ERR_1E9 | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -607,4 +607,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if not require_bool(state, 'zero_path_a_imports'): return False, 'PB_ZERO_IMP'
++    if require_finite_float(state, 'max_abs_err') >= 1e-9: return False, 'PB_ERR'
+     return True, "OK"
+ 
+
+# ROUND R179 | STAGE G | G17_UNITS_VALID | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -608,4 +608,5 @@
+     if not require_bool(state, 'zero_path_a_imports'): return False, 'PB_ZERO_IMP'
+     if require_finite_float(state, 'max_abs_err') >= 1e-9: return False, 'PB_ERR'
++    if not require_bool(state, 'units_valid'): return False, 'PB_UNITS'
+     return True, "OK"
+ 
+
+# ROUND R180 | STAGE G | G18_SHARD_A_SHA | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -609,4 +609,5 @@
+     if require_finite_float(state, 'max_abs_err') >= 1e-9: return False, 'PB_ERR'
+     if not require_bool(state, 'units_valid'): return False, 'PB_UNITS'
++    if not require_bool(state, 'shard_a_sha_ok'): return False, 'PB_SHA_A'
+     return True, "OK"
+ 
+
+# ROUND R181 | STAGE G | G19_SHARD_B1_SHA | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -610,4 +610,5 @@
+     if not require_bool(state, 'units_valid'): return False, 'PB_UNITS'
+     if not require_bool(state, 'shard_a_sha_ok'): return False, 'PB_SHA_A'
++    if not require_bool(state, 'shard_b1_sha_ok'): return False, 'PB_SHA_B1'
+     return True, "OK"
+ 
+
+# ROUND R182 | STAGE G | G20_SHARD_B2_SHA | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -611,4 +611,5 @@
+     if not require_bool(state, 'shard_a_sha_ok'): return False, 'PB_SHA_A'
+     if not require_bool(state, 'shard_b1_sha_ok'): return False, 'PB_SHA_B1'
++    if not require_bool(state, 'shard_b2_sha_ok'): return False, 'PB_SHA_B2'
+     return True, "OK"
+ 
+
+# ROUND R183 | STAGE G | G21_DQ_DP_NONNEG | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -612,4 +612,5 @@
+     if not require_bool(state, 'shard_b1_sha_ok'): return False, 'PB_SHA_B1'
+     if not require_bool(state, 'shard_b2_sha_ok'): return False, 'PB_SHA_B2'
++    if not require_bool(state, 'dq_dp_nonneg'): return False, 'PB_DQDP'
+     return True, "OK"
+ 
+
+# ROUND R184 | STAGE G | G22_SHUTOFF_CONSERVED | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -613,4 +613,5 @@
+     if not require_bool(state, 'shard_b2_sha_ok'): return False, 'PB_SHA_B2'
+     if not require_bool(state, 'dq_dp_nonneg'): return False, 'PB_DQDP'
++    if not require_bool(state, 'shutoff_conserved'): return False, 'PB_SHUTOFF'
+     return True, "OK"
+ 
+
+# ROUND R185 | STAGE G | G23_DETERMINISTIC_REPRO | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -614,4 +614,5 @@
+     if not require_bool(state, 'dq_dp_nonneg'): return False, 'PB_DQDP'
+     if not require_bool(state, 'shutoff_conserved'): return False, 'PB_SHUTOFF'
++    if not require_bool(state, 'deterministic_repro'): return False, 'PB_DET'
+     return True, "OK"
+ 
+
+# ROUND R186 | STAGE G | G24_SCHEMA_21_FIELDS | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -615,4 +615,5 @@
+     if not require_bool(state, 'shutoff_conserved'): return False, 'PB_SHUTOFF'
+     if not require_bool(state, 'deterministic_repro'): return False, 'PB_DET'
++    if require_int(state, 'schema_fields_verified') != 21: return False, 'PB_SCH21'
+     return True, "OK"
+ 
+
+# ROUND R187 | STAGE G | G25_NEG_TESTS_5OF5 | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -616,4 +616,5 @@
+     if not require_bool(state, 'deterministic_repro'): return False, 'PB_DET'
+     if require_int(state, 'schema_fields_verified') != 21: return False, 'PB_SCH21'
++    if require_int(state, 'negative_tests_passed') != 5: return False, 'PB_NEG5'
+     return True, "OK"
+ 
+
+# ROUND R188 | STAGE G | G26_CF35_CURRENCY_PARITY | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -617,4 +617,5 @@
+     if require_int(state, 'schema_fields_verified') != 21: return False, 'PB_SCH21'
+     if require_int(state, 'negative_tests_passed') != 5: return False, 'PB_NEG5'
++    if not require_bool(state, 'cf35_currency_verified'): return False, 'PB_CF35'
+     return True, "OK"
+ 
+
+# ROUND R189 | STAGE G | G27_BOUNDARY_600_CLOSED | scripts/d07_independent_verifier.py
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -618,4 +618,5 @@
+     if require_int(state, 'negative_tests_passed') != 5: return False, 'PB_NEG5'
+     if not require_bool(state, 'cf35_currency_verified'): return False, 'PB_CF35'
++    if not require_bool(state, 'boundary_600_closed_valid'): return False, 'PB_B600'
+     return True, "OK"
+ 
+
+# ROUND R190 | STAGE H | H01_CF_COUNT_36 | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -634,4 +634,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'cf_count') != 36: return False, 'CF_CNT36'
+     return True, "OK"
+ 
+
+# ROUND R191 | STAGE H | H02_UNIQUE_CF_IDS | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -635,4 +635,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'cf_count') != 36: return False, 'CF_CNT36'
++    if require_int(state, 'unique_cf_ids') != 36: return False, 'CF_DUP_ID'
+     return True, "OK"
+ 
+
+# ROUND R192 | STAGE H | H03_UNIQUE_INPUT_SIGS | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -636,4 +636,5 @@
+     if require_int(state, 'cf_count') != 36: return False, 'CF_CNT36'
+     if require_int(state, 'unique_cf_ids') != 36: return False, 'CF_DUP_ID'
++    if require_int(state, 'unique_input_sigs') != 36: return False, 'CF_DUP_SIG'
+     return True, "OK"
+ 
+
+# ROUND R193 | STAGE H | H04_CIRCUIT_BROKEN_2 | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -637,4 +637,5 @@
+     if require_int(state, 'unique_cf_ids') != 36: return False, 'CF_DUP_ID'
+     if require_int(state, 'unique_input_sigs') != 36: return False, 'CF_DUP_SIG'
++    if require_int(state, 'circuit_broken_count') != 2: return False, 'CF_CB2'
+     return True, "OK"
+ 
+
+# ROUND R194 | STAGE H | H05_CF13_V0_EXACT | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -638,4 +638,5 @@
+     if require_int(state, 'unique_input_sigs') != 36: return False, 'CF_DUP_SIG'
+     if require_int(state, 'circuit_broken_count') != 2: return False, 'CF_CB2'
++    if abs(require_finite_float(state, 'cf13_first_invalid_v') - 596.375) > 1e-6: return False, 'CF_13_V'
+     return True, "OK"
+ 
+
+# ROUND R195 | STAGE H | H06_CF14_V_EXACT | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -639,4 +639,5 @@
+     if require_int(state, 'circuit_broken_count') != 2: return False, 'CF_CB2'
+     if abs(require_finite_float(state, 'cf13_first_invalid_v') - 596.375) > 1e-6: return False, 'CF_13_V'
++    if abs(require_finite_float(state, 'cf14_first_invalid_v') - 592.75) > 1e-6: return False, 'CF_14_V'
+     return True, "OK"
+ 
+
+# ROUND R196 | STAGE H | H07_CF24_OVF_EXACT | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -640,4 +640,5 @@
+     if abs(require_finite_float(state, 'cf13_first_invalid_v') - 596.375) > 1e-6: return False, 'CF_13_V'
+     if abs(require_finite_float(state, 'cf14_first_invalid_v') - 592.75) > 1e-6: return False, 'CF_14_V'
++    if abs(require_finite_float(state, 'cf24_overflow_m3') - 3092.0) > 1e-6: return False, 'CF_24_OVF'
+     return True, "OK"
+ 
+
+# ROUND R197 | STAGE H | H08_CF24_SET_EXACT | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -641,4 +641,5 @@
+     if abs(require_finite_float(state, 'cf14_first_invalid_v') - 592.75) > 1e-6: return False, 'CF_14_V'
+     if abs(require_finite_float(state, 'cf24_overflow_m3') - 3092.0) > 1e-6: return False, 'CF_24_OVF'
++    if abs(require_finite_float(state, 'cf24_settling_m3') - 463.8) > 1e-6: return False, 'CF_24_SET'
+     return True, "OK"
+ 
+
+# ROUND R198 | STAGE H | H09_CF31_OVF_EXACT | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -642,4 +642,5 @@
+     if abs(require_finite_float(state, 'cf24_overflow_m3') - 3092.0) > 1e-6: return False, 'CF_24_OVF'
+     if abs(require_finite_float(state, 'cf24_settling_m3') - 463.8) > 1e-6: return False, 'CF_24_SET'
++    if abs(require_finite_float(state, 'cf31_overflow_m3') - 6300.0) > 1e-6: return False, 'CF_31_OVF'
+     return True, "OK"
+ 
+
+# ROUND R199 | STAGE H | H10_CF31_DELAY_MONO | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -643,4 +643,5 @@
+     if abs(require_finite_float(state, 'cf24_settling_m3') - 463.8) > 1e-6: return False, 'CF_24_SET'
+     if abs(require_finite_float(state, 'cf31_overflow_m3') - 6300.0) > 1e-6: return False, 'CF_31_OVF'
++    if not require_bool(state, 'cf31_delay_nondecreasing'): return False, 'CF_31_MONO'
+     return True, "OK"
+ 
+
+# ROUND R200 | STAGE H | H11_GROUP_DELTAS_NONZERO | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -644,4 +644,5 @@
+     if abs(require_finite_float(state, 'cf31_overflow_m3') - 6300.0) > 1e-6: return False, 'CF_31_OVF'
+     if not require_bool(state, 'cf31_delay_nondecreasing'): return False, 'CF_31_MONO'
++    if not require_bool(state, 'group_deltas_nonzero'): return False, 'CF_GDELTA'
+     return True, "OK"
+ 
+
+# ROUND R201 | STAGE H | H12_NULL_PROPAGATION | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -645,4 +645,5 @@
+     if not require_bool(state, 'cf31_delay_nondecreasing'): return False, 'CF_31_MONO'
+     if not require_bool(state, 'group_deltas_nonzero'): return False, 'CF_GDELTA'
++    if not require_bool(state, 'invalid_null_propagated'): return False, 'CF_NULL_PROP'
+     return True, "OK"
+ 
+
+# ROUND R202 | STAGE H | H13_SETTLING_RATIO_15 | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -646,4 +646,5 @@
+     if not require_bool(state, 'group_deltas_nonzero'): return False, 'CF_GDELTA'
+     if not require_bool(state, 'invalid_null_propagated'): return False, 'CF_NULL_PROP'
++    if not require_bool(state, 'settling_ratio_conserved'): return False, 'CF_SET_15'
+     return True, "OK"
+ 
+
+# ROUND R203 | STAGE H | H14_SCHEMA_21_ENFORCED | scripts/cf_batch_runner.py
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -647,4 +647,5 @@
+     if not require_bool(state, 'invalid_null_propagated'): return False, 'CF_NULL_PROP'
+     if not require_bool(state, 'settling_ratio_conserved'): return False, 'CF_SET_15'
++    if require_int(state, 'schema_fields_count') != 21: return False, 'CF_SCH21'
+     return True, "OK"
+ 
+
+# ROUND R204 | STAGE H | H15_STEPS_36_EXACT | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -155,4 +155,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'steps_count') != 36: return False, 'HY_36'
+     return True, "OK"
+ 
+
+# ROUND R205 | STAGE H | H16_DT_HOURS_2 | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -156,4 +156,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'steps_count') != 36: return False, 'HY_36'
++    if abs(require_finite_float(state, 'dt_hours') - 2.0) > 1e-9: return False, 'HY_DT2'
+     return True, "OK"
+ 
+
+# ROUND R206 | STAGE H | H17_BASE_Q_4200 | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -157,4 +157,5 @@
+     if require_int(state, 'steps_count') != 36: return False, 'HY_36'
+     if abs(require_finite_float(state, 'dt_hours') - 2.0) > 1e-9: return False, 'HY_DT2'
++    if abs(require_finite_float(state, 'q_base_m3') - 4200.0) > 1e-6: return False, 'HY_Q4200'
+     return True, "OK"
+ 
+
+# ROUND R207 | STAGE H | H18_ONE_SIDED_AMP | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -158,4 +158,5 @@
+     if abs(require_finite_float(state, 'dt_hours') - 2.0) > 1e-9: return False, 'HY_DT2'
+     if abs(require_finite_float(state, 'q_base_m3') - 4200.0) > 1e-6: return False, 'HY_Q4200'
++    if not require_bool(state, 'one_sided_neg_pressure_only'): return False, 'HY_1SIDE'
+     return True, "OK"
+ 
+
+# ROUND R208 | STAGE H | H19_STEP_MASS_BAL | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -159,4 +159,5 @@
+     if abs(require_finite_float(state, 'q_base_m3') - 4200.0) > 1e-6: return False, 'HY_Q4200'
+     if not require_bool(state, 'one_sided_neg_pressure_only'): return False, 'HY_1SIDE'
++    if require_finite_float(state, 'max_step_balance_err') >= 1e-6: return False, 'HY_MASS'
+     return True, "OK"
+ 
+
+# ROUND R209 | STAGE H | H20_NO_NEG_INFLOW | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -160,4 +160,5 @@
+     if not require_bool(state, 'one_sided_neg_pressure_only'): return False, 'HY_1SIDE'
+     if require_finite_float(state, 'max_step_balance_err') >= 1e-6: return False, 'HY_MASS'
++    if not require_bool(state, 'neg_inflow_rejected'): return False, 'HY_NEGIN'
+     return True, "OK"
+ 
+
+# ROUND R210 | STAGE H | H21_GATE_CAP_NONNEG | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -161,4 +161,5 @@
+     if require_finite_float(state, 'max_step_balance_err') >= 1e-6: return False, 'HY_MASS'
+     if not require_bool(state, 'neg_inflow_rejected'): return False, 'HY_NEGIN'
++    if require_finite_float(state, 'gate_cap_m3_per_step') <= 0.0: return False, 'HY_GCAP'
+     return True, "OK"
+ 
+
+# ROUND R211 | STAGE H | H22_BASIN_CAP_NONNEG | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -162,4 +162,5 @@
+     if not require_bool(state, 'neg_inflow_rejected'): return False, 'HY_NEGIN'
+     if require_finite_float(state, 'gate_cap_m3_per_step') <= 0.0: return False, 'HY_GCAP'
++    if require_finite_float(state, 'basin_cap_m3') <= 0.0: return False, 'HY_BCAP'
+     return True, "OK"
+ 
+
+# ROUND R212 | STAGE H | H23_CF24_DELTA_32 | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -163,4 +163,5 @@
+     if require_finite_float(state, 'gate_cap_m3_per_step') <= 0.0: return False, 'HY_GCAP'
+     if require_finite_float(state, 'basin_cap_m3') <= 0.0: return False, 'HY_BCAP'
++    if abs(require_finite_float(state, 'cf24_deficit_delta_m3') - 32.0) > 1e-6: return False, 'HY_D32'
+     return True, "OK"
+ 
+
+# ROUND R213 | STAGE H | H24_LAG_MONOTONIC | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -164,4 +164,5 @@
+     if require_finite_float(state, 'basin_cap_m3') <= 0.0: return False, 'HY_BCAP'
+     if abs(require_finite_float(state, 'cf24_deficit_delta_m3') - 32.0) > 1e-6: return False, 'HY_D32'
++    if not require_bool(state, 'lag_monotonic'): return False, 'HY_LAG'
+     return True, "OK"
+ 
+
+# ROUND R214 | STAGE H | H25_PEAK_RATIO_BOUND | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -165,4 +165,6 @@
+     if abs(require_finite_float(state, 'cf24_deficit_delta_m3') - 32.0) > 1e-6: return False, 'HY_D32'
+     if not require_bool(state, 'lag_monotonic'): return False, 'HY_LAG'
++    pr = require_finite_float(state, 'peak_ratio')
++    if not (1.0 < pr < 5.0): return False, 'HY_PEAK'
+     return True, "OK"
+ 
+
+# ROUND R215 | STAGE H | H26_HYDRO_SUM_MATCH | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -167,4 +167,5 @@
+     pr = require_finite_float(state, 'peak_ratio')
+     if not (1.0 < pr < 5.0): return False, 'HY_PEAK'
++    if abs(require_finite_float(state, 'hydro_sum_m3') - require_finite_float(state, 'expected_total_m3')) > 1e-6: return False, 'HY_SUM'
+     return True, "OK"
+ 
+
+# ROUND R216 | STAGE H | H27_CF_TRIAD_VERIFIED | scripts/hydrology_36h_verifier.py
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -168,4 +168,5 @@
+     if not (1.0 < pr < 5.0): return False, 'HY_PEAK'
+     if abs(require_finite_float(state, 'hydro_sum_m3') - require_finite_float(state, 'expected_total_m3')) > 1e-6: return False, 'HY_SUM'
++    if require_int(state, 'cf_triad_verified') != 3: return False, 'HY_TRIAD'
+     return True, "OK"
+ 

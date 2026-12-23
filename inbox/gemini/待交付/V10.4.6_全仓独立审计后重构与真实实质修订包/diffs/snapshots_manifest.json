@@ -1,0 +1,60 @@
+{
+  "version": "V10.4.6",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "pair": "AB",
+      "file": "diffs/snapshots_stage_AB.json",
+      "rounds": 54,
+      "first_round": "R001",
+      "last_round": "R054",
+      "size": 38136,
+      "sha256": "5b94036658aded479637361f6746e422fb64ce96de6acc6d4b37ecbae792a6da"
+    },
+    {
+      "pair": "CD",
+      "file": "diffs/snapshots_stage_CD.json",
+      "rounds": 54,
+      "first_round": "R055",
+      "last_round": "R108",
+      "size": 39965,
+      "sha256": "5a9f2f1b52ed3d43501a59adb6e67007f6bc512669913dbc7353f63aa5dee66f"
+    },
+    {
+      "pair": "EF",
+      "file": "diffs/snapshots_stage_EF.json",
+      "rounds": 54,
+      "first_round": "R109",
+      "last_round": "R162",
+      "size": 38485,
+      "sha256": "bd640ff5ded5adb2c6db8f155d45bd65a3c071b0c7993a46568916412f2036cd"
+    },
+    {
+      "pair": "GH",
+      "file": "diffs/snapshots_stage_GH.json",
+      "rounds": 54,
+      "first_round": "R163",
+      "last_round": "R216",
+      "size": 37827,
+      "sha256": "53883b2e4f664a9dc316da4a355e51b8f706d1432dd79170898276b1c28ac87d"
+    },
+    {
+      "pair": "IJ",
+      "file": "diffs/snapshots_stage_IJ.json",
+      "rounds": 54,
+      "first_round": "R217",
+      "last_round": "R270",
+      "size": 39471,
+      "sha256": "05b8429ad0e8e6c26dcd0b37bc14312ef423bf371c30b122f1f00a2b0766dabb"
+    },
+    {
+      "pair": "KL",
+      "file": "diffs/snapshots_stage_KL.json",
+      "rounds": 54,
+      "first_round": "R271",
+      "last_round": "R324",
+      "size": 39067,
+      "sha256": "375018ae7202cad774ebad6bb2eb421a84697abf0987bc5f89f81899ac55818a"
+    }
+  ]
+}

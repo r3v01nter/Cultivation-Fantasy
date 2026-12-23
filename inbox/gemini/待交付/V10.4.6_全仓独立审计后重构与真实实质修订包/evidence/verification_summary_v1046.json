@@ -1,0 +1,87 @@
+{
+  "version": "V10.4.6",
+  "audit_scope_declaration": "delivery_side_local_verification_only_not_external_third_party_signoff",
+  "claims_external_signed": false,
+  "utc_timestamp": "2026-12-23T15:01:50.424630+00:00",
+  "python_version": "3.11.2",
+  "os_platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "expected_head": "82598c6b494ed6a9c7665652e97912a256421d21",
+  "actual_head": "82598c6b494ed6a9c7665652e97912a256421d21",
+  "total_files": 98,
+  "max_file_bytes": 57055,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "overall_pass": true,
+  "steps": [
+    {
+      "name": "wired_production_gate",
+      "cmd": "/usr/bin/python3 /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo/inbox/gemini/待交付/V10.4.6_全仓独立审计后重构与真实实质修订包/scripts/wired_production_gate.py",
+      "rc": 0,
+      "duration_sec": 0.58,
+      "stdout_tail": [
+        "  \"fail_closed_empty_probes_passed\": 15,",
+        "  \"md_structured_contracts_verified\": 39,",
+        "  \"post_main_defs\": 0,",
+        "  \"status\": \"PASS\"",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "substantive_audit_evaluator",
+      "cmd": "/usr/bin/python3 /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo/inbox/gemini/待交付/V10.4.6_全仓独立审计后重构与真实实质修订包/scripts/substantive_audit_evaluator.py",
+      "rc": 0,
+      "duration_sec": 0.095,
+      "stdout_tail": [
+        "    \"m4_post_main_def_rejected\": true",
+        "  },",
+        "  \"errors\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "primary_round_tests",
+      "cmd": "/usr/bin/python3 /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo/inbox/gemini/待交付/V10.4.6_全仓独立审计后重构与真实实质修订包/tests/primary_round_tests.py",
+      "rc": 0,
+      "duration_sec": 0.918,
+      "stdout_tail": [
+        "  \"replayed_md_rounds\": 39,",
+        "  \"total_replayed\": 324,",
+        "  \"failures\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "independent_round_reviewer",
+      "cmd": "/usr/bin/python3 /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo/inbox/gemini/待交付/V10.4.6_全仓独立审计后重构与真实实质修订包/tests/independent_round_reviewer.py",
+      "rc": 0,
+      "duration_sec": 0.221,
+      "stdout_tail": [
+        "  },",
+        "  \"ast_errors\": [],",
+        "  \"errors\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "git_tree_parity",
+      "cmd": "/usr/bin/python3 /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo/inbox/gemini/待交付/V10.4.6_全仓独立审计后重构与真实实质修订包/scripts/git_tree_parity.py --repo-root /working_dir/c_024d7427824e25de/artifacts/file_generation/ttl=63d/intermediate/v1046_local_verify_repo --expected-head 82598c6b494ed6a9c7665652e97912a256421d21",
+      "rc": 0,
+      "duration_sec": 0.054,
+      "stdout_tail": [
+        "  \"v1045_frozen_files_verified\": 92,",
+        "  \"v1045_errors\": [],",
+        "  \"errors\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}
