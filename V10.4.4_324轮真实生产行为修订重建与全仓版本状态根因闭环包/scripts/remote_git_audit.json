@@ -1,0 +1,45 @@
+{
+  "schema_version": "V10.4.4",
+  "repo": "https://github.com/r3v01nter/Cultivation-Fantasy",
+  "branch": "main",
+  "delivery_commit_policy": {
+    "role": "DELIVERY_COMMIT",
+    "bound_via": "cli_required_expected_head",
+    "must_equal_resolved_head": true,
+    "parent_taskbook_commit": "91bc6461f6fd712ce27f42ae545a0c764c7e5424"
+  },
+  "verified_real_commits": [
+    {
+      "sha": "91bc6461f6fd712ce27f42ae545a0c764c7e5424",
+      "role": "V10_4_4_TASKBOOK_AND_GPT27_REVIEW"
+    },
+    {
+      "sha": "c7d6e6f674d010484641e71ed60ac23d9d3938f0",
+      "role": "V10_4_3_DELIVERY_BASELINE"
+    },
+    {
+      "sha": "2b8e252ebdcc72ceb560fe002019e6dbbe4069d8",
+      "role": "V10_4_2_HISTORY"
+    },
+    {
+      "sha": "0324d7cfee7b1add1438eaf5d5f12b9c99d02d20",
+      "role": "V10_4_1_HISTORY"
+    },
+    {
+      "sha": "4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8",
+      "role": "V10_4_0_HISTORY"
+    },
+    {
+      "sha": "42c627009931675a0d9210c5544d016e3cead116",
+      "role": "V10_3_9_HISTORY"
+    }
+  ],
+  "v1044_verified_contracts": {
+    "delivery_commit_policy": true,
+    "v1044_taskbook_anchor": true,
+    "v1043_baseline_anchor": true,
+    "audit_v1042_history": true,
+    "audit_v1041_history": true,
+    "audit_v1039_history": true
+  }
+}
