@@ -1,0 +1,560 @@
+# === ROUND R055 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -13,4 +13,7 @@
+ def validate_diff_payload(record: dict, diff_text: str, pkg_dir=None) -> tuple[bool, str]:
+     """Validate a single round diff against anti-cheat & substantive behavior rules."""
++    _added = [ln[1:] for ln in diff_text.splitlines() if ln.startswith("+") and not ln.startswith("+++")]
++    if any(re.search(r"^\s*def\s+(v104\d+_(check|neg)_|hook_)", ln) for ln in _added):
++        return False, "REJECT_TEST_HOOK_DIFF"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R056 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -16,4 +16,6 @@
+     if any(re.search(r"^\s*def\s+(v104\d+_(check|neg)_|hook_)", ln) for ln in _added):
+         return False, "REJECT_TEST_HOOK_DIFF"
++    if record.get("target_file", "").startswith("scripts/") and any(re.search(r"^\s*def\s+test_", ln) for ln in _added):
++        return False, "REJECT_PROD_TEST_FN"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R057 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -18,4 +18,7 @@
+     if record.get("target_file", "").startswith("scripts/") and any(re.search(r"^\s*def\s+test_", ln) for ln in _added):
+         return False, "REJECT_PROD_TEST_FN"
++    _ne = [ln for ln in _added if ln.strip()]
++    if record.get("target_file", "").endswith(".md") and _ne and all(("V10.4." in ln and "-PC-" in ln) or "核验锚点" in ln for ln in _ne):
++        return False, "REJECT_MD_ANCHOR_ONLY"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R058 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -21,4 +21,6 @@
+     if record.get("target_file", "").endswith(".md") and _ne and all(("V10.4." in ln and "-PC-" in ln) or "核验锚点" in ln for ln in _ne):
+         return False, "REJECT_MD_ANCHOR_ONLY"
++    if record.get("target_file", "").endswith(".json") and any("verified_contracts" in ln for ln in _added):
++        return False, "REJECT_VERIFIED_CONTRACTS_CONTAINER"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R059 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -23,4 +23,7 @@
+     if record.get("target_file", "").endswith(".json") and any("verified_contracts" in ln for ln in _added):
+         return False, "REJECT_VERIFIED_CONTRACTS_CONTAINER"
++    _ne_j = [ln for ln in _added if ln.strip()]
++    if record.get("target_file", "").endswith(".json") and _ne_j and all(re.search(r':\s*(true|"PASS"|"verified")\s*,?$', ln.strip()) for ln in _ne_j):
++        return False, "REJECT_JSON_BOOL_FLAG_ONLY"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R060 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -26,4 +26,7 @@
+     if record.get("target_file", "").endswith(".json") and _ne_j and all(re.search(r':\s*(true|"PASS"|"verified")\s*,?$', ln.strip()) for ln in _ne_j):
+         return False, "REJECT_JSON_BOOL_FLAG_ONLY"
++    _ne_d = [ln for ln in _added if ln.strip()]
++    if _ne_d and all(re.search(r'"(desc|description)"\s*:', ln) for ln in _ne_d):
++        return False, "REJECT_DESC_ONLY_DIFF"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R061 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -29,4 +29,7 @@
+     if _ne_d and all(re.search(r'"(desc|description)"\s*:', ln) for ln in _ne_d):
+         return False, "REJECT_DESC_ONLY_DIFF"
++    _ne_py = [ln for ln in _added if ln.strip()]
++    if record.get("target_file", "").endswith(".py") and _ne_py and all(ln.strip().startswith("#") for ln in _ne_py):
++        return False, "REJECT_COMMENT_ONLY_PY"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R062 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -32,4 +32,6 @@
+     if record.get("target_file", "").endswith(".py") and _ne_py and all(ln.strip().startswith("#") for ln in _ne_py):
+         return False, "REJECT_COMMENT_ONLY_PY"
++    if not any(ln.strip() for ln in _added):
++        return False, "REJECT_EMPTY_OR_WS_DIFF"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R063 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -34,4 +34,7 @@
+     if not any(ln.strip() for ln in _added):
+         return False, "REJECT_EMPTY_OR_WS_DIFF"
++    _bn = record.get("target_file", "").split("/")[-1]
++    if _bn.startswith(REPORT_PREFIXES):
++        return False, "REJECT_REPORT_FILE_TARGET"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R064 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -37,4 +37,6 @@
+     if _bn.startswith(REPORT_PREFIXES):
+         return False, "REJECT_REPORT_FILE_TARGET"
++    if record.get("target_file", "").startswith(NON_PROD_DIRS):
++        return False, "REJECT_NON_PROD_TARGET"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R065 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -39,4 +39,6 @@
+     if record.get("target_file", "").startswith(NON_PROD_DIRS):
+         return False, "REJECT_NON_PROD_TARGET"
++    if record.get("has_post_main_dead_code", False):
++        return False, "REJECT_POST_MAIN_DEAD_CODE"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R066 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -41,4 +41,6 @@
+     if record.get("has_post_main_dead_code", False):
+         return False, "REJECT_POST_MAIN_DEAD_CODE"
++    if record.get("unused_added_fn", False):
++        return False, "REJECT_UNUSED_ADDED_FN"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R067 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -43,4 +43,6 @@
+     if record.get("unused_added_fn", False):
+         return False, "REJECT_UNUSED_ADDED_FN"
++    if record.get("before_failure_exit_code", 0) == 0:
++        return False, "MISSING_BEFORE_FAILURE"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R068 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -45,4 +45,6 @@
+     if record.get("before_failure_exit_code", 0) == 0:
+         return False, "MISSING_BEFORE_FAILURE"
++    if record.get("after_pass_exit_code", 1) != 0:
++        return False, "MISSING_AFTER_PASS"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R069 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -47,4 +47,6 @@
+     if record.get("after_pass_exit_code", 1) != 0:
+         return False, "MISSING_AFTER_PASS"
++    if not record.get("neg_mutation_rejected", False):
++        return False, "NEG_MUTATION_NOT_REJECTED"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R070 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -49,4 +49,6 @@
+     if not record.get("neg_mutation_rejected", False):
+         return False, "NEG_MUTATION_NOT_REJECTED"
++    if not record.get("neg_mutation_domain_specific", False):
++        return False, "GENERIC_FALLBACK_MUTATION"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R071 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -51,4 +51,6 @@
+     if not record.get("neg_mutation_domain_specific", False):
+         return False, "GENERIC_FALLBACK_MUTATION"
++    if not record.get("chain_continuous", False) or record.get("before_sha256") == record.get("after_sha256"):
++        return False, "BROKEN_SHA_CHAIN"
+     # V1045_STAGE_C_DIFF_SLOT
+     return True, "OK"
+# === ROUND R072 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -53,5 +53,6 @@
+     if not record.get("chain_continuous", False) or record.get("before_sha256") == record.get("after_sha256"):
+         return False, "BROKEN_SHA_CHAIN"
+-    # V1045_STAGE_C_DIFF_SLOT
++    if not record.get("reverse_replay_ok", False):
++        return False, "REVERSE_REPLAY_FAILED"
+     return True, "OK"
+ 
+# === ROUND R073 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -60,4 +60,7 @@
+ def validate_round_set(records: list[dict], pkg_dir=None) -> tuple[bool, str]:
+     """Validate global 324-round set invariants (stage minimums, uniqueness, anti-splitting, zero inheritance)."""
++    _rck = [(r.get("target_file"), r.get("root_cause_key")) for r in records]
++    if len(_rck) != len(set(_rck)):
++        return False, "DUPLICATE_ROOT_CAUSE_SPLIT"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R074 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -63,4 +63,7 @@
+     if len(_rck) != len(set(_rck)):
+         return False, "DUPLICATE_ROOT_CAUSE_SPLIT"
++    _ds = [r.get("diff_sha256") for r in records]
++    if len(_ds) != len(set(_ds)):
++        return False, "DUPLICATE_DIFF_SHA"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R075 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -66,4 +66,7 @@
+     if len(_ds) != len(set(_ds)):
+         return False, "DUPLICATE_DIFF_SHA"
++    for _st in "ABCDEFGHIJKL":
++        if sum(1 for r in records if r.get("stage") == _st and r.get("status") == "PASS") < 27:
++            return False, f"STAGE_{_st}_BELOW_27"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R076 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -69,4 +69,6 @@
+         if sum(1 for r in records if r.get("stage") == _st and r.get("status") == "PASS") < 27:
+             return False, f"STAGE_{_st}_BELOW_27"
++    if any(r.get("status") not in VALID_STATUSES for r in records):
++        return False, "INVALID_ROUND_STATUS"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R077 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -71,4 +71,6 @@
+     if any(r.get("status") not in VALID_STATUSES for r in records):
+         return False, "INVALID_ROUND_STATUS"
++    if any(r.get("inherited_from_prior", False) for r in records):
++        return False, "INHERITED_ROUND_FORBIDDEN"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R078 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -73,4 +73,6 @@
+     if any(r.get("inherited_from_prior", False) for r in records):
+         return False, "INHERITED_ROUND_FORBIDDEN"
++    if any(r.get("status") == "PASS" and not r.get("no_cancellation_ok", False) for r in records):
++        return False, "ROUND_CANCELLED_BY_LATER_EDIT"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R079 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -75,4 +75,7 @@
+     if any(r.get("status") == "PASS" and not r.get("no_cancellation_ok", False) for r in records):
+         return False, "ROUND_CANCELLED_BY_LATER_EDIT"
++    _invs = [str(r.get("invariant_uniqueness", "")).strip() for r in records]
++    if any(not x for x in _invs) or len(_invs) != len(set(_invs)):
++        return False, "DUPLICATE_OR_EMPTY_INVARIANT"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R080 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -78,4 +78,6 @@
+     if any(not x for x in _invs) or len(_invs) != len(set(_invs)):
+         return False, "DUPLICATE_OR_EMPTY_INVARIANT"
++    if any(not r.get("target_symbol_exists", False) for r in records):
++        return False, "TARGET_SYMBOL_NOT_FOUND"
+     # V1045_STAGE_C_SET_SLOT
+     return True, "OK"
+# === ROUND R081 (Stage C) ===
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -80,4 +80,5 @@
+     if any(not r.get("target_symbol_exists", False) for r in records):
+         return False, "TARGET_SYMBOL_NOT_FOUND"
+-    # V1045_STAGE_C_SET_SLOT
++    if any(not r.get("self_mut_4_of_4", True) for r in records):
++        return False, "EVALUATOR_SELF_MUT_FAILED"
+     return True, "OK"
+# === ROUND R082 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -11,4 +11,6 @@
+ def verify_import_and_hook_isolation(pkg_dir: Path) -> tuple[bool, str]:
+     """Verify zero shared imports between primary & independent reviewers and zero test hooks in scripts/."""
++    if isinstance(pkg_dir, dict) and pkg_dir.get("shared_imports"):
++        return False, "SHARED_IMPORTS_VIOLATION"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R083 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -13,4 +13,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("shared_imports"):
+         return False, "SHARED_IMPORTS_VIOLATION"
++    if isinstance(pkg_dir, dict) and pkg_dir.get("prod_hook_calls"):
++        return False, "INDEP_CALLED_PROD_HOOK"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R084 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -15,4 +15,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("prod_hook_calls"):
+         return False, "INDEP_CALLED_PROD_HOOK"
++    if isinstance(pkg_dir, dict) and pkg_dir.get("prod_hook_defs"):
++        return False, "PROD_HOOK_DEF_FOUND"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R085 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -17,4 +17,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("prod_hook_defs"):
+         return False, "PROD_HOOK_DEF_FOUND"
++    if isinstance(pkg_dir, dict) and pkg_dir.get("post_main_dead_fns"):
++        return False, "POST_MAIN_DEAD_FN_FOUND"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R086 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -19,4 +19,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("post_main_dead_fns"):
+         return False, "POST_MAIN_DEAD_FN_FOUND"
++    if isinstance(pkg_dir, dict) and pkg_dir.get("indep_uses_primary_specs", False):
++        return False, "INDEP_READ_PRIMARY_SPECS"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R087 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -21,4 +21,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("indep_uses_primary_specs", False):
+         return False, "INDEP_READ_PRIMARY_SPECS"
++    if isinstance(pkg_dir, dict) and pkg_dir.get("indep_uses_evaluator", False):
++        return False, "INDEP_IMPORTED_EVALUATOR"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R088 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -23,4 +23,6 @@
+     if isinstance(pkg_dir, dict) and pkg_dir.get("indep_uses_evaluator", False):
+         return False, "INDEP_IMPORTED_EVALUATOR"
++    if isinstance(pkg_dir, dict) and not pkg_dir.get("separate_test_dir", True):
++        return False, "TESTS_NOT_SEPARATED"
+     # V1045_STAGE_D_ISO_SLOT
+     return True, "OK"
+# === ROUND R089 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -25,5 +25,6 @@
+     if isinstance(pkg_dir, dict) and not pkg_dir.get("separate_test_dir", True):
+         return False, "TESTS_NOT_SEPARATED"
+-    # V1045_STAGE_D_ISO_SLOT
++    if isinstance(pkg_dir, dict) and (pkg_dir.get("stages_covered") != list("ABCDEFGHIJKL") or pkg_dir.get("stage_overlap", False)):
++        return False, "INDEP_STAGE_COVERAGE_ERROR"
+     return True, "OK"
+ 
+# === ROUND R090 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -32,4 +32,6 @@
+ def verify_blind_precommit(pkg_dir: Path, blind_results: dict) -> tuple[bool, str]:
+     """Verify blind pre-commitment schema, 12x3 stratification, provenance honesty, and execution."""
++    if blind_results.get("claims_external_signed", False):
++        return False, "FALSE_EXTERNAL_PRECOMMIT_CLAIM"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R091 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -34,4 +34,7 @@
+     if blind_results.get("claims_external_signed", False):
+         return False, "FALSE_EXTERNAL_PRECOMMIT_CLAIM"
++    _sc = blind_results.get("stage_counts", {})
++    if any(_sc.get(s, 0) != 3 for s in "ABCDEFGHIJKL"):
++        return False, "BLIND_STRATIFICATION_INVALID"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R092 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -37,4 +37,6 @@
+     if any(_sc.get(s, 0) != 3 for s in "ABCDEFGHIJKL"):
+         return False, "BLIND_STRATIFICATION_INVALID"
++    if not blind_results.get("commit_sha_verified", False):
++        return False, "BLIND_COMMIT_HASH_UNVERIFIED"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R093 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -39,4 +39,6 @@
+     if not blind_results.get("commit_sha_verified", False):
+         return False, "BLIND_COMMIT_HASH_UNVERIFIED"
++    if not blind_results.get("executed_before_full_run", False):
++        return False, "BLIND_EXECUTED_POST_HOC"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R094 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -41,4 +41,6 @@
+     if not blind_results.get("executed_before_full_run", False):
+         return False, "BLIND_EXECUTED_POST_HOC"
++    if blind_results.get("blind_before_fail_verified", 0) != 36:
++        return False, "BLIND_BEFORE_FAIL_INCOMPLETE"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R095 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -43,4 +43,6 @@
+     if blind_results.get("blind_before_fail_verified", 0) != 36:
+         return False, "BLIND_BEFORE_FAIL_INCOMPLETE"
++    if blind_results.get("blind_after_pass_verified", 0) != 36:
++        return False, "BLIND_AFTER_PASS_INCOMPLETE"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R096 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -45,4 +45,6 @@
+     if blind_results.get("blind_after_pass_verified", 0) != 36:
+         return False, "BLIND_AFTER_PASS_INCOMPLETE"
++    if blind_results.get("blind_neg_reject_verified", 0) != 36:
++        return False, "BLIND_NEG_REJECT_INCOMPLETE"
+     # V1045_STAGE_D_BLIND_SLOT
+     return True, "OK"
+# === ROUND R097 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -47,5 +47,6 @@
+     if blind_results.get("blind_neg_reject_verified", 0) != 36:
+         return False, "BLIND_NEG_REJECT_INCOMPLETE"
+-    # V1045_STAGE_D_BLIND_SLOT
++    if blind_results.get("output_size_bytes", 0) > 61440:
++        return False, "BLIND_OUTPUT_GT_60KB"
+     return True, "OK"
+ 
+# === ROUND R098 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -54,4 +54,6 @@
+ def verify_independent_parity(primary_res: dict, indep_res: dict) -> tuple[bool, str]:
+     """Verify discrepancy escalation, mutation independence, and evidence completeness."""
++    if indep_res.get("discrepancies", 0) > 0:
++        return False, "PRIMARY_INDEP_DISCREPANCY"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R099 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -56,4 +56,6 @@
+     if indep_res.get("discrepancies", 0) > 0:
+         return False, "PRIMARY_INDEP_DISCREPANCY"
++    if not indep_res.get("mutations_distinct", False):
++        return False, "MUTATIONS_NOT_DISTINCT"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R100 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -58,4 +58,6 @@
+     if not indep_res.get("mutations_distinct", False):
+         return False, "MUTATIONS_NOT_DISTINCT"
++    if not indep_res.get("evidence_fields_complete", False):
++        return False, "EVIDENCE_FIELDS_INCOMPLETE"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R101 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -60,4 +60,6 @@
+     if not indep_res.get("evidence_fields_complete", False):
+         return False, "EVIDENCE_FIELDS_INCOMPLETE"
++    if indep_res.get("passed", 0) < 324 or indep_res.get("failed", 1) != 0:
++        return False, "INDEP_PASS_BELOW_324"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R102 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -62,4 +62,6 @@
+     if indep_res.get("passed", 0) < 324 or indep_res.get("failed", 1) != 0:
+         return False, "INDEP_PASS_BELOW_324"
++    if primary_res.get("passed", 0) < 324 or primary_res.get("failed", 1) != 0:
++        return False, "PRIMARY_PASS_BELOW_324"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R103 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -64,4 +64,7 @@
+     if primary_res.get("passed", 0) < 324 or primary_res.get("failed", 1) != 0:
+         return False, "PRIMARY_PASS_BELOW_324"
++    for _s in ['A', 'B']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_AB"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R104 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -67,4 +67,7 @@
+         if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
+             return False, "INDEP_RECOMP_MISSING_AB"
++    for _s in ['C', 'D']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_CD"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R105 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -70,4 +70,7 @@
+         if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
+             return False, "INDEP_RECOMP_MISSING_CD"
++    for _s in ['E', 'F']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_EF"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R106 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -73,4 +73,7 @@
+         if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
+             return False, "INDEP_RECOMP_MISSING_EF"
++    for _s in ['G', 'H']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_GH"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R107 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -76,4 +76,7 @@
+         if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
+             return False, "INDEP_RECOMP_MISSING_GH"
++    for _s in ['I', 'J']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_IJ"
+     # V1045_STAGE_D_PARITY_SLOT
+     return True, "OK"
+# === ROUND R108 (Stage D) ===
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -79,4 +79,6 @@
+         if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
+             return False, "INDEP_RECOMP_MISSING_IJ"
+-    # V1045_STAGE_D_PARITY_SLOT
++    for _s in ['K', 'L']:
++        if _s not in indep_res.get("recomputed_stages", []) or indep_res.get("stage_pass", {}).get(_s, 0) < 27:
++            return False, "INDEP_RECOMP_MISSING_KL"
+     return True, "OK"

@@ -1,0 +1,72 @@
+{
+  "schema_version": "V10.4.5",
+  "three_state_dp_tests": {
+    "positive_113_5": {
+      "model_valid": true,
+      "validity_status": "VALID_LINEAR",
+      "deterministic_prediction_blocked": false,
+      "p_hot": 113.5,
+      "delta_p": 13.5,
+      "neg_dp": 0.0,
+      "base_tide_m3": 4200.0,
+      "cold_surge_m3": 0.0,
+      "total_inflow_m3": 4200.0,
+      "cold_backflow_triggered": false,
+      "extrapolation_only": null
+    },
+    "zero_100_0": {
+      "model_valid": true,
+      "validity_status": "VALID_LINEAR",
+      "deterministic_prediction_blocked": false,
+      "p_hot": 100.0,
+      "delta_p": 0.0,
+      "neg_dp": 0.0,
+      "base_tide_m3": 4200.0,
+      "cold_surge_m3": 0.0,
+      "total_inflow_m3": 4200.0,
+      "cold_backflow_triggered": false,
+      "extrapolation_only": null
+    },
+    "negative_94_0": {
+      "model_valid": true,
+      "validity_status": "VALID_LINEAR",
+      "deterministic_prediction_blocked": false,
+      "p_hot": 94.0,
+      "delta_p": -6.0,
+      "neg_dp": 6.0,
+      "base_tide_m3": 4200.0,
+      "cold_surge_m3": 8400.0,
+      "total_inflow_m3": 12600.0,
+      "cold_backflow_triggered": true,
+      "extrapolation_only": null
+    }
+  },
+  "negative_storage_test": {
+    "collapse_yr": -22,
+    "available_storage": 1083.0,
+    "actual_extraction": 1083.0,
+    "unmet_demand": 117.0,
+    "next_year_status": "INVALID_PROPAGATED"
+  },
+  "overlinear_fault_injections_passed": 7,
+  "scheme_shards": [
+    {
+      "scheme_key": "scheme_a_13",
+      "file": "scripts/sim_summary_scheme_a.json",
+      "size_bytes": 22176,
+      "sha256": "8f60e52f97cf64d74c7c14004c02a3c72f3b8e8a0d06db7768039f53b1e4c6ff"
+    },
+    {
+      "scheme_key": "scheme_b1_18",
+      "file": "scripts/sim_summary_scheme_b1.json",
+      "size_bytes": 21921,
+      "sha256": "e9b9f5df9bb2f6ab75a7821a4c347936a1a94e57c95f6fe23a13ff001403b056"
+    },
+    {
+      "scheme_key": "scheme_b2_18",
+      "file": "scripts/sim_summary_scheme_b2.json",
+      "size_bytes": 24449,
+      "sha256": "f52a9e3cf35453109c808bdf29f9f4c6cb7773273f3ec5026128fd0708a61eb7"
+    }
+  ]
+}

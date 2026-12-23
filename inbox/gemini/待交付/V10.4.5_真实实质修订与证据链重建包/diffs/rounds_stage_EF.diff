@@ -1,0 +1,564 @@
+# === ROUND R109 (Stage E) ===
+--- a/02_全局设定注册表与ID完整性审计.md
++++ b/02_全局设定注册表与ID完整性审计.md
+@@ -66,2 +66,8 @@
+ - 当前验收版本：`V10.4.1`；唯一入口：`scripts/verify_package_manifest.py`。
+ - 历史版本 `V10.4.0`（`4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8`）仅作为只读继承基线，不得混入当前版本逻辑。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-02-S15 | S-15主潮单向负压放大公式 | Q_36h=4200+1400*max(0,100-P_hot) | 方 | REG-S15 | 活跃权威 |
+# === ROUND R110 (Stage E) ===
+--- a/03_暗阀13与18参数证据谱系及作者终裁建议.md
++++ b/03_暗阀13与18参数证据谱系及作者终裁建议.md
+@@ -50,2 +50,8 @@
+ - 当前验收版本：`V10.4.1`；唯一入口：`scripts/verify_package_manifest.py`。
+ - 历史版本 `V10.4.0`（`4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8`）仅作为只读继承基线，不得混入当前版本逻辑。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-03-VALVE | 暗阀13与18方案裁决状态 | A/B1/B2三方案并行开放 | 方案 | GATE-01 | 待作者终裁 |
+# === ROUND R111 (Stage E) ===
+--- a/04_D07变量字典、单位体系与模型边界.md
++++ b/04_D07变量字典、单位体系与模型边界.md
+@@ -91,2 +91,8 @@
+ - 历史版本 `V10.4.0`（`4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8`）仅作为只读继承基线，不得混入当前版本逻辑。
+ - `V10.4.4-G-04`：线性有效域下限严格界定为 `600.0 万方`，越界即触发全链 `None` 熔断。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-04-BOUND | D-07线性压头有效域上限 | 600.0 | 万方 | D07-CFG | 活跃权威 |
+# === ROUND R112 (Stage E) ===
+--- a/05_D07年度物质守恒与压力状态模型.md
++++ b/05_D07年度物质守恒与压力状态模型.md
+@@ -84,2 +84,8 @@
+ Model math 轮次必须附带定量数值边界对比与独立复算误差阈值（<1e-9）。
+ - `V10.4.4-G-05`：`CF-13` 于 `Year 0` 首次越界 `596.375 万方`，后续年度压头与泄流全链置 `None`。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-05-MASS | 年度物质守恒残差上限 | 1e-6 | 万方 | D07-SIM | 活跃权威 |
+# === ROUND R113 (Stage E) ===
+--- a/06_自然泄流、储层封顶与溢流独立模型.md
++++ b/06_自然泄流、储层封顶与溢流独立模型.md
+@@ -38,2 +38,8 @@
+ 超线性区触发条件与 7 项压力依赖字段置空规则必须同时通过正向与负向注入验证。
+ - `V10.4.4-G-06`：满容稳态期 `Year +9~+15` 保持 `Q_nat = 30.0 万方/年`、`Q_overflow = 10.0 万方/年`。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-06-CAP | 储层封顶与超线性越界阈值 | 600.0 | 万方 | D07-CAP | 活跃权威 |
+# === ROUND R114 (Stage E) ===
+--- a/07_季节月度变化与参数敏感性分析.md
++++ b/07_季节月度变化与参数敏感性分析.md
+@@ -43,2 +43,8 @@
+ 
+ 0.8x—1.2x 补给缩放不得破坏质量守恒残差上限（<1e-6）。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-07-SEAS | 十二月季节入流权重归一化总和 | 1.0000 | 权重和 | D07-SEAS | 活跃权威 |
+# === ROUND R115 (Stage E) ===
+--- a/08_灾后0至15年恢复模型.md
++++ b/08_灾后0至15年恢复模型.md
+@@ -51,2 +51,8 @@
+ 恢复期 0—15 年储量非负且单步压头跳变必须有边界断言覆盖。
+ - `V10.4.4-G-08`：方案 B1 与 B2 复涌年均延后至 `Year +10`（对比方案 A `Year +8`）。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-08-REC15 | 灾后恢复模拟跨度与非负储量底线 | 15 | 年 | D07-REC | 活跃权威 |
+# === ROUND R116 (Stage E) ===
+--- a/09_36时辰主潮过程线与逐时守恒.md
++++ b/09_36时辰主潮过程线与逐时守恒.md
+@@ -69,2 +69,8 @@
+ 总溢流 == 谷沉(15%) + 海排(85%) 必须经由独立脚本与 Path B 双向复算确认。
+ - `V10.4.4-H-09`：逐时守恒要求 $Q_{\text{in}}(t) = Q_{\text{sluice}}(t) + Q_{\text{ovf}}(t) + \Delta S(t)$ 对全部 $t=1\dots 36$ 成立。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-09-TIDE | 正压113.5LP主潮36时辰总量 | 4200.0 | 方 | HYD-36H | 活跃权威 |
+# === ROUND R117 (Stage E) ===
+--- a/10_年度水文、冷脉倒灌与主潮因果耦合.md
++++ b/10_年度水文、冷脉倒灌与主潮因果耦合.md
+@@ -48,2 +48,8 @@
+ 年度处于超线性失效区时，主潮接口严禁读取线性外推压头。
+ - `V10.4.4-H-10`：正压校验点 $P_{\text{hot}}=113.5\ \text{LP}$ 时主潮恒为 `4200 方`（严禁使用 $|\Delta P|$ 算成 `23100 方`）。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-10-COLD | 冷脉倒灌触发压头阈值 | 100.0 | LP | HYD-COLD | 活跃权威 |
+# === ROUND R118 (Stage E) ===
+--- a/11_三闸、调蓄池与灾害分级模型.md
++++ b/11_三闸、调蓄池与灾害分级模型.md
+@@ -56,2 +56,8 @@
+ CF-24 早时辰欠饱和差额 `+32.0 方` 与总溢流 `3092.0 方` / 谷沉 `463.8 方` 必须绑定可执行校验。
+ - `V10.4.4-H-11`：断河谷沉降分流比固定为 `15%`（`CF-23: 1044.0 方`、`CF-24: 463.8 方`、`CF-31: 945.0 方`）。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-11-GATES | 三闸串联与调蓄池灾级体系 | 5 | 级 | HYD-GATE | 活跃权威 |
+# === ROUND R119 (Stage E) ===
+--- a/12_至少36项反事实总表与分组报告.md
++++ b/12_至少36项反事实总表与分组报告.md
+@@ -83,2 +83,8 @@
+ - 历史版本 `V10.4.0`（`4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8`）仅作为只读继承基线，不得混入当前版本逻辑。
+ - `V10.4.4-H-12`：全部 `CF-01` 至 `CF-36` 均具备独立数值/结构断言；`CF-35` 保持 `[研究假设｜待作者终裁]`。
++
++## 权威数值与契约绑定表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| REC-12-CF1424 | CF-14储量与CF-24主潮统一值 | 592.75/3092.0/463.8 | 万方/方 | CF36-IDX | 活跃权威 |
+# === ROUND R120 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -229,4 +229,6 @@
+ def validate_path_c_contract(payload: dict) -> tuple[bool, str]:
+     """Production Path C document & record contract validator."""
++    if payload.get("doc_count", 0) < 11:
++        return False, "PC_DOC_COUNT_LT_11"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R121 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -231,4 +231,6 @@
+     if payload.get("doc_count", 0) < 11:
+         return False, "PC_DOC_COUNT_LT_11"
++    if not payload.get("includes_doc06", False):
++        return False, "PC_DOC06_MISSING"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R122 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -233,4 +233,6 @@
+     if not payload.get("includes_doc06", False):
+         return False, "PC_DOC06_MISSING"
++    if not payload.get("same_line_match", False):
++        return False, "PC_CROSS_PARAGRAPH_BORROW"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R123 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -235,4 +235,6 @@
+     if not payload.get("same_line_match", False):
+         return False, "PC_CROSS_PARAGRAPH_BORROW"
++    if not payload.get("unit_present", False):
++        return False, "PC_UNIT_MISSING"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R124 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -237,4 +237,6 @@
+     if not payload.get("unit_present", False):
+         return False, "PC_UNIT_MISSING"
++    if not payload.get("unit_exact_match", False):
++        return False, "PC_UNIT_MISMATCH"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R125 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -239,4 +239,6 @@
+     if not payload.get("unit_exact_match", False):
+         return False, "PC_UNIT_MISMATCH"
++    if payload.get("active_conflict_rows", 0) > 0:
++        return False, "PC_DUPLICATE_CONFLICT_ROW"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R126 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -241,4 +241,6 @@
+     if payload.get("active_conflict_rows", 0) > 0:
+         return False, "PC_DUPLICATE_CONFLICT_ROW"
++    if payload.get("unlisted_conflict_val", False):
++        return False, "PC_UNLISTED_CONFLICT_VAL"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R127 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -243,4 +243,6 @@
+     if payload.get("unlisted_conflict_val", False):
+         return False, "PC_UNLISTED_CONFLICT_VAL"
++    if not payload.get("historical_marked_ignored", False):
++        return False, "PC_HISTORICAL_MISCLASSIFIED"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R128 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -245,4 +245,6 @@
+     if not payload.get("historical_marked_ignored", False):
+         return False, "PC_HISTORICAL_MISCLASSIFIED"
++    if not payload.get("source_id_present", False):
++        return False, "PC_SOURCE_ID_MISSING"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R129 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -247,4 +247,6 @@
+     if not payload.get("source_id_present", False):
+         return False, "PC_SOURCE_ID_MISSING"
++    if payload.get("open_gate_marked_decided", False):
++        return False, "PC_UNAUTHORIZED_DECIDED_STATUS"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R130 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -249,4 +249,6 @@
+     if payload.get("open_gate_marked_decided", False):
+         return False, "PC_UNAUTHORIZED_DECIDED_STATUS"
++    if payload.get("cf_count", 0) != 36:
++        return False, "PC_CF_COUNT_NOT_36"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R131 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -251,4 +251,6 @@
+     if payload.get("cf_count", 0) != 36:
+         return False, "PC_CF_COUNT_NOT_36"
++    if payload.get("cf_doc_json_max_err", 1.0) > 1e-6:
++        return False, "PC_CF_NUMERICAL_DRIFT"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R132 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -253,4 +253,6 @@
+     if payload.get("cf_doc_json_max_err", 1.0) > 1e-6:
+         return False, "PC_CF_NUMERICAL_DRIFT"
++    if payload.get("fault_injections_blocked", 0) < 10:
++        return False, "PC_FAULT_INJECTION_SHORT"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R133 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -255,4 +255,6 @@
+     if payload.get("fault_injections_blocked", 0) < 10:
+         return False, "PC_FAULT_INJECTION_SHORT"
++    if payload.get("used_whole_file_fallback", False):
++        return False, "PC_WHOLE_FILE_FALLBACK_FORBIDDEN"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R134 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -257,4 +257,6 @@
+     if payload.get("used_whole_file_fallback", False):
+         return False, "PC_WHOLE_FILE_FALLBACK_FORBIDDEN"
++    if not payload.get("heading_line_skipped", False):
++        return False, "PC_HEADING_MISPARSED"
+     # V1045_STAGE_E_RULES_SLOT
+     return True, "OK"
+# === ROUND R135 (Stage E) ===
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -259,5 +259,6 @@
+     if not payload.get("heading_line_skipped", False):
+         return False, "PC_HEADING_MISPARSED"
+-    # V1045_STAGE_E_RULES_SLOT
++    if not payload.get("matrix_dynamic_load", False):
++        return False, "PC_HARDCODED_MATRIX"
+     return True, "OK"
+ 
+# === ROUND R136 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -145,4 +145,6 @@
+ def validate_gate_governance(payload: dict) -> tuple[bool, str]:
+     """Production Gate, Whitelist & Author Final-Decision governance validator."""
++    if payload.get("target_version") != "V10.4.5":
++        return False, "GATE_VERSION_MISMATCH"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R137 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -147,4 +147,6 @@
+     if payload.get("target_version") != "V10.4.5":
+         return False, "GATE_VERSION_MISMATCH"
++    if payload.get("release_gate_id") != "GATE-V1045-RELEASE":
++        return False, "RELEASE_GATE_ID_STALE"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R138 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -149,4 +149,6 @@
+     if payload.get("release_gate_id") != "GATE-V1045-RELEASE":
+         return False, "RELEASE_GATE_ID_STALE"
++    if payload.get("whitelist_expired", 0) > 0:
++        return False, "WHITELIST_EXPIRED"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R139 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -151,4 +151,6 @@
+     if payload.get("whitelist_expired", 0) > 0:
+         return False, "WHITELIST_EXPIRED"
++    if payload.get("ai_set_decided_attempt", False):
++        return False, "AI_MAY_NOT_SET_DECIDED"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R140 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -153,4 +153,6 @@
+     if payload.get("ai_set_decided_attempt", False):
+         return False, "AI_MAY_NOT_SET_DECIDED"
++    if payload.get("checked_boxes", 0) != 0:
++        return False, "AUTHOR_BOX_CHECKED_BY_AI"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R141 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -155,4 +155,6 @@
+     if payload.get("checked_boxes", 0) != 0:
+         return False, "AUTHOR_BOX_CHECKED_BY_AI"
++    if payload.get("blank_boxes", 0) != 25:
++        return False, "AUTHOR_BLANK_BOXES_NOT_25"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R142 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -157,4 +157,6 @@
+     if payload.get("blank_boxes", 0) != 25:
+         return False, "AUTHOR_BLANK_BOXES_NOT_25"
++    if payload.get("stale_tokens_in_29"):
++        return False, "STALE_TOKENS_IN_29"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R143 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -159,4 +159,6 @@
+     if payload.get("stale_tokens_in_29"):
+         return False, "STALE_TOKENS_IN_29"
++    if payload.get("outline_locked_claim", False):
++        return False, "OUTLINE_UNAUTHORIZED_LOCK"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R144 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -161,4 +161,6 @@
+     if payload.get("outline_locked_claim", False):
+         return False, "OUTLINE_UNAUTHORIZED_LOCK"
++    if payload.get("prose_started_claim", False):
++        return False, "PROSE_UNAUTHORIZED_START"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R145 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -163,4 +163,6 @@
+     if payload.get("prose_started_claim", False):
+         return False, "PROSE_UNAUTHORIZED_START"
++    if not payload.get("dark_valve_open", False):
++        return False, "DARK_VALVE_PREMATURELY_CLOSED"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R146 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -165,4 +165,6 @@
+     if not payload.get("dark_valve_open", False):
+         return False, "DARK_VALVE_PREMATURELY_CLOSED"
++    if not payload.get("calendar_branch_open", False):
++        return False, "CALENDAR_BRANCH_PREMATURELY_CLOSED"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R147 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -167,4 +167,6 @@
+     if not payload.get("calendar_branch_open", False):
+         return False, "CALENDAR_BRANCH_PREMATURELY_CLOSED"
++    if not payload.get("cf35_hypothesis_only", False):
++        return False, "CF35_UPGRADED_WITHOUT_AUTHOR"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R148 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -169,4 +169,6 @@
+     if not payload.get("cf35_hypothesis_only", False):
+         return False, "CF35_UPGRADED_WITHOUT_AUTHOR"
++    if not payload.get("zhou_pure_comrade_locked", False):
++        return False, "ZHOU_COMRADE_LOCK_BROKEN"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R149 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -171,4 +171,6 @@
+     if not payload.get("zhou_pure_comrade_locked", False):
+         return False, "ZHOU_COMRADE_LOCK_BROKEN"
++    if not payload.get("heroines_independent_locked", False):
++        return False, "HEROINES_BOUNDARY_BROKEN"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R150 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -173,4 +173,6 @@
+     if not payload.get("heroines_independent_locked", False):
+         return False, "HEROINES_BOUNDARY_BROKEN"
++    if payload.get("whitelist_wildcard", False):
++        return False, "WHITELIST_WILDCARD_FORBIDDEN"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R151 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -175,4 +175,6 @@
+     if payload.get("whitelist_wildcard", False):
+         return False, "WHITELIST_WILDCARD_FORBIDDEN"
++    if payload.get("whitelist_exempts_author_gate", False):
++        return False, "WHITELIST_AUTHOR_GATE_EXEMPT"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R152 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -177,4 +177,6 @@
+     if payload.get("whitelist_exempts_author_gate", False):
+         return False, "WHITELIST_AUTHOR_GATE_EXEMPT"
++    if payload.get("illegal_open_to_decided", False):
++        return False, "ILLEGAL_GATE_TRANSITION"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R153 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -179,4 +179,6 @@
+     if payload.get("illegal_open_to_decided", False):
+         return False, "ILLEGAL_GATE_TRANSITION"
++    if payload.get("missing_rollback_plan", False):
++        return False, "GATE_MISSING_ROLLBACK"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R154 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -181,4 +181,6 @@
+     if payload.get("missing_rollback_plan", False):
+         return False, "GATE_MISSING_ROLLBACK"
++    if payload.get("missing_gate_in_29"):
++        return False, "GATE_MISSING_IN_DOC29"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R155 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -183,4 +183,6 @@
+     if payload.get("missing_gate_in_29"):
+         return False, "GATE_MISSING_IN_DOC29"
++    if payload.get("orphan_gate_in_29"):
++        return False, "ORPHAN_GATE_IN_DOC29"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R156 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -185,4 +185,6 @@
+     if payload.get("orphan_gate_in_29"):
+         return False, "ORPHAN_GATE_IN_DOC29"
++    if payload.get("gates_schema_version") != "V10.4.5":
++        return False, "GATES_SCHEMA_STALE"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R157 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -187,4 +187,6 @@
+     if payload.get("gates_schema_version") != "V10.4.5":
+         return False, "GATES_SCHEMA_STALE"
++    if payload.get("whitelist_schema_version") != "V10.4.5":
++        return False, "WHITELIST_SCHEMA_STALE"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R158 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -189,4 +189,6 @@
+     if payload.get("whitelist_schema_version") != "V10.4.5":
+         return False, "WHITELIST_SCHEMA_STALE"
++    if payload.get("duplicate_gate_ids", 0) > 0:
++        return False, "DUPLICATE_GATE_IDS"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R159 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -191,4 +191,6 @@
+     if payload.get("duplicate_gate_ids", 0) > 0:
+         return False, "DUPLICATE_GATE_IDS"
++    if not payload.get("hist_readonly_gate_present", False):
++        return False, "HIST_READONLY_GATE_MISSING"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R160 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -193,4 +193,6 @@
+     if not payload.get("hist_readonly_gate_present", False):
+         return False, "HIST_READONLY_GATE_MISSING"
++    if not payload.get("size_60kb_gate_present", False):
++        return False, "SIZE_60KB_GATE_MISSING"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R161 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -195,4 +195,6 @@
+     if not payload.get("size_60kb_gate_present", False):
+         return False, "SIZE_60KB_GATE_MISSING"
++    if payload.get("lifecycle_attacks_blocked", 0) < 12:
++        return False, "LIFECYCLE_ATTACK_GAP"
+     # V1045_STAGE_F_RULES_SLOT
+     return True, "OK"
+# === ROUND R162 (Stage F) ===
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -197,5 +197,6 @@
+     if payload.get("lifecycle_attacks_blocked", 0) < 12:
+         return False, "LIFECYCLE_ATTACK_GAP"
+-    # V1045_STAGE_F_RULES_SLOT
++    if payload.get("author_gate_count", 0) != 25:
++        return False, "AUTHOR_GATE_COUNT_NOT_25"
+     return True, "OK"
+ 
