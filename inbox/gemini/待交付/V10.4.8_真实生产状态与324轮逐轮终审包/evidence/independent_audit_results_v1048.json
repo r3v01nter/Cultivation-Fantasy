@@ -1,0 +1,18 @@
+{
+  "version": "V10.4.8",
+  "audit_identity": "package_internal_independent_recheck",
+  "claims_external_signed": false,
+  "shared_runtime_dependency": "scripts/v1048_common.py",
+  "shared_primary_evaluator_or_test_imports": false,
+  "before_and_after_double_hash_verified": 324,
+  "chain_links_verified": 309,
+  "strict_4cell_verified": 324,
+  "strict_fail_closed_neg_probes_verified": 324,
+  "nan_inf_numeric_executed": 135,
+  "nan_inf_non_numeric_na": 189,
+  "post_324_anti_cancellation_verified": 324,
+  "live_production_gate_crosschecked": true,
+  "errors": [],
+  "ast_errors": [],
+  "overall_pass": true
+}
