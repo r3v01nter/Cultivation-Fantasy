@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target_subdir:
-        description: "可选：覆盖默认目标子目录（如 inbox/gemini/待交付；留空则使用仓库变量 TARGET_SUBDIR 或仓库根目录）"
+        description: "可选：覆盖目标子目录（留空则使用仓库变量 TARGET_SUBDIR；均为空时默认 inbox/gdrive；填 . 或 ROOT 才允许仓库根目录）"
         required: false
         default: ""
         type: string
@@ -23,6 +23,16 @@ on:
         required: false
         default: ""
         type: string
+      debug_listing:
+        description: "仅排障用：是否在日志中列出中转目录文件名清单（默认关闭，保护公开仓库隐私）"
+        required: false
+        default: false
+        type: boolean
+      mirror_delete:
+        description: "【高危】默认 false 不删除；仅当目标为非根目录时允许开启 --delete 镜像删除远端多余文件"
+        required: false
+        default: false
+        type: boolean
   # 按需开启定时同步（默认关闭；取消下方两行注释即可每小时整点检查一次）
   # schedule:
   #   - cron: "0 * * * *"
@@ -37,7 +47,7 @@ concurrency:
 jobs:
   sync-from-gdrive:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
       GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
@@ -46,11 +56,13 @@ jobs:
       # 必须直接透传布尔字符串，切勿写 `!= '' && val || 'true'`（GitHub Actions 中 false 会误触发 || 回退）
       RAW_UNZIP_ARCHIVES: ${{ inputs.unzip_archives }}
       RAW_EXPORT_GOOGLE_DOCS: ${{ inputs.export_google_docs }}
+      RAW_DEBUG_LISTING: ${{ inputs.debug_listing }}
+      RAW_MIRROR_DELETE: ${{ inputs.mirror_delete }}
       CUSTOM_COMMIT_MSG: ${{ inputs.commit_message }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 10
 
@@ -66,23 +78,71 @@ jobs:
             echo "::error::Missing secret GDRIVE_FOLDER_ID."
             exit 1
           fi
-          echo "UNZIP_ARCHIVES=${RAW_UNZIP_ARCHIVES:-true}" >> "${GITHUB_ENV}"
-          echo "EXPORT_GOOGLE_DOCS=${RAW_EXPORT_GOOGLE_DOCS:-false}" >> "${GITHUB_ENV}"
-
-          RAW_SUBDIR="${INPUT_TARGET_SUBDIR:-${VAR_TARGET_SUBDIR:-}}"
-          CLEAN_SUBDIR="$(printf '%s' "${RAW_SUBDIR}" | sed 's#^/*##; s#/*$##')"
-          if printf '%s' "${CLEAN_SUBDIR}" | grep -Eq '(^|/)\.\.(/|$)'; then
-            echo "::error::Invalid TARGET_SUBDIR containing '..': ${CLEAN_SUBDIR}"
+          CLEAN_FOLDER_ID="$(printf '%s' "${GDRIVE_FOLDER_ID}" | tr -d '[:space:]')"
+          if ! printf '%s' "${CLEAN_FOLDER_ID}" | grep -Eq '^[A-Za-z0-9_-]{10,128}$'; then
+            echo "::error::Invalid GDRIVE_FOLDER_ID format (expected Google Drive folder ID, 10-128 URL-safe chars)."
             exit 1
           fi
-          echo "CLEAN_SUBDIR=${CLEAN_SUBDIR}" >> "${GITHUB_ENV}"
 
-      - name: Install rclone and rsync
+          echo "UNZIP_ARCHIVES=${RAW_UNZIP_ARCHIVES:-true}" >> "${GITHUB_ENV}"
+          echo "EXPORT_GOOGLE_DOCS=${RAW_EXPORT_GOOGLE_DOCS:-false}" >> "${GITHUB_ENV}"
+          echo "DEBUG_LISTING=${RAW_DEBUG_LISTING:-false}" >> "${GITHUB_ENV}"
+          echo "MIRROR_DELETE=${RAW_MIRROR_DELETE:-false}" >> "${GITHUB_ENV}"
+
+          # 目标目录兜底：input > repo var TARGET_SUBDIR > 默认 inbox/gdrive
+          # 仅显式传入 "." 或 "ROOT" 时才允许同步到仓库根目录
+          DEFAULT_SUBDIR="inbox/gdrive"
+          RAW_SUBDIR="${INPUT_TARGET_SUBDIR:-${VAR_TARGET_SUBDIR:-${DEFAULT_SUBDIR}}}"
+          TRIMMED_SUBDIR="$(printf '%s' "${RAW_SUBDIR}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+          if [ "${TRIMMED_SUBDIR}" = "." ] || [ "${TRIMMED_SUBDIR}" = "ROOT" ] || [ "${TRIMMED_SUBDIR}" = "root" ]; then
+            if [ "${RAW_MIRROR_DELETE:-false}" = "true" ]; then
+              echo "::error::mirror_delete=true is strictly forbidden when target directory is repository root."
+              exit 1
+            fi
+            echo "IS_ROOT_TARGET=true" >> "${GITHUB_ENV}"
+            echo "CLEAN_SUBDIR=" >> "${GITHUB_ENV}"
+            echo "[INFO] Target directory explicitly set to repository root."
+          else
+            # 规范化分隔符、去除前导 ./ 与重复 //
+            CLEAN_SUBDIR="$(printf '%s' "${TRIMMED_SUBDIR}" | sed 's#\\#/#g; s#//*#/#g; s#^\(\./\)*##; s#^/*##; s#/*$##')"
+            if [ -z "${CLEAN_SUBDIR}" ]; then
+              echo "::error::Target directory resolved to empty. Set TARGET_SUBDIR or pass '.' / 'ROOT' explicitly."
+              exit 1
+            fi
+            if printf '%s' "${CLEAN_SUBDIR}" | grep -Eq '(^|/)\.\.(/|$)'; then
+              echo "::error::Invalid TARGET_SUBDIR containing '..': ${CLEAN_SUBDIR}"
+              exit 1
+            fi
+            if [ "${CLEAN_SUBDIR}" = ".git" ] || [ "${CLEAN_SUBDIR}" = ".github" ] || [[ "${CLEAN_SUBDIR}" == .git/* ]] || [[ "${CLEAN_SUBDIR}" == .github/* ]]; then
+              echo "::error::TARGET_SUBDIR cannot point into protected directory: ${CLEAN_SUBDIR}"
+              exit 1
+            fi
+            echo "IS_ROOT_TARGET=false" >> "${GITHUB_ENV}"
+            echo "CLEAN_SUBDIR=${CLEAN_SUBDIR}" >> "${GITHUB_ENV}"
+            echo "[INFO] Target directory: ${CLEAN_SUBDIR}"
+          fi
+
+      - name: Install pinned rclone (SHA256 verified) and verify rsync
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq rclone rsync
+          RCLONE_VERSION="v1.76.1"
+          RCLONE_ZIP="rclone-${RCLONE_VERSION}-linux-amd64.zip"
+          RCLONE_SHA256="76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31"
+          RCLONE_URL="https://github.com/rclone/rclone/releases/download/${RCLONE_VERSION}/${RCLONE_ZIP}"
+
+          mkdir -p "${RUNNER_TEMP}/rclone-dl"
+          curl -fsSL --retry 3 --max-time 60 "${RCLONE_URL}" -o "${RUNNER_TEMP}/rclone-dl/${RCLONE_ZIP}"
+          echo "${RCLONE_SHA256}  ${RUNNER_TEMP}/rclone-dl/${RCLONE_ZIP}" | sha256sum -c -
+          unzip -q -o "${RUNNER_TEMP}/rclone-dl/${RCLONE_ZIP}" -d "${RUNNER_TEMP}/rclone-dl"
+          sudo install -m 755 "${RUNNER_TEMP}/rclone-dl/rclone-${RCLONE_VERSION}-linux-amd64/rclone" /usr/local/bin/rclone
+          rm -rf "${RUNNER_TEMP}/rclone-dl"
+
+          if ! command -v rsync >/dev/null 2>&1; then
+            echo "::error::rsync is required on runner."
+            exit 1
+          fi
+          rclone version | head -n 1
 
       - name: Pull files from Google Drive via Service Account
         shell: bash
@@ -94,7 +154,6 @@ jobs:
 
           CLEAN_FOLDER_ID="$(printf '%s' "${GDRIVE_FOLDER_ID}" | tr -d '[:space:]')"
           echo "[DEBUG] CLEAN_FOLDER_ID length: ${#CLEAN_FOLDER_ID}"
-          rclone version | head -n 1
 
           printf '%s' "${GDRIVE_SA_JSON}" > "${SA_FILE}"
           chmod 600 "${SA_FILE}"
@@ -117,39 +176,52 @@ jobs:
           )
 
           # 关闭 export_google_docs 时加 --drive-skip-gdocs，仅原样拉取常规上传文件。
-          # 若需要导出为 md，请注意较旧 Ubuntu apt 源的 rclone 版本可能不支持 md，需改用新版 rclone。
+          # 固定版本 rclone v1.76.1 已支持将 Google Docs 导出为 md（可按需改为 md,csv,pptx,pdf）。
           if [ "${EXPORT_GOOGLE_DOCS}" = "true" ]; then
             RCLONE_ARGS+=(--drive-export-formats "docx,xlsx,pptx,pdf")
           else
             RCLONE_ARGS+=(--drive-skip-gdocs)
           fi
 
-          echo "[DEBUG] Files visible in gdrive_outbox:"
-          rclone lsf -R "gdrive_outbox:" "${RCLONE_ARGS[@]}" 2>&1 || true
+          echo "[INFO] Outbox summary (count & total size only):"
+          rclone size "gdrive_outbox:" "${RCLONE_ARGS[@]}" 2>&1 || true
+          if [ "${DEBUG_LISTING}" = "true" ]; then
+            echo "[DEBUG] debug_listing=true — listing filenames in gdrive_outbox:"
+            rclone lsf -R "gdrive_outbox:" "${RCLONE_ARGS[@]}" 2>&1 || true
+          fi
           echo "[INFO] Downloading files from gdrive_outbox..."
+          DL_START="$(date +%s)"
           rclone copy "gdrive_outbox:" "${RAW_DIR}" "${RCLONE_ARGS[@]}"
+          DL_END="$(date +%s)"
+          echo "[TIMING] Download phase took $((DL_END - DL_START))s"
 
       - name: Unpack ZIPs (optional) and run security/size/case guardrails
         shell: bash
         run: |
           python3 - << 'PYEOF'
+          import codecs
           import fnmatch
           import os
           import re
           import shutil
           import sys
+          import time
           import zipfile
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
 
+          phase_start = time.monotonic()
           raw_dir = Path(os.environ["RUNNER_TEMP"]) / "gdrive_raw"
           stage_dir = Path(os.environ["RUNNER_TEMP"]) / "gdrive_stage"
           unzip_archives = os.environ.get("UNZIP_ARCHIVES", "true").lower() == "true"
+          debug_listing = os.environ.get("DEBUG_LISTING", "false").lower() == "true"
           clean_subdir = os.environ.get("CLEAN_SUBDIR", "").strip()
           target_root = Path(".") / clean_subdir if clean_subdir else Path(".")
 
-          MAX_SINGLE_BYTES = 95 * 1024 * 1024   # 95 MB
-          MAX_UNZIP_TOTAL = 500 * 1024 * 1024   # 500 MB zip-bomb ceiling
-          MAX_CONTENT_SCAN_BYTES = 5 * 1024 * 1024  # 5 MB per text file
+          MAX_SINGLE_BYTES = int(os.environ.get("MAX_SINGLE_BYTES_OVERRIDE", str(95 * 1024 * 1024)))
+          MAX_UNZIP_TOTAL = int(os.environ.get("MAX_UNZIP_TOTAL_OVERRIDE", str(500 * 1024 * 1024)))
+          STREAM_CHUNK = 64 * 1024              # 64 KB real-byte zip extraction counter
+          CHUNK_BYTES = 1024 * 1024             # 1 MB chunked secret scan
+          CHUNK_OVERLAP = 1024                  # overlap prevents cross-boundary misses
 
           SENSITIVE_PATTERNS = [
               ".env",
@@ -164,10 +236,18 @@ jobs:
               "*credential*",
           ]
 
-          # 使用带长度特征的正则，避免因说明文档里出现前缀示例（如 ghp_）造成误报
-          SECRET_REGEX = re.compile(
-              r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})"
-          )
+          # 高置信度密钥特征正则（避免误伤文档中的 <PAT> 等占位符示例；命中时仅输出规则名，绝不回显原文）
+          SECRET_RULES = [
+              ("GITHUB_TOKEN", re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
+              ("GOOGLE_API_KEY", re.compile(r"\bAIza[0-9A-Za-z_-]{20,}")),
+              ("API_KEY_SK", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}")),
+              ("AWS_ACCESS_KEY", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("PRIVATE_KEY", re.compile(r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----")),
+              ("GCP_SA_JSON", re.compile(r'"type"\s*:\s*"service_account"[\s\S]{0,600}"private_key"\s*:\s*"-----BEGIN')),
+              ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
+              ("BEARER_TOKEN", re.compile(r"\bBearer\s+[A-Za-z0-9\-._~+/]{20,}=*")),
+              ("DB_URL_PASSWORD", re.compile(r"\b(?:postgres|postgresql|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss)://[^:\s/]+:[^@\s<>{}]{4,}@")),
+          ]
 
           if stage_dir.exists():
               shutil.rmtree(stage_dir)
@@ -194,26 +274,92 @@ jobs:
                       if info.is_dir():
                           continue
                       decoded_name = decode_zip_name(info)
-                      member_path = Path(decoded_name)
+                      # 阻断 POSIX 绝对路径、Windows 盘符路径（如 C:/...）以及 .. 路径穿越
+                      if decoded_name.startswith("/") or re.match(r"^[A-Za-z]:", decoded_name):
+                          raise RuntimeError(f"Blocked unsafe zip path traversal: {zip_path.name} -> {decoded_name}")
+                      member_path = PurePosixPath(decoded_name)
                       if member_path.is_absolute() or ".." in member_path.parts:
                           raise RuntimeError(f"Blocked unsafe zip path traversal: {zip_path.name} -> {decoded_name}")
                       if ".git" in member_path.parts or ".github" in member_path.parts:
                           raise RuntimeError(f"Blocked protected directory inside zip: {zip_path.name} -> {decoded_name}")
+                      if member_path.suffix.lower() == ".zip":
+                          raise RuntimeError(f"Blocked nested zip archive inside zip: {zip_path.name} -> {decoded_name}")
                       if info.file_size > MAX_SINGLE_BYTES:
                           raise RuntimeError(
-                              f"Blocked oversized file inside zip (>95 MB): {decoded_name} ({info.file_size} B)"
+                              f"Blocked oversized file inside zip (>limit): {decoded_name} ({info.file_size} B)"
                           )
-                      extracted_total += info.file_size
-                      if extracted_total > MAX_UNZIP_TOTAL:
-                          raise RuntimeError("Blocked zip extraction: total uncompressed size exceeds 500 MB ceiling.")
-                      target = (dest_dir / member_path).resolve()
+                      target = (dest_dir / Path(*member_path.parts)).resolve()
                       if dest_resolved not in target.parents and target != dest_resolved:
                           raise RuntimeError(f"Blocked zip target escape: {decoded_name}")
                       target.parent.mkdir(parents=True, exist_ok=True)
-                      with zf.open(info, "r") as src, open(target, "wb") as dst:
-                          shutil.copyfileobj(src, dst)
+
+                      # 边解压边累加真实字节数，防止恶意 ZIP 伪造 info.file_size 触发 Zip Bomb
+                      written = 0
+                      try:
+                          with zf.open(info, "r") as src, open(target, "wb") as dst:
+                              while True:
+                                  buf = src.read(STREAM_CHUNK)
+                                  if not buf:
+                                      break
+                                  written += len(buf)
+                                  extracted_total += len(buf)
+                                  if written > MAX_SINGLE_BYTES:
+                                      raise RuntimeError(f"Blocked oversized streamed zip entry: {decoded_name}")
+                                  if extracted_total > MAX_UNZIP_TOTAL:
+                                      raise RuntimeError("Blocked zip extraction: total uncompressed bytes exceeded ceiling.")
+                                  dst.write(buf)
+                      except Exception:
+                          if target.exists():
+                              target.unlink()
+                          raise
+
+          def detect_text_encoding(head: bytes):
+              # 支持 UTF-16 LE/BE BOM 与无 BOM 的简单 UTF-16 启发式识别，避免 Windows UTF-16 .env/.txt 绕过扫描
+              if head.startswith(b"\xff\xfe"):
+                  return "utf-16-le"
+              if head.startswith(b"\xfe\xff"):
+                  return "utf-16-be"
+              if head.startswith(b"\xef\xbb\xbf"):
+                  return "utf-8-sig"
+              if len(head) >= 4 and len(head) % 2 == 0:
+                  even_zero = sum(1 for i in range(0, len(head), 2) if head[i] == 0)
+                  odd_zero = sum(1 for i in range(1, len(head), 2) if head[i] == 0)
+                  half = len(head) / 2
+                  if odd_zero > half * 0.6 and even_zero < half * 0.1:
+                      return "utf-16-le"
+                  if even_zero > half * 0.6 and odd_zero < half * 0.1:
+                      return "utf-16-be"
+              if b"\x00" in head:
+                  return None  # genuine binary
+              return "utf-8"
+
+          def scan_file_for_secrets(fp: Path):
+              hits = []
+              with open(fp, "rb") as fh:
+                  head = fh.read(8192)
+                  enc = detect_text_encoding(head)
+                  if enc is None:
+                      return hits
+                  fh.seek(0)
+                  decoder = codecs.getincrementaldecoder(enc)(errors="ignore")
+                  tail = ""
+                  while True:
+                      chunk = fh.read(CHUNK_BYTES)
+                      if not chunk:
+                          text = tail + decoder.decode(b"", final=True)
+                      else:
+                          text = tail + decoder.decode(chunk, final=False)
+                      for rule_name, rx in SECRET_RULES:
+                          if rule_name not in hits and rx.search(text):
+                              hits.append(rule_name)
+                      if not chunk:
+                          break
+                      tail = text[-CHUNK_OVERLAP:]
+              return hits
 
           # 1. Stage files (extract .zip and skip raw .zip when enabled)
+          unzipped_count = 0
+          raw_zip_bytes = 0
           for src in sorted(raw_dir.rglob("*")):
               if src.is_dir():
                   continue
@@ -221,16 +367,23 @@ jobs:
               if ".git" in rel.parts or ".github" in rel.parts:
                   raise RuntimeError(f"Blocked protected path in Drive outbox: {rel}")
               if unzip_archives and src.suffix.lower() == ".zip":
-                  print(f"[UNZIP] Extracting {rel} (skipping original .zip)")
+                  unzipped_count += 1
+                  raw_zip_bytes += src.stat().st_size
+                  if debug_listing:
+                      print(f"[UNZIP] Extracting {rel} (skipping original .zip)")
                   safe_extract_zip(src, stage_dir / rel.parent)
               else:
                   dst = stage_dir / rel
                   dst.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy2(src, dst)
 
-          # 2. Enforce sensitive filename, >95 MB, secret regex, and Windows case-collision guardrails
+          if unzipped_count >= 5 or raw_zip_bytes > 50 * 1024 * 1024:
+              print(f"::warning::Outbox contains {unzipped_count} .zip archive(s) ({raw_zip_bytes} B). Consider archiving old ZIPs to keep Actions fast.")
+
+          # 2. Enforce sensitive filename, >95 MB, chunked secret regex, and Windows case-collision guardrails
           violations = []
           staged_files = [p for p in sorted(stage_dir.rglob("*")) if p.is_file()]
+          total_bytes = 0
           seen_lower = {}
 
           existing_lower = {}
@@ -248,7 +401,6 @@ jobs:
               if ".git" in fp.relative_to(stage_dir).parts or ".github" in fp.relative_to(stage_dir).parts:
                   violations.append(f"[PROTECTED_DIR] {rel_str}")
 
-              # Windows 大小写防撞检查（同批内部 + 与仓库现有文件比对）
               if rel_key in seen_lower and seen_lower[rel_key] != rel_str:
                   violations.append(f"[CASE_COLLISION] {rel_str} conflicts with {seen_lower[rel_key]}")
               seen_lower[rel_key] = rel_str
@@ -262,18 +414,12 @@ jobs:
                       break
 
               size = fp.stat().st_size
+              total_bytes += size
               if size > MAX_SINGLE_BYTES:
                   violations.append(f"[SIZE>95MB:{size}B] {rel_str}")
-              elif size <= MAX_CONTENT_SCAN_BYTES:
-                  try:
-                      data = fp.read_bytes()
-                      if b"\x00" not in data:
-                          text = data.decode("utf-8", errors="ignore")
-                          m = SECRET_REGEX.search(text)
-                          if m:
-                              violations.append(f"[SUSPECTED_SECRET] {rel_str} (matched token-like pattern)")
-                  except Exception:
-                      pass
+              else:
+                  for rule_name in scan_file_for_secrets(fp):
+                      violations.append(f"[SUSPECTED_SECRET:{rule_name}] {rel_str}")
 
           if violations:
               print("::error::Sync blocked by security/size/case guardrails:")
@@ -281,7 +427,15 @@ jobs:
                   print(f"  - {v}")
               sys.exit(1)
 
-          print(f"[GUARDRAILS PASS] Staged {len(staged_files)} file(s), 0 violations.")
+          elapsed = time.monotonic() - phase_start
+          print(f"[GUARDRAILS PASS] Staged {len(staged_files)} file(s), {total_bytes} B, unzipped {unzipped_count} archive(s), 0 violations.")
+          print(f"[TIMING] Extract & scan phase took {elapsed:.1f}s")
+
+          env_file = os.environ.get("GITHUB_ENV")
+          if env_file:
+              with open(env_file, "a", encoding="utf-8") as ef:
+                  ef.write(f"STAGED_COUNT={len(staged_files)}\n")
+                  ef.write(f"STAGED_BYTES={total_bytes}\n")
           PYEOF
 
       - name: Copy staged files into target path & push to GitHub
@@ -290,40 +444,100 @@ jobs:
           set -euo pipefail
           STAGE_DIR="${RUNNER_TEMP}/gdrive_stage"
 
-          if [ -n "${CLEAN_SUBDIR}" ]; then
-            TARGET_DIR="./${CLEAN_SUBDIR}"
-          else
+          if [ "${IS_ROOT_TARGET}" = "true" ]; then
             TARGET_DIR="."
+          else
+            TARGET_DIR="./${CLEAN_SUBDIR}"
           fi
 
+          # 二次校验：规范化后的目标路径不得逃出仓库根目录
+          REPO_REAL="$(realpath .)"
           mkdir -p "${TARGET_DIR}"
+          TARGET_REAL="$(realpath "${TARGET_DIR}")"
+          if [ "${TARGET_REAL}" != "${REPO_REAL}" ] && [[ "${TARGET_REAL}" != "${REPO_REAL}/"* ]]; then
+            echo "::error::Target directory escapes repository root."
+            exit 1
+          fi
 
-          # 仅增量覆盖/新增，不加 --delete，避免误删仓库中已有文件
-          rsync -a --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
+          PUSH_START="$(date +%s)"
+          DELETE_COUNT=0
+          if [ "${MIRROR_DELETE}" = "true" ]; then
+            if [ "${IS_ROOT_TARGET}" = "true" ]; then
+              echo "::error::mirror_delete=true is forbidden for repository root."
+              exit 1
+            fi
+            DELETE_COUNT="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/" | grep -c '^\*deleting' || true)"
+            echo "[INFO] mirror_delete=true — files to delete in target subdir: ${DELETE_COUNT}"
+            rsync -a --delete --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
+          else
+            # 默认仅增量覆盖/新增，不加 --delete，避免误删仓库中已有文件
+            rsync -a --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
+          fi
 
           git config core.autocrlf false
           git config core.quotepath false
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A
+          # 限定 git add 范围到目标目录，避免将目标目录之外的意外改动带入提交
+          git add -A -- "${TARGET_DIR}"
 
+          COMMIT_SHA_OUT="No changes"
           if git diff --cached --quiet; then
+            PUSH_END="$(date +%s)"
+            echo "[TIMING] Push phase took $((PUSH_END - PUSH_START))s"
             echo "No changes detected after syncing from Google Drive. Skipping commit and push."
-            exit 0
-          fi
-
-          if [ -n "${CUSTOM_COMMIT_MSG:-}" ]; then
-            COMMIT_MSG="${CUSTOM_COMMIT_MSG}"
           else
-            UTC_TS="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-            COMMIT_MSG="chore(sync): sync deliverables from Google Drive (${UTC_TS})"
+            if [ -n "${CUSTOM_COMMIT_MSG:-}" ]; then
+              COMMIT_MSG="${CUSTOM_COMMIT_MSG}"
+            else
+              UTC_TS="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+              COMMIT_MSG="chore(sync): sync deliverables from Google Drive (${UTC_TS})"
+            fi
+
+            # 默认静默提交，避免 git commit 在公开日志中泄露 create mode <文件名>
+            if [ "${DEBUG_LISTING}" = "true" ]; then
+              git commit -m "${COMMIT_MSG}"
+            else
+              git commit -q -m "${COMMIT_MSG}"
+            fi
+
+            git fetch origin "${GITHUB_REF_NAME}" --depth=10
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "[INFO] Shallow rebase failed; fetching full history for retry..."
+              git fetch origin "${GITHUB_REF_NAME}" --unshallow || git fetch origin "${GITHUB_REF_NAME}"
+              if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+                git rebase --abort || true
+                echo "::error::Git rebase conflict with remote branch ${GITHUB_REF_NAME}. Please resolve locally and re-run."
+                exit 1
+              fi
+            fi
+
+            git push -q origin "HEAD:${GITHUB_REF_NAME}"
+            COMMIT_SHA_OUT="$(git rev-parse --short HEAD)"
+            PUSH_END="$(date +%s)"
+            echo "[INFO] Pushed commit ${COMMIT_SHA_OUT} to ${GITHUB_REF_NAME}"
+            echo "[TIMING] Push phase took $((PUSH_END - PUSH_START))s"
           fi
 
-          git commit -m "${COMMIT_MSG}"
-          git fetch origin "${GITHUB_REF_NAME}" --depth=10
-          git rebase "origin/${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # 输出 Actions Summary（仅摘要指标，绝不包含文件名清单或凭据）
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            DISPLAY_TARGET="${CLEAN_SUBDIR:-. (repository root)}"
+            {
+              echo "### Google Drive Sync Summary"
+              echo ""
+              echo "| Metric | Value |"
+              echo "| :--- | :--- |"
+              echo "| Target directory | \`${DISPLAY_TARGET}\` |"
+              echo "| Staged files | ${STAGED_COUNT:-0} |"
+              echo "| Total size (bytes) | ${STAGED_BYTES:-0} |"
+              echo "| Unzip archives | \`${UNZIP_ARCHIVES}\` |"
+              echo "| Export Google Docs | \`${EXPORT_GOOGLE_DOCS}\` |"
+              echo "| Mirror delete | \`${MIRROR_DELETE}\` (deleted: ${DELETE_COUNT}) |"
+              echo "| Commit | \`${COMMIT_SHA_OUT}\` |"
+            } >> "${GITHUB_STEP_SUMMARY}"
+          fi
 
       - name: Clean up temporary credentials
         if: always()
