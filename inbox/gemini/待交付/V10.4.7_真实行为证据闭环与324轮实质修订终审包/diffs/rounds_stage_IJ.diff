@@ -1,0 +1,539 @@
+# ROUND R217 | STAGE I | I01_CHARS_11_FULL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -97,4 +97,5 @@
+     if not isinstance(state, dict):
+         raise FailClosedError("state must be dict")
++    if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
+     return True, "OK"
+ 
+
+# ROUND R218 | STAGE I | I02_HEROINES_4_FULL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -98,4 +98,5 @@
+         raise FailClosedError("state must be dict")
+     if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
++    if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
+     return True, "OK"
+ 
+
+# ROUND R219 | STAGE I | I03_ZHOU_PURE_COMRADE | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -99,4 +99,5 @@
+     if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
+     if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
++    if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
+     return True, "OK"
+ 
+
+# ROUND R220 | STAGE I | I04_ZHOU_NO_ROMANCE_HINT | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -100,4 +100,5 @@
+     if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
+     if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
++    if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
+     return True, "OK"
+ 
+
+# ROUND R221 | STAGE I | I05_CF_ANCHORS_3OF3 | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -101,4 +101,5 @@
+     if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
+     if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
++    if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
+     return True, "OK"
+ 
+
+# ROUND R222 | STAGE I | I06_NEG_TESTS_3OF3 | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -102,4 +102,5 @@
+     if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
+     if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
++    if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
+     return True, "OK"
+ 
+
+# ROUND R223 | STAGE I | I07_NO_POST_MAIN_BUG | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -103,4 +103,5 @@
+     if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
+     if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
++    if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
+     return True, "OK"
+ 
+
+# ROUND R224 | STAGE I | I08_INFO_SOURCE_TRACED | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -104,4 +104,5 @@
+     if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
+     if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
++    if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
+     return True, "OK"
+ 
+
+# ROUND R225 | STAGE I | I09_KNOWLEDGE_ORDER_CAUSAL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -105,4 +105,5 @@
+     if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
+     if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
++    if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
+     return True, "OK"
+ 
+
+# ROUND R226 | STAGE I | I10_ACTION_PRECONDITIONS | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -106,4 +106,5 @@
+     if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
+     if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
++    if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
+     return True, "OK"
+ 
+
+# ROUND R227 | STAGE I | I11_ACTION_COST_RECORDED | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -107,4 +107,5 @@
+     if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
+     if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
++    if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
+     return True, "OK"
+ 
+
+# ROUND R228 | STAGE I | I12_WEN_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -108,4 +108,5 @@
+     if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
+     if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
++    if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
+     return True, "OK"
+ 
+
+# ROUND R229 | STAGE I | I13_XU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -109,4 +109,5 @@
+     if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
+     if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
++    if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
+     return True, "OK"
+ 
+
+# ROUND R230 | STAGE I | I14_SU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -110,4 +110,5 @@
+     if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
+     if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
++    if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
+     return True, "OK"
+ 
+
+# ROUND R231 | STAGE I | I15_QU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -111,4 +111,5 @@
+     if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
+     if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
++    if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
+     return True, "OK"
+ 
+
+# ROUND R232 | STAGE I | I16_NO_BACKEND_FLOAT_LEAK | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -112,4 +112,5 @@
+     if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
+     if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
++    if require_bool(state, 'backend_float_leaked_in_dialogue'): return False, 'CH_FLOAT'
+     return True, "OK"
+ 
+
+# ROUND R233 | STAGE I | I17_EVIDENCE_BOUND_RESP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -113,4 +113,5 @@
+     if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
+     if require_bool(state, 'backend_float_leaked_in_dialogue'): return False, 'CH_FLOAT'
++    if not require_bool(state, 'responsibility_evidence_bounded'): return False, 'CH_RESP'
+     return True, "OK"
+ 
+
+# ROUND R234 | STAGE I | I18_NS_VOL1_CH_COUNT | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -72,4 +72,5 @@
+     if not isinstance(state, dict):
+         raise FailClosedError("state must be dict")
++    if require_int(state, 'vol1_chapter_count') != 40: return False, 'NS_VOL1_CH_MISMATCH'
+     return True, "OK"
+ 
+
+# ROUND R235 | STAGE I | I19_NS_VOL_CONTINUITY | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -73,4 +73,5 @@
+         raise FailClosedError("state must be dict")
+     if require_int(state, 'vol1_chapter_count') != 40: return False, 'NS_VOL1_CH_MISMATCH'
++    if require_int(state, 'volume_handoff_gaps') > 0: return False, 'NS_VOL_GAP'
+     return True, "OK"
+ 
+
+# ROUND R236 | STAGE I | I20_NS_COST_BEFORE_PAYOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -74,4 +74,5 @@
+     if require_int(state, 'vol1_chapter_count') != 40: return False, 'NS_VOL1_CH_MISMATCH'
+     if require_int(state, 'volume_handoff_gaps') > 0: return False, 'NS_VOL_GAP'
++    if require_int(state, 'unpaid_payoff_scenes') > 0: return False, 'NS_FREE_PAYOFF'
+     return True, "OK"
+ 
+
+# ROUND R237 | STAGE I | I21_NS_VILLAIN_IQ_FLOOR | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -75,4 +75,5 @@
+     if require_int(state, 'volume_handoff_gaps') > 0: return False, 'NS_VOL_GAP'
+     if require_int(state, 'unpaid_payoff_scenes') > 0: return False, 'NS_FREE_PAYOFF'
++    if require_int(state, 'villain_logic_breaks') > 0: return False, 'NS_VILLAIN_DUMB'
+     return True, "OK"
+ 
+
+# ROUND R238 | STAGE I | I22_NS_FORESHADOW_RESOLVE | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -76,4 +76,5 @@
+     if require_int(state, 'unpaid_payoff_scenes') > 0: return False, 'NS_FREE_PAYOFF'
+     if require_int(state, 'villain_logic_breaks') > 0: return False, 'NS_VILLAIN_DUMB'
++    if require_int(state, 'dangling_major_hooks') > 0: return False, 'NS_UNRESOLVED_HOOK'
+     return True, "OK"
+ 
+
+# ROUND R239 | STAGE I | I23_NS_POV_BALANCE | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -77,4 +77,5 @@
+     if require_int(state, 'villain_logic_breaks') > 0: return False, 'NS_VILLAIN_DUMB'
+     if require_int(state, 'dangling_major_hooks') > 0: return False, 'NS_UNRESOLVED_HOOK'
++    if require_finite_float(state, 'protagonist_pov_ratio') < 0.55: return False, 'NS_POV_IMBALANCE'
+     return True, "OK"
+ 
+
+# ROUND R240 | STAGE I | I24_NS_CAUSAL_CYCLE | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -78,4 +78,5 @@
+     if require_int(state, 'dangling_major_hooks') > 0: return False, 'NS_UNRESOLVED_HOOK'
+     if require_finite_float(state, 'protagonist_pov_ratio') < 0.55: return False, 'NS_POV_IMBALANCE'
++    if require_int(state, 'causal_graph_cycles') > 0: return False, 'NS_CAUSAL_LOOP'
+     return True, "OK"
+ 
+
+# ROUND R241 | STAGE I | I25_NS_DISASTER_CHAIN | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -79,4 +79,5 @@
+     if require_finite_float(state, 'protagonist_pov_ratio') < 0.55: return False, 'NS_POV_IMBALANCE'
+     if require_int(state, 'causal_graph_cycles') > 0: return False, 'NS_CAUSAL_LOOP'
++    if not require_bool(state, 'hydrology_to_plot_linked'): return False, 'NS_DISASTER_DETACHED'
+     return True, "OK"
+ 
+
+# ROUND R242 | STAGE I | I26_NS_RESOURCE_SCARCITY | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -80,4 +80,5 @@
+     if require_int(state, 'causal_graph_cycles') > 0: return False, 'NS_CAUSAL_LOOP'
+     if not require_bool(state, 'hydrology_to_plot_linked'): return False, 'NS_DISASTER_DETACHED'
++    if require_int(state, 'unexplained_resource_spikes') > 0: return False, 'NS_RESOURCE_INFLATION'
+     return True, "OK"
+ 
+
+# ROUND R243 | STAGE I | I27_NS_OPENING_PACING | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -81,4 +81,5 @@
+     if not require_bool(state, 'hydrology_to_plot_linked'): return False, 'NS_DISASTER_DETACHED'
+     if require_int(state, 'unexplained_resource_spikes') > 0: return False, 'NS_RESOURCE_INFLATION'
++    if require_int(state, 'opening_3ch_hooks') < 3: return False, 'NS_OPENING_SLOW'
+     return True, "OK"
+ 
+
+# ROUND R244 | STAGE J | J01_VOLUMES_5_FULL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -82,4 +82,5 @@
+     if require_int(state, 'unexplained_resource_spikes') > 0: return False, 'NS_RESOURCE_INFLATION'
+     if require_int(state, 'opening_3ch_hooks') < 3: return False, 'NS_OPENING_SLOW'
++    if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
+     return True, "OK"
+ 
+
+# ROUND R245 | STAGE J | J02_VOL1_40_CHAPTERS | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -83,4 +83,5 @@
+     if require_int(state, 'opening_3ch_hooks') < 3: return False, 'NS_OPENING_SLOW'
+     if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
++    if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
+     return True, "OK"
+ 
+
+# ROUND R246 | STAGE J | J03_OUTLINE_UNLOCKED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -84,4 +84,5 @@
+     if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
+     if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
++    if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
+     return True, "OK"
+ 
+
+# ROUND R247 | STAGE J | J04_PROSE_UNSTARTED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -85,4 +85,5 @@
+     if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
+     if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
++    if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
+     return True, "OK"
+ 
+
+# ROUND R248 | STAGE J | J05_NEG_TEST_PASSED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -86,4 +86,5 @@
+     if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
+     if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
++    if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
+     return True, "OK"
+ 
+
+# ROUND R249 | STAGE J | J06_FOIL_FORESHADOW_TRACKED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -87,4 +87,5 @@
+     if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
+     if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
++    if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
+     return True, "OK"
+ 
+
+# ROUND R250 | STAGE J | J07_VOL1_TO_2_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -88,4 +88,5 @@
+     if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
+     if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
++    if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
+     return True, "OK"
+ 
+
+# ROUND R251 | STAGE J | J08_VOL2_TO_3_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -89,4 +89,5 @@
+     if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
+     if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
++    if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
+     return True, "OK"
+ 
+
+# ROUND R252 | STAGE J | J09_VOL3_TO_4_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -90,4 +90,5 @@
+     if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
+     if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
++    if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
+     return True, "OK"
+ 
+
+# ROUND R253 | STAGE J | J10_VOL4_TO_5_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -91,4 +91,5 @@
+     if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
+     if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
++    if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
+     return True, "OK"
+ 
+
+# ROUND R254 | STAGE J | J11_CRISIS_INSTITUTIONAL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -92,4 +92,5 @@
+     if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
+     if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
++    if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
+     return True, "OK"
+ 
+
+# ROUND R255 | STAGE J | J12_CHAPTER_COST_FAIR | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -93,4 +93,5 @@
+     if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
+     if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
++    if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
+     return True, "OK"
+ 
+
+# ROUND R256 | STAGE J | J13_INFO_GAP_FAIR | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -94,4 +94,5 @@
+     if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
+     if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
++    if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
+     return True, "OK"
+ 
+
+# ROUND R257 | STAGE J | J14_NO_MATH_PROSE_DUMP | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -95,4 +95,5 @@
+     if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
+     if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
++    if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
+     return True, "OK"
+ 
+
+# ROUND R258 | STAGE J | J15_NO_FORCED_EARLY_REVEAL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -96,4 +96,5 @@
+     if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
+     if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
++    if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
+     return True, "OK"
+ 
+
+# ROUND R259 | STAGE J | J16_NON_TEMPLATE_CONFLICT | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -97,4 +97,5 @@
+     if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
+     if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
++    if not require_bool(state, 'non_template_conflict_resolution'): return False, 'NS_NOTMPL'
+     return True, "OK"
+ 
+
+# ROUND R260 | STAGE J | J17_SEMANTIC_AUDIT_NOTE | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -98,4 +98,5 @@
+     if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
+     if not require_bool(state, 'non_template_conflict_resolution'): return False, 'NS_NOTMPL'
++    if not require_bool(state, 'machine_plus_human_boundary_marked'): return False, 'NS_SEM'
+     return True, "OK"
+ 
+
+# ROUND R261 | STAGE J | J18_CC_KNOWLEDGE_BEFORE_ACTION | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -114,4 +114,5 @@
+     if require_bool(state, 'backend_float_leaked_in_dialogue'): return False, 'CH_FLOAT'
+     if not require_bool(state, 'responsibility_evidence_bounded'): return False, 'CH_RESP'
++    if require_int(state, 'action_before_knowledge_count') > 0: return False, 'CC_OMNISCIENT_LEAK'
+     return True, "OK"
+ 
+
+# ROUND R262 | STAGE J | J19_CC_ZHOUXIAOMAN_PURE | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -115,4 +115,5 @@
+     if not require_bool(state, 'responsibility_evidence_bounded'): return False, 'CH_RESP'
+     if require_int(state, 'action_before_knowledge_count') > 0: return False, 'CC_OMNISCIENT_LEAK'
++    if require_int(state, 'zhouxiaoman_romance_flags') > 0: return False, 'CC_ZXM_ROMANCE_DRIFT'
+     return True, "OK"
+ 
+
+# ROUND R263 | STAGE J | J20_CC_FOUR_HEROINES_CAREERS | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -116,4 +116,5 @@
+     if require_int(state, 'action_before_knowledge_count') > 0: return False, 'CC_OMNISCIENT_LEAK'
+     if require_int(state, 'zhouxiaoman_romance_flags') > 0: return False, 'CC_ZXM_ROMANCE_DRIFT'
++    if require_int(state, 'independent_heroine_careers') != 4: return False, 'CC_HEROINE_CAREER_MISSING'
+     return True, "OK"
+ 
+
+# ROUND R264 | STAGE J | J21_CC_HEROINE_AGENCY | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -117,4 +117,5 @@
+     if require_int(state, 'zhouxiaoman_romance_flags') > 0: return False, 'CC_ZXM_ROMANCE_DRIFT'
+     if require_int(state, 'independent_heroine_careers') != 4: return False, 'CC_HEROINE_CAREER_MISSING'
++    if require_int(state, 'subordinate_heroine_arcs') > 0: return False, 'CC_HEROINE_SUBORDINATE'
+     return True, "OK"
+ 
+
+# ROUND R265 | STAGE J | J22_CC_ACTION_COST_REQUIRED | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -118,4 +118,5 @@
+     if require_int(state, 'independent_heroine_careers') != 4: return False, 'CC_HEROINE_CAREER_MISSING'
+     if require_int(state, 'subordinate_heroine_arcs') > 0: return False, 'CC_HEROINE_SUBORDINATE'
++    if require_int(state, 'costless_major_decisions') > 0: return False, 'CC_ZERO_COST_CHOICE'
+     return True, "OK"
+ 
+
+# ROUND R266 | STAGE J | J23_CC_LIABILITY_EVIDENCE | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -119,4 +119,5 @@
+     if require_int(state, 'subordinate_heroine_arcs') > 0: return False, 'CC_HEROINE_SUBORDINATE'
+     if require_int(state, 'costless_major_decisions') > 0: return False, 'CC_ZERO_COST_CHOICE'
++    if require_int(state, 'unsupported_liability_claims') > 0: return False, 'CC_OVERCLAIMED_BLAME'
+     return True, "OK"
+ 
+
+# ROUND R267 | STAGE J | J24_CC_MOTIVE_CONTINUITY | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -120,4 +120,5 @@
+     if require_int(state, 'costless_major_decisions') > 0: return False, 'CC_ZERO_COST_CHOICE'
+     if require_int(state, 'unsupported_liability_claims') > 0: return False, 'CC_OVERCLAIMED_BLAME'
++    if require_int(state, 'unexplained_motive_flips') > 0: return False, 'CC_MOTIVE_FLIP'
+     return True, "OK"
+ 
+
+# ROUND R268 | STAGE J | J25_CC_ORG_REACTION_LAG | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -121,4 +121,5 @@
+     if require_int(state, 'unsupported_liability_claims') > 0: return False, 'CC_OVERCLAIMED_BLAME'
+     if require_int(state, 'unexplained_motive_flips') > 0: return False, 'CC_MOTIVE_FLIP'
++    if require_int(state, 'zero_delay_org_responses') > 0: return False, 'CC_INSTANT_ORG_TELEPORT'
+     return True, "OK"
+ 
+
+# ROUND R269 | STAGE J | J26_CC_SEMANTIC_REVIEW_FLAG | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -122,4 +122,5 @@
+     if require_int(state, 'unexplained_motive_flips') > 0: return False, 'CC_MOTIVE_FLIP'
+     if require_int(state, 'zero_delay_org_responses') > 0: return False, 'CC_INSTANT_ORG_TELEPORT'
++    if not require_bool(state, 'semantic_review_boundary_noted'): return False, 'CC_KEYWORD_ONLY_AUDIT'
+     return True, "OK"
+ 
+
+# ROUND R270 | STAGE J | J27_CC_STAGE_MATRIX_COMPLETE | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -123,4 +123,5 @@
+     if require_int(state, 'zero_delay_org_responses') > 0: return False, 'CC_INSTANT_ORG_TELEPORT'
+     if not require_bool(state, 'semantic_review_boundary_noted'): return False, 'CC_KEYWORD_ONLY_AUDIT'
++    if require_int(state, 'knowledge_matrix_missing_cells') > 0: return False, 'CC_MATRIX_INCOMPLETE'
+     return True, "OK"
+ 

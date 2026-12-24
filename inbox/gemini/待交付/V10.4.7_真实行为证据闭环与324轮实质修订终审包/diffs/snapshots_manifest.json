@@ -1,0 +1,48 @@
+{
+  "version": "V10.4.7",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "pair": "AB",
+      "file": "diffs/snapshots_stage_AB.json",
+      "rounds": 54,
+      "bytes": 41677,
+      "sha256": "f08402c6428ba57f487390fc7ba6780fa52fbfdaf0966a57aae536149cba86b6"
+    },
+    {
+      "pair": "CD",
+      "file": "diffs/snapshots_stage_CD.json",
+      "rounds": 54,
+      "bytes": 43917,
+      "sha256": "0763d73dcad1a2975dc37bb656ac877d2d942340bf4c1cd686010cf447a83f1c"
+    },
+    {
+      "pair": "EF",
+      "file": "diffs/snapshots_stage_EF.json",
+      "rounds": 54,
+      "bytes": 43185,
+      "sha256": "5431421aced921299b8d24548cf5e9a5f5ef4f8b0bd37fa76914d2efef6e0d91"
+    },
+    {
+      "pair": "GH",
+      "file": "diffs/snapshots_stage_GH.json",
+      "rounds": 54,
+      "bytes": 41664,
+      "sha256": "8a05d3932b05bdcbf129ac2ac5a1c500937922f8a866bd378a351c14753c09b0"
+    },
+    {
+      "pair": "IJ",
+      "file": "diffs/snapshots_stage_IJ.json",
+      "rounds": 54,
+      "bytes": 44077,
+      "sha256": "589dcd9e1c089223ad6a5fcd26be07b7f3b12f0fcbf48f61647e641beb7b1110"
+    },
+    {
+      "pair": "KL",
+      "file": "diffs/snapshots_stage_KL.json",
+      "rounds": 54,
+      "bytes": 43431,
+      "sha256": "e2af0aaf50db73d400f20479a169bde7567dca55e42852fb3f88f90412952c7e"
+    }
+  ]
+}

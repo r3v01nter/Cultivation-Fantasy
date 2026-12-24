@@ -1,0 +1,90 @@
+{
+  "version": "V10.4.7",
+  "audit_identity": "delivery_side_local_self_test",
+  "three_audit_identities_note": "Distinct from package_internal_independent_recheck and external_third_party_gpt_audit",
+  "claims_external_signed": false,
+  "remote_github_head_verified": false,
+  "github_parent_head_before_push": "56924b6e6fa1a2b0e9f316b3987c1e10874fb9b6",
+  "utc_timestamp": "2026-12-23T16:05:53.796293+00:00",
+  "python_version": "3.11.2",
+  "os_platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "expected_head": "bf006a9591d2ae117dc3d040439b47845caf20e2",
+  "actual_head": "bf006a9591d2ae117dc3d040439b47845caf20e2",
+  "total_files": 99,
+  "max_file_bytes": 59977,
+  "checks_passed": 5,
+  "checks_total": 5,
+  "overall_pass": true,
+  "steps": [
+    {
+      "name": "wired_production_gate",
+      "cmd": "/usr/bin/python3 /tmp/v1047_verify_az4zwqpg/inbox/gemini/待交付/V10.4.7_真实行为证据闭环与324轮实质修订终审包/scripts/wired_production_gate.py",
+      "rc": 0,
+      "duration_sec": 0.427,
+      "stdout_tail": [
+        "  \"validators_wired_from_real_outputs\": 15,",
+        "  \"targeted_bad_mutations_rejected\": 15,",
+        "  \"fail_closed_empty_probes_passed\": 15,",
+        "  \"status\": \"PASS\"",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "substantive_audit_evaluator",
+      "cmd": "/usr/bin/python3 /tmp/v1047_verify_az4zwqpg/inbox/gemini/待交付/V10.4.7_真实行为证据闭环与324轮实质修订终审包/scripts/substantive_audit_evaluator.py",
+      "rc": 0,
+      "duration_sec": 0.087,
+      "stdout_tail": [
+        "  \"diff_hash_verified\": 324,",
+        "  \"ast_verified_rounds\": 324,",
+        "  \"errors\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "primary_round_tests",
+      "cmd": "/usr/bin/python3 /tmp/v1047_verify_az4zwqpg/inbox/gemini/待交付/V10.4.7_真实行为证据闭环与324轮实质修订终审包/tests/primary_round_tests.py",
+      "rc": 0,
+      "duration_sec": 0.982,
+      "stdout_tail": [
+        "  \"strict_4cell_passed\": 324,",
+        "  \"extra_negative_probes_passed\": 324,",
+        "  \"failures\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "independent_round_reviewer",
+      "cmd": "/usr/bin/python3 /tmp/v1047_verify_az4zwqpg/inbox/gemini/待交付/V10.4.7_真实行为证据闭环与324轮实质修订终审包/tests/independent_round_reviewer.py --write-report",
+      "rc": 0,
+      "duration_sec": 1.07,
+      "stdout_tail": [
+        "  \"post_324_anti_cancellation_verified\": 324,",
+        "  \"ast_errors\": [],",
+        "  \"errors\": [],",
+        "  \"overall_pass\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "real_system_mutation_tests",
+      "cmd": "/usr/bin/python3 /tmp/v1047_verify_az4zwqpg/inbox/gemini/待交付/V10.4.7_真实行为证据闭环与324轮实质修订终审包/tests/real_system_mutation_tests.py --write-log",
+      "rc": 0,
+      "duration_sec": 2.24,
+      "stdout_tail": [
+        "      \"rejected\": true,",
+        "      \"tail\": \"  ], |   \\\"overall_pass\\\": false | }\"",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}
