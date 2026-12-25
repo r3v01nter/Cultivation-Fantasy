@@ -1,0 +1,3 @@
+# Preserve exact repository byte line endings for hash-locked delivery packages across Windows/macOS/Linux.
+.gitattributes text eol=lf
+inbox/gemini/待交付/** -text
