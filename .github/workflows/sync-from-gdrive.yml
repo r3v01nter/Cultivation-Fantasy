@@ -191,7 +191,7 @@ jobs:
             echo "::error::rsync is required on runner."
             exit 1
           fi
-          rclone version | head -n 1
+          rclone version | sed -n '1p'
 
       - name: Pull files from Google Drive via Service Account
         shell: bash
