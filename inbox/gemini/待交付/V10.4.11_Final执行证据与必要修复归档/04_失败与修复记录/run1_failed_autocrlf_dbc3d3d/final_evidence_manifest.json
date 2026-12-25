@@ -1,0 +1,39 @@
+{
+  "schema_version": "V10.4.11",
+  "run_id": "b5af75feb01940870615cecd827d2b50",
+  "generated_utc": "2026-12-25T12:54:14Z",
+  "archived_files": {
+    "final_summary.json": {
+      "sha256": "82b9bda380be770010d84fc84dae775a0b7e4a305cf16c0edc65edbf76dd179e",
+      "size": 4007
+    },
+    "github_api_envelope.json": {
+      "sha256": "8338bb02094f2d5a0e49b2fde76baa0d3282406330d6fc6514530cc726b3ef15",
+      "size": 665
+    },
+    "github_api_tree.json": {
+      "sha256": "2b556f432ffd31404e27c635b25504a7b86997b5398ab874ef1b24d8896f618f",
+      "size": 1690033
+    },
+    "github_commit_api.json": {
+      "sha256": "abc2e4c04e3afa8afae8d82d12aefd79eb6e1b1aa8c612ea7a5feb66ac3759e1",
+      "size": 5536
+    },
+    "precheck_env.txt": {
+      "sha256": "3c25800da0384b80ae148841f513fbcce00a141b574635a1b5ab9d56521623bc",
+      "size": 659
+    },
+    "precheck_ls_remote.txt": {
+      "sha256": "f67864bcf8deacbe2cfab7cabf4ba8112d61ed59c3ef3c5b297901dc52007609",
+      "size": 57
+    },
+    "raw_command_evidence.json": {
+      "sha256": "d0415bb09c55d966c0ed1e56e2799b950922b4b41f7950bb735104eeb2fd2fc8",
+      "size": 9626
+    },
+    "runner_attestation_proof.json": {
+      "sha256": "00ff5a34d4fd44ec13e074a37f43858a59cb7ddfcb707f000de37b9624496eff",
+      "size": 1375
+    }
+  }
+}

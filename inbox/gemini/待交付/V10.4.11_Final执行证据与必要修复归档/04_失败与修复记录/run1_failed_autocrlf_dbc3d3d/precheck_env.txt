@@ -1,0 +1,12 @@
+UTC_PRECHECK=2026-12-25T12:53:56.5205256Z
+OS=Microsoft Windows NT 10.0.26300.0
+PS_VERSION=5.1.26100.10248
+PYTHON_VERSION=Python 3.14.10
+GIT_VERSION=git version 2.56.0.windows.1
+EXPECTED_HEAD=dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f
+LOCAL_HEAD=dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f
+LOCAL_STATUS=## main...origin/main
+LOCAL_REMOTE=origin	https://github.com/r3v01nter/Cultivation-Fantasy.git (fetch)
+origin	https://github.com/r3v01nter/Cultivation-Fantasy.git (push)
+EVIDENCE_DIR=C:\Users\LianAshbell\AppData\Local\Temp\Cultivation-Fantasy-V10.4.11-Final-20261225T125354Z
+AUTH_MODE=process-scoped GITHUB_TOKEN via gh auth token (redacted, cleared in finally)

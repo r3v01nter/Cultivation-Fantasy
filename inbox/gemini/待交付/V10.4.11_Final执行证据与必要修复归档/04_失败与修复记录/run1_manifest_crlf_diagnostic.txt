@@ -1,0 +1,11 @@
+GIT_AUTOCRLF_SYSTEM_CONFIG=file:C:/Program Files/Git/etc/gitconfig	true
+REPO_GITATTRIBUTES_BEFORE_FIX=MISSING (fatal: path '.gitattributes' does not exist in 'origin/main')
+V10411_MANIFEST_CHECK_TOTAL=89
+V10411_DISK_CHECK_UNDER_AUTOCRLF_TRUE: ok=0, fail=89, crlf_only_mismatch=89
+V10411_GIT_BLOB_ORIGIN_MAIN_LF: ok=89, fail=0
+NON_CRLF_MISMATCHES=[]
+EXCLUDED_SELF_FILES=['manifests/v10411_file_manifest.json', 'manifests/v10411_git_tree_manifest.json', 'manifests/v10411_root_digest.json']
+V1045_TO_V10411_TEXT_BLOBS_CHECKED=642
+V1045_TO_V10411_CRLF_BLOBS_IN_GIT=0
+RUN1_WIRED_GATE=11/12 (only historical_baseline_verifier failed: 0/580 HIST_SHA_MISMATCH due to CRLF checkout)
+FIX_COMMIT=322d4e06249aa375c2fc8a615d0f8e5749925d07 (.gitattributes: inbox/gemini/待交付/** -text)

@@ -1,0 +1,28 @@
+{
+  "schema_version": "V10.4.11",
+  "run_id": "e54c578f08fb99d464191a05c78558ab",
+  "created_utc": "2026-12-25T12:57:17Z",
+  "auth_mode": "TEMP_GIT_ASKPASS_TOKEN",
+  "is_real_github_remote": true,
+  "expected_head": "322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "clone_target_url": "https://github.com/r3v01nter/Cultivation-Fantasy.git",
+  "clone_command": [
+    "git",
+    "clone",
+    "--branch",
+    "main",
+    "--single-branch",
+    "https://github.com/r3v01nter/Cultivation-Fantasy.git",
+    "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_yrksy1iz\\repo"
+  ],
+  "clone_toplevel": "C:\\Users\\LianAshbell\\AppData\\Local\\Temp\\v10411_fresh_clone_yrksy1iz\\repo",
+  "clone_exit_code": 0,
+  "clone_head": "322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "ls_remote_sha": "322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "ls_remote_raw_sha256": "811461d6fc8656dc5914a2e3c7070e9b66ed4f7781a0db730304b788666b62e4",
+  "root_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "commit_api_raw_sha256": "516bed1fbfb35cc4ee3d738cae1c2a29f96e407acf622721dfaadab1cb30ff28",
+  "tree_sha": "2a2f3003448bf4e035b4ac94123a7102411c53c8",
+  "tree_api_raw_sha256": "2442725994a25c8acab5010d01561bb169bc24b545d26c501183e5adae629c57",
+  "hmac_sig": "c109d17fc5ff815606da66805ec666d54a8e7e72b546b442a01e28b6938a3726"
+}

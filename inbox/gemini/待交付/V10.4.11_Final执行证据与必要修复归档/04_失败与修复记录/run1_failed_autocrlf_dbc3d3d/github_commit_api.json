@@ -1,0 +1,101 @@
+{
+  "sha": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+  "node_id": "C_kwDOVIzG3doAKGRiYzNkM2QyZmZkZDJkN2NjMWNjNzk3OWM1NDc5Y2ZmZDg0NDk2MmY",
+  "commit": {
+    "author": {
+      "name": "r3v01nter",
+      "email": "r3v01nter@gmail.com",
+      "date": "2026-12-25T12:41:36Z"
+    },
+    "committer": {
+      "name": "r3v01nter",
+      "email": "r3v01nter@gmail.com",
+      "date": "2026-12-25T12:41:38Z"
+    },
+    "message": "fix(sync): force UTF-8 no-BOM Console.InputEncoding before git cat-file --batch",
+    "tree": {
+      "sha": "5d30a906e72b2c9b5361cb2083cae9c6ce0d52a2",
+      "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/git/trees/5d30a906e72b2c9b5361cb2083cae9c6ce0d52a2"
+    },
+    "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/git/commits/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+  "html_url": "https://github.com/r3v01nter/Cultivation-Fantasy/commit/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+  "comments_url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f/comments",
+  "author": {
+    "login": "r3v01nter",
+    "id": 288315592,
+    "node_id": "U_kgDOES9YyA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/288315592?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/r3v01nter",
+    "html_url": "https://github.com/r3v01nter",
+    "followers_url": "https://api.github.com/users/r3v01nter/followers",
+    "following_url": "https://api.github.com/users/r3v01nter/following{/other_user}",
+    "gists_url": "https://api.github.com/users/r3v01nter/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/r3v01nter/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/r3v01nter/subscriptions",
+    "organizations_url": "https://api.github.com/users/r3v01nter/orgs",
+    "repos_url": "https://api.github.com/users/r3v01nter/repos",
+    "events_url": "https://api.github.com/users/r3v01nter/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/r3v01nter/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "r3v01nter",
+    "id": 288315592,
+    "node_id": "U_kgDOES9YyA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/288315592?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/r3v01nter",
+    "html_url": "https://github.com/r3v01nter",
+    "followers_url": "https://api.github.com/users/r3v01nter/followers",
+    "following_url": "https://api.github.com/users/r3v01nter/following{/other_user}",
+    "gists_url": "https://api.github.com/users/r3v01nter/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/r3v01nter/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/r3v01nter/subscriptions",
+    "organizations_url": "https://api.github.com/users/r3v01nter/orgs",
+    "repos_url": "https://api.github.com/users/r3v01nter/repos",
+    "events_url": "https://api.github.com/users/r3v01nter/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/r3v01nter/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5b2a05ae9ffe36fb2174f3570d555379382cd3ee",
+      "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/5b2a05ae9ffe36fb2174f3570d555379382cd3ee",
+      "html_url": "https://github.com/r3v01nter/Cultivation-Fantasy/commit/5b2a05ae9ffe36fb2174f3570d555379382cd3ee"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 5,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "b02e6871369565114d5bb0fafdcb1786a0193354",
+      "filename": "sync.ps1",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "blob_url": "https://github.com/r3v01nter/Cultivation-Fantasy/blob/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f/sync.ps1",
+      "raw_url": "https://github.com/r3v01nter/Cultivation-Fantasy/raw/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f/sync.ps1",
+      "contents_url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/contents/sync.ps1?ref=dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+      "patch": "@@ -4,6 +4,7 @@\n \n $ErrorActionPreference = 'Stop'\n [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n+[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)\n \n $Branch = 'main'\n $MaxFileSizeBytes = 95MB\n@@ -158,9 +159,10 @@ function Inspect-StagedBlob {\n     $proc = [System.Diagnostics.Process]::Start($psi)\n     $tmpPath = [System.IO.Path]::GetTempFileName()\n     try {\n-        $proc.StandardInput.BaseStream.Write($specBytes, 0, $specBytes.Length)\n-        $proc.StandardInput.BaseStream.Flush()\n-        $proc.StandardInput.BaseStream.Close()\n+        $stdin = $proc.StandardInput.BaseStream\n+        $stdin.Write($specBytes, 0, $specBytes.Length)\n+        $stdin.Flush()\n+        $stdin.Close()\n \n         $stdout = $proc.StandardOutput.BaseStream\n         $hdrBytes = New-Object System.Collections.Generic.List[byte]"
+    }
+  ]
+}

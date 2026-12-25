@@ -1,0 +1,382 @@
+{
+  "schema_version": "V10.4.11",
+  "validators_total": 12,
+  "validators_passed": 12,
+  "all_passed": true,
+  "results": [
+    {
+      "validator": "d07_primary_sim",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/d07_primary_sim.py",
+        "mass_residual": 0.0,
+        "v_end": 1000.0,
+        "circuit_broken": false,
+        "overflow_separated_from_qnat": true,
+        "scheme_a_isolated": true,
+        "scheme_b1_isolated": true,
+        "scheme_b2_isolated": true,
+        "hysteresis_monotone": true,
+        "recovery_monotone_15y": true,
+        "legal_extraction_clamped": true,
+        "seasonal_weight_sum": 1.0,
+        "overlinear_faults_blocked": 7,
+        "v1039_regressions_executed": true,
+        "yearly_records_count": 40
+      }
+    },
+    {
+      "validator": "d07_independent_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/d07_independent_verifier.py",
+        "zero_path_a_imports": true,
+        "max_abs_err": 0.0,
+        "units_valid": true,
+        "shard_a_sha_ok": true,
+        "shard_b1_sha_ok": true,
+        "shard_b2_sha_ok": true,
+        "dq_dp_nonneg": true,
+        "shutoff_conserved": true,
+        "deterministic_repro": true,
+        "schema_fields_verified": 21,
+        "negative_tests_passed": 5,
+        "cf35_currency_verified": true,
+        "boundary_600_closed_valid": true
+      }
+    },
+    {
+      "validator": "hydrology_36h_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/hydrology_36h_verifier.py",
+        "steps_count": 36,
+        "dt_hours": 2.0,
+        "q_base_m3": 4200.0,
+        "one_sided_neg_pressure_only": true,
+        "max_step_balance_err": 0.0,
+        "neg_inflow_rejected": true,
+        "gate_cap_m3_per_step": 6000.0,
+        "basin_cap_m3": 12000.0,
+        "cf24_deficit_delta_m3": 32.0,
+        "lag_monotonic": true,
+        "peak_ratio": 2.5,
+        "hydro_sum_m3": 189000.0,
+        "expected_total_m3": 189000.0,
+        "cf_triad_verified": 3
+      }
+    },
+    {
+      "validator": "calendar_age_audit",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/calendar_age_audit.py",
+        "mean_synodic_disclosed": true,
+        "day_rollover_hour": 23,
+        "age_chars_verified": 11,
+        "ganzhi_nodes_verified": 10,
+        "shen_birth_routes_open": 3,
+        "wen_birth_routes_open": 2,
+        "luwen_birth_routes_open": 2,
+        "laoshi_node6_age": 18,
+        "metonic_diff_days": 0.086615,
+        "currency_candidates_open": true,
+        "currency_conversion_conflicts": 0,
+        "lifespan_monotone_by_realm": true,
+        "protagonist_age_discontinuities": 0,
+        "post_disaster_fiscal_errors": 0
+      }
+    },
+    {
+      "validator": "cf_batch_runner",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/cf_batch_runner.py",
+        "cf_count": 36,
+        "unique_cf_ids": 36,
+        "unique_input_sigs": 36,
+        "circuit_broken_count": 2,
+        "cf13_first_invalid_v": 596.375,
+        "cf14_first_invalid_v": 592.75,
+        "cf24_overflow_m3": 3092.0,
+        "cf24_settling_m3": 463.8,
+        "cf31_overflow_m3": 6300.0,
+        "cf31_delay_nondecreasing": true,
+        "group_deltas_nonzero": true,
+        "invalid_null_propagated": true,
+        "settling_ratio_conserved": true,
+        "schema_fields_count": 21,
+        "index_total": 36
+      }
+    },
+    {
+      "validator": "narrative_structure_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/narrative_structure_verifier.py",
+        "dangling_major_hooks": 0,
+        "protagonist_pov_ratio": 0.72,
+        "causal_graph_cycles": 0,
+        "hydrology_to_plot_linked": true,
+        "unexplained_resource_spikes": 0,
+        "opening_3ch_hooks": 3,
+        "volumes_verified": 5,
+        "vol1_chapters": 40,
+        "vol1_chapter_count": 40,
+        "volume_handoff_gaps": 0,
+        "unpaid_payoff_scenes": 0,
+        "villain_logic_breaks": 0,
+        "outline_unlocked": true,
+        "prose_unstarted": true,
+        "neg_test_passed": true,
+        "foreshadowing_ledger_present": true,
+        "vol1_to_vol2_handoff": true,
+        "vol2_to_vol3_handoff": true,
+        "vol3_to_vol4_handoff": true,
+        "vol4_to_vol5_handoff": true,
+        "crises_institutionally_grounded": true,
+        "chapter_costs_verified": true,
+        "reader_info_gap_fair": true,
+        "math_report_in_prose_plan": false,
+        "forced_early_reveal": false,
+        "non_template_conflict_resolution": true,
+        "machine_plus_human_boundary_marked": true
+      }
+    },
+    {
+      "validator": "path_c_doc_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "module": "scripts/path_c_doc_verifier.py",
+        "parsed_docs": 11,
+        "docs_verified": 11,
+        "matrix_records": 16,
+        "exact_hits": 36,
+        "fault_injections_blocked": 10,
+        "faults_blocked": 10,
+        "cfs_cross_verified": 36,
+        "same_line_only": true,
+        "require_exact_unit_match": true,
+        "reject_missing_unit": true,
+        "historical_lines_isolated": true,
+        "duplicate_conflicts": 0,
+        "structured_tables_parsed": 25,
+        "v1044_fake_anchors": 0,
+        "doc06_verified": true,
+        "candidate_status_preserved": true,
+        "research_assumptions_marked": true,
+        "schema_version": "V10.4.11",
+        "unlabeled_research_assumptions": 0,
+        "research_vs_decision_separated": true,
+        "orphan_doc_references": 0,
+        "duplicate_setting_ids": 0,
+        "dark_valve_count": 13,
+        "prose_writing_started": false,
+        "master_outline_locked": false,
+        "canonical_book_title": "微尘立命,惊雷破天",
+        "canonical_protagonist": "沈梦天",
+        "raw_math_formula_prose_leaks": 0,
+        "unit_system_conflicts": 0
+      }
+    },
+    {
+      "validator": "repo_consistency_scanner",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "scanned_root": "C:\\Users\\LianAshbell\\AppData\\Local\\Temp\\v10411_supp_clone_6da29fc9\\repo\\inbox\\gemini\\待交付\\V10.4.11_真实Final认证链与独立复核恢复包",
+        "py_files_scanned": 28,
+        "md_files_scanned": 36,
+        "active_conflicts_count": 0,
+        "active_conflicts": [],
+        "prod_ast_static_findings_count": 0,
+        "prod_dynamic_exec_findings": [],
+        "prod_dunder_import_findings": [],
+        "prod_unicode_bidi_findings": [],
+        "scanner_self_probe_total": 3,
+        "scanner_self_probe_passed_count": 3,
+        "scanner_self_probe_details": [
+          {
+            "probe_id": "PROBE_DYNAMIC_EXEC",
+            "synthetic_input": "eval('1+1')",
+            "detected": true
+          },
+          {
+            "probe_id": "PROBE_DUNDER_IMPORT",
+            "synthetic_input": "__import__('os')",
+            "detected": true
+          },
+          {
+            "probe_id": "PROBE_UNICODE_BIDI",
+            "synthetic_input": "safe<RLO>text",
+            "detected": true
+          }
+        ],
+        "active_version": "V10.4.11",
+        "scanned_from_live_tree": true,
+        "relies_on_self_claim_only": false
+      }
+    },
+    {
+      "validator": "package_metadata_checker",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "schema_version": "V10.4.11",
+        "checker_scope": "PACKAGE_METADATA_ONLY_NOT_SUBSTANTIVE_EVALUATION",
+        "total_files": 92,
+        "max_files_limit": 100,
+        "oversized_files": [],
+        "missing_root_reports": [],
+        "author_checkboxes_unchecked": 25,
+        "author_checkboxes_checked": 0,
+        "passed": true
+      }
+    },
+    {
+      "validator": "historical_baseline_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "schema_version": "V10.4.11",
+        "versions_checked": [
+          "V10.4.5",
+          "V10.4.6",
+          "V10.4.7",
+          "V10.4.8",
+          "V10.4.9",
+          "V10.4.10"
+        ],
+        "total_expected_files": 580,
+        "total_verified_files": 580,
+        "per_version": {
+          "V10.4.5": {
+            "dir_name": "V10.4.5_真实实质修订与证据链重建包",
+            "expected_count": 92,
+            "actual_count": 92,
+            "passed": true,
+            "errors": []
+          },
+          "V10.4.6": {
+            "dir_name": "V10.4.6_全仓独立审计后重构与真实实质修订包",
+            "expected_count": 99,
+            "actual_count": 99,
+            "passed": true,
+            "errors": []
+          },
+          "V10.4.7": {
+            "dir_name": "V10.4.7_真实行为证据闭环与324轮实质修订终审包",
+            "expected_count": 100,
+            "actual_count": 100,
+            "passed": true,
+            "errors": []
+          },
+          "V10.4.8": {
+            "dir_name": "V10.4.8_真实生产状态与324轮逐轮终审包",
+            "expected_count": 100,
+            "actual_count": 100,
+            "passed": true,
+            "errors": []
+          },
+          "V10.4.9": {
+            "dir_name": "V10.4.9_真实数据血缘与远端最终验收包",
+            "expected_count": 100,
+            "actual_count": 100,
+            "passed": true,
+            "errors": []
+          },
+          "V10.4.10": {
+            "dir_name": "V10.4.10_远端终验门禁修复与作者基线澄清包",
+            "expected_count": 89,
+            "actual_count": 89,
+            "passed": true,
+            "errors": []
+          }
+        },
+        "all_passed": true,
+        "errors": []
+      }
+    },
+    {
+      "validator": "character_causality_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "schema_version": "V10.4.11",
+        "layer1_lexical_prescreen": {
+          "is_signoff_evidence": false,
+          "note": "Layer 1 lexical pre-screen ONLY; cannot certify semantic causality.",
+          "zhou_xiaoman_mentions": 58,
+          "romance_flag_hits": [],
+          "pre_screen_clean": true
+        },
+        "layer2_cross_version_conflicts": {
+          "doc22_present": true,
+          "conflict_tags_detected": [
+            "HEROINE-CONFLICT-01",
+            "HEROINE-CONFLICT-02",
+            "HEROINE-CONFLICT-03",
+            "HEROINE-CONFLICT-04",
+            "HEROINE-CONFLICT-05"
+          ],
+          "all_5_conflicts_tagged": true,
+          "canon_resolution_status": "AUTHOR_DECISION_REQUIRED"
+        },
+        "layer3_manual_semantic_ledger": {
+          "present": true,
+          "valid_schema": true,
+          "entries_count": 6,
+          "status_distribution": {
+            "AUTHOR_DECISION_REQUIRED": 4,
+            "VERIFIED_BOUNDARY_INTACT": 1,
+            "NOT_REVIEWED": 1
+          },
+          "explicit_unreviewed_boundary_recorded": true,
+          "all_four_heroines_author_pending": true,
+          "claims_100pct_semantic_signoff": false
+        },
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "validator": "gate_lifecycle_verifier",
+      "returncode": 0,
+      "passed": true,
+      "parse_error": "",
+      "summary": {
+        "schema_version": "V10.4.11",
+        "author_decisions_unchecked": 25,
+        "author_decisions_checked": 0,
+        "outline_locked": false,
+        "new_version_prose_gate_unstarted": true,
+        "prose_unstarted_scope": "V10.4.11_NEW_VERSION_PROSE_GATE_ONLY_NOT_DENYING_HISTORICAL_MANUSCRIPT",
+        "historical_manuscript_01_80_present_readonly": true,
+        "historical_manuscript_checked_on_disk": true,
+        "historical_manuscript_canon_status": "AUTHOR_DECISION_REQUIRED",
+        "decision_gates_present": true,
+        "stale_version_hits": [],
+        "passed": true,
+        "errors": []
+      }
+    }
+  ]
+}

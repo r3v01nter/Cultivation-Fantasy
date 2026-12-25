@@ -1,0 +1,101 @@
+{
+  "sha": "322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "node_id": "C_kwDOVIzG3doAKDMyMmQ0ZTA2MjQ5YWEzNzVjMmZjOGE2MTVkMGY4ZTU3NDk5MjVkMDc",
+  "commit": {
+    "author": {
+      "name": "r3v01nter",
+      "email": "r3v01nter@gmail.com",
+      "date": "2026-12-25T12:56:45Z"
+    },
+    "committer": {
+      "name": "r3v01nter",
+      "email": "r3v01nter@gmail.com",
+      "date": "2026-12-25T12:56:45Z"
+    },
+    "message": "fix: add .gitattributes to preserve exact LF bytes under inbox/gemini/待交付 on Windows checkout",
+    "tree": {
+      "sha": "2a2f3003448bf4e035b4ac94123a7102411c53c8",
+      "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/git/trees/2a2f3003448bf4e035b4ac94123a7102411c53c8"
+    },
+    "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/git/commits/322d4e06249aa375c2fc8a615d0f8e5749925d07",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "html_url": "https://github.com/r3v01nter/Cultivation-Fantasy/commit/322d4e06249aa375c2fc8a615d0f8e5749925d07",
+  "comments_url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/322d4e06249aa375c2fc8a615d0f8e5749925d07/comments",
+  "author": {
+    "login": "r3v01nter",
+    "id": 288315592,
+    "node_id": "U_kgDOES9YyA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/288315592?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/r3v01nter",
+    "html_url": "https://github.com/r3v01nter",
+    "followers_url": "https://api.github.com/users/r3v01nter/followers",
+    "following_url": "https://api.github.com/users/r3v01nter/following{/other_user}",
+    "gists_url": "https://api.github.com/users/r3v01nter/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/r3v01nter/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/r3v01nter/subscriptions",
+    "organizations_url": "https://api.github.com/users/r3v01nter/orgs",
+    "repos_url": "https://api.github.com/users/r3v01nter/repos",
+    "events_url": "https://api.github.com/users/r3v01nter/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/r3v01nter/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "r3v01nter",
+    "id": 288315592,
+    "node_id": "U_kgDOES9YyA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/288315592?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/r3v01nter",
+    "html_url": "https://github.com/r3v01nter",
+    "followers_url": "https://api.github.com/users/r3v01nter/followers",
+    "following_url": "https://api.github.com/users/r3v01nter/following{/other_user}",
+    "gists_url": "https://api.github.com/users/r3v01nter/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/r3v01nter/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/r3v01nter/subscriptions",
+    "organizations_url": "https://api.github.com/users/r3v01nter/orgs",
+    "repos_url": "https://api.github.com/users/r3v01nter/repos",
+    "events_url": "https://api.github.com/users/r3v01nter/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/r3v01nter/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+      "url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/commits/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f",
+      "html_url": "https://github.com/r3v01nter/Cultivation-Fantasy/commit/dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 3,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "4a1b9f9a9f075c7b02eb868c92fb314b0dc93bb1",
+      "filename": ".gitattributes",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/r3v01nter/Cultivation-Fantasy/blob/322d4e06249aa375c2fc8a615d0f8e5749925d07/.gitattributes",
+      "raw_url": "https://github.com/r3v01nter/Cultivation-Fantasy/raw/322d4e06249aa375c2fc8a615d0f8e5749925d07/.gitattributes",
+      "contents_url": "https://api.github.com/repos/r3v01nter/Cultivation-Fantasy/contents/.gitattributes?ref=322d4e06249aa375c2fc8a615d0f8e5749925d07",
+      "patch": "@@ -0,0 +1,3 @@\n+# Preserve exact repository byte line endings for hash-locked delivery packages across Windows/macOS/Linux.\n+.gitattributes text eol=lf\n+inbox/gemini/待交付/** -text"
+    }
+  ]
+}

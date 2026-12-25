@@ -1,0 +1,224 @@
+{
+  "schema_version": "V10.4.11",
+  "record_count": 13,
+  "records": [
+    {
+      "label": "git_fresh_clone",
+      "cmd": [
+        "git",
+        "clone",
+        "--branch",
+        "main",
+        "--single-branch",
+        "https://github.com/r3v01nter/Cultivation-Fantasy.git",
+        "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11",
+      "started_utc": "2026-12-25T12:53:57Z",
+      "finished_utc": "2026-12-25T12:54:03Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "688ca584cdb22269e5fea6e83157cdd1de9ec46c30aa59887acbe7e806b0a426",
+      "stdout": "",
+      "stderr": "Cloning into 'C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo'...\nUpdating files:  67% (2652/3907)\nUpdating files:  68% (2657/3907)\nUpdating files:  69% (2696/3907)\nUpdating files:  70% (2735/3907)\nUpdating files:  71% (2774/3907)\nUpdating files:  72% (2814/3907)\nUpdating files:  73% (2853/3907)\nUpdating files:  74% (2892/3907)\nUpdating files:  75% (2931/3907)\nUpdating files:  76% (2970/3907)\nUpdating files:  77% (3009/3907)\nUpdating files:  78% (3048/3907)\nUpdating files:  79% (3087/3907)\nUpdating files:  80% (3126/3907)\nUpdating files:  81% (3165/3907)\nUpdating files:  82% (3204/3907)\nUpdating files:  83% (3243/3907)\nUpdating files:  84% (3282/3907)\nUpdating files:  85% (3321/3907)\nUpdating files:  86% (3361/3907)\nUpdating files:  87% (3400/3907)\nUpdating files:  88% (3439/3907)\nUpdating files:  89% (3478/3907)\nUpdating files:  90% (3517/3907)\nUpdating files:  91% (3556/3907)\nUpdating files:  92% (3595/3907)\nUpdating files:  93% (3634/3907)\nUpdating files:  94% (3673/3907)\nUpdating files:  95% (3712/3907)\nUpdating files:  96% (3751/3907)\nUpdating files:  97% (3790/3907)\nUpdating files:  98% (3829/3907)\nUpdating files:  99% (3868/3907)\nUpdating files: 100% (3907/3907)\nUpdating files: 100% (3907/3907), done.\n"
+    },
+    {
+      "label": "clone_rev_parse_head",
+      "cmd": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:03Z",
+      "finished_utc": "2026-12-25T12:54:03Z",
+      "returncode": 0,
+      "stdout_sha256": "17454ea3ec37ea1211fa03c5db9acc0e03d8c7fe86c21e1cf89577aaee250429",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f\n",
+      "stderr": ""
+    },
+    {
+      "label": "clone_ls_remote",
+      "cmd": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:03Z",
+      "finished_utc": "2026-12-25T12:54:05Z",
+      "returncode": 0,
+      "stdout_sha256": "f67864bcf8deacbe2cfab7cabf4ba8112d61ed59c3ef3c5b297901dc52007609",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "label": "clone_initial_status",
+      "cmd": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:05Z",
+      "finished_utc": "2026-12-25T12:54:05Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "git_rev_parse_toplevel",
+      "cmd": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:08Z",
+      "finished_utc": "2026-12-25T12:54:08Z",
+      "returncode": 0,
+      "stdout_sha256": "36bdc0d41775a64df39aa4d4779db4dd6770a1965a6d2fa058ff4d2562b7fa11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "C:/Users/LianAshbell/AppData/Local/Temp/v10411_fresh_clone_5mwkmp11/repo\n",
+      "stderr": ""
+    },
+    {
+      "label": "git_rev_parse_head",
+      "cmd": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:08Z",
+      "finished_utc": "2026-12-25T12:54:08Z",
+      "returncode": 0,
+      "stdout_sha256": "17454ea3ec37ea1211fa03c5db9acc0e03d8c7fe86c21e1cf89577aaee250429",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f\n",
+      "stderr": ""
+    },
+    {
+      "label": "git_remote_v",
+      "cmd": [
+        "git",
+        "remote",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:08Z",
+      "finished_utc": "2026-12-25T12:54:09Z",
+      "returncode": 0,
+      "stdout_sha256": "3276be636a7727bb15b00c37e4615124e8d44f0708ace0f1a56fd0527d0d857e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "origin\thttps://github.com/r3v01nter/Cultivation-Fantasy.git (fetch)\norigin\thttps://github.com/r3v01nter/Cultivation-Fantasy.git (push)\n",
+      "stderr": ""
+    },
+    {
+      "label": "git_status_root",
+      "cmd": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:09Z",
+      "finished_utc": "2026-12-25T12:54:09Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "git_ls_files_others",
+      "cmd": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:09Z",
+      "finished_utc": "2026-12-25T12:54:09Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "git_status_ignored",
+      "cmd": [
+        "git",
+        "status",
+        "--ignored",
+        "--porcelain"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:09Z",
+      "finished_utc": "2026-12-25T12:54:09Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "git_status_pkg",
+      "cmd": [
+        "git",
+        "status",
+        "--porcelain",
+        "--",
+        "inbox/gemini/待交付/V10.4.11_真实Final认证链与独立复核恢复包"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:09Z",
+      "finished_utc": "2026-12-25T12:54:09Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "git_ls_remote_origin_main",
+      "cmd": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:09Z",
+      "finished_utc": "2026-12-25T12:54:10Z",
+      "returncode": 0,
+      "stdout_sha256": "f67864bcf8deacbe2cfab7cabf4ba8112d61ed59c3ef3c5b297901dc52007609",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "dbc3d3d2ffdd2d7cc1cc7979c5479cffd844962f\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "label": "post_run_clone_status",
+      "cmd": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\Users\\LIANAS~1\\AppData\\Local\\Temp\\v10411_fresh_clone_5mwkmp11\\repo",
+      "started_utc": "2026-12-25T12:54:14Z",
+      "finished_utc": "2026-12-25T12:54:14Z",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

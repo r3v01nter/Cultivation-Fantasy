@@ -1,0 +1,6 @@
+START_UTC=2026-12-25T12:57:06.0049027Z
+END_UTC=2026-12-25T12:57:24.3337983Z
+COMMAND_REDACTED=powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\[12]DevTools\Gemini\修仙小说\inbox\gemini\待交付\V10.4.11_真实Final认证链与独立复核恢复包\scripts\run_final_remote_release.ps1" -ExpectedHead 322d4e06249aa375c2fc8a615d0f8e5749925d07 -EvidenceOutDir "C:\Users\LianAshbell\AppData\Local\Temp\Cultivation-Fantasy-V10.4.11-Final-Run2-20261225T125703Z"  [GITHUB_TOKEN=<REDACTED>]
+EXPECTED_HEAD=322d4e06249aa375c2fc8a615d0f8e5749925d07
+EVIDENCE_DIR=C:\Users\LianAshbell\AppData\Local\Temp\Cultivation-Fantasy-V10.4.11-Final-Run2-20261225T125703Z
+FINAL_EXIT_CODE=0

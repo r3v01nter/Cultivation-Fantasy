@@ -1,0 +1,66 @@
+{
+  "source_dir_name": "Cultivation-Fantasy-V10.4.11-Final-Run2-20261225T125703Z",
+  "file_count": 12,
+  "files": [
+    {
+      "file": "final_evidence_manifest.json",
+      "size_bytes": 1326,
+      "sha256": "f5adc2dce4bd1af0b3d6ab88a563908d101707ce165efef90f32430630b6d3f9"
+    },
+    {
+      "file": "final_summary.json",
+      "size_bytes": 2476,
+      "sha256": "d066e21300a8cf9bad47f7a297c064abbf74eed01a2f08babbdd03096ad30ee1"
+    },
+    {
+      "file": "github_api_envelope.json",
+      "size_bytes": 665,
+      "sha256": "168736f7df8212570151173f96bc473e9aae710bddaa0f028e112ddeacdeb0ff"
+    },
+    {
+      "file": "github_api_tree.json",
+      "size_bytes": 1690333,
+      "sha256": "47e9e3ed4a4731f480597a61b0da10433796f5a62254d5eb0b10143b61dbd829"
+    },
+    {
+      "file": "github_commit_api.json",
+      "size_bytes": 4890,
+      "sha256": "bc568bd6eb016bb7cc52cc49e3bffe4759b1ec30afd067d81e2e1de66aebb7d1"
+    },
+    {
+      "file": "precheck_env.txt",
+      "size_bytes": 703,
+      "sha256": "fb3dfdc86625a258099a645f2667fdca864345891fe94eb82b26a720584b5cff"
+    },
+    {
+      "file": "precheck_ls_remote.txt",
+      "size_bytes": 57,
+      "sha256": "811461d6fc8656dc5914a2e3c7070e9b66ed4f7781a0db730304b788666b62e4"
+    },
+    {
+      "file": "raw_command_evidence.json",
+      "size_bytes": 9456,
+      "sha256": "4f19ee18d2a040731efe82434ac92f3e96e3ca7da70ad5678c1da385a74e4428"
+    },
+    {
+      "file": "run_meta.txt",
+      "size_bytes": 681,
+      "sha256": "d7ca3e7c9388c9ea396e7e7fb1cad5c937d19405a3d7e5fa2720ffaefb770e59"
+    },
+    {
+      "file": "runner_attestation_proof.json",
+      "size_bytes": 1375,
+      "sha256": "1580b5510fc086ac6ec8998c9c83cdfd1d30683c43c65700030b912a80b97d29"
+    },
+    {
+      "file": "runner_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "runner_stdout.txt",
+      "size_bytes": 2476,
+      "sha256": "d066e21300a8cf9bad47f7a297c064abbf74eed01a2f08babbdd03096ad30ee1"
+    }
+  ]
+}
