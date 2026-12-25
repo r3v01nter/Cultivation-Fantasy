@@ -1,4 +1,8 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿param(
+    [switch]$VerifyStagedOnly
+)
+
+$ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 $Branch = 'main'
@@ -99,38 +103,232 @@ function Find-SecretRulesInFile {
     }
 }
 
-function Find-SecretRulesInStagedBlob {
+function Invoke-GitBytesStdout {
+    param([string[]]$ArgList)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = 'git'
+    $psi.Arguments = ($ArgList | ForEach-Object {
+        if ($_ -match '[\s"]') { '"' + $_.Replace('"', '\"') + '"' } else { $_ }
+    }) -join ' '
+    $psi.WorkingDirectory = $PSScriptRoot
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.UseShellExecute = $false
+    $proc = [System.Diagnostics.Process]::Start($psi)
+    $ms = New-Object System.IO.MemoryStream
+    try {
+        $proc.StandardOutput.BaseStream.CopyTo($ms)
+        $errText = $proc.StandardError.ReadToEnd()
+        $proc.WaitForExit()
+        if ($proc.ExitCode -ne 0) {
+            throw "git command failed (exit $($proc.ExitCode)): $errText"
+        }
+        return $ms.ToArray()
+    } finally {
+        $ms.Dispose()
+    }
+}
+
+function Read-NullDelimitedGitStrings {
+    param([string[]]$ArgList)
+    $bytes = Invoke-GitBytesStdout -ArgList $ArgList
+    if ($bytes.Length -eq 0) { return @() }
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    $text = $utf8.GetString($bytes)
+    return @($text.Split([char]0) | Where-Object { $_.Length -gt 0 })
+}
+
+function Inspect-StagedBlob {
     param([string]$RepoPath)
+    if ($RepoPath.IndexOf([char]10) -ge 0 -or $RepoPath.IndexOf([char]13) -ge 0) {
+        throw "Unsupported newline character in staged path (fail-closed): $RepoPath"
+    }
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    $specBytes = $utf8.GetBytes(":$RepoPath`n")
+
+    # Query type & exact size via git cat-file --batch over UTF-8 stdin (no shell/argv quoting bugs)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = 'git'
+    $psi.Arguments = 'cat-file --batch'
+    $psi.WorkingDirectory = $PSScriptRoot
+    $psi.RedirectStandardInput = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.UseShellExecute = $false
+    $proc = [System.Diagnostics.Process]::Start($psi)
     $tmpPath = [System.IO.Path]::GetTempFileName()
     try {
-        $psi = New-Object System.Diagnostics.ProcessStartInfo
-        $psi.FileName = 'git'
-        $psi.Arguments = 'cat-file -p ":' + $RepoPath.Replace('"', '\"') + '"'
-        $psi.WorkingDirectory = $PSScriptRoot
-        $psi.RedirectStandardOutput = $true
-        $psi.RedirectStandardError = $true
-        $psi.UseShellExecute = $false
-        $proc = [System.Diagnostics.Process]::Start($psi)
+        $proc.StandardInput.BaseStream.Write($specBytes, 0, $specBytes.Length)
+        $proc.StandardInput.BaseStream.Flush()
+        $proc.StandardInput.BaseStream.Close()
+
+        $stdout = $proc.StandardOutput.BaseStream
+        $hdrBytes = New-Object System.Collections.Generic.List[byte]
+        while ($true) {
+            $b = $stdout.ReadByte()
+            if ($b -lt 0) { throw "Unexpected EOF reading git cat-file header for: $RepoPath" }
+            if ($b -eq 10) { break }
+            $hdrBytes.Add([byte]$b)
+        }
+        $header = $utf8.GetString($hdrBytes.ToArray()).TrimEnd([char]13)
+        if ($header -match '\smissing$' -or $header -match '\sambiguous$') {
+            throw "Staged object unavailable ($header) for: $RepoPath"
+        }
+        $hdrParts = $header -split ' '
+        if ($hdrParts.Count -lt 3 -or $hdrParts[1] -ne 'blob') {
+            throw "Unexpected staged object header '$header' for: $RepoPath"
+        }
+        $blobSize = 0L
+        if (-not [long]::TryParse($hdrParts[2], [ref]$blobSize) -or $blobSize -lt 0) {
+            throw "Invalid staged blob size '$($hdrParts[2])' for: $RepoPath"
+        }
+        if ($blobSize -gt $MaxFileSizeBytes) {
+            $null = $proc.WaitForExit(5000)
+            if (-not $proc.HasExited) { $proc.Kill() }
+            return @{ Size = $blobSize; Hits = @(); TooLarge = $true }
+        }
+
         $outFs = [System.IO.File]::Open($tmpPath, [System.IO.FileMode]::Create, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+        $remaining = $blobSize
+        $buf = New-Object byte[] 65536
         try {
-            $proc.StandardOutput.BaseStream.CopyTo($outFs)
+            while ($remaining -gt 0) {
+                $toRead = [int][Math]::Min([long]$buf.Length, $remaining)
+                $got = $stdout.Read($buf, 0, $toRead)
+                if ($got -le 0) {
+                    throw "Short read on staged blob ($remaining bytes missing) for: $RepoPath"
+                }
+                $outFs.Write($buf, 0, $got)
+                $remaining -= $got
+            }
         } finally {
             $outFs.Dispose()
         }
-        $null = $proc.StandardError.ReadToEnd()
+        $errText = $proc.StandardError.ReadToEnd()
         $proc.WaitForExit()
         if ($proc.ExitCode -ne 0) {
-            throw "git cat-file failed for staged path: $RepoPath"
+            throw "git cat-file --batch failed (exit $($proc.ExitCode)) for '$RepoPath': $errText"
         }
-        return @(Find-SecretRulesInFile -LiteralFilePath $tmpPath)
+        $hits = if ($blobSize -le $MaxContentScanBytes) { @(Find-SecretRulesInFile -LiteralFilePath $tmpPath) } else { @() }
+        return @{ Size = $blobSize; Hits = $hits; TooLarge = $false }
     } finally {
+        if (-not $proc.HasExited) { try { $proc.Kill() } catch {} }
         if ([System.IO.File]::Exists($tmpPath)) {
             [System.IO.File]::Delete($tmpPath)
         }
     }
 }
 
+function Test-StagedIndexGuard {
+    param([hashtable]$ApprovedDeleted = @{})
+    $stagedSensitive = @()
+    $stagedSecrets = @()
+    $stagedLarge = @()
+    $stagedCase = @()
+    $stagedUnapprovedDeleted = @()
+    $stagedLower = @{}
+    $indexTrackedLower = @{}
+
+    try {
+        $tokens = Read-NullDelimitedGitStrings -ArgList @('-c', 'core.quotepath=false', 'diff', '-z', '--cached', '--name-status')
+        if ($tokens.Count -eq 0) {
+            return @{ Status = 'EMPTY'; UnapprovedDeleted = @() }
+        }
+        $trackedList = Read-NullDelimitedGitStrings -ArgList @('-c', 'core.quotepath=false', 'ls-files', '-z')
+        foreach ($tf in $trackedList) {
+            $indexTrackedLower[$tf.ToLowerInvariant()] = $tf
+        }
+
+        $idx = 0
+        while ($idx -lt $tokens.Count) {
+            $code = $tokens[$idx]; $idx++
+            if (($code.StartsWith('R') -or $code.StartsWith('C')) -and ($idx + 1) -lt $tokens.Count) {
+                $null = $tokens[$idx]
+                $stPath = $tokens[$idx + 1]
+                $idx += 2
+            } elseif ($idx -lt $tokens.Count) {
+                $stPath = $tokens[$idx]; $idx++
+            } else {
+                throw "Malformed NUL-delimited diff output near status '$code'"
+            }
+            $stNorm = $stPath.Replace('\', '/')
+
+            if ($code -eq 'D') {
+                if (-not $ApprovedDeleted.ContainsKey($stNorm)) {
+                    $stagedUnapprovedDeleted += $stNorm
+                }
+                continue
+            }
+
+            $stKey = $stNorm.ToLowerInvariant()
+            if (($stagedLower.ContainsKey($stKey) -and $stagedLower[$stKey] -cne $stNorm) -or ($indexTrackedLower.ContainsKey($stKey) -and $indexTrackedLower[$stKey] -cne $stNorm)) {
+                $stagedCase += $stNorm
+            }
+            $stagedLower[$stKey] = $stNorm
+
+            $stName = [System.IO.Path]::GetFileName($stNorm)
+            foreach ($pattern in $SensitivePatterns) {
+                if ($stName -imatch $pattern) {
+                    $stagedSensitive += $stNorm
+                    break
+                }
+            }
+
+            $info = Inspect-StagedBlob -RepoPath $stNorm
+            if ($info.TooLarge) {
+                $sizeMB = [Math]::Round($info.Size / 1MB, 2)
+                $stagedLarge += "$stNorm ($sizeMB MB)"
+            } elseif ($info.Hits.Count -gt 0) {
+                $stagedSecrets += "$stNorm [$($info.Hits -join ', ')]"
+            }
+        }
+    } catch {
+        git reset --quiet
+        Write-Host "[暂存区校验失败（fail-closed）] 已撤回暂存并中止提交：$($_.Exception.Message)" -ForegroundColor Red
+        exit 1
+    }
+
+    if ($stagedCase.Count -gt 0 -or $stagedSensitive.Count -gt 0 -or $stagedSecrets.Count -gt 0 -or $stagedLarge.Count -gt 0) {
+        git reset --quiet
+        if ($stagedCase.Count -gt 0) {
+            Write-Host '[暂存区大小写冲突拦截] 已撤回暂存：' -ForegroundColor Red
+            $stagedCase | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+        }
+        if ($stagedSensitive.Count -gt 0) {
+            Write-Host '[暂存区安全拦截] 检测到敏感文件名，已撤回暂存：' -ForegroundColor Red
+            $stagedSensitive | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+        }
+        if ($stagedSecrets.Count -gt 0) {
+            Write-Host '[暂存区安全拦截] 检测到疑似密钥正文（已脱敏，不显示原文），已撤回暂存：' -ForegroundColor Red
+            $stagedSecrets | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+        }
+        if ($stagedLarge.Count -gt 0) {
+            Write-Host '[暂存区体积拦截] 检测到超过 95 MB 的文件，已撤回暂存：' -ForegroundColor Red
+            $stagedLarge | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+        }
+        exit 1
+    }
+
+    return @{ Status = 'OK'; UnapprovedDeleted = $stagedUnapprovedDeleted }
+}
+
 Set-Location -LiteralPath $PSScriptRoot
+
+if ($VerifyStagedOnly) {
+    $res = Test-StagedIndexGuard -ApprovedDeleted @{}
+    if ($res.Status -eq 'EMPTY') {
+        Write-Host '暂存区没有需要检查的更改。' -ForegroundColor Green
+        exit 0
+    }
+    if ($res.UnapprovedDeleted.Count -gt 0) {
+        git reset --quiet
+        Write-Host ("[暂存区删除拦截] 检测到 {0} 个未确认删除，已撤回暂存：" -f $res.UnapprovedDeleted.Count) -ForegroundColor Yellow
+        $res.UnapprovedDeleted | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+        exit 1
+    }
+    Write-Host '[暂存区校验通过] 0 违规。' -ForegroundColor Green
+    exit 0
+}
 
 $statusLines = @(git -c core.quotepath=false status --porcelain -uall)
 if ($LASTEXITCODE -ne 0) {
@@ -266,99 +464,15 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-# 暂存区二次校验（关闭 TOCTOU：直接扫描即将提交的 Git 索引对象，而非仅工作区）
-$stagedLines = @(git -c core.quotepath=false diff --cached --name-status)
-if ($LASTEXITCODE -ne 0) {
-    git reset --quiet
-    Write-Host '[错误] 无法读取暂存区状态，已取消暂存。' -ForegroundColor Red
-    exit 1
-}
-if ($stagedLines.Count -eq 0) {
+# 暂存区二次校验（关闭工作区扫描与暂存之间的差异风险，fail-closed）
+$guardRes = Test-StagedIndexGuard -ApprovedDeleted $approvedDeleted
+if ($guardRes.Status -eq 'EMPTY') {
     Write-Host '暂存区没有需要提交的更改。' -ForegroundColor Green
     exit 0
 }
-
-$stagedSensitive = @()
-$stagedSecrets = @()
-$stagedLarge = @()
-$stagedCase = @()
-$stagedUnapprovedDeleted = @()
-$stagedLower = @{}
-$indexTrackedLower = @{}
-foreach ($tf in @(git -c core.quotepath=false ls-files)) {
-    if (-not [string]::IsNullOrWhiteSpace($tf)) {
-        $indexTrackedLower[$tf.ToLowerInvariant()] = $tf
-    }
-}
-
-foreach ($stLine in $stagedLines) {
-    if ([string]::IsNullOrWhiteSpace($stLine)) { continue }
-    $parts = $stLine -split "`t"
-    if ($parts.Count -lt 2) { continue }
-    $code = $parts[0]
-    $stPath = if (($code.StartsWith('R') -or $code.StartsWith('C')) -and $parts.Count -ge 3) { $parts[2] } else { $parts[1] }
-    $stNorm = $stPath.Replace('\', '/')
-
-    if ($code -eq 'D') {
-        if (-not $approvedDeleted.ContainsKey($stNorm)) {
-            $stagedUnapprovedDeleted += $stNorm
-        }
-        continue
-    }
-
-    $stKey = $stNorm.ToLowerInvariant()
-    if (($stagedLower.ContainsKey($stKey) -and $stagedLower[$stKey] -cne $stNorm) -or ($indexTrackedLower.ContainsKey($stKey) -and $indexTrackedLower[$stKey] -cne $stNorm)) {
-        $stagedCase += $stNorm
-    }
-    $stagedLower[$stKey] = $stNorm
-
-    $stName = [System.IO.Path]::GetFileName($stNorm)
-    foreach ($pattern in $SensitivePatterns) {
-        if ($stName -imatch $pattern) {
-            $stagedSensitive += $stNorm
-            break
-        }
-    }
-
-    $blobSizeStr = (git cat-file -s ":$stNorm" 2>$null | Out-String).Trim()
-    $blobSize = 0L
-    if ([long]::TryParse($blobSizeStr, [ref]$blobSize)) {
-        if ($blobSize -gt $MaxFileSizeBytes) {
-            $sizeMB = [Math]::Round($blobSize / 1MB, 2)
-            $stagedLarge += "$stNorm ($sizeMB MB)"
-        } elseif ($blobSize -le $MaxContentScanBytes) {
-            $blobHits = @(Find-SecretRulesInStagedBlob -RepoPath $stNorm)
-            if ($blobHits.Count -gt 0) {
-                $stagedSecrets += "$stNorm [$($blobHits -join ', ')]"
-            }
-        }
-    }
-}
-
-if ($stagedCase.Count -gt 0 -or $stagedSensitive.Count -gt 0 -or $stagedSecrets.Count -gt 0 -or $stagedLarge.Count -gt 0) {
-    git reset --quiet
-    if ($stagedCase.Count -gt 0) {
-        Write-Host '[暂存区大小写冲突拦截] 已撤回暂存：' -ForegroundColor Red
-        $stagedCase | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
-    }
-    if ($stagedSensitive.Count -gt 0) {
-        Write-Host '[暂存区安全拦截] 检测到敏感文件名，已撤回暂存：' -ForegroundColor Red
-        $stagedSensitive | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
-    }
-    if ($stagedSecrets.Count -gt 0) {
-        Write-Host '[暂存区安全拦截] 检测到疑似密钥正文（已脱敏，不显示原文），已撤回暂存：' -ForegroundColor Red
-        $stagedSecrets | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
-    }
-    if ($stagedLarge.Count -gt 0) {
-        Write-Host '[暂存区体积拦截] 检测到超过 95 MB 的文件，已撤回暂存：' -ForegroundColor Red
-        $stagedLarge | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
-    }
-    exit 1
-}
-
-if ($stagedUnapprovedDeleted.Count -gt 0) {
-    Write-Host ("[暂存区删除预警] 暂存区出现 {0} 个未确认的删除文件：" -f $stagedUnapprovedDeleted.Count) -ForegroundColor Yellow
-    $stagedUnapprovedDeleted | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+if ($guardRes.UnapprovedDeleted.Count -gt 0) {
+    Write-Host ("[暂存区删除预警] 暂存区出现 {0} 个未确认的删除文件：" -f $guardRes.UnapprovedDeleted.Count) -ForegroundColor Yellow
+    $guardRes.UnapprovedDeleted | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
     $confirmStagedDel = Read-Host '确认将上述删除同步到远端？输入 Y 继续，其他任意输入取消'
     if ($confirmStagedDel -ine 'Y') {
         git reset --quiet
