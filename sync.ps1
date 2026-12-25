@@ -4,6 +4,7 @@
 
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 $Branch = 'main'
 $MaxFileSizeBytes = 95MB
@@ -158,9 +159,10 @@ function Inspect-StagedBlob {
     $proc = [System.Diagnostics.Process]::Start($psi)
     $tmpPath = [System.IO.Path]::GetTempFileName()
     try {
-        $proc.StandardInput.BaseStream.Write($specBytes, 0, $specBytes.Length)
-        $proc.StandardInput.BaseStream.Flush()
-        $proc.StandardInput.BaseStream.Close()
+        $stdin = $proc.StandardInput.BaseStream
+        $stdin.Write($specBytes, 0, $specBytes.Length)
+        $stdin.Flush()
+        $stdin.Close()
 
         $stdout = $proc.StandardOutput.BaseStream
         $hdrBytes = New-Object System.Collections.Generic.List[byte]
