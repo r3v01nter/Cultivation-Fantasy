@@ -110,6 +110,7 @@ $blockedSensitive = @()
 $blockedSecretContent = @()
 $blockedLarge = @()
 $blockedCase = @()
+$deletedFiles = @()
 
 $trackedLower = @{}
 foreach ($tf in @(git -c core.quotepath=false ls-files)) {
@@ -128,7 +129,9 @@ foreach ($line in $statusLines) {
     $relPath = $rawPath.Trim('"')
     $fileName = [System.IO.Path]::GetFileName($relPath)
 
-    if ($xy -notmatch 'D') {
+    if ($xy -match 'D') {
+        $deletedFiles += $relPath
+    } else {
         $relKey = $relPath.Replace('\', '/').ToLowerInvariant()
         if ($trackedLower.ContainsKey($relKey) -and $trackedLower[$relKey] -cne $relPath.Replace('\', '/')) {
             $blockedCase += "$relPath <-> $($trackedLower[$relKey])"
@@ -181,6 +184,16 @@ if ($blockedLarge.Count -gt 0) {
     $blockedLarge | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
     Write-Host '请将其移出目录、加入 .gitignore 或改用 Git LFS 后再试。' -ForegroundColor Yellow
     exit 1
+}
+
+if ($deletedFiles.Count -gt 0) {
+    Write-Host ("[删除预警] 检测到 {0} 个本地已删除文件；本次同步将同步删除远端 GitHub 上的对应文件：" -f $deletedFiles.Count) -ForegroundColor Yellow
+    $deletedFiles | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+    $confirmDelete = Read-Host '确认将上述删除同步到远端？输入 Y 继续，其他任意输入取消'
+    if ($confirmDelete -ine 'Y') {
+        Write-Host '[已取消] 未执行提交或推送；如需恢复误删文件，请检查回收站或运行 git checkout -- <文件路径>。' -ForegroundColor Cyan
+        exit 1
+    }
 }
 
 $commitMsg = Read-Host '请输入提交说明（直接按回车使用默认时间）'
