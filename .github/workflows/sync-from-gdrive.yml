@@ -29,12 +29,12 @@ on:
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；开启后配合 confirm_mirror_delete 实现两阶段删除（先 PREVIEW 看清单，再填 DELETE:<数量> 执行）"
+        description: "【高危】默认 false 不删除；两阶段快照确认（先 PREVIEW 拿摘要，再填 DELETE:<数量>:<16位SHA256> 执行）"
         required: false
         default: false
         type: boolean
       confirm_mirror_delete:
-        description: "仅 mirror_delete=true 时使用：留空或填 PREVIEW 仅预览不删除；填 DELETE:<精确数量>（如 DELETE:3）且数量一致才删除"
+        description: "仅 mirror_delete=true 时使用：留空/PREVIEW 输出待删清单与摘要；填 DELETE:<数量>:<16位SHA256> 校验一致才删除"
         required: false
         default: ""
         type: string
@@ -107,18 +107,23 @@ jobs:
             if [ -z "${CONFIRM_DEL}" ] || [ "${CONFIRM_DEL}" = "PREVIEW" ]; then
               echo "MIRROR_DELETE_MODE=PREVIEW" >> "${GITHUB_ENV}"
               echo "EXPECTED_DELETE_COUNT=0" >> "${GITHUB_ENV}"
+              echo "EXPECTED_DELETE_HASH=" >> "${GITHUB_ENV}"
               echo "[INFO] mirror_delete=true in PREVIEW mode (dry-run only, no files will be deleted)."
-            elif printf '%s' "${CONFIRM_DEL}" | grep -Eq '^DELETE:[1-9][0-9]*$'; then
+            elif printf '%s' "${CONFIRM_DEL}" | grep -Eq '^DELETE:[1-9][0-9]*:[0-9a-f]{16}$'; then
+              EXP_COUNT="$(printf '%s' "${CONFIRM_DEL}" | cut -d':' -f2)"
+              EXP_HASH="$(printf '%s' "${CONFIRM_DEL}" | cut -d':' -f3)"
               echo "MIRROR_DELETE_MODE=EXECUTE" >> "${GITHUB_ENV}"
-              echo "EXPECTED_DELETE_COUNT=${CONFIRM_DEL#DELETE:}" >> "${GITHUB_ENV}"
-              echo "[INFO] mirror_delete=true armed for exact delete count: ${CONFIRM_DEL#DELETE:}"
+              echo "EXPECTED_DELETE_COUNT=${EXP_COUNT}" >> "${GITHUB_ENV}"
+              echo "EXPECTED_DELETE_HASH=${EXP_HASH}" >> "${GITHUB_ENV}"
+              echo "[INFO] mirror_delete=true armed for snapshot DELETE:${EXP_COUNT}:${EXP_HASH}"
             else
-              echo "::error::Invalid confirm_mirror_delete='${CONFIRM_DEL}'. Use empty/'PREVIEW' first, then 'DELETE:<exact_count>' (e.g. DELETE:3)."
+              echo "::error::Invalid confirm_mirror_delete='${CONFIRM_DEL}'. Use empty/'PREVIEW' first, then 'DELETE:<count>:<sha256_16>'."
               exit 1
             fi
           else
             echo "MIRROR_DELETE_MODE=OFF" >> "${GITHUB_ENV}"
             echo "EXPECTED_DELETE_COUNT=0" >> "${GITHUB_ENV}"
+            echo "EXPECTED_DELETE_HASH=" >> "${GITHUB_ENV}"
           fi
           CLEAN_MAX_AGE="$(printf '%s' "${RAW_MAX_AGE:-}" | tr -d '[:space:]')"
           if [ -n "${CLEAN_MAX_AGE}" ]; then
@@ -554,41 +559,59 @@ jobs:
               exit 1
             fi
             DRY_RUN_OUT="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/")"
-            DELETE_PLAN="$(printf '%s\n' "${DRY_RUN_OUT}" | grep '^\*deleting' || true)"
-            if [ -n "${DELETE_PLAN}" ]; then
-              DELETE_COUNT="$(printf '%s\n' "${DELETE_PLAN}" | wc -l | tr -d '[:space:]')"
+            DELETE_LIST="$(printf '%s\n' "${DRY_RUN_OUT}" | grep '^\*deleting' | sed -E 's/^\*deleting[[:space:]]+//' | LC_ALL=C sort -u || true)"
+            if [ -n "${DELETE_LIST}" ]; then
+              DELETE_COUNT="$(printf '%s\n' "${DELETE_LIST}" | wc -l | tr -d '[:space:]')"
+              DELETE_HASH16="$(printf '%s' "${DELETE_LIST}" | sha256sum | cut -c1-16)"
             else
               DELETE_COUNT=0
+              DELETE_HASH16="0000000000000000"
             fi
-            echo "[INFO] mirror_delete=true — files to delete in target subdir: ${DELETE_COUNT}"
+            CONFIRM_TOKEN="DELETE:${DELETE_COUNT}:${DELETE_HASH16}"
+            echo "[INFO] mirror_delete=true — planned deletions: ${DELETE_COUNT}, snapshot_sha256_16: ${DELETE_HASH16}"
             if [ "${DEBUG_LISTING}" = "true" ] && [ "${DELETE_COUNT}" -gt 0 ]; then
               echo "[DEBUG] Planned deletions:"
-              printf '%s\n' "${DELETE_PLAN}"
+              printf '%s\n' "${DELETE_LIST}"
             fi
             if [ "${MIRROR_DELETE_MODE}" = "PREVIEW" ]; then
               if [ "${DELETE_COUNT}" -eq 0 ]; then
                 NEXT_HINT="No files would be deleted."
               else
-                NEXT_HINT="Re-run with confirm_mirror_delete=DELETE:${DELETE_COUNT} to execute."
+                NEXT_HINT="Re-run with confirm_mirror_delete=${CONFIRM_TOKEN} to execute."
               fi
               echo "[INFO] PREVIEW mode complete: no files deleted or committed. ${NEXT_HINT}"
               if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
                 DISPLAY_TARGET="${CLEAN_SUBDIR:-. (repository root)}"
                 {
-                  echo "### Google Drive Sync — Mirror Delete Preview (Dry-Run)"
+                  echo "### Google Drive Sync — Mirror Delete Snapshot Preview (Dry-Run)"
                   echo ""
                   echo "| Metric | Value |"
                   echo "| :--- | :--- |"
                   echo "| Target directory | \`${DISPLAY_TARGET}\` |"
                   echo "| Staged files | ${STAGED_COUNT:-0} |"
                   echo "| Planned deletions | **${DELETE_COUNT}** |"
+                  echo "| Snapshot token | \`${CONFIRM_TOKEN}\` |"
                   echo "| Action taken | None (dry-run; ${NEXT_HINT}) |"
+                  if [ "${DELETE_COUNT}" -gt 0 ]; then
+                    echo ""
+                    echo "> Note: Actions Summary is visible to anyone who can view this repository's Actions runs."
+                    echo ""
+                    echo "<details><summary>Planned deletion list (${DELETE_COUNT} item(s), sorted)</summary>"
+                    echo ""
+                    echo '```text'
+                    printf '%s\n' "${DELETE_LIST}" | head -n 500
+                    if [ "${DELETE_COUNT}" -gt 500 ]; then
+                      echo "... (truncated; showing first 500 of ${DELETE_COUNT})"
+                    fi
+                    echo '```'
+                    echo "</details>"
+                  fi
                 } >> "${GITHUB_STEP_SUMMARY}"
               fi
               exit 0
             fi
-            if [ "${DELETE_COUNT}" != "${EXPECTED_DELETE_COUNT}" ]; then
-              echo "::error::Snapshot mismatch: planned deletions (${DELETE_COUNT}) != expected confirm_mirror_delete (DELETE:${EXPECTED_DELETE_COUNT}). Aborting with zero deletions."
+            if [ "${DELETE_COUNT}" != "${EXPECTED_DELETE_COUNT}" ] || [ "${DELETE_HASH16}" != "${EXPECTED_DELETE_HASH}" ]; then
+              echo "::error::Snapshot mismatch: live=${CONFIRM_TOKEN} != expected=DELETE:${EXPECTED_DELETE_COUNT}:${EXPECTED_DELETE_HASH}. Aborting with zero deletions."
               exit 1
             fi
             rsync -a --delete --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
