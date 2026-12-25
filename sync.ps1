@@ -54,43 +54,80 @@ function Get-FileTextEncoding {
     return [System.Text.UTF8Encoding]::new($false)
 }
 
-function Find-SecretRulesInFile {
-    param([string]$LiteralFilePath)
+function Find-SecretRulesInStream {
+    param([System.IO.Stream]$Stream)
     $hits = New-Object System.Collections.Generic.List[string]
-    $fs = [System.IO.File]::Open($LiteralFilePath, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
-    try {
-        $headBuf = New-Object byte[] 8192
-        $headRead = $fs.Read($headBuf, 0, $headBuf.Length)
-        if ($headRead -le 0) { return @() }
-        $headSlice = New-Object byte[] $headRead
-        [Array]::Copy($headBuf, $headSlice, $headRead)
-        $enc = Get-FileTextEncoding -Head $headSlice
-        if ($null -eq $enc) { return @() }
+    $headBuf = New-Object byte[] 8192
+    $headRead = $Stream.Read($headBuf, 0, $headBuf.Length)
+    if ($headRead -le 0) { return @() }
+    $headSlice = New-Object byte[] $headRead
+    [Array]::Copy($headBuf, $headSlice, $headRead)
+    $enc = Get-FileTextEncoding -Head $headSlice
+    if ($null -eq $enc) { return @() }
 
-        $fs.Position = 0
-        $sr = New-Object System.IO.StreamReader($fs, $enc, $true)
-        $charBuf = New-Object char[] $ChunkChars
-        $tail = ''
-        while ($true) {
-            $readCount = $sr.Read($charBuf, 0, $charBuf.Length)
-            if ($readCount -le 0) { break }
-            $chunkStr = -join ($charBuf[0..($readCount - 1)])
-            $text = $tail + $chunkStr
-            foreach ($rule in $SecretRules) {
-                if (-not $hits.Contains($rule.Name) -and [regex]::IsMatch($text, $rule.Regex)) {
-                    $hits.Add($rule.Name)
-                }
-            }
-            if ($text.Length -gt $ChunkOverlap) {
-                $tail = $text.Substring($text.Length - $ChunkOverlap)
-            } else {
-                $tail = $text
+    $Stream.Position = 0
+    $sr = New-Object System.IO.StreamReader($Stream, $enc, $true, 65536, $true)
+    $charBuf = New-Object char[] $ChunkChars
+    $tail = ''
+    while ($true) {
+        $readCount = $sr.Read($charBuf, 0, $charBuf.Length)
+        if ($readCount -le 0) { break }
+        $chunkStr = -join ($charBuf[0..($readCount - 1)])
+        $text = $tail + $chunkStr
+        foreach ($rule in $SecretRules) {
+            if (-not $hits.Contains($rule.Name) -and [regex]::IsMatch($text, $rule.Regex)) {
+                $hits.Add($rule.Name)
             }
         }
+        if ($text.Length -gt $ChunkOverlap) {
+            $tail = $text.Substring($text.Length - $ChunkOverlap)
+        } else {
+            $tail = $text
+        }
+    }
+    $sr.Dispose()
+    return $hits.ToArray()
+}
+
+function Find-SecretRulesInFile {
+    param([string]$LiteralFilePath)
+    $fs = [System.IO.File]::Open($LiteralFilePath, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+    try {
+        return @(Find-SecretRulesInStream -Stream $fs)
     } finally {
         $fs.Dispose()
     }
-    return $hits.ToArray()
+}
+
+function Find-SecretRulesInStagedBlob {
+    param([string]$RepoPath)
+    $tmpPath = [System.IO.Path]::GetTempFileName()
+    try {
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = 'git'
+        $psi.Arguments = 'cat-file -p ":' + $RepoPath.Replace('"', '\"') + '"'
+        $psi.WorkingDirectory = $PSScriptRoot
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.UseShellExecute = $false
+        $proc = [System.Diagnostics.Process]::Start($psi)
+        $outFs = [System.IO.File]::Open($tmpPath, [System.IO.FileMode]::Create, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+        try {
+            $proc.StandardOutput.BaseStream.CopyTo($outFs)
+        } finally {
+            $outFs.Dispose()
+        }
+        $null = $proc.StandardError.ReadToEnd()
+        $proc.WaitForExit()
+        if ($proc.ExitCode -ne 0) {
+            throw "git cat-file failed for staged path: $RepoPath"
+        }
+        return @(Find-SecretRulesInFile -LiteralFilePath $tmpPath)
+    } finally {
+        if ([System.IO.File]::Exists($tmpPath)) {
+            [System.IO.File]::Delete($tmpPath)
+        }
+    }
 }
 
 Set-Location -LiteralPath $PSScriptRoot
@@ -186,6 +223,7 @@ if ($blockedLarge.Count -gt 0) {
     exit 1
 }
 
+$approvedDeleted = @{}
 if ($deletedFiles.Count -gt 0) {
     Write-Host ("[删除预警] 检测到 {0} 个本地已删除文件；本次同步将同步删除远端 GitHub 上的对应文件：" -f $deletedFiles.Count) -ForegroundColor Yellow
     $deletedFiles | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
@@ -194,6 +232,7 @@ if ($deletedFiles.Count -gt 0) {
         Write-Host '[已取消] 未执行提交或推送；如需恢复误删文件，请检查回收站或运行 git checkout -- <文件路径>。' -ForegroundColor Cyan
         exit 1
     }
+    foreach ($df in $deletedFiles) { $approvedDeleted[$df.Replace('\', '/')] = $true }
 }
 
 $commitMsg = Read-Host '请输入提交说明（直接按回车使用默认时间）'
@@ -225,6 +264,107 @@ git add -A
 if ($LASTEXITCODE -ne 0) {
     Write-Host '[错误] git add -A 执行失败。' -ForegroundColor Red
     exit 1
+}
+
+# 暂存区二次校验（关闭 TOCTOU：直接扫描即将提交的 Git 索引对象，而非仅工作区）
+$stagedLines = @(git -c core.quotepath=false diff --cached --name-status)
+if ($LASTEXITCODE -ne 0) {
+    git reset --quiet
+    Write-Host '[错误] 无法读取暂存区状态，已取消暂存。' -ForegroundColor Red
+    exit 1
+}
+if ($stagedLines.Count -eq 0) {
+    Write-Host '暂存区没有需要提交的更改。' -ForegroundColor Green
+    exit 0
+}
+
+$stagedSensitive = @()
+$stagedSecrets = @()
+$stagedLarge = @()
+$stagedCase = @()
+$stagedUnapprovedDeleted = @()
+$stagedLower = @{}
+$indexTrackedLower = @{}
+foreach ($tf in @(git -c core.quotepath=false ls-files)) {
+    if (-not [string]::IsNullOrWhiteSpace($tf)) {
+        $indexTrackedLower[$tf.ToLowerInvariant()] = $tf
+    }
+}
+
+foreach ($stLine in $stagedLines) {
+    if ([string]::IsNullOrWhiteSpace($stLine)) { continue }
+    $parts = $stLine -split "`t"
+    if ($parts.Count -lt 2) { continue }
+    $code = $parts[0]
+    $stPath = if (($code.StartsWith('R') -or $code.StartsWith('C')) -and $parts.Count -ge 3) { $parts[2] } else { $parts[1] }
+    $stNorm = $stPath.Replace('\', '/')
+
+    if ($code -eq 'D') {
+        if (-not $approvedDeleted.ContainsKey($stNorm)) {
+            $stagedUnapprovedDeleted += $stNorm
+        }
+        continue
+    }
+
+    $stKey = $stNorm.ToLowerInvariant()
+    if (($stagedLower.ContainsKey($stKey) -and $stagedLower[$stKey] -cne $stNorm) -or ($indexTrackedLower.ContainsKey($stKey) -and $indexTrackedLower[$stKey] -cne $stNorm)) {
+        $stagedCase += $stNorm
+    }
+    $stagedLower[$stKey] = $stNorm
+
+    $stName = [System.IO.Path]::GetFileName($stNorm)
+    foreach ($pattern in $SensitivePatterns) {
+        if ($stName -imatch $pattern) {
+            $stagedSensitive += $stNorm
+            break
+        }
+    }
+
+    $blobSizeStr = (git cat-file -s ":$stNorm" 2>$null | Out-String).Trim()
+    $blobSize = 0L
+    if ([long]::TryParse($blobSizeStr, [ref]$blobSize)) {
+        if ($blobSize -gt $MaxFileSizeBytes) {
+            $sizeMB = [Math]::Round($blobSize / 1MB, 2)
+            $stagedLarge += "$stNorm ($sizeMB MB)"
+        } elseif ($blobSize -le $MaxContentScanBytes) {
+            $blobHits = @(Find-SecretRulesInStagedBlob -RepoPath $stNorm)
+            if ($blobHits.Count -gt 0) {
+                $stagedSecrets += "$stNorm [$($blobHits -join ', ')]"
+            }
+        }
+    }
+}
+
+if ($stagedCase.Count -gt 0 -or $stagedSensitive.Count -gt 0 -or $stagedSecrets.Count -gt 0 -or $stagedLarge.Count -gt 0) {
+    git reset --quiet
+    if ($stagedCase.Count -gt 0) {
+        Write-Host '[暂存区大小写冲突拦截] 已撤回暂存：' -ForegroundColor Red
+        $stagedCase | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+    }
+    if ($stagedSensitive.Count -gt 0) {
+        Write-Host '[暂存区安全拦截] 检测到敏感文件名，已撤回暂存：' -ForegroundColor Red
+        $stagedSensitive | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+    }
+    if ($stagedSecrets.Count -gt 0) {
+        Write-Host '[暂存区安全拦截] 检测到疑似密钥正文（已脱敏，不显示原文），已撤回暂存：' -ForegroundColor Red
+        $stagedSecrets | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+    }
+    if ($stagedLarge.Count -gt 0) {
+        Write-Host '[暂存区体积拦截] 检测到超过 95 MB 的文件，已撤回暂存：' -ForegroundColor Red
+        $stagedLarge | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
+    }
+    exit 1
+}
+
+if ($stagedUnapprovedDeleted.Count -gt 0) {
+    Write-Host ("[暂存区删除预警] 暂存区出现 {0} 个未确认的删除文件：" -f $stagedUnapprovedDeleted.Count) -ForegroundColor Yellow
+    $stagedUnapprovedDeleted | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+    $confirmStagedDel = Read-Host '确认将上述删除同步到远端？输入 Y 继续，其他任意输入取消'
+    if ($confirmStagedDel -ine 'Y') {
+        git reset --quiet
+        Write-Host '[已取消] 已撤回暂存，未执行提交或推送。' -ForegroundColor Cyan
+        exit 1
+    }
 }
 
 git commit -m $commitMsg
