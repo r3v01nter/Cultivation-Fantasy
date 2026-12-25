@@ -29,12 +29,12 @@ on:
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；开启时必须非根目录、未设 max_age、非空拉取且 confirm_mirror_delete=DELETE"
+        description: "【高危】默认 false 不删除；开启后配合 confirm_mirror_delete 实现两阶段删除（先 PREVIEW 看清单，再填 DELETE:<数量> 执行）"
         required: false
         default: false
         type: boolean
       confirm_mirror_delete:
-        description: "仅当 mirror_delete=true 时必填：手动输入 DELETE 确认允许删除远端多余文件"
+        description: "仅 mirror_delete=true 时使用：留空或填 PREVIEW 仅预览不删除；填 DELETE:<精确数量>（如 DELETE:3）且数量一致才删除"
         required: false
         default: ""
         type: string
@@ -59,8 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
-      GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+      # 密钥仅下沉到真正需要的校验/下载步骤，不放在 job 级 env 中扩大暴露范围
       INPUT_TARGET_SUBDIR: ${{ inputs.target_subdir }}
       VAR_TARGET_SUBDIR: ${{ vars.TARGET_SUBDIR }}
       # 必须直接透传布尔字符串，切勿写 `!= '' && val || 'true'`（GitHub Actions 中 false 会误触发 || 回退）
@@ -80,6 +79,9 @@ jobs:
 
       - name: Validate required secrets and normalize options
         shell: bash
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: |
           set -euo pipefail
           if [ -z "${GDRIVE_SA_JSON:-}" ]; then
@@ -101,9 +103,22 @@ jobs:
           echo "DEBUG_LISTING=${RAW_DEBUG_LISTING:-false}" >> "${GITHUB_ENV}"
           echo "MIRROR_DELETE=${RAW_MIRROR_DELETE:-false}" >> "${GITHUB_ENV}"
           CONFIRM_DEL="$(printf '%s' "${RAW_CONFIRM_MIRROR_DELETE:-}" | tr -d '[:space:]')"
-          if [ "${RAW_MIRROR_DELETE:-false}" = "true" ] && [ "${CONFIRM_DEL}" != "DELETE" ]; then
-            echo "::error::mirror_delete=true requires confirm_mirror_delete=DELETE to proceed."
-            exit 1
+          if [ "${RAW_MIRROR_DELETE:-false}" = "true" ]; then
+            if [ -z "${CONFIRM_DEL}" ] || [ "${CONFIRM_DEL}" = "PREVIEW" ]; then
+              echo "MIRROR_DELETE_MODE=PREVIEW" >> "${GITHUB_ENV}"
+              echo "EXPECTED_DELETE_COUNT=0" >> "${GITHUB_ENV}"
+              echo "[INFO] mirror_delete=true in PREVIEW mode (dry-run only, no files will be deleted)."
+            elif printf '%s' "${CONFIRM_DEL}" | grep -Eq '^DELETE:[1-9][0-9]*$'; then
+              echo "MIRROR_DELETE_MODE=EXECUTE" >> "${GITHUB_ENV}"
+              echo "EXPECTED_DELETE_COUNT=${CONFIRM_DEL#DELETE:}" >> "${GITHUB_ENV}"
+              echo "[INFO] mirror_delete=true armed for exact delete count: ${CONFIRM_DEL#DELETE:}"
+            else
+              echo "::error::Invalid confirm_mirror_delete='${CONFIRM_DEL}'. Use empty/'PREVIEW' first, then 'DELETE:<exact_count>' (e.g. DELETE:3)."
+              exit 1
+            fi
+          else
+            echo "MIRROR_DELETE_MODE=OFF" >> "${GITHUB_ENV}"
+            echo "EXPECTED_DELETE_COUNT=0" >> "${GITHUB_ENV}"
           fi
           CLEAN_MAX_AGE="$(printf '%s' "${RAW_MAX_AGE:-}" | tr -d '[:space:]')"
           if [ -n "${CLEAN_MAX_AGE}" ]; then
@@ -175,6 +190,9 @@ jobs:
 
       - name: Pull files from Google Drive via Service Account
         shell: bash
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: |
           set -euo pipefail
           SA_FILE="${RUNNER_TEMP}/gdrive-sa.json"
@@ -219,7 +237,24 @@ jobs:
           fi
 
           echo "[INFO] Outbox summary (count & total size only):"
-          rclone size "gdrive_outbox:" "${RCLONE_ARGS[@]}" 2>&1 || true
+          MAX_RAW_FILES=5000
+          MAX_RAW_BYTES=1073741824  # 1 GiB raw download ceiling
+          SIZE_JSON="$(rclone size --json "gdrive_outbox:" "${RCLONE_ARGS[@]}")"
+          python3 - "${SIZE_JSON}" "${MAX_RAW_FILES}" "${MAX_RAW_BYTES}" << 'PYSIZE'
+          import json, sys
+          data = json.loads(sys.argv[1] or "{}")
+          count = int(data.get("count") or 0)
+          total_bytes = int(data.get("bytes") or 0)
+          max_files = int(sys.argv[2])
+          max_bytes = int(sys.argv[3])
+          print(f"[INFO] Outbox raw count={count}, raw bytes={total_bytes}")
+          if count > max_files:
+              print(f"::error::Outbox file count ({count}) exceeds MAX_RAW_FILES ceiling ({max_files}). Archive old files first.")
+              sys.exit(1)
+          if total_bytes > max_bytes:
+              print(f"::error::Outbox total size ({total_bytes} B) exceeds MAX_RAW_BYTES ceiling ({max_bytes} B). Archive old files first.")
+              sys.exit(1)
+          PYSIZE
           if [ "${DEBUG_LISTING}" = "true" ]; then
             echo "[DEBUG] debug_listing=true — listing filenames in gdrive_outbox:"
             rclone lsf -R "gdrive_outbox:" "${RCLONE_ARGS[@]}" 2>&1 || true
@@ -529,6 +564,32 @@ jobs:
             if [ "${DEBUG_LISTING}" = "true" ] && [ "${DELETE_COUNT}" -gt 0 ]; then
               echo "[DEBUG] Planned deletions:"
               printf '%s\n' "${DELETE_PLAN}"
+            fi
+            if [ "${MIRROR_DELETE_MODE}" = "PREVIEW" ]; then
+              if [ "${DELETE_COUNT}" -eq 0 ]; then
+                NEXT_HINT="No files would be deleted."
+              else
+                NEXT_HINT="Re-run with confirm_mirror_delete=DELETE:${DELETE_COUNT} to execute."
+              fi
+              echo "[INFO] PREVIEW mode complete: no files deleted or committed. ${NEXT_HINT}"
+              if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+                DISPLAY_TARGET="${CLEAN_SUBDIR:-. (repository root)}"
+                {
+                  echo "### Google Drive Sync — Mirror Delete Preview (Dry-Run)"
+                  echo ""
+                  echo "| Metric | Value |"
+                  echo "| :--- | :--- |"
+                  echo "| Target directory | \`${DISPLAY_TARGET}\` |"
+                  echo "| Staged files | ${STAGED_COUNT:-0} |"
+                  echo "| Planned deletions | **${DELETE_COUNT}** |"
+                  echo "| Action taken | None (dry-run; ${NEXT_HINT}) |"
+                } >> "${GITHUB_STEP_SUMMARY}"
+              fi
+              exit 0
+            fi
+            if [ "${DELETE_COUNT}" != "${EXPECTED_DELETE_COUNT}" ]; then
+              echo "::error::Snapshot mismatch: planned deletions (${DELETE_COUNT}) != expected confirm_mirror_delete (DELETE:${EXPECTED_DELETE_COUNT}). Aborting with zero deletions."
+              exit 1
             fi
             rsync -a --delete --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
           else
