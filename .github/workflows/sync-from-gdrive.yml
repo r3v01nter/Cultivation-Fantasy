@@ -29,10 +29,15 @@ on:
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；仅当目标为非根目录时允许开启 --delete 镜像删除远端多余文件"
+        description: "【高危】默认 false 不删除；仅当目标为非根目录且未设 max_age 时允许开启 --delete 镜像删除远端多余文件"
         required: false
         default: false
         type: boolean
+      max_age:
+        description: "可选：仅拉取最近一段时间修改的文件（如 24h、7d），留空拉取全部；不可与 mirror_delete 同时开启"
+        required: false
+        default: ""
+        type: string
   # 按需开启定时同步（默认关闭；取消下方两行注释即可每小时整点检查一次）
   # schedule:
   #   - cron: "0 * * * *"
@@ -58,6 +63,7 @@ jobs:
       RAW_EXPORT_GOOGLE_DOCS: ${{ inputs.export_google_docs }}
       RAW_DEBUG_LISTING: ${{ inputs.debug_listing }}
       RAW_MIRROR_DELETE: ${{ inputs.mirror_delete }}
+      RAW_MAX_AGE: ${{ inputs.max_age }}
       CUSTOM_COMMIT_MSG: ${{ inputs.commit_message }}
 
     steps:
@@ -88,6 +94,18 @@ jobs:
           echo "EXPORT_GOOGLE_DOCS=${RAW_EXPORT_GOOGLE_DOCS:-false}" >> "${GITHUB_ENV}"
           echo "DEBUG_LISTING=${RAW_DEBUG_LISTING:-false}" >> "${GITHUB_ENV}"
           echo "MIRROR_DELETE=${RAW_MIRROR_DELETE:-false}" >> "${GITHUB_ENV}"
+          CLEAN_MAX_AGE="$(printf '%s' "${RAW_MAX_AGE:-}" | tr -d '[:space:]')"
+          if [ -n "${CLEAN_MAX_AGE}" ]; then
+            if ! printf '%s' "${CLEAN_MAX_AGE}" | grep -Eq '^[0-9]+(ms|s|m|h|d|w|M|y)$'; then
+              echo "::error::Invalid max_age format '${CLEAN_MAX_AGE}' (expected e.g. 24h, 7d, 30m)."
+              exit 1
+            fi
+            if [ "${RAW_MIRROR_DELETE:-false}" = "true" ]; then
+              echo "::error::mirror_delete=true cannot be combined with max_age (would delete older files)."
+              exit 1
+            fi
+          fi
+          echo "MAX_AGE=${CLEAN_MAX_AGE}" >> "${GITHUB_ENV}"
 
           # 目标目录兜底：input > repo var TARGET_SUBDIR > 默认 inbox/gdrive
           # 仅显式传入 "." 或 "ROOT" 时才允许同步到仓库根目录
@@ -153,7 +171,9 @@ jobs:
           RAW_DIR="${RUNNER_TEMP}/gdrive_raw"
 
           CLEAN_FOLDER_ID="$(printf '%s' "${GDRIVE_FOLDER_ID}" | tr -d '[:space:]')"
-          echo "[DEBUG] CLEAN_FOLDER_ID length: ${#CLEAN_FOLDER_ID}"
+          if [ "${DEBUG_LISTING}" = "true" ]; then
+            echo "[DEBUG] CLEAN_FOLDER_ID length: ${#CLEAN_FOLDER_ID}"
+          fi
 
           printf '%s' "${GDRIVE_SA_JSON}" > "${SA_FILE}"
           chmod 600 "${SA_FILE}"
@@ -181,6 +201,10 @@ jobs:
             RCLONE_ARGS+=(--drive-export-formats "docx,xlsx,pptx,pdf")
           else
             RCLONE_ARGS+=(--drive-skip-gdocs)
+          fi
+          if [ -n "${MAX_AGE:-}" ]; then
+            echo "[INFO] Filtering outbox with --max-age ${MAX_AGE}"
+            RCLONE_ARGS+=(--max-age "${MAX_AGE}")
           fi
 
           echo "[INFO] Outbox summary (count & total size only):"
@@ -238,7 +262,7 @@ jobs:
 
           # 高置信度密钥特征正则（避免误伤文档中的 <PAT> 等占位符示例；命中时仅输出规则名，绝不回显原文）
           SECRET_RULES = [
-              ("GITHUB_TOKEN", re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
+              ("GITHUB_TOKEN", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
               ("GOOGLE_API_KEY", re.compile(r"\bAIza[0-9A-Za-z_-]{20,}")),
               ("API_KEY_SK", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}")),
               ("AWS_ACCESS_KEY", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
@@ -466,6 +490,10 @@ jobs:
               echo "::error::mirror_delete=true is forbidden for repository root."
               exit 1
             fi
+            if [ "${STAGED_COUNT:-0}" -eq 0 ]; then
+              echo "::error::mirror_delete=true refused because staged file count is 0 (safety guard against wiping target directory)."
+              exit 1
+            fi
             DELETE_COUNT="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/" | grep -c '^\*deleting' || true)"
             echo "[INFO] mirror_delete=true — files to delete in target subdir: ${DELETE_COUNT}"
             rsync -a --delete --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
@@ -535,6 +563,7 @@ jobs:
               echo "| Unzip archives | \`${UNZIP_ARCHIVES}\` |"
               echo "| Export Google Docs | \`${EXPORT_GOOGLE_DOCS}\` |"
               echo "| Mirror delete | \`${MIRROR_DELETE}\` (deleted: ${DELETE_COUNT}) |"
+              echo "| Max age filter | \`${MAX_AGE:-none}\` |"
               echo "| Commit | \`${COMMIT_SHA_OUT}\` |"
             } >> "${GITHUB_STEP_SUMMARY}"
           fi
