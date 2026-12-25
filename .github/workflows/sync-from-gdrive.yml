@@ -29,10 +29,15 @@ on:
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；仅当目标为非根目录且未设 max_age 时允许开启 --delete 镜像删除远端多余文件"
+        description: "【高危】默认 false 不删除；开启时必须非根目录、未设 max_age、非空拉取且 confirm_mirror_delete=DELETE"
         required: false
         default: false
         type: boolean
+      confirm_mirror_delete:
+        description: "仅当 mirror_delete=true 时必填：手动输入 DELETE 确认允许删除远端多余文件"
+        required: false
+        default: ""
+        type: string
       max_age:
         description: "可选：仅拉取最近一段时间修改的文件（如 24h、7d），留空拉取全部；不可与 mirror_delete 同时开启"
         required: false
@@ -63,6 +68,7 @@ jobs:
       RAW_EXPORT_GOOGLE_DOCS: ${{ inputs.export_google_docs }}
       RAW_DEBUG_LISTING: ${{ inputs.debug_listing }}
       RAW_MIRROR_DELETE: ${{ inputs.mirror_delete }}
+      RAW_CONFIRM_MIRROR_DELETE: ${{ inputs.confirm_mirror_delete }}
       RAW_MAX_AGE: ${{ inputs.max_age }}
       CUSTOM_COMMIT_MSG: ${{ inputs.commit_message }}
 
@@ -94,6 +100,11 @@ jobs:
           echo "EXPORT_GOOGLE_DOCS=${RAW_EXPORT_GOOGLE_DOCS:-false}" >> "${GITHUB_ENV}"
           echo "DEBUG_LISTING=${RAW_DEBUG_LISTING:-false}" >> "${GITHUB_ENV}"
           echo "MIRROR_DELETE=${RAW_MIRROR_DELETE:-false}" >> "${GITHUB_ENV}"
+          CONFIRM_DEL="$(printf '%s' "${RAW_CONFIRM_MIRROR_DELETE:-}" | tr -d '[:space:]')"
+          if [ "${RAW_MIRROR_DELETE:-false}" = "true" ] && [ "${CONFIRM_DEL}" != "DELETE" ]; then
+            echo "::error::mirror_delete=true requires confirm_mirror_delete=DELETE to proceed."
+            exit 1
+          fi
           CLEAN_MAX_AGE="$(printf '%s' "${RAW_MAX_AGE:-}" | tr -d '[:space:]')"
           if [ -n "${CLEAN_MAX_AGE}" ]; then
             if ! printf '%s' "${CLEAN_MAX_AGE}" | grep -Eq '^[0-9]+(ms|s|m|h|d|w|M|y)$'; then
@@ -507,8 +518,17 @@ jobs:
               echo "::error::mirror_delete=true refused because staged file count is 0 (safety guard against wiping target directory)."
               exit 1
             fi
-            DELETE_COUNT="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/" | grep -c '^\*deleting' || true)"
+            DELETE_PLAN="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/" | grep '^\*deleting' || true)"
+            if [ -n "${DELETE_PLAN}" ]; then
+              DELETE_COUNT="$(printf '%s\n' "${DELETE_PLAN}" | wc -l | tr -d '[:space:]')"
+            else
+              DELETE_COUNT=0
+            fi
             echo "[INFO] mirror_delete=true — files to delete in target subdir: ${DELETE_COUNT}"
+            if [ "${DEBUG_LISTING}" = "true" ] && [ "${DELETE_COUNT}" -gt 0 ]; then
+              echo "[DEBUG] Planned deletions:"
+              printf '%s\n' "${DELETE_PLAN}"
+            fi
             rsync -a --delete --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/"
           else
             # 默认仅增量覆盖/新增，不加 --delete，避免误删仓库中已有文件
