@@ -1,0 +1,44 @@
+{
+  "v9_present": true,
+  "all_reproduced": true,
+  "reproduced_count": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "BEFORE-V49-01",
+      "defect": "V10.4.9 Final mode omits API Tree without failing API tree check",
+      "reproduced": true,
+      "v1049_github_api_tree_verified": false,
+      "v1049_errors_sample": [
+        "V10.4.5_DIR_MISSING",
+        "V10.4.6_DIR_MISSING",
+        "V10.4.7_DIR_MISSING",
+        "V10.4.8_DIR_MISSING",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_V1045_FROZEN"
+      ]
+    },
+    {
+      "id": "BEFORE-V49-02",
+      "defect": "V10.4.9 reports CLEAN despite out-of-package tracked dirty + untracked files",
+      "reproduced": true,
+      "v1049_git_status": "CLEAN",
+      "v1049_tracked_files_clean": true
+    },
+    {
+      "id": "BEFORE-V49-03",
+      "defect": "V10.4.9 accepts arbitrary origin URL without verifying r3v01nter/Cultivation-Fantasy",
+      "reproduced": true,
+      "v1049_remote_head_status": "VERIFIED"
+    },
+    {
+      "id": "BEFORE-V49-05",
+      "defect": "V10.4.9 writes total mutation passed_count directly into ast_attacks_caught",
+      "reproduced": true
+    },
+    {
+      "id": "BEFORE-V49-09",
+      "defect": "V10.4.9 computes remote_head_binding_enforced via source string-contains proxy",
+      "reproduced": true
+    }
+  ]
+}

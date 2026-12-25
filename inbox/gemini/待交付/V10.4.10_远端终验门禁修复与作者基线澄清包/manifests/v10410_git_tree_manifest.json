@@ -1,0 +1,532 @@
+{
+  "schema_version": "V10.4.10",
+  "excluded_self_files": [
+    "manifests/manifest_root_digest.json",
+    "manifests/v10410_git_tree_manifest.json"
+  ],
+  "entry_count": 87,
+  "entries": [
+    {
+      "path": "00_执行摘要与签收状态.md",
+      "mode": "100644",
+      "size": 3119,
+      "blob_sha1": "5501ed353175339be40701142546e0b8a2b3326d"
+    },
+    {
+      "path": "01_V49缺陷关闭台账.md",
+      "mode": "100644",
+      "size": 5072,
+      "blob_sha1": "315a52e0e06bc646c3b30e2dc9ac9ce4a6f46bb6"
+    },
+    {
+      "path": "02_Final门禁与新克隆运行设计.md",
+      "mode": "100644",
+      "size": 2723,
+      "blob_sha1": "4dfafde61817ef202489772cb0a36dc48648eda4"
+    },
+    {
+      "path": "03_GitHub_API_Tree与仓库身份核验报告.md",
+      "mode": "100644",
+      "size": 2483,
+      "blob_sha1": "dea31a8b8d5683c4f861961324f0ac42e424b74a"
+    },
+    {
+      "path": "04_全仓库清洁状态与变异测试报告.md",
+      "mode": "100644",
+      "size": 4095,
+      "blob_sha1": "fe7b96f61fe0745e40d1bd070125af0478ce91cd"
+    },
+    {
+      "path": "05_AST攻击计数与导入边界修复报告.md",
+      "mode": "100644",
+      "size": 3101,
+      "blob_sha1": "317f98e3042480c762346780b40bd42057366ca0"
+    },
+    {
+      "path": "06_80章既有稿件来源与版本关系报告.md",
+      "mode": "100644",
+      "size": 3549,
+      "blob_sha1": "1c4e2dc99dee80e765b1bb09f2c94f9dc21e3303"
+    },
+    {
+      "path": "07_四位女主事业主线版本矩阵.md",
+      "mode": "100644",
+      "size": 5591,
+      "blob_sha1": "fd1a77701feac34a01ffe893addc6750ae3a8c58"
+    },
+    {
+      "path": "08_人物语义冲突与作者待裁决事项.md",
+      "mode": "100644",
+      "size": 2403,
+      "blob_sha1": "9047615c89734a0a737c68def88ac7c071d5e583"
+    },
+    {
+      "path": "09_真实Final运行证据与风险清单.md",
+      "mode": "100644",
+      "size": 2520,
+      "blob_sha1": "10930ed716b6079fb93c4e24c4d562de8a9643d5"
+    },
+    {
+      "path": "13_风险登记与作者终裁单.md",
+      "mode": "100644",
+      "size": 2733,
+      "blob_sha1": "41a57d4f5c56d2db816641b5ff80b341e394703f"
+    },
+    {
+      "path": "docs/01_历史资料来源图谱与缺失材料登记.md",
+      "mode": "100644",
+      "size": 5206,
+      "blob_sha1": "7c79a967a30e6e7fe7c2cc65a31b17968c109df6"
+    },
+    {
+      "path": "docs/02_全局设定注册表与ID完整性审计.md",
+      "mode": "100644",
+      "size": 9729,
+      "blob_sha1": "b14e8d289c2751d798b886fef3256ad43aff2159"
+    },
+    {
+      "path": "docs/03_暗阀13与18参数证据谱系及作者终裁建议.md",
+      "mode": "100644",
+      "size": 5384,
+      "blob_sha1": "244b9e40c35f5c3b834a1426cdb647f99b080395"
+    },
+    {
+      "path": "docs/04_D07变量字典、单位体系与模型边界.md",
+      "mode": "100644",
+      "size": 9948,
+      "blob_sha1": "c1a85fc5c908134629f039a8df597453623c77fe"
+    },
+    {
+      "path": "docs/05_D07年度物质守恒与压力状态模型.md",
+      "mode": "100644",
+      "size": 7941,
+      "blob_sha1": "13462c576e8b9a9976402125665628bca6755a9b"
+    },
+    {
+      "path": "docs/06_自然泄流、储层封顶与溢流独立模型.md",
+      "mode": "100644",
+      "size": 4374,
+      "blob_sha1": "405af48b3c07535e13a6aab8cb95fb3e9e986396"
+    },
+    {
+      "path": "docs/07_季节月度变化与参数敏感性分析.md",
+      "mode": "100644",
+      "size": 3335,
+      "blob_sha1": "c71378908d3ab6d1984bcfe289720053788f7545"
+    },
+    {
+      "path": "docs/08_灾后0至15年恢复模型.md",
+      "mode": "100644",
+      "size": 4888,
+      "blob_sha1": "401b72513de4ef7215816bdb68da04f307ae5088"
+    },
+    {
+      "path": "docs/09_36时辰主潮过程线与逐时守恒.md",
+      "mode": "100644",
+      "size": 4885,
+      "blob_sha1": "0d0b8c2b99ddd2f6c9352c34b68f0f6d10c13664"
+    },
+    {
+      "path": "docs/10_年度水文、冷脉倒灌与主潮因果耦合.md",
+      "mode": "100644",
+      "size": 4503,
+      "blob_sha1": "0431a30014ea6df6922e2e54959e75d470642ea2"
+    },
+    {
+      "path": "docs/11_三闸、调蓄池与灾害分级模型.md",
+      "mode": "100644",
+      "size": 4541,
+      "blob_sha1": "7ea3df74c3c12d63d2e626b2a1e54544bd80002b"
+    },
+    {
+      "path": "docs/12_至少36项反事实总表与分组报告.md",
+      "mode": "100644",
+      "size": 15158,
+      "blob_sha1": "57095ba2d35e218611b82852e2fa28c8ce33c992"
+    },
+    {
+      "path": "docs/13_反事实人物行动与组织因果变化.md",
+      "mode": "100644",
+      "size": 7769,
+      "blob_sha1": "48c3f77b791b79567398a2d1dd17ce7c246282c6"
+    },
+    {
+      "path": "docs/14_全卷地理生态与资源系统回归.md",
+      "mode": "100644",
+      "size": 4556,
+      "blob_sha1": "a61b9dedf100791d2bf1ed87f8ece3cc88bcaeb1"
+    },
+    {
+      "path": "docs/15_宗门制度、水权、经济与灾后财政回归.md",
+      "mode": "100644",
+      "size": 4924,
+      "blob_sha1": "9b7146e1db8eba42759f68cf4fc9119e3b21a170"
+    },
+    {
+      "path": "docs/16_卷一40章逐章回归矩阵.md",
+      "mode": "100644",
+      "size": 9768,
+      "blob_sha1": "b48b8a48d6b842fc4957b2daadf4e4e432fc0781"
+    },
+    {
+      "path": "docs/17_卷二剧情阶段与关键章节因果矩阵.md",
+      "mode": "100644",
+      "size": 9763,
+      "blob_sha1": "dadbd494ed64a529e90b94db731537961bdab421"
+    },
+    {
+      "path": "docs/18_卷三剧情阶段与关键章节因果矩阵.md",
+      "mode": "100644",
+      "size": 10518,
+      "blob_sha1": "dec4a339f1996950f080377eb5c262b2a9d95bf0"
+    },
+    {
+      "path": "docs/19_卷四剧情阶段与关键章节因果矩阵.md",
+      "mode": "100644",
+      "size": 9959,
+      "blob_sha1": "9f6ea8bdb4b20cec1cf695669746e0a819274a31"
+    },
+    {
+      "path": "docs/20_卷五剧情阶段与关键章节因果矩阵.md",
+      "mode": "100644",
+      "size": 10415,
+      "blob_sha1": "c66e125d922f5d89e4a1799b97a98bba096d8c3c"
+    },
+    {
+      "path": "docs/21_人物逐阶段知情矩阵与证据链.md",
+      "mode": "100644",
+      "size": 39564,
+      "blob_sha1": "0925340f0229c2fda512ae21fe569801a50e1d64"
+    },
+    {
+      "path": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "mode": "100644",
+      "size": 7605,
+      "blob_sha1": "05ec8f6cf0feaf5a0fcc1a27e3ba99de0b1b04f4"
+    },
+    {
+      "path": "docs/23_暗阀责任、宗门责任与证据可支持结论.md",
+      "mode": "100644",
+      "size": 6270,
+      "blob_sha1": "00936d07e35d7ff037d1f3301ac1262beb6970e4"
+    },
+    {
+      "path": "docs/24_历法年龄货币与全局时间连续性回归.md",
+      "mode": "100644",
+      "size": 3522,
+      "blob_sha1": "73dbc75c5d8c8ebda808f7741b06652c11847513"
+    },
+    {
+      "path": "docs/25_工程后台规则与正文可表达信息分层.md",
+      "mode": "100644",
+      "size": 4153,
+      "blob_sha1": "affe63b07bc7426d0d3e974153c00a264dee1125"
+    },
+    {
+      "path": "evidence/character_semantic_review_v10410.json",
+      "mode": "100644",
+      "size": 2911,
+      "blob_sha1": "0a5eb440f003604c80c9394b6d75a65a17ce4612"
+    },
+    {
+      "path": "evidence/collector_raw_evidence_v10410.json",
+      "mode": "100644",
+      "size": 4609,
+      "blob_sha1": "e1767057293e9d9288ad07764fa45e20d0bb988b"
+    },
+    {
+      "path": "evidence/final_dryrun_evidence_v10410.json",
+      "mode": "100644",
+      "size": 849,
+      "blob_sha1": "2986c49bddbf86a54f2ce26174b80ff9c00de6e2"
+    },
+    {
+      "path": "evidence/historical_frozen_baselines.json",
+      "mode": "100644",
+      "size": 53515,
+      "blob_sha1": "4668115f152eaf00e1354a5a161b60789ab00f2a"
+    },
+    {
+      "path": "evidence/mutation_attack_log_v10410.json",
+      "mode": "100644",
+      "size": 5602,
+      "blob_sha1": "209ac941eaa6fa0a2573de2f88d4dee0acdfa3c4"
+    },
+    {
+      "path": "evidence/v1049_before_repro_evidence.json",
+      "mode": "100644",
+      "size": 1324,
+      "blob_sha1": "ac12b783c93f2736e11b285cab0e0b9cc9c51a5b"
+    },
+    {
+      "path": "evidence/verification_summary_v10410.json",
+      "mode": "100644",
+      "size": 2952,
+      "blob_sha1": "ce46af51ce4d0b3878066abd4e677cd66b40159a"
+    },
+    {
+      "path": "manifests/v10410_file_manifest.json",
+      "mode": "100644",
+      "size": 21002,
+      "blob_sha1": "48d09256e836fa8c96c795a9fbb40734ba6891c6"
+    },
+    {
+      "path": "scripts/calendar_age_audit.py",
+      "mode": "100644",
+      "size": 10509,
+      "blob_sha1": "58a2198390049e67e79e4d87ae123249d9569276"
+    },
+    {
+      "path": "scripts/cf36_index.json",
+      "mode": "100644",
+      "size": 807,
+      "blob_sha1": "a6c4e7a164d31243a43ece2ce0f33b2b772f5659"
+    },
+    {
+      "path": "scripts/cf36_part1_cf01_12.json",
+      "mode": "100644",
+      "size": 31835,
+      "blob_sha1": "971c2032c57f12aab25506f3a9bf27fe94542e76"
+    },
+    {
+      "path": "scripts/cf36_part2_cf13_24.json",
+      "mode": "100644",
+      "size": 33322,
+      "blob_sha1": "d53166280f90a2cec9696792d16620bc9cf64252"
+    },
+    {
+      "path": "scripts/cf36_part3_cf25_36.json",
+      "mode": "100644",
+      "size": 36119,
+      "blob_sha1": "f1fdb7735b1ca0d93346c7e8aad5bcb60f01841d"
+    },
+    {
+      "path": "scripts/cf_batch_runner.py",
+      "mode": "100644",
+      "size": 51221,
+      "blob_sha1": "22e3a81db919cd9221acb0be9ab3a10a7a407fef"
+    },
+    {
+      "path": "scripts/cf_schema.json",
+      "mode": "100644",
+      "size": 7609,
+      "blob_sha1": "a72e988201607772461c0007827db60d1b215f15"
+    },
+    {
+      "path": "scripts/character_causality_verifier.py",
+      "mode": "100644",
+      "size": 9529,
+      "blob_sha1": "a36cf195c507bcc7d3488e5d79e7282e4e3bc621"
+    },
+    {
+      "path": "scripts/d07_config.json",
+      "mode": "100644",
+      "size": 19363,
+      "blob_sha1": "c58659d080700fddc2f40da5270a135a84a9d4f9"
+    },
+    {
+      "path": "scripts/d07_independent_verifier.py",
+      "mode": "100644",
+      "size": 32903,
+      "blob_sha1": "f5bca17f9d080b574ad9f9ed37ac37f53e4623b8"
+    },
+    {
+      "path": "scripts/d07_primary_sim.py",
+      "mode": "100644",
+      "size": 32989,
+      "blob_sha1": "e6ddc8f2c14de70cfe0d081fca012c21cfed42a7"
+    },
+    {
+      "path": "scripts/decision_gates.json",
+      "mode": "100644",
+      "size": 13334,
+      "blob_sha1": "45f61a94aa8ee0157b7c5538de2e0abf6c44f5f2"
+    },
+    {
+      "path": "scripts/diff_quality_rules.py",
+      "mode": "100644",
+      "size": 2885,
+      "blob_sha1": "4b6d544dfc89aeef734cbbbbac16064b06e747ab"
+    },
+    {
+      "path": "scripts/evidence_writer.py",
+      "mode": "100644",
+      "size": 4202,
+      "blob_sha1": "d5df32e99e17eea44ad7e463a2a6f35c4ad74108"
+    },
+    {
+      "path": "scripts/final_remote_release_runner.py",
+      "mode": "100644",
+      "size": 7231,
+      "blob_sha1": "030cc8bd32b0de5d23cbf50b9cd181862c4693e8"
+    },
+    {
+      "path": "scripts/gate_lifecycle_verifier.py",
+      "mode": "100644",
+      "size": 14733,
+      "blob_sha1": "7cac6d8e4101a8ef86443c979ffc5cadcb4078c4"
+    },
+    {
+      "path": "scripts/git_tree_parity.py",
+      "mode": "100644",
+      "size": 2161,
+      "blob_sha1": "df2d04939a862a5915efb21cf28f304e2944cfd0"
+    },
+    {
+      "path": "scripts/git_tree_validators.py",
+      "mode": "100644",
+      "size": 2490,
+      "blob_sha1": "829f96e386d238069a1f8ab4b25a63cbe46c4438"
+    },
+    {
+      "path": "scripts/hydrology_36h_verifier.py",
+      "mode": "100644",
+      "size": 10158,
+      "blob_sha1": "0efaea827378fd374715285f162e604732dc6b71"
+    },
+    {
+      "path": "scripts/independent_audit_contract.py",
+      "mode": "100644",
+      "size": 3044,
+      "blob_sha1": "cec41202709a8d7b7b05b251c6ccf56e2e08f896"
+    },
+    {
+      "path": "scripts/independent_results.json",
+      "mode": "100644",
+      "size": 29598,
+      "blob_sha1": "a240060b61f521d083d5f2544c25642d76ee49fd"
+    },
+    {
+      "path": "scripts/integration_guards.py",
+      "mode": "100644",
+      "size": 2825,
+      "blob_sha1": "65281c1708c857e847624be9217e3b5aa4489998"
+    },
+    {
+      "path": "scripts/manifest_integrity.py",
+      "mode": "100644",
+      "size": 2777,
+      "blob_sha1": "74c86261929ad7eff0d06d79f4a182be5c3b83ac"
+    },
+    {
+      "path": "scripts/narrative_structure_verifier.py",
+      "mode": "100644",
+      "size": 8277,
+      "blob_sha1": "957733307ede1bd7c104386a7e12cb9885151bc8"
+    },
+    {
+      "path": "scripts/path_c_coverage_matrix.json",
+      "mode": "100644",
+      "size": 5965,
+      "blob_sha1": "33e3970528fcfbbc787b6c12204da5af2377719c"
+    },
+    {
+      "path": "scripts/path_c_doc_verifier.py",
+      "mode": "100644",
+      "size": 17576,
+      "blob_sha1": "ebf2455eeada198c37108b83411e20e6fb40be6c"
+    },
+    {
+      "path": "scripts/production_collectors.py",
+      "mode": "100644",
+      "size": 34552,
+      "blob_sha1": "71a3bc365b177314f20cf0f0abff532cea517893"
+    },
+    {
+      "path": "scripts/registry.json",
+      "mode": "100644",
+      "size": 20200,
+      "blob_sha1": "729436d5a75d3d39c607db5bce8d8278f1700b04"
+    },
+    {
+      "path": "scripts/repo_consistency_scanner.py",
+      "mode": "100644",
+      "size": 6583,
+      "blob_sha1": "e433a61d621b9d9559580f549c392654a13e3440"
+    },
+    {
+      "path": "scripts/run_final_remote_release.ps1",
+      "mode": "100644",
+      "size": 376,
+      "blob_sha1": "cc9d4f4f0fc0b4c6d487015c0fe8ad6212590e08"
+    },
+    {
+      "path": "scripts/run_final_remote_release.sh",
+      "mode": "100644",
+      "size": 471,
+      "blob_sha1": "a9ed1f58f2cf74e957ec3f918cdf62ee793b303f"
+    },
+    {
+      "path": "scripts/sim_summary_index.json",
+      "mode": "100644",
+      "size": 2091,
+      "blob_sha1": "8a9294e5f1226dcc068a90cd1fd1d558af029c75"
+    },
+    {
+      "path": "scripts/sim_summary_scheme_a.json",
+      "mode": "100644",
+      "size": 22176,
+      "blob_sha1": "fb52216a6b52078849842fdba976f38555f71893"
+    },
+    {
+      "path": "scripts/sim_summary_scheme_b1.json",
+      "mode": "100644",
+      "size": 21921,
+      "blob_sha1": "82b921a5052a36aa2f072840822b455fbb55dde6"
+    },
+    {
+      "path": "scripts/sim_summary_scheme_b2.json",
+      "mode": "100644",
+      "size": 24449,
+      "blob_sha1": "76c2ee23381fa71c0d70f6cc0b4d669d2f6a39b1"
+    },
+    {
+      "path": "scripts/substantive_audit_evaluator.py",
+      "mode": "100644",
+      "size": 2228,
+      "blob_sha1": "bc1527e910730978bd4ee5ca07c50a1fe7754893"
+    },
+    {
+      "path": "scripts/v10410_common.py",
+      "mode": "100644",
+      "size": 2181,
+      "blob_sha1": "6c54e709a5e494edfc6ef355d511d794931e439c"
+    },
+    {
+      "path": "scripts/verify_package_manifest.py",
+      "mode": "100644",
+      "size": 15253,
+      "blob_sha1": "4735263c4887e88f351a617e66b6baeac80d36b4"
+    },
+    {
+      "path": "scripts/whitelist.json",
+      "mode": "100644",
+      "size": 2751,
+      "blob_sha1": "2b990d27902bbfec9dd24afb6bf69aaecb583730"
+    },
+    {
+      "path": "scripts/wired_production_gate.py",
+      "mode": "100644",
+      "size": 8595,
+      "blob_sha1": "d6fb246ea22a6dd9bb87491d01d117466d99c4cd"
+    },
+    {
+      "path": "tests/independent_round_reviewer.py",
+      "mode": "100644",
+      "size": 4740,
+      "blob_sha1": "dee64a00564bfc8e0a726f666515136d2e4cf915"
+    },
+    {
+      "path": "tests/real_system_mutation_tests.py",
+      "mode": "100644",
+      "size": 21072,
+      "blob_sha1": "5d5d6ecebe30555f58f6040c3269bbd42c71c478"
+    },
+    {
+      "path": "tests/v1049_before_repro_tests.py",
+      "mode": "100644",
+      "size": 6238,
+      "blob_sha1": "847fc17a1fd61ed9bcce5d8263d01b48a7813c3e"
+    }
+  ]
+}

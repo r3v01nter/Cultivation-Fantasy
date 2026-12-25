@@ -1,0 +1,28 @@
+{
+  "schema_version": "V10.4.10",
+  "mode": "LOCAL_BARE_DRYRUN_ONLY_NOT_PRODUCTION_FINAL",
+  "expected_head": "97f828f4a4038f3d03cc6b9d5b84a55ecbc2f5b5",
+  "local_bare_dryrun_pass": true,
+  "overall_pass": false,
+  "overall_status_label": "LOCAL_BARE_DRYRUN_PASS_NOT_PRODUCTION_FINAL",
+  "github_api_tree_status": "EXACT_MATCH",
+  "repo_root_clean_verified": true,
+  "remote_github_head_verified": true,
+  "clean_clone_verified": false,
+  "fresh_clone_proof": {
+    "verified": true,
+    "error_code": "OK",
+    "is_real_github_remote": false,
+    "clone_command": [
+      "git",
+      "clone",
+      "--branch",
+      "main",
+      "--single-branch",
+      "/tmp/v10410_stage1_jnnr0y0u/bare.git",
+      "/tmp/v10410_fresh_clone_vez32dg3/repo"
+    ],
+    "started_at_utc": "2026-12-25T05:45:43Z",
+    "finished_at_utc": "2026-12-25T05:45:43Z"
+  }
+}
