@@ -22,7 +22,7 @@ $SensitivePatterns = @(
 
 # 与方案三一致的高置信度密钥正文正则（跳过 <PAT> 等占位符，绝不回显密钥原文）
 $SecretRules = @(
-    @{ Name = 'GITHUB_TOKEN';    Regex = '\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})' },
+    @{ Name = 'GITHUB_TOKEN';    Regex = '\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})' },
     @{ Name = 'GOOGLE_API_KEY';  Regex = '\bAIza[0-9A-Za-z_-]{20,}' },
     @{ Name = 'API_KEY_SK';      Regex = '\bsk-[A-Za-z0-9_-]{20,}' },
     @{ Name = 'AWS_ACCESS_KEY';  Regex = '\bAKIA[0-9A-Z]{16}\b' },
@@ -121,7 +121,7 @@ foreach ($tf in @(git -c core.quotepath=false ls-files)) {
 foreach ($line in $statusLines) {
     if ([string]::IsNullOrWhiteSpace($line) -or $line.Length -lt 4) { continue }
     $xy = $line.Substring(0, 2)
-    $rawPath = $line.Substring(3).Trim()
+    $rawPath = $line.Substring(3).TrimEnd()
     if ($rawPath -match ' -> ') {
         $rawPath = ($rawPath -split ' -> ')[-1]
     }
@@ -188,13 +188,23 @@ if ([string]::IsNullOrWhiteSpace($commitMsg)) {
     $commitMsg = "sync: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 }
 
-Write-Host "正在从 origin/$Branch 拉取最新更新..." -ForegroundColor Cyan
-git pull --rebase --autostash origin $Branch
-if ($LASTEXITCODE -ne 0) {
-    Write-Host '[冲突/拉取失败] 无法自动变基，已中止后续提交与推送。' -ForegroundColor Red
-    Write-Host '请按以下步骤手动处理：' -ForegroundColor Yellow
-    Write-Host '  - 解决冲突并 git add 后继续同步：git rebase --continue' -ForegroundColor Yellow
-    Write-Host '  - 放弃本次同步、退回安全状态：git rebase --abort' -ForegroundColor Yellow
+$remoteBranchRef = @(git ls-remote --heads origin $Branch 2>$null)
+$lsRemoteExit = $LASTEXITCODE
+$global:LASTEXITCODE = 0
+if ($lsRemoteExit -eq 0 -and $remoteBranchRef.Count -gt 0) {
+    Write-Host "正在从 origin/$Branch 拉取最新更新..." -ForegroundColor Cyan
+    git pull --rebase --autostash origin $Branch
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host '[冲突/拉取失败] 无法自动变基，已中止后续提交与推送。' -ForegroundColor Red
+        Write-Host '请按以下步骤手动处理：' -ForegroundColor Yellow
+        Write-Host '  - 解决冲突并 git add 后继续同步：git rebase --continue' -ForegroundColor Yellow
+        Write-Host '  - 放弃本次同步、退回安全状态：git rebase --abort' -ForegroundColor Yellow
+        exit 1
+    }
+} elseif ($lsRemoteExit -eq 0) {
+    Write-Host "[提示] 远端分支 origin/$Branch 尚不存在（首次空仓推送），已跳过拉取。" -ForegroundColor Yellow
+} else {
+    Write-Host "[错误] 无法访问远端 origin/$Branch，请检查网络或运行 gh auth status / gh auth setup-git。" -ForegroundColor Red
     exit 1
 }
 
@@ -211,7 +221,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "正在推送到 origin/$Branch..." -ForegroundColor Cyan
-git push origin $Branch
+git push -u origin $Branch
 if ($LASTEXITCODE -ne 0) {
     Write-Host '[错误] git push 失败，请检查网络连接或运行 gh auth status / gh auth setup-git。' -ForegroundColor Red
     exit 1
