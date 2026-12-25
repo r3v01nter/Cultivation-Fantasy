@@ -518,7 +518,8 @@ jobs:
               echo "::error::mirror_delete=true refused because staged file count is 0 (safety guard against wiping target directory)."
               exit 1
             fi
-            DELETE_PLAN="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/" | grep '^\*deleting' || true)"
+            DRY_RUN_OUT="$(rsync -an --delete --itemize-changes --exclude='.git' --exclude='.github' "${STAGE_DIR}/" "${TARGET_DIR}/")"
+            DELETE_PLAN="$(printf '%s\n' "${DRY_RUN_OUT}" | grep '^\*deleting' || true)"
             if [ -n "${DELETE_PLAN}" ]; then
               DELETE_COUNT="$(printf '%s\n' "${DELETE_PLAN}" | wc -l | tr -d '[:space:]')"
             else
