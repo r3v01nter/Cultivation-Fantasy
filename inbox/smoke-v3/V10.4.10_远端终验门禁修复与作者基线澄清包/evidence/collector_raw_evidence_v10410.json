@@ -1,0 +1,160 @@
+{
+  "schema_version": "V10.4.10",
+  "run_mode": "STAGING_PREPUSH_LOCAL_ONLY",
+  "validator_results": {
+    "d07_primary_sim": {
+      "passed": true,
+      "code": "OK"
+    },
+    "d07_independent_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "hydrology_36h_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "cf_batch_runner": {
+      "passed": true,
+      "code": "OK"
+    },
+    "calendar_age_audit": {
+      "passed": true,
+      "code": "OK"
+    },
+    "path_c_doc_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "gate_lifecycle_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "character_causality_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "narrative_structure_verifier": {
+      "passed": true,
+      "code": "OK"
+    },
+    "manifest_integrity": {
+      "passed": true,
+      "code": "OK"
+    },
+    "independent_import_boundary": {
+      "passed": true,
+      "code": "OK"
+    },
+    "repo_consistency": {
+      "passed": true,
+      "code": "OK"
+    }
+  },
+  "git_tree_summary": {
+    "pkg_rel": "inbox/gemini/待交付/V10.4.10_远端终验门禁修复与作者基线澄清包",
+    "actual_head": "c399b384aebccfc751c0c4df12caccc59a40954b",
+    "actual_head_valid": true,
+    "expected_head": null,
+    "repo_root_clean": true,
+    "repo_root_scan_scope": "REPO_ROOT_UNRESTRICTED",
+    "repo_root_tracked_dirty_count": 0,
+    "repo_root_untracked_count": 0,
+    "repo_root_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repo_root_ignored_count": 0,
+    "ignored_files_policy": "REPORTED_EXCLUDED_FROM_TRACKED_DIRTY_CONTRACT_ZERO_IN_FRESH_CLONE",
+    "pkg_dir_clean": true,
+    "pkg_dir_scan_scope": "inbox/gemini/待交付/V10.4.10_远端终验门禁修复与作者基线澄清包",
+    "pkg_dir_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "origin_present": false,
+    "origin_identity_verified": false,
+    "origin_error_code": "ORIGIN_MISSING",
+    "origin_fetch_url": null,
+    "origin_push_url": null,
+    "origin_normalized_slug": null,
+    "origin_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "remote_head": null,
+    "remote_head_status": "NOT_RUN_PREPUSH",
+    "ls_remote_raw_output": "",
+    "disk_file_count": 89,
+    "git_tree_file_count": 89,
+    "git_tree_exact_match": true,
+    "github_api_tree": {
+      "status": "NOT_RUN_PREPUSH",
+      "verified": false,
+      "error_code": null,
+      "input_sha256": null,
+      "api_tree_commit_sha": null,
+      "matched_count": 0,
+      "expected_count": 89,
+      "mismatches": []
+    },
+    "github_api_tree_status": "NOT_RUN_PREPUSH"
+  },
+  "manifest_summary": {
+    "passed": true,
+    "code": "OK",
+    "file_manifest_count": 86,
+    "git_tree_manifest_count": 87,
+    "extra_on_disk": 0,
+    "mismatches": []
+  },
+  "independent_import_boundary": {
+    "ok": true,
+    "error_code": "OK",
+    "zero_primary_imports": true,
+    "shared_runtime_disclosed": true,
+    "declared_shared_dependencies": [
+      "v10410_common"
+    ],
+    "actual_shared_local": [
+      "v10410_common"
+    ],
+    "forbidden_static_imports": [],
+    "forbidden_dynamic_imports": [],
+    "dynamic_imports": [],
+    "unresolvable_dynamic_imports": [],
+    "file_path_loaders": [],
+    "sys_path_mutation_lines": [
+      19
+    ]
+  },
+  "repo_consistency_state": {
+    "active_conflicts_count": 0,
+    "prod_ast_static_findings_count": 0,
+    "prod_dynamic_exec_findings": [],
+    "prod_dunder_import_findings": [],
+    "prod_unicode_bidi_findings": [],
+    "ast_targeted_mutations_caught": 4,
+    "ast_targeted_mutation_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "all_mutations_rejected_total": 22,
+    "scanner_self_probe_passed_count": 3,
+    "scanner_self_probe_total": 3,
+    "metric_conflation_detected": false,
+    "historical_dirs_read_only": true,
+    "active_version": "V10.4.10",
+    "scanned_from_live_tree": true,
+    "relies_on_self_claim_only": false,
+    "final_binding_ast_control_flow_ok": true,
+    "final_binding_ast_details": {
+      "ok": true,
+      "has_final_mode_if": true,
+      "checks_remote_head_eq": true,
+      "checks_origin_identity": true,
+      "checks_repo_root_clean": true,
+      "checks_api_exact_match": true,
+      "checks_fresh_clone": true,
+      "has_optional_api_bypass": false
+    },
+    "unlisted_ordinary_files": 0,
+    "prod_gate_reads_snapshot_good_delta": false,
+    "three_audit_identities_separated": true
+  },
+  "recorded_commands": [],
+  "recorded_probes": []
+}

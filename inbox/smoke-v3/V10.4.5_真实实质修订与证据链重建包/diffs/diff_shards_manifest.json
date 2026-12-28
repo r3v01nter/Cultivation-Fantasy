@@ -1,0 +1,78 @@
+{
+  "schema_version": "V10.4.5",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "file": "diffs/rounds_stage_AB.diff",
+      "stages": [
+        "A",
+        "B"
+      ],
+      "round_start": 1,
+      "round_end": 54,
+      "count": 54,
+      "size_bytes": 23790,
+      "sha256": "39a5ebbf27472e35a81e6acb33f78b051b434b32907d761f9cfe6607576f6772"
+    },
+    {
+      "file": "diffs/rounds_stage_CD.diff",
+      "stages": [
+        "C",
+        "D"
+      ],
+      "round_start": 55,
+      "round_end": 108,
+      "count": 54,
+      "size_bytes": 24850,
+      "sha256": "1c2ee4557fd9e03cadbf57b0fe1d014c38ab313a448cff75718721640af1bf4e"
+    },
+    {
+      "file": "diffs/rounds_stage_EF.diff",
+      "stages": [
+        "E",
+        "F"
+      ],
+      "round_start": 109,
+      "round_end": 162,
+      "count": 54,
+      "size_bytes": 23697,
+      "sha256": "9b29ff15eb1c446d64cc6f35c22cd6662488bf7d2e856d3f034249dee1392510"
+    },
+    {
+      "file": "diffs/rounds_stage_GH.diff",
+      "stages": [
+        "G",
+        "H"
+      ],
+      "round_start": 163,
+      "round_end": 216,
+      "count": 54,
+      "size_bytes": 22682,
+      "sha256": "82faae399129d60a8ff8b9adeea8303db3729acfeb93295a135210db6933478f"
+    },
+    {
+      "file": "diffs/rounds_stage_IJ.diff",
+      "stages": [
+        "I",
+        "J"
+      ],
+      "round_start": 217,
+      "round_end": 270,
+      "count": 54,
+      "size_bytes": 25777,
+      "sha256": "29283c13bdcad13cf23c1eb5b5b450527d4ac61909850d6bcab1c3e3ea24b99d"
+    },
+    {
+      "file": "diffs/rounds_stage_KL.diff",
+      "stages": [
+        "K",
+        "L"
+      ],
+      "round_start": 271,
+      "round_end": 324,
+      "count": 54,
+      "size_bytes": 22558,
+      "sha256": "0fc0333d99f75f0d3a56f2d80933f0a9b90d2d2fb7f50477b47cc067083332dc"
+    }
+  ]
+}

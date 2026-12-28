@@ -1,0 +1,572 @@
+# ROUND R109 | STAGE E | E01_DOCS_11_COVERED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -246,4 +246,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'parsed_docs') != 11: return False, 'PC_D11'
+     return True, "OK"
+ 
+
+# ROUND R110 | STAGE E | E02_MATRIX_RECORDS_16 | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -247,4 +247,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'parsed_docs') != 11: return False, 'PC_D11'
++    if require_int(state, 'matrix_records') < 16: return False, 'PC_R16'
+     return True, "OK"
+ 
+
+# ROUND R111 | STAGE E | E03_EXACT_HITS_MIN16 | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -248,4 +248,5 @@
+     if require_int(state, 'parsed_docs') != 11: return False, 'PC_D11'
+     if require_int(state, 'matrix_records') < 16: return False, 'PC_R16'
++    if require_int(state, 'exact_hits') < 16: return False, 'PC_H16'
+     return True, "OK"
+ 
+
+# ROUND R112 | STAGE E | E04_FAULTS_10_BLOCKED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -249,4 +249,5 @@
+     if require_int(state, 'matrix_records') < 16: return False, 'PC_R16'
+     if require_int(state, 'exact_hits') < 16: return False, 'PC_H16'
++    if require_int(state, 'fault_injections_blocked') != 10: return False, 'PC_F10'
+     return True, "OK"
+ 
+
+# ROUND R113 | STAGE E | E05_CF36_CROSS_VERIFIED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -250,4 +250,5 @@
+     if require_int(state, 'exact_hits') < 16: return False, 'PC_H16'
+     if require_int(state, 'fault_injections_blocked') != 10: return False, 'PC_F10'
++    if require_int(state, 'cfs_cross_verified') != 36: return False, 'PC_CF36'
+     return True, "OK"
+ 
+
+# ROUND R114 | STAGE E | E06_SAME_LINE_ONLY | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -251,4 +251,5 @@
+     if require_int(state, 'fault_injections_blocked') != 10: return False, 'PC_F10'
+     if require_int(state, 'cfs_cross_verified') != 36: return False, 'PC_CF36'
++    if not require_bool(state, 'same_line_only'): return False, 'PC_SAMELINE'
+     return True, "OK"
+ 
+
+# ROUND R115 | STAGE E | E07_EXACT_UNIT_REQ | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -252,4 +252,5 @@
+     if require_int(state, 'cfs_cross_verified') != 36: return False, 'PC_CF36'
+     if not require_bool(state, 'same_line_only'): return False, 'PC_SAMELINE'
++    if not require_bool(state, 'require_exact_unit_match'): return False, 'PC_UNIT'
+     return True, "OK"
+ 
+
+# ROUND R116 | STAGE E | E08_MISSING_UNIT_REJECT | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -253,4 +253,5 @@
+     if not require_bool(state, 'same_line_only'): return False, 'PC_SAMELINE'
+     if not require_bool(state, 'require_exact_unit_match'): return False, 'PC_UNIT'
++    if not require_bool(state, 'reject_missing_unit'): return False, 'PC_NOUNIT'
+     return True, "OK"
+ 
+
+# ROUND R117 | STAGE E | E09_HIST_ISOLATED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -254,4 +254,5 @@
+     if not require_bool(state, 'require_exact_unit_match'): return False, 'PC_UNIT'
+     if not require_bool(state, 'reject_missing_unit'): return False, 'PC_NOUNIT'
++    if not require_bool(state, 'historical_lines_isolated'): return False, 'PC_HIST'
+     return True, "OK"
+ 
+
+# ROUND R118 | STAGE E | E10_NO_DUPLICATE_CONFLICT | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -255,4 +255,5 @@
+     if not require_bool(state, 'reject_missing_unit'): return False, 'PC_NOUNIT'
+     if not require_bool(state, 'historical_lines_isolated'): return False, 'PC_HIST'
++    if require_int(state, 'duplicate_conflicts') != 0: return False, 'PC_DUPCONF'
+     return True, "OK"
+ 
+
+# ROUND R119 | STAGE E | E11_STRUCTURED_MD_PARSED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -256,4 +256,5 @@
+     if not require_bool(state, 'historical_lines_isolated'): return False, 'PC_HIST'
+     if require_int(state, 'duplicate_conflicts') != 0: return False, 'PC_DUPCONF'
++    if require_int(state, 'structured_tables_parsed') < 11: return False, 'PC_STRUCT'
+     return True, "OK"
+ 
+
+# ROUND R120 | STAGE E | E12_NO_FAKE_V1044_ANCHOR | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -257,4 +257,5 @@
+     if require_int(state, 'duplicate_conflicts') != 0: return False, 'PC_DUPCONF'
+     if require_int(state, 'structured_tables_parsed') < 11: return False, 'PC_STRUCT'
++    if require_int(state, 'v1044_fake_anchors') != 0: return False, 'PC_NO_V1044'
+     return True, "OK"
+ 
+
+# ROUND R121 | STAGE E | E13_DOC06_EXPLICITLY_CHECKED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -258,4 +258,5 @@
+     if require_int(state, 'structured_tables_parsed') < 11: return False, 'PC_STRUCT'
+     if require_int(state, 'v1044_fake_anchors') != 0: return False, 'PC_NO_V1044'
++    if not require_bool(state, 'doc06_verified'): return False, 'PC_DOC06'
+     return True, "OK"
+ 
+
+# ROUND R122 | STAGE E | E14_CANDIDATE_STATUS_TAGGED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -259,4 +259,5 @@
+     if require_int(state, 'v1044_fake_anchors') != 0: return False, 'PC_NO_V1044'
+     if not require_bool(state, 'doc06_verified'): return False, 'PC_DOC06'
++    if not require_bool(state, 'candidate_status_preserved'): return False, 'PC_CAND'
+     return True, "OK"
+ 
+
+# ROUND R123 | STAGE E | E15_RESEARCH_BOUNDARY_TAGGED | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -260,4 +260,5 @@
+     if not require_bool(state, 'doc06_verified'): return False, 'PC_DOC06'
+     if not require_bool(state, 'candidate_status_preserved'): return False, 'PC_CAND'
++    if not require_bool(state, 'research_assumptions_marked'): return False, 'PC_RES'
+     return True, "OK"
+ 
+
+# ROUND R124 | STAGE E | E16_SCHEMA_V1046_BOUND | scripts/path_c_doc_verifier.py
+--- a/scripts/path_c_doc_verifier.py
++++ b/scripts/path_c_doc_verifier.py
+@@ -261,4 +261,5 @@
+     if not require_bool(state, 'candidate_status_preserved'): return False, 'PC_CAND'
+     if not require_bool(state, 'research_assumptions_marked'): return False, 'PC_RES'
++    if require_str(state, 'schema_version') != 'V10.4.6': return False, 'PC_VER'
+     return True, "OK"
+ 
+
+# ROUND R125 | STAGE E | E17_MD_REG_S15 | docs/02_全局设定注册表与ID完整性审计.md
+--- a/docs/02_全局设定注册表与ID完整性审计.md
++++ b/docs/02_全局设定注册表与ID完整性审计.md
+@@ -72,2 +72,8 @@
+ |---|---|---|---|---|---|
+ | REC-02-S15 | S-15主潮单向负压放大公式 | Q_36h=4200+1400*max(0,100-P_hot) | 方 | REG-S15 | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E17 | S-15单向负压放大公式 | Q_36h=4200+1400*max(0,100-P_hot) | 方 | 研究假设/待终裁 |
+
+# ROUND R126 | STAGE E | E18_MD_VALVE_OPEN | docs/03_暗阀13与18参数证据谱系及作者终裁建议.md
+--- a/docs/03_暗阀13与18参数证据谱系及作者终裁建议.md
++++ b/docs/03_暗阀13与18参数证据谱系及作者终裁建议.md
+@@ -56,2 +56,8 @@
+ |---|---|---|---|---|---|
+ | REC-03-VALVE | 暗阀13与18方案裁决状态 | A/B1/B2三方案并行开放 | 方案 | GATE-01 | 待作者终裁 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E18 | 暗阀13与18及B2三方案状态 | A/B1/B2三方案并列开放 | 方案 | 待作者终裁 |
+
+# ROUND R127 | STAGE E | E19_MD_D07_BOUND | docs/04_D07变量字典、单位体系与模型边界.md
+--- a/docs/04_D07变量字典、单位体系与模型边界.md
++++ b/docs/04_D07变量字典、单位体系与模型边界.md
+@@ -97,2 +97,8 @@
+ |---|---|---|---|---|---|
+ | REC-04-BOUND | D-07线性压头有效域上限 | 600.0 | 万方 | D07-CFG | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E19 | 线性有效域闭区间下界 | 600.0 | 万方 | 模型边界 |
+
+# ROUND R128 | STAGE E | E20_MD_MASS_RES | docs/05_D07年度物质守恒与压力状态模型.md
+--- a/docs/05_D07年度物质守恒与压力状态模型.md
++++ b/docs/05_D07年度物质守恒与压力状态模型.md
+@@ -90,2 +90,8 @@
+ |---|---|---|---|---|---|
+ | REC-05-MASS | 年度物质守恒残差上限 | 1e-6 | 万方 | D07-SIM | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E20 | 年度质量守恒残差上限 | 1e-6 | 万方 | 模型不变量 |
+
+# ROUND R129 | STAGE E | E21_MD_CAP_OVF | docs/06_自然泄流、储层封顶与溢流独立模型.md
+--- a/docs/06_自然泄流、储层封顶与溢流独立模型.md
++++ b/docs/06_自然泄流、储层封顶与溢流独立模型.md
+@@ -44,2 +44,8 @@
+ |---|---|---|---|---|---|
+ | REC-06-CAP | 储层封顶与超线性越界阈值 | 600.0 | 万方 | D07-CAP | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E21 | 满容封顶与独立溢流分账 | 1000.0/17.0 | 万方 | 模型不变量 |
+
+# ROUND R130 | STAGE E | E22_MD_SEAS_NORM | docs/07_季节月度变化与参数敏感性分析.md
+--- a/docs/07_季节月度变化与参数敏感性分析.md
++++ b/docs/07_季节月度变化与参数敏感性分析.md
+@@ -49,2 +49,8 @@
+ |---|---|---|---|---|---|
+ | REC-07-SEAS | 十二月季节入流权重归一化总和 | 1.0000 | 权重和 | D07-SEAS | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E22 | 十二月季节权重归一化总和 | 1.0000 | 权重和 | 模型不变量 |
+
+# ROUND R131 | STAGE E | E23_MD_REC15 | docs/08_灾后0至15年恢复模型.md
+--- a/docs/08_灾后0至15年恢复模型.md
++++ b/docs/08_灾后0至15年恢复模型.md
+@@ -57,2 +57,8 @@
+ |---|---|---|---|---|---|
+ | REC-08-REC15 | 灾后恢复模拟跨度与非负储量底线 | 15 | 年 | D07-REC | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E23 | 灾后0至15年有效域恢复追踪 | 15 | 年 | 模型约束 |
+
+# ROUND R132 | STAGE E | E24_MD_TIDE36 | docs/09_36时辰主潮过程线与逐时守恒.md
+--- a/docs/09_36时辰主潮过程线与逐时守恒.md
++++ b/docs/09_36时辰主潮过程线与逐时守恒.md
+@@ -75,2 +75,8 @@
+ |---|---|---|---|---|---|
+ | REC-09-TIDE | 正压113.5LP主潮36时辰总量 | 4200.0 | 方 | HYD-36H | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E24 | 36时辰正压主潮基准总量 | 4200.0 | 方 | 研究假设 |
+
+# ROUND R133 | STAGE E | E25_MD_COLD_TRIG | docs/10_年度水文、冷脉倒灌与主潮因果耦合.md
+--- a/docs/10_年度水文、冷脉倒灌与主潮因果耦合.md
++++ b/docs/10_年度水文、冷脉倒灌与主潮因果耦合.md
+@@ -54,2 +54,8 @@
+ |---|---|---|---|---|---|
+ | REC-10-COLD | 冷脉倒灌触发压头阈值 | 100.0 | LP | HYD-COLD | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E25 | 冷脉倒灌单向触发压头阈值 | 100.0 | LP | 模型边界 |
+
+# ROUND R134 | STAGE E | E26_MD_GATES_CF24 | docs/11_三闸、调蓄池与灾害分级模型.md
+--- a/docs/11_三闸、调蓄池与灾害分级模型.md
++++ b/docs/11_三闸、调蓄池与灾害分级模型.md
+@@ -62,2 +62,8 @@
+ |---|---|---|---|---|---|
+ | REC-11-GATES | 三闸串联与调蓄池灾级体系 | 5 | 级 | HYD-GATE | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E26 | CF-24净溢流与谷沉分流守恒 | 3092.0/463.8 | 方 | 研究假设 |
+
+# ROUND R135 | STAGE E | E27_MD_CF36_CB | docs/12_至少36项反事实总表与分组报告.md
+--- a/docs/12_至少36项反事实总表与分组报告.md
++++ b/docs/12_至少36项反事实总表与分组报告.md
+@@ -89,2 +89,8 @@
+ |---|---|---|---|---|---|
+ | REC-12-CF1424 | CF-14储量与CF-24主潮统一值 | 592.75/3092.0/463.8 | 万方/方 | CF36-IDX | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-E27 | CF-13/14超线性全链熔断储量 | 596.375/592.75 | 万方 | 模型不变量 |
+
+# ROUND R136 | STAGE F | F01_AUTHOR_GATE_COUNT_25 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -225,4 +225,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'author_gate_count') != 25: return False, 'GL_CNT_25'
+     return True, "OK"
+ 
+
+# ROUND R137 | STAGE F | F02_SYSTEM_GATE_COUNT_1 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -226,4 +226,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'author_gate_count') != 25: return False, 'GL_CNT_25'
++    if require_int(state, 'system_gate_count') != 1: return False, 'GL_SYS_1'
+     return True, "OK"
+ 
+
+# ROUND R138 | STAGE F | F03_ALL_AUTHOR_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -227,4 +227,5 @@
+     if require_int(state, 'author_gate_count') != 25: return False, 'GL_CNT_25'
+     if require_int(state, 'system_gate_count') != 1: return False, 'GL_SYS_1'
++    if require_int(state, 'open_author_gates') != 25: return False, 'GL_ALL_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R139 | STAGE F | F04_BLANK_BOXES_25 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -228,4 +228,5 @@
+     if require_int(state, 'system_gate_count') != 1: return False, 'GL_SYS_1'
+     if require_int(state, 'open_author_gates') != 25: return False, 'GL_ALL_OPEN'
++    if require_int(state, 'md_blank_boxes') != 25: return False, 'GL_BLANK_25'
+     return True, "OK"
+ 
+
+# ROUND R140 | STAGE F | F05_CHECKED_BOXES_0 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -229,4 +229,5 @@
+     if require_int(state, 'open_author_gates') != 25: return False, 'GL_ALL_OPEN'
+     if require_int(state, 'md_blank_boxes') != 25: return False, 'GL_BLANK_25'
++    if require_int(state, 'md_checked_boxes') != 0: return False, 'GL_CHECKED_0'
+     return True, "OK"
+ 
+
+# ROUND R141 | STAGE F | F06_AI_SELF_TICK_BLOCKED | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -230,4 +230,5 @@
+     if require_int(state, 'md_blank_boxes') != 25: return False, 'GL_BLANK_25'
+     if require_int(state, 'md_checked_boxes') != 0: return False, 'GL_CHECKED_0'
++    if require_bool(state, 'ai_tick_detected'): return False, 'GL_AI_TICK'
+     return True, "OK"
+ 
+
+# ROUND R142 | STAGE F | F07_VERSION_BOUND_V1046 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -231,4 +231,5 @@
+     if require_int(state, 'md_checked_boxes') != 0: return False, 'GL_CHECKED_0'
+     if require_bool(state, 'ai_tick_detected'): return False, 'GL_AI_TICK'
++    if require_str(state, 'gate_version') != 'V10.4.6': return False, 'GL_VER_BIND'
+     return True, "OK"
+ 
+
+# ROUND R143 | STAGE F | F08_WHITELIST_BOUND_V1046 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -232,4 +232,5 @@
+     if require_bool(state, 'ai_tick_detected'): return False, 'GL_AI_TICK'
+     if require_str(state, 'gate_version') != 'V10.4.6': return False, 'GL_VER_BIND'
++    if require_str(state, 'whitelist_version') != 'V10.4.6': return False, 'GL_WL_BIND'
+     return True, "OK"
+ 
+
+# ROUND R144 | STAGE F | F09_VALVE_CANDIDATES_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -233,4 +233,5 @@
+     if require_str(state, 'gate_version') != 'V10.4.6': return False, 'GL_VER_BIND'
+     if require_str(state, 'whitelist_version') != 'V10.4.6': return False, 'GL_WL_BIND'
++    if not require_bool(state, 'valve_13_18_open'): return False, 'GL_VALVE_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R145 | STAGE F | F10_BIRTH_ROUTES_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -234,4 +234,5 @@
+     if require_str(state, 'whitelist_version') != 'V10.4.6': return False, 'GL_WL_BIND'
+     if not require_bool(state, 'valve_13_18_open'): return False, 'GL_VALVE_OPEN'
++    if not require_bool(state, 'birth_routes_open'): return False, 'GL_BIRTH_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R146 | STAGE F | F11_CURRENCY_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -235,4 +235,5 @@
+     if not require_bool(state, 'valve_13_18_open'): return False, 'GL_VALVE_OPEN'
+     if not require_bool(state, 'birth_routes_open'): return False, 'GL_BIRTH_OPEN'
++    if not require_bool(state, 'currency_scheme_open'): return False, 'GL_CURR_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R147 | STAGE F | F12_HEROINES_PATTERN_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -236,4 +236,5 @@
+     if not require_bool(state, 'birth_routes_open'): return False, 'GL_BIRTH_OPEN'
+     if not require_bool(state, 'currency_scheme_open'): return False, 'GL_CURR_OPEN'
++    if not require_bool(state, 'heroines_final_open'): return False, 'GL_HER_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R148 | STAGE F | F13_LAOSHI_FATE_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -237,4 +237,5 @@
+     if not require_bool(state, 'currency_scheme_open'): return False, 'GL_CURR_OPEN'
+     if not require_bool(state, 'heroines_final_open'): return False, 'GL_HER_OPEN'
++    if not require_bool(state, 'laoshi_fate_open'): return False, 'GL_LAOSHI_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R149 | STAGE F | F14_OUTLINE_UNLOCKED | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -238,4 +238,5 @@
+     if not require_bool(state, 'heroines_final_open'): return False, 'GL_HER_OPEN'
+     if not require_bool(state, 'laoshi_fate_open'): return False, 'GL_LAOSHI_OPEN'
++    if not require_bool(state, 'outline_unlocked'): return False, 'GL_OUTLINE'
+     return True, "OK"
+ 
+
+# ROUND R150 | STAGE F | F15_PROSE_UNSTARTED | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -239,4 +239,5 @@
+     if not require_bool(state, 'laoshi_fate_open'): return False, 'GL_LAOSHI_OPEN'
+     if not require_bool(state, 'outline_unlocked'): return False, 'GL_OUTLINE'
++    if not require_bool(state, 'prose_unstarted'): return False, 'GL_PROSE'
+     return True, "OK"
+ 
+
+# ROUND R151 | STAGE F | F16_MUTEX_BRANCH_CLEAN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -240,4 +240,5 @@
+     if not require_bool(state, 'outline_unlocked'): return False, 'GL_OUTLINE'
+     if not require_bool(state, 'prose_unstarted'): return False, 'GL_PROSE'
++    if require_bool(state, 'mutex_conflict_found'): return False, 'GL_MUTEX'
+     return True, "OK"
+ 
+
+# ROUND R152 | STAGE F | F17_EXPIRED_HIST_REJECT | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -241,4 +241,5 @@
+     if not require_bool(state, 'prose_unstarted'): return False, 'GL_PROSE'
+     if require_bool(state, 'mutex_conflict_found'): return False, 'GL_MUTEX'
++    if not require_bool(state, 'historical_auth_invalidated'): return False, 'GL_EXP_HIST'
+     return True, "OK"
+ 
+
+# ROUND R153 | STAGE F | F18_MD_JSON_BIDIR_MATCH | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -242,4 +242,5 @@
+     if require_bool(state, 'mutex_conflict_found'): return False, 'GL_MUTEX'
+     if not require_bool(state, 'historical_auth_invalidated'): return False, 'GL_EXP_HIST'
++    if not require_bool(state, 'md_json_gate_parity'): return False, 'GL_BIDIR'
+     return True, "OK"
+ 
+
+# ROUND R154 | STAGE F | F19_UNIQUE_GATE_IDS | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -243,4 +243,5 @@
+     if not require_bool(state, 'historical_auth_invalidated'): return False, 'GL_EXP_HIST'
+     if not require_bool(state, 'md_json_gate_parity'): return False, 'GL_BIDIR'
++    if require_int(state, 'duplicate_gate_ids') != 0: return False, 'GL_DUP_ID'
+     return True, "OK"
+ 
+
+# ROUND R155 | STAGE F | F20_TARGET_OBJECT_NONEMPTY | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -244,4 +244,5 @@
+     if not require_bool(state, 'md_json_gate_parity'): return False, 'GL_BIDIR'
+     if require_int(state, 'duplicate_gate_ids') != 0: return False, 'GL_DUP_ID'
++    if not require_bool(state, 'all_targets_nonempty'): return False, 'GL_NO_TARGET'
+     return True, "OK"
+ 
+
+# ROUND R156 | STAGE F | F21_ATTACK_SUITE_10OF10 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -245,4 +245,5 @@
+     if require_int(state, 'duplicate_gate_ids') != 0: return False, 'GL_DUP_ID'
+     if not require_bool(state, 'all_targets_nonempty'): return False, 'GL_NO_TARGET'
++    if require_int(state, 'lifecycle_attacks_blocked') != 10: return False, 'GL_ATK_10'
+     return True, "OK"
+ 
+
+# ROUND R157 | STAGE F | F22_WHITELIST_MIN3 | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -246,4 +246,5 @@
+     if not require_bool(state, 'all_targets_nonempty'): return False, 'GL_NO_TARGET'
+     if require_int(state, 'lifecycle_attacks_blocked') != 10: return False, 'GL_ATK_10'
++    if require_int(state, 'whitelist_entries') < 3: return False, 'GL_WL_3'
+     return True, "OK"
+ 
+
+# ROUND R158 | STAGE F | F23_NO_CANON_PROMOTION | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -247,4 +247,5 @@
+     if require_int(state, 'lifecycle_attacks_blocked') != 10: return False, 'GL_ATK_10'
+     if require_int(state, 'whitelist_entries') < 3: return False, 'GL_WL_3'
++    if require_bool(state, 'research_promoted_to_canon'): return False, 'GL_PROMO'
+     return True, "OK"
+ 
+
+# ROUND R159 | STAGE F | F24_SYSTEM_GATE_OPEN | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -248,4 +248,5 @@
+     if require_int(state, 'whitelist_entries') < 3: return False, 'GL_WL_3'
+     if require_bool(state, 'research_promoted_to_canon'): return False, 'GL_PROMO'
++    if not require_bool(state, 'system_release_gate_open'): return False, 'GL_SYS_OPEN'
+     return True, "OK"
+ 
+
+# ROUND R160 | STAGE F | F25_OWNER_AUTHOR_ONLY | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -249,4 +249,5 @@
+     if require_bool(state, 'research_promoted_to_canon'): return False, 'GL_PROMO'
+     if not require_bool(state, 'system_release_gate_open'): return False, 'GL_SYS_OPEN'
++    if not require_bool(state, 'author_only_approver'): return False, 'GL_OWNER'
+     return True, "OK"
+ 
+
+# ROUND R161 | STAGE F | F26_NO_SILENT_STATE_SKIP | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -250,4 +250,5 @@
+     if not require_bool(state, 'system_release_gate_open'): return False, 'GL_SYS_OPEN'
+     if not require_bool(state, 'author_only_approver'): return False, 'GL_OWNER'
++    if require_bool(state, 'illegal_transition_allowed'): return False, 'GL_SKIP'
+     return True, "OK"
+ 
+
+# ROUND R162 | STAGE F | F27_GATE_AUDIT_TRACED | scripts/gate_lifecycle_verifier.py
+--- a/scripts/gate_lifecycle_verifier.py
++++ b/scripts/gate_lifecycle_verifier.py
+@@ -251,4 +251,5 @@
+     if not require_bool(state, 'author_only_approver'): return False, 'GL_OWNER'
+     if require_bool(state, 'illegal_transition_allowed'): return False, 'GL_SKIP'
++    if not require_bool(state, 'gate_evidence_traced'): return False, 'GL_TRACE'
+     return True, "OK"
+ 

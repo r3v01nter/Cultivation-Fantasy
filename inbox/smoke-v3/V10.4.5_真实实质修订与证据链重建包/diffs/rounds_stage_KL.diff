@@ -1,0 +1,539 @@
+# === ROUND R271 (Stage K) ===
+--- a/24_历法年龄货币与全局时间连续性回归.md
++++ b/24_历法年龄货币与全局时间连续性回归.md
+@@ -32,2 +32,8 @@
+ 平均朔望周期仅作叙事估算边界；双币篮子溢价仍属未锁定研究假设。
+ - `V10.4.4-K-24-CAL`：全卷历法唯一日界锁定为 `子时初 23:00`，朔望月采用平均朔望周期算术边界。
++
++## 历法与经济语义契约表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| WORLD-24-AGE | 沈梦天年龄与干支历法算术 | 年龄增量严格等于纪年增量（历法分支待作者终裁） | 年/干支 | CAL-AUD | 活跃权威 |
+# === ROUND R272 (Stage K) ===
+--- a/24_历法年龄货币与全局时间连续性回归.md
++++ b/24_历法年龄货币与全局时间连续性回归.md
+@@ -38,2 +38,3 @@
+ |---|---|---|---|---|---|
+ | WORLD-24-AGE | 沈梦天年龄与干支历法算术 | 年龄增量严格等于纪年增量（历法分支待作者终裁） | 年/干支 | CAL-AUD | 活跃权威 |
++| WORLD-24-CUR | 灵石与银钱双币模型属性 | 双币折算仅作研究假设待作者终裁 | 灵石/两 | CF-35 | 研究假设 |
+# === ROUND R273 (Stage K) ===
+--- a/15_宗门制度、水权、经济与灾后财政回归.md
++++ b/15_宗门制度、水权、经济与灾后财政回归.md
+@@ -40,2 +40,8 @@
+ - `V10.4.4-K-15-FX`：碎灵砂与铜钱双币换算及 `+13.33%` 民生溢价保持研究假设状态，受 `GATE-11`/`GATE-12` 约束。
+ - `V10.4.4-K-15-FISCAL`：灾后限采 `60.0 万方/年` 直接对应宗门财政紧缩与水权配额重构。
++
++## 制度与财政守恒契约表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| WORLD-15-TAX | 宗门水权配额与税赋守恒 | 合法抽采配额+调蓄预留<=流域年可分配总量 | 万方/年 | ECON-15 | 活跃权威 |
+# === ROUND R274 (Stage K) ===
+--- a/15_宗门制度、水权、经济与灾后财政回归.md
++++ b/15_宗门制度、水权、经济与灾后财政回归.md
+@@ -46,2 +46,3 @@
+ |---|---|---|---|---|---|
+ | WORLD-15-TAX | 宗门水权配额与税赋守恒 | 合法抽采配额+调蓄预留<=流域年可分配总量 | 万方/年 | ECON-15 | 活跃权威 |
++| WORLD-15-FIS | 灾后财政拨付跨度约束 | 灾后专项财政周期与0-15年水文恢复模型同步 | 15年 | D07-REC | 活跃权威 |
+# === ROUND R275 (Stage K) ===
+--- a/14_全卷地理生态与资源系统回归.md
++++ b/14_全卷地理生态与资源系统回归.md
+@@ -35,2 +35,8 @@
+ - `V10.4.4-K-14-ECO`：盆地深层喀斯特溢流暗河与断河谷承载力严格受 `Q_overflow` 与 `15%` 沉降分流约束。
+ - `V10.4.4-K-14-TRANS`：灵炭与药材跨区运输受山道运力与灾后封锁窗口制约。
++
++## 地理生态与流域边界表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| WORLD-14-GEO | 流域高程与三闸空间序 | 灵泉源头>一闸>二闸>三闸>调蓄池单调递减 | 里/时辰 | GEO-14 | 活跃权威 |
+# === ROUND R276 (Stage K) ===
+--- a/14_全卷地理生态与资源系统回归.md
++++ b/14_全卷地理生态与资源系统回归.md
+@@ -41,2 +41,3 @@
+ |---|---|---|---|---|---|
+ | WORLD-14-GEO | 流域高程与三闸空间序 | 灵泉源头>一闸>二闸>三闸>调蓄池单调递减 | 里/时辰 | GEO-14 | 活跃权威 |
++| WORLD-14-ECO | 流域生态承载与储层封顶联动 | 生态承载上限与D-07线性边界600.0万方一致 | 600.0万方 | D07-CAP | 活跃权威 |
+# === ROUND R277 (Stage K) ===
+--- a/25_工程后台规则与正文可表达信息分层.md
++++ b/25_工程后台规则与正文可表达信息分层.md
+@@ -34,2 +34,8 @@
+ 当前工程校验基线为 `V10.4.1`，正文仅允许呈现角色可感知现象与自然语言时间。
+ - `V10.4.4-K-25-LAYER`：后台工程浮点（如 `592.75`、`k_P=0.125`）严禁直接出现在角色对白与正文叙述中。
++
++## 后台规则与正文分层防火墙表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| LAYER-25-01 | 工程符号正文防火墙 | 严禁LP/SHA/JSON/公式代码直接进入叙事正文 | 严格隔离 | LAYER-25 | 永久规则 |
+# === ROUND R278 (Stage K) ===
+--- a/25_工程后台规则与正文可表达信息分层.md
++++ b/25_工程后台规则与正文可表达信息分层.md
+@@ -40,2 +40,3 @@
+ |---|---|---|---|---|---|
+ | LAYER-25-01 | 工程符号正文防火墙 | 严禁LP/SHA/JSON/公式代码直接进入叙事正文 | 严格隔离 | LAYER-25 | 永久规则 |
++| LAYER-25-02 | 水文指标感官转译表 | 负压倒灌转译为泉眼吸风寒雾与水脉闷雷 | 感官转译 | LAYER-25 | 永久规则 |
+# === ROUND R279 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -142,4 +142,6 @@
+ def validate_calendar_world(state: dict) -> tuple[bool, str]:
+     """Production calendar, Ganzhi, age arithmetic & fiscal-geography consistency validator."""
++    if not state.get("age_delta_match", False):
++        return False, "AGE_DELTA_MISMATCH"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R280 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -144,4 +144,6 @@
+     if not state.get("age_delta_match", False):
+         return False, "AGE_DELTA_MISMATCH"
++    if not state.get("ganzhi_cycle_mod60", False):
++        return False, "GANZHI_CYCLE_ERROR"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R281 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -146,4 +146,6 @@
+     if not state.get("ganzhi_cycle_mod60", False):
+         return False, "GANZHI_CYCLE_ERROR"
++    if not state.get("synodic_month_valid", False):
++        return False, "SYNODIC_ARITHMETIC_ERROR"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R282 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -148,4 +148,6 @@
+     if not state.get("synodic_month_valid", False):
+         return False, "SYNODIC_ARITHMETIC_ERROR"
++    if not state.get("calendar_branch_open", False):
++        return False, "CALENDAR_BRANCH_LOCKED"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R283 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -150,4 +150,6 @@
+     if not state.get("calendar_branch_open", False):
+         return False, "CALENDAR_BRANCH_LOCKED"
++    if not state.get("fiscal_balance_nonneg", False):
++        return False, "FISCAL_BALANCE_BROKEN"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R284 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -152,4 +152,6 @@
+     if not state.get("fiscal_balance_nonneg", False):
+         return False, "FISCAL_BALANCE_BROKEN"
++    if not state.get("water_quota_within_cap", False):
++        return False, "WATER_QUOTA_EXCEEDS_SUPPLY"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R285 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -154,4 +154,6 @@
+     if not state.get("water_quota_within_cap", False):
+         return False, "WATER_QUOTA_EXCEEDS_SUPPLY"
++    if not state.get("elevation_monotone", False):
++        return False, "ELEVATION_INVERSION"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R286 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -156,4 +156,6 @@
+     if not state.get("elevation_monotone", False):
+         return False, "ELEVATION_INVERSION"
++    if not state.get("travel_time_positive", False):
++        return False, "NON_POSITIVE_TRAVEL_TIME"
+     # V1045_STAGE_K_CAL_RULES_SLOT
+     return True, "OK"
+# === ROUND R287 (Stage K) ===
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -158,5 +158,6 @@
+     if not state.get("travel_time_positive", False):
+         return False, "NON_POSITIVE_TRAVEL_TIME"
+-    # V1045_STAGE_K_CAL_RULES_SLOT
++    if state.get("prose_leak_tokens", 0) > 0:
++        return False, "BACKEND_SYMBOL_PROSE_LEAK"
+     return True, "OK"
+ 
+# === ROUND R288 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -563,4 +563,6 @@
+ def validate_repo_semantics(state: dict) -> tuple[bool, str]:
+     """Production cross-repo semantic classification, registry ID & active-version validator."""
++    if state.get("active_version") != "V10.4.5":
++        return False, "SCANNER_ACTIVE_VERSION_STALE"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R289 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -565,4 +565,6 @@
+     if state.get("active_version") != "V10.4.5":
+         return False, "SCANNER_ACTIVE_VERSION_STALE"
++    if state.get("stale_active_labels"):
++        return False, "STALE_ACTIVE_CLASS_LABEL"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R290 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -567,4 +567,6 @@
+     if state.get("stale_active_labels"):
+         return False, "STALE_ACTIVE_CLASS_LABEL"
++    if state.get("duplicate_registry_ids", 0) > 0:
++        return False, "DUPLICATE_REGISTRY_ID"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R291 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -569,4 +569,6 @@
+     if state.get("duplicate_registry_ids", 0) > 0:
+         return False, "DUPLICATE_REGISTRY_ID"
++    if state.get("broken_registry_refs", 0) > 0:
++        return False, "BROKEN_REGISTRY_XREF"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R292 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -571,4 +571,6 @@
+     if state.get("broken_registry_refs", 0) > 0:
+         return False, "BROKEN_REGISTRY_XREF"
++    if not state.get("epistemic_tags_valid", False):
++        return False, "EPISTEMIC_TIER_CONFLATED"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R293 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -573,4 +573,6 @@
+     if not state.get("epistemic_tags_valid", False):
+         return False, "EPISTEMIC_TIER_CONFLATED"
++    if state.get("unclassified_dirs", 0) > 0:
++        return False, "UNCLASSIFIED_REPO_DIR"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R294 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -575,4 +575,6 @@
+     if state.get("unclassified_dirs", 0) > 0:
+         return False, "UNCLASSIFIED_REPO_DIR"
++    if state.get("historical_dirs_mutated", 0) > 0:
++        return False, "HISTORICAL_DIR_MUTATED_SCAN"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R295 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -577,4 +577,6 @@
+     if state.get("historical_dirs_mutated", 0) > 0:
+         return False, "HISTORICAL_DIR_MUTATED_SCAN"
++    if state.get("active_dir_name") != "V10.4.5_真实实质修订与证据链重建包":
++        return False, "ACTIVE_DIR_NAME_MISMATCH"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R296 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -579,4 +579,6 @@
+     if state.get("active_dir_name") != "V10.4.5_真实实质修订与证据链重建包":
+         return False, "ACTIVE_DIR_NAME_MISMATCH"
++    if state.get("forbidden_old_formula_hits", 0) > 0:
++        return False, "LEGACY_ABS_DP_FORMULA_FOUND"
+     # V1045_STAGE_K_REPO_RULES_SLOT
+     return True, "OK"
+# === ROUND R297 (Stage K) ===
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -581,5 +581,6 @@
+     if state.get("forbidden_old_formula_hits", 0) > 0:
+         return False, "LEGACY_ABS_DP_FORMULA_FOUND"
+-    # V1045_STAGE_K_REPO_RULES_SLOT
++    if state.get("scan_coverage_ratio", 0.0) < 1.0:
++        return False, "SCAN_COVERAGE_INCOMPLETE"
+     return True, "OK"
+ 
+# === ROUND R298 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -9,4 +9,6 @@
+ def validate_integration_contract(state: dict) -> tuple[bool, str]:
+     """Production cross-module data-flow, anti-cancellation, sharding & hard-boundary validator."""
++    if not state.get("d07_hyd_coupled", True):
++        return False, "INT_D07_HYD_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R299 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -11,4 +11,6 @@
+     if not state.get("d07_hyd_coupled", True):
+         return False, "INT_D07_HYD_DESYNC"
++    if not state.get("hyd_cf36_coupled", True):
++        return False, "INT_HYD_CF36_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R300 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -13,4 +13,6 @@
+     if not state.get("hyd_cf36_coupled", True):
+         return False, "INT_HYD_CF36_DESYNC"
++    if not state.get("cf36_pathc_coupled", True):
++        return False, "INT_CF36_PATHC_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R301 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -15,4 +15,6 @@
+     if not state.get("cf36_pathc_coupled", True):
+         return False, "INT_CF36_PATHC_DESYNC"
++    if not state.get("pathc_reg_coupled", True):
++        return False, "INT_PATHC_REG_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R302 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -17,4 +17,6 @@
+     if not state.get("pathc_reg_coupled", True):
+         return False, "INT_PATHC_REG_DESYNC"
++    if not state.get("reg_gate_coupled", True):
++        return False, "INT_REG_GATE_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R303 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -19,4 +19,6 @@
+     if not state.get("reg_gate_coupled", True):
+         return False, "INT_REG_GATE_DESYNC"
++    if not state.get("gate_char_coupled", True):
++        return False, "INT_GATE_CHAR_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R304 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -21,4 +21,6 @@
+     if not state.get("gate_char_coupled", True):
+         return False, "INT_GATE_CHAR_DESYNC"
++    if not state.get("char_nar_coupled", True):
++        return False, "INT_CHAR_NAR_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R305 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -23,4 +23,6 @@
+     if not state.get("char_nar_coupled", True):
+         return False, "INT_CHAR_NAR_DESYNC"
++    if not state.get("cal_nar_coupled", True):
++        return False, "INT_CAL_NAR_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R306 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -25,4 +25,6 @@
+     if not state.get("cal_nar_coupled", True):
+         return False, "INT_CAL_NAR_DESYNC"
++    if not state.get("econ_cf35_coupled", True):
++        return False, "INT_ECON_CF35_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R307 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -27,4 +27,6 @@
+     if not state.get("econ_cf35_coupled", True):
+         return False, "INT_ECON_CF35_DESYNC"
++    if not state.get("geo_d07_coupled", True):
++        return False, "INT_GEO_D07_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R308 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -29,4 +29,6 @@
+     if not state.get("geo_d07_coupled", True):
+         return False, "INT_GEO_D07_DESYNC"
++    if not state.get("layer_prose_coupled", True):
++        return False, "INT_LAYER_PROSE_DESYNC"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R309 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -31,4 +31,6 @@
+     if not state.get("layer_prose_coupled", True):
+         return False, "INT_LAYER_PROSE_DESYNC"
++    if not state.get("all_324_no_cancel", True):
++        return False, "INT_ROUND_CANCELLED"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R310 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -33,4 +33,6 @@
+     if not state.get("all_324_no_cancel", True):
+         return False, "INT_ROUND_CANCELLED"
++    if not state.get("stage_order_valid", True):
++        return False, "INT_STAGE_ORDER_BROKEN"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R311 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -35,4 +35,6 @@
+     if not state.get("stage_order_valid", True):
+         return False, "INT_STAGE_ORDER_BROKEN"
++    if not state.get("zero_prod_hooks_ast", True):
++        return False, "INT_PROD_HOOKS_DETECTED"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R312 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -37,4 +37,6 @@
+     if not state.get("zero_prod_hooks_ast", True):
+         return False, "INT_PROD_HOOKS_DETECTED"
++    if not state.get("zero_post_main_ast", True):
++        return False, "INT_POST_MAIN_DEAD_CODE"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R313 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -39,4 +39,6 @@
+     if not state.get("zero_post_main_ast", True):
+         return False, "INT_POST_MAIN_DEAD_CODE"
++    if not state.get("subverifiers_all_zero", True):
++        return False, "INT_SUBVERIFIER_NONZERO"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R314 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -41,4 +41,6 @@
+     if not state.get("subverifiers_all_zero", True):
+         return False, "INT_SUBVERIFIER_NONZERO"
++    if state.get("max_file_size_bytes", 0) > 61440:
++        return False, "INT_GLOBAL_FILE_GT_60KB"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R315 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -43,4 +43,6 @@
+     if state.get("max_file_size_bytes", 0) > 61440:
+         return False, "INT_GLOBAL_FILE_GT_60KB"
++    if state.get("total_files", 0) >= 100:
++        return False, "INT_GLOBAL_FILES_GE_100"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R316 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -45,4 +45,6 @@
+     if state.get("total_files", 0) >= 100:
+         return False, "INT_GLOBAL_FILES_GE_100"
++    if not state.get("all_utf8_lf_nobom", True):
++        return False, "INT_ENCODING_VIOLATION"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R317 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -47,4 +47,6 @@
+     if not state.get("all_utf8_lf_nobom", True):
+         return False, "INT_ENCODING_VIOLATION"
++    if not state.get("all_shards_present", True):
++        return False, "INT_SHARD_MISSING"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R318 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -49,4 +49,6 @@
+     if not state.get("all_shards_present", True):
+         return False, "INT_SHARD_MISSING"
++    if not state.get("mcp_batches_le_50kb", True):
++        return False, "INT_MCP_BATCH_OVER_BUDGET"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R319 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -51,4 +51,6 @@
+     if not state.get("mcp_batches_le_50kb", True):
+         return False, "INT_MCP_BATCH_OVER_BUDGET"
++    if not state.get("expected_head_enforced", True):
++        return False, "INT_EXPECTED_HEAD_OPTIONAL"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R320 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -53,4 +53,6 @@
+     if not state.get("expected_head_enforced", True):
+         return False, "INT_EXPECTED_HEAD_OPTIONAL"
++    if not state.get("history_tree_readonly", True):
++        return False, "INT_HISTORY_MUTATED"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R321 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -55,4 +55,6 @@
+     if not state.get("history_tree_readonly", True):
+         return False, "INT_HISTORY_MUTATED"
++    if not state.get("author_25_blank_zero_checked", True):
++        return False, "INT_AUTHOR_DECISION_BREACH"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R322 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -57,4 +57,6 @@
+     if not state.get("author_25_blank_zero_checked", True):
+         return False, "INT_AUTHOR_DECISION_BREACH"
++    if not state.get("zhou_and_4h_locked", True):
++        return False, "INT_CHARACTER_BOUNDARY_BREACH"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R323 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -59,4 +59,6 @@
+     if not state.get("zhou_and_4h_locked", True):
+         return False, "INT_CHARACTER_BOUNDARY_BREACH"
++    if not state.get("outline_prose_unlocked", True):
++        return False, "INT_OUTLINE_PROSE_LOCKED"
+     # V1045_STAGE_L_RULES_SLOT
+     return True, "OK"
+# === ROUND R324 (Stage L) ===
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -61,5 +61,6 @@
+     if not state.get("outline_prose_unlocked", True):
+         return False, "INT_OUTLINE_PROSE_LOCKED"
+-    # V1045_STAGE_L_RULES_SLOT
++    if not state.get("summary_deterministic", True):
++        return False, "INT_SUMMARY_NON_DETERMINISTIC"
+     return True, "OK"
+ 

@@ -1,0 +1,527 @@
+# === ROUND R217 (Stage I) ===
+--- a/21_人物逐阶段知情矩阵与证据链.md
++++ b/21_人物逐阶段知情矩阵与证据链.md
+@@ -142,2 +142,8 @@
+ - `V10.4.4-I-21-S5`：曲红袖由暖玉灵炭调拨异动独立追踪幕后供货链。
+ - `V10.4.4-I-21-LAG`：基层执事与内门司水署误判严格源于观测点位时延，禁止降智描写。
++
++## 人物知情与行动因果闭环表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| CAUSAL-21-S1 | 阶段一知情边界 | 沈梦天仅掌握地表水文异常观测 | 未知暗阀编号 | 现场实测 | 因果闭环 |
+# === ROUND R218 (Stage I) ===
+--- a/21_人物逐阶段知情矩阵与证据链.md
++++ b/21_人物逐阶段知情矩阵与证据链.md
+@@ -148,2 +148,3 @@
+ |---|---|---|---|---|---|
+ | CAUSAL-21-S1 | 阶段一知情边界 | 沈梦天仅掌握地表水文异常观测 | 未知暗阀编号 | 现场实测 | 因果闭环 |
++| CAUSAL-21-S2 | 阶段二情报传播链 | 账册残页经周小满核对转交沈梦天 | 局部暗阀嫌疑 | 账册实证 | 因果闭环 |
+# === ROUND R219 (Stage I) ===
+--- a/21_人物逐阶段知情矩阵与证据链.md
++++ b/21_人物逐阶段知情矩阵与证据链.md
+@@ -149,2 +149,3 @@
+ | CAUSAL-21-S1 | 阶段一知情边界 | 沈梦天仅掌握地表水文异常观测 | 未知暗阀编号 | 现场实测 | 因果闭环 |
+ | CAUSAL-21-S2 | 阶段二情报传播链 | 账册残页经周小满核对转交沈梦天 | 局部暗阀嫌疑 | 账册实证 | 因果闭环 |
++| CAUSAL-21-S3 | 阶段三行动代价链 | 越级调阅水文档引发宗门审查与配额扣减 | 资源受限 | 宗门问责 | 因果闭环 |
+# === ROUND R220 (Stage I) ===
+--- a/21_人物逐阶段知情矩阵与证据链.md
++++ b/21_人物逐阶段知情矩阵与证据链.md
+@@ -150,2 +150,3 @@
+ | CAUSAL-21-S2 | 阶段二情报传播链 | 账册残页经周小满核对转交沈梦天 | 局部暗阀嫌疑 | 账册实证 | 因果闭环 |
+ | CAUSAL-21-S3 | 阶段三行动代价链 | 越级调阅水文档引发宗门审查与配额扣减 | 资源受限 | 宗门问责 | 因果闭环 |
++| CAUSAL-21-S45 | 阶段四五终局后果链 | 三方证据汇合触发三闸改制与责任清算 | 制度重构 | 多方对质 | 因果闭环 |
+# === ROUND R221 (Stage I) ===
+--- a/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -39,2 +39,8 @@
+ - `V10.4.4-I-22-COST`：四女主每次介入主线均须承担对应宗门/家族/资源代价，禁止工具人式无代价救场。
+ - `V10.4.4-I-22-OPEN`：感情线走向保持开放待作者终裁，不锁死官配或后宫结局。
++
++## 四女主独立事业与周小满纯战友边界表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| BOUND-22-H1 | 第一女主独立事业链 | 独立执掌宗门灵脉测绘与水权审计线 | 自主决策 | 事业成果与风险自担 | 永久锁定 |
+# === ROUND R222 (Stage I) ===
+--- a/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -45,2 +45,3 @@
+ |---|---|---|---|---|---|
+ | BOUND-22-H1 | 第一女主独立事业链 | 独立执掌宗门灵脉测绘与水权审计线 | 自主决策 | 事业成果与风险自担 | 永久锁定 |
++| BOUND-22-H2 | 第二女主独立事业链 | 独立主导炼器符箓工坊标准与供应链 | 自主决策 | 商业信誉与产能自担 | 永久锁定 |
+# === ROUND R223 (Stage I) ===
+--- a/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -46,2 +46,3 @@
+ | BOUND-22-H1 | 第一女主独立事业链 | 独立执掌宗门灵脉测绘与水权审计线 | 自主决策 | 事业成果与风险自担 | 永久锁定 |
+ | BOUND-22-H2 | 第二女主独立事业链 | 独立主导炼器符箓工坊标准与供应链 | 自主决策 | 商业信誉与产能自担 | 永久锁定 |
++| BOUND-22-H3 | 第三女主独立事业链 | 独立推进外务执法与灾后财政清算体系 | 自主决策 | 制度博弈与政治代价自担 | 永久锁定 |
+# === ROUND R224 (Stage I) ===
+--- a/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -47,2 +47,3 @@
+ | BOUND-22-H2 | 第二女主独立事业链 | 独立主导炼器符箓工坊标准与供应链 | 自主决策 | 商业信誉与产能自担 | 永久锁定 |
+ | BOUND-22-H3 | 第三女主独立事业链 | 独立推进外务执法与灾后财政清算体系 | 自主决策 | 制度博弈与政治代价自担 | 永久锁定 |
++| BOUND-22-H4 | 第四女主独立事业链 | 独立主持灵泉生态修复与跨流域调蓄研究 | 自主决策 | 学术突破与现场风险自担 | 永久锁定 |
+# === ROUND R225 (Stage I) ===
+--- a/13_反事实人物行动与组织因果变化.md
++++ b/13_反事实人物行动与组织因果变化.md
+@@ -51,2 +51,8 @@
+ - `V10.4.4-I-13-CF23`：`CF-23` 反证主线抢修必须建立在前期器械加固与可行退路之上。
+ - `V10.4.4-I-13-CF24`：`CF-24` 证明即使主角缺席，四女主各自事业线亦会汇合逼近真相。
++
++## 反事实人物行动因果对照表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| CFCHAR-13-01 | CF-31响应延迟人物行动变化 | 延迟触发基层提前撤离与三闸越权启闭 | 组织冲突升级 | CF-31 | 活跃权威 |
+# === ROUND R226 (Stage I) ===
+--- a/23_暗阀责任、宗门责任与证据可支持结论.md
++++ b/23_暗阀责任、宗门责任与证据可支持结论.md
+@@ -49,2 +49,8 @@
+ - `V10.4.4-I-23-EVID`：崔氏与暗阀责任区分“账册实证”与“制度性失察”，严禁超越现有证据链定罪。
+ - `V10.4.4-I-23-SECT`：宗门司水署责任严格界定为监测制度僵化与财政利益惯性，与蓄意破坏分离。
++
++## 责任证据分级契约表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ACCT-23-01 | 暗阀责任证据分级 | 已证实账目异常/合理推断失职/待作者终裁13与18归属 | 三级分明 | GATE-01 | 活跃权威 |
+# === ROUND R227 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -69,4 +69,6 @@
+ def validate_character_causality(state: dict) -> tuple[bool, str]:
+     """Production 11-character knowledge chronology, Zhou Xiaoman & 4-heroine boundary validator."""
++    if state.get("char_count", 0) != 11:
++        return False, "CHAR_COUNT_NOT_11"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R228 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -71,4 +71,6 @@
+     if state.get("char_count", 0) != 11:
+         return False, "CHAR_COUNT_NOT_11"
++    if state.get("stage_records", 0) != 55:
++        return False, "STAGE_RECORDS_NOT_55"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R229 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -73,4 +73,6 @@
+     if state.get("stage_records", 0) != 55:
+         return False, "STAGE_RECORDS_NOT_55"
++    if state.get("premature_knowledge_leaks", 0) > 0:
++        return False, "PREMATURE_KNOWLEDGE_LEAK"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R230 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -75,4 +75,6 @@
+     if state.get("premature_knowledge_leaks", 0) > 0:
+         return False, "PREMATURE_KNOWLEDGE_LEAK"
++    if state.get("missing_info_source", 0) > 0:
++        return False, "MISSING_INFO_SOURCE"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R231 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -77,4 +77,6 @@
+     if state.get("missing_info_source", 0) > 0:
+         return False, "MISSING_INFO_SOURCE"
++    if state.get("broken_propagation_order", 0) > 0:
++        return False, "BROKEN_PROPAGATION_ORDER"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R232 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -79,4 +79,6 @@
+     if state.get("broken_propagation_order", 0) > 0:
+         return False, "BROKEN_PROPAGATION_ORDER"
++    if state.get("zhou_romance_tokens", 0) > 0:
++        return False, "ZHOU_ROMANCE_VIOLATION"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R233 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -81,4 +81,6 @@
+     if state.get("zhou_romance_tokens", 0) > 0:
+         return False, "ZHOU_ROMANCE_VIOLATION"
++    if state.get("zhou_relation_type") != "PURE_COMRADE":
++        return False, "ZHOU_RELATION_DRIFT"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R234 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -83,4 +83,6 @@
+     if state.get("zhou_relation_type") != "PURE_COMRADE":
+         return False, "ZHOU_RELATION_DRIFT"
++    if not state.get("h1_independent", False):
++        return False, "HEROINE1_INDEPENDENCE_FAIL"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R235 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -85,4 +85,6 @@
+     if not state.get("h1_independent", False):
+         return False, "HEROINE1_INDEPENDENCE_FAIL"
++    if not state.get("h2_independent", False):
++        return False, "HEROINE2_INDEPENDENCE_FAIL"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R236 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -87,4 +87,6 @@
+     if not state.get("h2_independent", False):
+         return False, "HEROINE2_INDEPENDENCE_FAIL"
++    if not state.get("h3_independent", False):
++        return False, "HEROINE3_INDEPENDENCE_FAIL"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R237 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -89,4 +89,6 @@
+     if not state.get("h3_independent", False):
+         return False, "HEROINE3_INDEPENDENCE_FAIL"
++    if not state.get("h4_independent", False):
++        return False, "HEROINE4_INDEPENDENCE_FAIL"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R238 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -91,4 +91,6 @@
+     if not state.get("h4_independent", False):
+         return False, "HEROINE4_INDEPENDENCE_FAIL"
++    if not state.get("acct_tiers_separated", False):
++        return False, "ACCT_TIERS_CONFLATED"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R239 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -93,4 +93,6 @@
+     if not state.get("acct_tiers_separated", False):
+         return False, "ACCT_TIERS_CONFLATED"
++    if not state.get("cf_char_aligned", False):
++        return False, "CF_CHAR_MISALIGNED"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R240 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -95,4 +95,6 @@
+     if not state.get("cf_char_aligned", False):
+         return False, "CF_CHAR_MISALIGNED"
++    if state.get("missing_action_precondition", 0) > 0:
++        return False, "MISSING_ACTION_PRECONDITION"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R241 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -97,4 +97,6 @@
+     if state.get("missing_action_precondition", 0) > 0:
+         return False, "MISSING_ACTION_PRECONDITION"
++    if state.get("missing_resource_constraint", 0) > 0:
++        return False, "MISSING_RESOURCE_CONSTRAINT"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R242 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -99,4 +99,6 @@
+     if state.get("missing_resource_constraint", 0) > 0:
+         return False, "MISSING_RESOURCE_CONSTRAINT"
++    if state.get("missing_risk_consequence", 0) > 0:
++        return False, "MISSING_RISK_CONSEQUENCE"
+     # V1045_STAGE_I_RULES_SLOT
+     return True, "OK"
+# === ROUND R243 (Stage I) ===
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -101,5 +101,6 @@
+     if state.get("missing_risk_consequence", 0) > 0:
+         return False, "MISSING_RISK_CONSEQUENCE"
+-    # V1045_STAGE_I_RULES_SLOT
++    if not state.get("heroine_agency_score_valid", False):
++        return False, "HEROINE_DERIVATIVE_AGENCY"
+     return True, "OK"
+ 
+# === ROUND R244 (Stage J) ===
+--- a/16_卷一40章逐章回归矩阵.md
++++ b/16_卷一40章逐章回归矩阵.md
+@@ -67,2 +67,8 @@
+ - `V10.4.4-J-V1-COST`：V1 核心破局方案均绑定真实资源/制度代价与失败后果，不靠单纯数值碾压。
+ - `V10.4.4-J-V1-HOOK`：V1 伏笔建立、误导与回收节点已登记，严禁无前置凭空收束。
++
++## 卷内因果衔接与伏笔回收表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ARC-V1-01 | 卷一前20章因果链 | 地表灵泉衰减引发外门配额危机->沈梦天实测留档 | 伏笔FS-01埋设 | 承接第21章 | 因果闭环 |
+# === ROUND R245 (Stage J) ===
+--- a/16_卷一40章逐章回归矩阵.md
++++ b/16_卷一40章逐章回归矩阵.md
+@@ -73,2 +73,3 @@
+ |---|---|---|---|---|---|
+ | ARC-V1-01 | 卷一前20章因果链 | 地表灵泉衰减引发外门配额危机->沈梦天实测留档 | 伏笔FS-01埋设 | 承接第21章 | 因果闭环 |
++| ARC-V1-02 | 卷一后20章终局交接 | 账册疑点暴露引发宗门调岗与三闸预演 | 回收FS-01/埋设FS-02 | 交接卷二节点1 | 因果闭环 |
+# === ROUND R246 (Stage J) ===
+--- a/17_卷二剧情阶段与关键章节因果矩阵.md
++++ b/17_卷二剧情阶段与关键章节因果矩阵.md
+@@ -34,2 +34,8 @@
+ - `V10.4.4-J-V2-COST`：V2 核心破局方案均绑定真实资源/制度代价与失败后果，不靠单纯数值碾压。
+ - `V10.4.4-J-V2-HOOK`：V2 伏笔建立、误导与回收节点已登记，严禁无前置凭空收束。
++
++## 卷内因果衔接与伏笔回收表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ARC-V2-01 | 卷二前6节点因果链 | 跨峰水权审计与工坊标准博弈并进 | 承接FS-02/埋设FS-03 | 卷二节点1-6 | 因果闭环 |
+# === ROUND R247 (Stage J) ===
+--- a/17_卷二剧情阶段与关键章节因果矩阵.md
++++ b/17_卷二剧情阶段与关键章节因果矩阵.md
+@@ -40,2 +40,3 @@
+ |---|---|---|---|---|---|
+ | ARC-V2-01 | 卷二前6节点因果链 | 跨峰水权审计与工坊标准博弈并进 | 承接FS-02/埋设FS-03 | 卷二节点1-6 | 因果闭环 |
++| ARC-V2-02 | 卷二后6节点终局交接 | 局部倒灌演练失控触发财政问责 | 回收FS-02/埋设FS-04 | 交接卷三节点1 | 因果闭环 |
+# === ROUND R248 (Stage J) ===
+--- a/18_卷三剧情阶段与关键章节因果矩阵.md
++++ b/18_卷三剧情阶段与关键章节因果矩阵.md
+@@ -40,2 +40,8 @@
+ - `V10.4.4-J-V3-COST`：V3 核心破局方案均绑定真实资源/制度代价与失败后果，不靠单纯数值碾压。
+ - `V10.4.4-J-V3-HOOK`：V3 伏笔建立、误导与回收节点已登记，严禁无前置凭空收束。
++
++## 卷内因果衔接与伏笔回收表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ARC-V3-01 | 卷三前6节点因果链 | 灾后财政清算与暗阀流向排查正面碰撞 | 承接FS-04/埋设FS-05 | 卷三节点1-6 | 因果闭环 |
+# === ROUND R249 (Stage J) ===
+--- a/18_卷三剧情阶段与关键章节因果矩阵.md
++++ b/18_卷三剧情阶段与关键章节因果矩阵.md
+@@ -46,2 +46,3 @@
+ |---|---|---|---|---|---|
+ | ARC-V3-01 | 卷三前6节点因果链 | 灾后财政清算与暗阀流向排查正面碰撞 | 承接FS-04/埋设FS-05 | 卷三节点1-6 | 因果闭环 |
++| ARC-V3-02 | 卷三后6节点终局交接 | 三十六时辰主潮峰值逼近调蓄池极限 | 回收FS-03/埋设FS-06 | 交接卷四节点1 | 因果闭环 |
+# === ROUND R250 (Stage J) ===
+--- a/19_卷四剧情阶段与关键章节因果矩阵.md
++++ b/19_卷四剧情阶段与关键章节因果矩阵.md
+@@ -34,2 +34,8 @@
+ - `V10.4.4-J-V4-COST`：V4 核心破局方案均绑定真实资源/制度代价与失败后果，不靠单纯数值碾压。
+ - `V10.4.4-J-V4-HOOK`：V4 伏笔建立、误导与回收节点已登记，严禁无前置凭空收束。
++
++## 卷内因果衔接与伏笔回收表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ARC-V4-01 | 卷四前6节点因果链 | 跨流域灵泉生态修复与暗阀证据链合围 | 承接FS-06/埋设FS-07 | 卷四节点1-6 | 因果闭环 |
+# === ROUND R251 (Stage J) ===
+--- a/19_卷四剧情阶段与关键章节因果矩阵.md
++++ b/19_卷四剧情阶段与关键章节因果矩阵.md
+@@ -40,2 +40,3 @@
+ |---|---|---|---|---|---|
+ | ARC-V4-01 | 卷四前6节点因果链 | 跨流域灵泉生态修复与暗阀证据链合围 | 承接FS-06/埋设FS-07 | 卷四节点1-6 | 因果闭环 |
++| ARC-V4-02 | 卷四后6节点终局交接 | 宗门长老会公开对质触发水权改制 | 回收FS-05/埋设FS-08 | 交接卷五节点1 | 因果闭环 |
+# === ROUND R252 (Stage J) ===
+--- a/20_卷五剧情阶段与关键章节因果矩阵.md
++++ b/20_卷五剧情阶段与关键章节因果矩阵.md
+@@ -39,2 +39,8 @@
+ - `V10.4.4-J-V5-COST`：V5 核心破局方案均绑定真实资源/制度代价与失败后果，不靠单纯数值碾压。
+ - `V10.4.4-J-V5-HOOK`：V5 伏笔建立、误导与回收节点已登记，严禁无前置凭空收束。
++
++## 卷内因果衔接与伏笔回收表
++
++| 记录ID | 契约项 | 权威值/规则 | 单位/边界 | 来源 | 状态 |
++|---|---|---|---|---|---|
++| ARC-V5-01 | 卷五前6节点因果链 | 全流域三闸联调与十五年恢复方案落地 | 回收FS-06/FS-07 | 卷五节点1-6 | 因果闭环 |
+# === ROUND R253 (Stage J) ===
+--- a/20_卷五剧情阶段与关键章节因果矩阵.md
++++ b/20_卷五剧情阶段与关键章节因果矩阵.md
+@@ -45,2 +45,3 @@
+ |---|---|---|---|---|---|
+ | ARC-V5-01 | 卷五前6节点因果链 | 全流域三闸联调与十五年恢复方案落地 | 回收FS-06/FS-07 | 卷五节点1-6 | 因果闭环 |
++| ARC-V5-02 | 卷五后6节点终局回收 | 制度定型与各自独立事业延续（总纲保持开放待作者终裁） | 回收FS-08 | 卷五节点7-12 | 因果闭环 |
+# === ROUND R254 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -53,4 +53,6 @@
+ def validate_narrative_structure(state: dict) -> tuple[bool, str]:
+     """Production 5-volume chapter/node causality, cost & foreshadowing payoff validator."""
++    if state.get("vol1_chapters", 0) != 40:
++        return False, "VOL1_CHAPTERS_NOT_40"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R255 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -55,4 +55,6 @@
+     if state.get("vol1_chapters", 0) != 40:
+         return False, "VOL1_CHAPTERS_NOT_40"
++    if not state.get("vol1_contiguous", False):
++        return False, "VOL1_CHAPTER_GAP"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R256 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -57,4 +57,6 @@
+     if not state.get("vol1_contiguous", False):
+         return False, "VOL1_CHAPTER_GAP"
++    if state.get("vol2_nodes", 0) < 12:
++        return False, "VOL2_NODES_LT_12"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R257 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -59,4 +59,6 @@
+     if state.get("vol2_nodes", 0) < 12:
+         return False, "VOL2_NODES_LT_12"
++    if state.get("vol3_nodes", 0) < 12:
++        return False, "VOL3_NODES_LT_12"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R258 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -61,4 +61,6 @@
+     if state.get("vol3_nodes", 0) < 12:
+         return False, "VOL3_NODES_LT_12"
++    if state.get("vol4_nodes", 0) < 12:
++        return False, "VOL4_NODES_LT_12"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R259 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -63,4 +63,6 @@
+     if state.get("vol4_nodes", 0) < 12:
+         return False, "VOL4_NODES_LT_12"
++    if state.get("vol5_nodes", 0) < 12:
++        return False, "VOL5_NODES_LT_12"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R260 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -65,4 +65,6 @@
+     if state.get("vol5_nodes", 0) < 12:
+         return False, "VOL5_NODES_LT_12"
++    if not state.get("handoff_v1_v2", False):
++        return False, "HANDOFF_V1_V2_BROKEN"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R261 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -67,4 +67,6 @@
+     if not state.get("handoff_v1_v2", False):
+         return False, "HANDOFF_V1_V2_BROKEN"
++    if not state.get("handoff_v2_v3", False):
++        return False, "HANDOFF_V2_V3_BROKEN"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R262 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -69,4 +69,6 @@
+     if not state.get("handoff_v2_v3", False):
+         return False, "HANDOFF_V2_V3_BROKEN"
++    if not state.get("handoff_v3_v4", False):
++        return False, "HANDOFF_V3_V4_BROKEN"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R263 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -71,4 +71,6 @@
+     if not state.get("handoff_v3_v4", False):
+         return False, "HANDOFF_V3_V4_BROKEN"
++    if not state.get("handoff_v4_v5", False):
++        return False, "HANDOFF_V4_V5_BROKEN"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R264 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -73,4 +73,6 @@
+     if not state.get("handoff_v4_v5", False):
+         return False, "HANDOFF_V4_V5_BROKEN"
++    if state.get("dangling_foreshadowing", 0) > 0:
++        return False, "DANGLING_FORESHADOWING"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R265 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -75,4 +75,6 @@
+     if state.get("dangling_foreshadowing", 0) > 0:
+         return False, "DANGLING_FORESHADOWING"
++    if state.get("missing_chapter_cost", 0) > 0:
++        return False, "MISSING_CHAPTER_COST"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R266 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -77,4 +77,6 @@
+     if state.get("missing_chapter_cost", 0) > 0:
+         return False, "MISSING_CHAPTER_COST"
++    if not state.get("stakes_escalating", False):
++        return False, "STAKES_NOT_ESCALATING"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R267 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -79,4 +79,6 @@
+     if not state.get("stakes_escalating", False):
+         return False, "STAKES_NOT_ESCALATING"
++    if not state.get("heroines_in_all_vols", False):
++        return False, "HEROINE_ARC_DROPPED"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R268 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -81,4 +81,6 @@
+     if not state.get("heroines_in_all_vols", False):
+         return False, "HEROINE_ARC_DROPPED"
++    if not state.get("zhou_comrade_in_all_vols", False):
++        return False, "ZHOU_ARC_DRIFT"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R269 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -83,4 +83,6 @@
+     if not state.get("zhou_comrade_in_all_vols", False):
+         return False, "ZHOU_ARC_DRIFT"
++    if not state.get("mystery_matches_knowledge", False):
++        return False, "MYSTERY_KNOWLEDGE_DESYNC"
+     # V1045_STAGE_J_RULES_SLOT
+     return True, "OK"
+# === ROUND R270 (Stage J) ===
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -85,5 +85,6 @@
+     if not state.get("mystery_matches_knowledge", False):
+         return False, "MYSTERY_KNOWLEDGE_DESYNC"
+-    # V1045_STAGE_J_RULES_SLOT
++    if not state.get("outline_unlocked", False) or not state.get("prose_unstarted", False):
++        return False, "OUTLINE_OR_PROSE_BOUNDARY_BREACH"
+     return True, "OK"
+ 

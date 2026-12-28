@@ -1,0 +1,13 @@
+{
+  "version": "V10.4.7",
+  "scheme": "two_layer_root_digest_100pct_ordinary_coverage",
+  "ordinary_file_count": 97,
+  "self_manifest_file_count": 3,
+  "total_package_files": 100,
+  "v1047_file_manifest_bytes": 28433,
+  "v1047_file_manifest_sha256": "cc08a9ad160ed021b6e1903efff7c510f3ff7ddf6e48f8398b6bfa96fee39722",
+  "v1047_file_manifest_blob_sha1": "e2c81cc5a524878c68d4642b3b76ee7f57af8192",
+  "v1047_git_tree_manifest_bytes": 8865,
+  "v1047_git_tree_manifest_sha256": "2b63fe9c8e2408ca3f8faed7409f8a7dfcbdc4287026c5f6bae079e3a9b12a45",
+  "v1047_git_tree_manifest_blob_sha1": "abdb8b12161ffa0567730fcffa8edec33a12b728"
+}

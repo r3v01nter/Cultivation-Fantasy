@@ -1,0 +1,516 @@
+# ROUND R271 | STAGE K | K01_SYNODIC_BOUNDARY_DISCLOSED | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -171,4 +171,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if not require_bool(state, 'mean_synodic_disclosed'): return False, 'CW_SYN'
+     return True, "OK"
+ 
+
+# ROUND R272 | STAGE K | K02_ZISHI_2300_DAY_BOUNDARY | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -172,4 +172,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if not require_bool(state, 'mean_synodic_disclosed'): return False, 'CW_SYN'
++    if require_int(state, 'day_rollover_hour') != 23: return False, 'CW_ZISHI'
+     return True, "OK"
+ 
+
+# ROUND R273 | STAGE K | K03_AGE_11_CHARS_4_NODES | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -173,4 +173,5 @@
+     if not require_bool(state, 'mean_synodic_disclosed'): return False, 'CW_SYN'
+     if require_int(state, 'day_rollover_hour') != 23: return False, 'CW_ZISHI'
++    if require_int(state, 'age_chars_verified') != 11: return False, 'CW_AGE11'
+     return True, "OK"
+ 
+
+# ROUND R274 | STAGE K | K04_GANZHI_108Y_10NODES | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -174,4 +174,5 @@
+     if require_int(state, 'day_rollover_hour') != 23: return False, 'CW_ZISHI'
+     if require_int(state, 'age_chars_verified') != 11: return False, 'CW_AGE11'
++    if require_int(state, 'ganzhi_nodes_verified') != 10: return False, 'CW_GZ10'
+     return True, "OK"
+ 
+
+# ROUND R275 | STAGE K | K05_SHEN_ROUTES_R123_OPEN | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -175,4 +175,5 @@
+     if require_int(state, 'age_chars_verified') != 11: return False, 'CW_AGE11'
+     if require_int(state, 'ganzhi_nodes_verified') != 10: return False, 'CW_GZ10'
++    if require_int(state, 'shen_birth_routes_open') != 3: return False, 'CW_SHEN'
+     return True, "OK"
+ 
+
+# ROUND R276 | STAGE K | K06_WEN_ROUTES_2_OPEN | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -176,4 +176,5 @@
+     if require_int(state, 'ganzhi_nodes_verified') != 10: return False, 'CW_GZ10'
+     if require_int(state, 'shen_birth_routes_open') != 3: return False, 'CW_SHEN'
++    if require_int(state, 'wen_birth_routes_open') != 2: return False, 'CW_WEN'
+     return True, "OK"
+ 
+
+# ROUND R277 | STAGE K | K07_LUWEN_ROUTES_2_OPEN | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -177,4 +177,5 @@
+     if require_int(state, 'shen_birth_routes_open') != 3: return False, 'CW_SHEN'
+     if require_int(state, 'wen_birth_routes_open') != 2: return False, 'CW_WEN'
++    if require_int(state, 'luwen_birth_routes_open') != 2: return False, 'CW_LU'
+     return True, "OK"
+ 
+
+# ROUND R278 | STAGE K | K08_LAOSHI_NODE6_AGE18 | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -178,4 +178,5 @@
+     if require_int(state, 'wen_birth_routes_open') != 2: return False, 'CW_WEN'
+     if require_int(state, 'luwen_birth_routes_open') != 2: return False, 'CW_LU'
++    if require_int(state, 'laoshi_node6_age') != 18: return False, 'CW_LS18'
+     return True, "OK"
+ 
+
+# ROUND R279 | STAGE K | K09_METONIC_19Y7L_DIFF | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -179,4 +179,5 @@
+     if require_int(state, 'luwen_birth_routes_open') != 2: return False, 'CW_LU'
+     if require_int(state, 'laoshi_node6_age') != 18: return False, 'CW_LS18'
++    if require_finite_float(state, 'metonic_diff_days') >= 0.2: return False, 'CW_MET'
+     return True, "OK"
+ 
+
+# ROUND R280 | STAGE K | K10_CURRENCY_ECON_OPEN | scripts/calendar_age_audit.py
+--- a/scripts/calendar_age_audit.py
++++ b/scripts/calendar_age_audit.py
+@@ -180,4 +180,5 @@
+     if require_int(state, 'laoshi_node6_age') != 18: return False, 'CW_LS18'
+     if require_finite_float(state, 'metonic_diff_days') >= 0.2: return False, 'CW_MET'
++    if not require_bool(state, 'currency_candidates_open'): return False, 'CW_CURR'
+     return True, "OK"
+ 
+
+# ROUND R281 | STAGE K | K11_ACTIVE_CONFLICTS_0 | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -805,4 +805,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'active_conflicts_count') != 0: return False, 'RS_CONF0'
+     return True, "OK"
+ 
+
+# ROUND R282 | STAGE K | K12_AST_ATTACKS_12 | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -806,4 +806,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'active_conflicts_count') != 0: return False, 'RS_CONF0'
++    if require_int(state, 'ast_attacks_caught') < 12: return False, 'RS_AST12'
+     return True, "OK"
+ 
+
+# ROUND R283 | STAGE K | K13_DYNAMIC_CAUGHT_1 | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -807,4 +807,5 @@
+     if require_int(state, 'active_conflicts_count') != 0: return False, 'RS_CONF0'
+     if require_int(state, 'ast_attacks_caught') < 12: return False, 'RS_AST12'
++    if require_int(state, 'dynamic_caught') < 1: return False, 'RS_DYN1'
+     return True, "OK"
+ 
+
+# ROUND R284 | STAGE K | K14_DUNDER_CAUGHT_1 | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -808,4 +808,5 @@
+     if require_int(state, 'ast_attacks_caught') < 12: return False, 'RS_AST12'
+     if require_int(state, 'dynamic_caught') < 1: return False, 'RS_DYN1'
++    if require_int(state, 'dunder_caught') < 1: return False, 'RS_DUN1'
+     return True, "OK"
+ 
+
+# ROUND R285 | STAGE K | K15_UNICODE_MD_CAUGHT_1 | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -809,4 +809,5 @@
+     if require_int(state, 'dynamic_caught') < 1: return False, 'RS_DYN1'
+     if require_int(state, 'dunder_caught') < 1: return False, 'RS_DUN1'
++    if require_int(state, 'unicode_md_caught') < 1: return False, 'RS_UNI1'
+     return True, "OK"
+ 
+
+# ROUND R286 | STAGE K | K16_HIST_DIR_READONLY | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -810,4 +810,5 @@
+     if require_int(state, 'dunder_caught') < 1: return False, 'RS_DUN1'
+     if require_int(state, 'unicode_md_caught') < 1: return False, 'RS_UNI1'
++    if not require_bool(state, 'historical_dirs_read_only'): return False, 'RS_HIST'
+     return True, "OK"
+ 
+
+# ROUND R287 | STAGE K | K17_VERSION_CONST_UNIFIED | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -811,4 +811,5 @@
+     if require_int(state, 'unicode_md_caught') < 1: return False, 'RS_UNI1'
+     if not require_bool(state, 'historical_dirs_read_only'): return False, 'RS_HIST'
++    if require_str(state, 'active_version') != 'V10.4.6': return False, 'RS_VER'
+     return True, "OK"
+ 
+
+# ROUND R288 | STAGE K | K18_TREE_ENUM_LIVE | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -812,4 +812,5 @@
+     if not require_bool(state, 'historical_dirs_read_only'): return False, 'RS_HIST'
+     if require_str(state, 'active_version') != 'V10.4.6': return False, 'RS_VER'
++    if not require_bool(state, 'scanned_from_live_tree'): return False, 'RS_TREE'
+     return True, "OK"
+ 
+
+# ROUND R289 | STAGE K | K19_NO_SELF_CLAIM_ONLY | scripts/repo_consistency_scanner.py
+--- a/scripts/repo_consistency_scanner.py
++++ b/scripts/repo_consistency_scanner.py
+@@ -813,4 +813,5 @@
+     if require_str(state, 'active_version') != 'V10.4.6': return False, 'RS_VER'
+     if not require_bool(state, 'scanned_from_live_tree'): return False, 'RS_TREE'
++    if require_bool(state, 'relies_on_self_claim_only'): return False, 'RS_NOSELF'
+     return True, "OK"
+ 
+
+# ROUND R290 | STAGE K | K20_MD_SYNODIC | docs/24_历法年龄货币与全局时间连续性回归.md
+--- a/docs/24_历法年龄货币与全局时间连续性回归.md
++++ b/docs/24_历法年龄货币与全局时间连续性回归.md
+@@ -39,2 +39,8 @@
+ | WORLD-24-AGE | 沈梦天年龄与干支历法算术 | 年龄增量严格等于纪年增量（历法分支待作者终裁） | 年/干支 | CAL-AUD | 活跃权威 |
+ | WORLD-24-CUR | 灵石与银钱双币模型属性 | 双币折算仅作研究假设待作者终裁 | 灵石/两 | CF-35 | 研究假设 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-K20 | 平均朔望周期算术边界声明 | 29.530588日非真实星历定朔 | 历法界 | 精度边界 |
+
+# ROUND R291 | STAGE K | K21_MD_ZISHI23 | docs/24_历法年龄货币与全局时间连续性回归.md
+--- a/docs/24_历法年龄货币与全局时间连续性回归.md
++++ b/docs/24_历法年龄货币与全局时间连续性回归.md
+@@ -45,2 +45,3 @@
+ |---|---|---|---|---|
+ | V1046-K20 | 平均朔望周期算术边界声明 | 29.530588日非真实星历定朔 | 历法界 | 精度边界 |
++| V1046-K21 | 子时初23:00日界切换 | 统一23:00跨日口径 | 历法 | 时间连续 |
+
+# ROUND R292 | STAGE K | K22_MD_BIRTH_OPEN | docs/24_历法年龄货币与全局时间连续性回归.md
+--- a/docs/24_历法年龄货币与全局时间连续性回归.md
++++ b/docs/24_历法年龄货币与全局时间连续性回归.md
+@@ -46,2 +46,3 @@
+ | V1046-K20 | 平均朔望周期算术边界声明 | 29.530588日非真实星历定朔 | 历法界 | 精度边界 |
+ | V1046-K21 | 子时初23:00日界切换 | 统一23:00跨日口径 | 历法 | 时间连续 |
++| V1046-K22 | 待裁决出生路线并列 | 沈R1-3/温2线/陆2线全开放 | 分支 | 待作者终裁 |
+
+# ROUND R293 | STAGE K | K23_MD_GANZHI108 | docs/24_历法年龄货币与全局时间连续性回归.md
+--- a/docs/24_历法年龄货币与全局时间连续性回归.md
++++ b/docs/24_历法年龄货币与全局时间连续性回归.md
+@@ -47,2 +47,3 @@
+ | V1046-K21 | 子时初23:00日界切换 | 统一23:00跨日口径 | 历法 | 时间连续 |
+ | V1046-K22 | 待裁决出生路线并列 | 沈R1-3/温2线/陆2线全开放 | 分支 | 待作者终裁 |
++| V1046-K23 | 108年十节点干支序列 | 壬寅至庚寅十节点无断层 | 干支 | 时间连续 |
+
+# ROUND R294 | STAGE K | K24_MD_ECO_CONT | docs/14_全卷地理生态与资源系统回归.md
+--- a/docs/14_全卷地理生态与资源系统回归.md
++++ b/docs/14_全卷地理生态与资源系统回归.md
+@@ -42,2 +42,8 @@
+ | WORLD-14-GEO | 流域高程与三闸空间序 | 灵泉源头>一闸>二闸>三闸>调蓄池单调递减 | 里/时辰 | GEO-14 | 活跃权威 |
+ | WORLD-14-ECO | 流域生态承载与储层封顶联动 | 生态承载上限与D-07线性边界600.0万方一致 | 600.0万方 | D07-CAP | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-K24 | 断河谷生态与药田恢复连续性 | 谷沉与浅层热恢复因果一致 | 生态 | 研究假设 |
+
+# ROUND R295 | STAGE K | K25_MD_WATER_RIGHT | docs/15_宗门制度、水权、经济与灾后财政回归.md
+--- a/docs/15_宗门制度、水权、经济与灾后财政回归.md
++++ b/docs/15_宗门制度、水权、经济与灾后财政回归.md
+@@ -47,2 +47,8 @@
+ | WORLD-15-TAX | 宗门水权配额与税赋守恒 | 合法抽采配额+调蓄预留<=流域年可分配总量 | 万方/年 | ECON-15 | 活跃权威 |
+ | WORLD-15-FIS | 灾后财政拨付跨度约束 | 灾后专项财政周期与0-15年水文恢复模型同步 | 15年 | D07-REC | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-K25 | 宗门限采60万方水权约束 | 灾后限采制度与财政张力 | 制度 | 模型约束 |
+
+# ROUND R296 | STAGE K | K26_MD_CURR_OPEN | docs/15_宗门制度、水权、经济与灾后财政回归.md
+--- a/docs/15_宗门制度、水权、经济与灾后财政回归.md
++++ b/docs/15_宗门制度、水权、经济与灾后财政回归.md
+@@ -53,2 +53,3 @@
+ |---|---|---|---|---|
+ | V1046-K25 | 宗门限采60万方水权约束 | 灾后限采制度与财政张力 | 制度 | 模型约束 |
++| V1046-K26 | 跨币折损与双币溢价候选 | CF-35 13.33%属研究候选 | 经济 | 待作者终裁 |
+
+# ROUND R297 | STAGE K | K27_MD_PROVENANCE | docs/01_历史资料来源图谱与缺失材料登记.md
+--- a/docs/01_历史资料来源图谱与缺失材料登记.md
++++ b/docs/01_历史资料来源图谱与缺失材料登记.md
+@@ -52,2 +52,8 @@
+ - 当前验收版本：`V10.4.1`；唯一入口：`scripts/verify_package_manifest.py`。
+ - 历史版本 `V10.4.0`（`4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8`）仅作为只读继承基线，不得混入当前版本逻辑。
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-K27 | 历史来源与研究假设分层 | 区分作者原意/研究假设/已裁决 | 溯源 | 治理红线 |
+
+# ROUND R298 | STAGE L | L01_MAX_FILE_60KB | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -11,3 +11,4 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'max_file_bytes') > 61440: return False, 'IG_MAX_60KB'
+     return True, "OK"
+
+# ROUND R299 | STAGE L | L02_D07_PRIMARY_PASS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -12,3 +12,4 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'max_file_bytes') > 61440: return False, 'IG_MAX_60KB'
++    if not require_bool(state, 'd07_primary_passed'): return False, 'IG_D07_A'
+     return True, "OK"
+
+# ROUND R300 | STAGE L | L03_D07_PATHB_PASS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -13,3 +13,4 @@
+     if require_int(state, 'max_file_bytes') > 61440: return False, 'IG_MAX_60KB'
+     if not require_bool(state, 'd07_primary_passed'): return False, 'IG_D07_A'
++    if not require_bool(state, 'd07_pathb_passed'): return False, 'IG_D07_B'
+     return True, "OK"
+
+# ROUND R301 | STAGE L | L04_PATHA_B_PARITY_ERR | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -14,3 +14,4 @@
+     if not require_bool(state, 'd07_primary_passed'): return False, 'IG_D07_A'
+     if not require_bool(state, 'd07_pathb_passed'): return False, 'IG_D07_B'
++    if require_finite_float(state, 'path_ab_max_err') >= 1e-9: return False, 'IG_AB_ERR'
+     return True, "OK"
+
+# ROUND R302 | STAGE L | L05_HYDRO36H_PASS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -15,3 +15,4 @@
+     if not require_bool(state, 'd07_pathb_passed'): return False, 'IG_D07_B'
+     if require_finite_float(state, 'path_ab_max_err') >= 1e-9: return False, 'IG_AB_ERR'
++    if not require_bool(state, 'hydrology_36h_passed'): return False, 'IG_HYDRO'
+     return True, "OK"
+
+# ROUND R303 | STAGE L | L06_CF36_ALL_36 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -16,3 +16,4 @@
+     if require_finite_float(state, 'path_ab_max_err') >= 1e-9: return False, 'IG_AB_ERR'
+     if not require_bool(state, 'hydrology_36h_passed'): return False, 'IG_HYDRO'
++    if require_int(state, 'cf36_passed_count') != 36: return False, 'IG_CF36'
+     return True, "OK"
+
+# ROUND R304 | STAGE L | L07_PATHC_11_DOCS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -17,3 +17,4 @@
+     if not require_bool(state, 'hydrology_36h_passed'): return False, 'IG_HYDRO'
+     if require_int(state, 'cf36_passed_count') != 36: return False, 'IG_CF36'
++    if require_int(state, 'path_c_docs_verified') != 11: return False, 'IG_PATHC_11'
+     return True, "OK"
+
+# ROUND R305 | STAGE L | L08_PATHC_FAULTS_10 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -18,3 +18,4 @@
+     if require_int(state, 'cf36_passed_count') != 36: return False, 'IG_CF36'
+     if require_int(state, 'path_c_docs_verified') != 11: return False, 'IG_PATHC_11'
++    if require_int(state, 'path_c_faults_blocked') != 10: return False, 'IG_PATHC_F10'
+     return True, "OK"
+
+# ROUND R306 | STAGE L | L09_GATE_25_BLANK | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -19,3 +19,4 @@
+     if require_int(state, 'path_c_docs_verified') != 11: return False, 'IG_PATHC_11'
+     if require_int(state, 'path_c_faults_blocked') != 10: return False, 'IG_PATHC_F10'
++    if require_int(state, 'author_blank_boxes') != 25 or require_int(state, 'author_checked_boxes') != 0: return False, 'IG_GATE_25'
+     return True, "OK"
+
+# ROUND R307 | STAGE L | L10_CHAR_11_CAUSAL | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -20,3 +20,4 @@
+     if require_int(state, 'path_c_faults_blocked') != 10: return False, 'IG_PATHC_F10'
+     if require_int(state, 'author_blank_boxes') != 25 or require_int(state, 'author_checked_boxes') != 0: return False, 'IG_GATE_25'
++    if require_int(state, 'characters_verified') != 11: return False, 'IG_CHAR_11'
+     return True, "OK"
+
+# ROUND R308 | STAGE L | L11_ZHOU_PURE_COMRADE | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -21,3 +21,4 @@
+     if require_int(state, 'author_blank_boxes') != 25 or require_int(state, 'author_checked_boxes') != 0: return False, 'IG_GATE_25'
+     if require_int(state, 'characters_verified') != 11: return False, 'IG_CHAR_11'
++    if not require_bool(state, 'zhou_pure_comrade_verified'): return False, 'IG_ZHOU'
+     return True, "OK"
+
+# ROUND R309 | STAGE L | L12_HEROINES_4_INDEP | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -22,3 +22,4 @@
+     if require_int(state, 'characters_verified') != 11: return False, 'IG_CHAR_11'
+     if not require_bool(state, 'zhou_pure_comrade_verified'): return False, 'IG_ZHOU'
++    if require_int(state, 'heroines_independent_verified') != 4: return False, 'IG_HER4'
+     return True, "OK"
+
+# ROUND R310 | STAGE L | L13_NARRATIVE_5_VOLS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -23,3 +23,4 @@
+     if not require_bool(state, 'zhou_pure_comrade_verified'): return False, 'IG_ZHOU'
+     if require_int(state, 'heroines_independent_verified') != 4: return False, 'IG_HER4'
++    if require_int(state, 'volumes_verified') != 5: return False, 'IG_VOL5'
+     return True, "OK"
+
+# ROUND R311 | STAGE L | L14_OUTLINE_PROSE_LOCK | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -24,3 +24,4 @@
+     if require_int(state, 'heroines_independent_verified') != 4: return False, 'IG_HER4'
+     if require_int(state, 'volumes_verified') != 5: return False, 'IG_VOL5'
++    if not require_bool(state, 'outline_unlocked') or not require_bool(state, 'prose_unstarted'): return False, 'IG_LOCK'
+     return True, "OK"
+
+# ROUND R312 | STAGE L | L15_CALENDAR_AGE_PASS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -25,3 +25,4 @@
+     if require_int(state, 'volumes_verified') != 5: return False, 'IG_VOL5'
+     if not require_bool(state, 'outline_unlocked') or not require_bool(state, 'prose_unstarted'): return False, 'IG_LOCK'
++    if not require_bool(state, 'calendar_age_passed'): return False, 'IG_CAL'
+     return True, "OK"
+
+# ROUND R313 | STAGE L | L16_REPO_SCAN_0_CONFLICTS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -26,3 +26,4 @@
+     if not require_bool(state, 'outline_unlocked') or not require_bool(state, 'prose_unstarted'): return False, 'IG_LOCK'
+     if not require_bool(state, 'calendar_age_passed'): return False, 'IG_CAL'
++    if require_int(state, 'repo_active_conflicts') != 0: return False, 'IG_SCAN0'
+     return True, "OK"
+
+# ROUND R314 | STAGE L | L17_SUBSTANTIVE_324 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -27,3 +27,4 @@
+     if not require_bool(state, 'calendar_age_passed'): return False, 'IG_CAL'
+     if require_int(state, 'repo_active_conflicts') != 0: return False, 'IG_SCAN0'
++    if require_int(state, 'substantive_rounds_verified') != 324: return False, 'IG_SUB324'
+     return True, "OK"
+
+# ROUND R315 | STAGE L | L18_PRIMARY_REPLAY_324 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -28,3 +28,4 @@
+     if require_int(state, 'repo_active_conflicts') != 0: return False, 'IG_SCAN0'
+     if require_int(state, 'substantive_rounds_verified') != 324: return False, 'IG_SUB324'
++    if require_int(state, 'primary_replay_passed') != 324: return False, 'IG_PRI324'
+     return True, "OK"
+
+# ROUND R316 | STAGE L | L19_INDEP_REVIEW_324 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -29,3 +29,4 @@
+     if require_int(state, 'substantive_rounds_verified') != 324: return False, 'IG_SUB324'
+     if require_int(state, 'primary_replay_passed') != 324: return False, 'IG_PRI324'
++    if require_int(state, 'independent_review_passed') != 324: return False, 'IG_IND324'
+     return True, "OK"
+
+# ROUND R317 | STAGE L | L20_ZERO_POST_MAIN_DEFS | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -30,3 +30,4 @@
+     if require_int(state, 'primary_replay_passed') != 324: return False, 'IG_PRI324'
+     if require_int(state, 'independent_review_passed') != 324: return False, 'IG_IND324'
++    if require_int(state, 'post_main_defs_count') != 0: return False, 'IG_NO_PM'
+     return True, "OK"
+
+# ROUND R318 | STAGE L | L21_GIT_TREE_VALID | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -31,3 +31,4 @@
+     if require_int(state, 'independent_review_passed') != 324: return False, 'IG_IND324'
+     if require_int(state, 'post_main_defs_count') != 0: return False, 'IG_NO_PM'
++    if require_str(state, 'git_tree_status') != 'VALID_TREE': return False, 'IG_TREE'
+     return True, "OK"
+
+# ROUND R319 | STAGE L | L22_HEAD_MATCH_REAL | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -32,3 +32,4 @@
+     if require_int(state, 'post_main_defs_count') != 0: return False, 'IG_NO_PM'
+     if require_str(state, 'git_tree_status') != 'VALID_TREE': return False, 'IG_TREE'
++    if require_str(state, 'expected_head') != require_str(state, 'actual_head'): return False, 'IG_HEAD'
+     return True, "OK"
+
+# ROUND R320 | STAGE L | L23_HISTORY_RO_V1045 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -33,3 +33,4 @@
+     if require_str(state, 'git_tree_status') != 'VALID_TREE': return False, 'IG_TREE'
+     if require_str(state, 'expected_head') != require_str(state, 'actual_head'): return False, 'IG_HEAD'
++    if not require_bool(state, 'historical_dirs_unchanged'): return False, 'IG_HIST_RO'
+     return True, "OK"
+
+# ROUND R321 | STAGE L | L24_NO_ANTI_CANCEL_FAIL | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -34,3 +34,4 @@
+     if require_str(state, 'expected_head') != require_str(state, 'actual_head'): return False, 'IG_HEAD'
+     if not require_bool(state, 'historical_dirs_unchanged'): return False, 'IG_HIST_RO'
++    if require_int(state, 'cancelled_rounds') != 0: return False, 'IG_NO_CANCEL'
+     return True, "OK"
+
+# ROUND R322 | STAGE L | L25_ALL_SUBPROC_ZERO | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -35,3 +35,4 @@
+     if not require_bool(state, 'historical_dirs_unchanged'): return False, 'IG_HIST_RO'
+     if require_int(state, 'cancelled_rounds') != 0: return False, 'IG_NO_CANCEL'
++    if require_int(state, 'failed_subprocesses') != 0: return False, 'IG_SUB_ZERO'
+     return True, "OK"
+
+# ROUND R323 | STAGE L | L26_NO_JSON_NAN_GLOBAL | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -36,3 +36,4 @@
+     if require_int(state, 'cancelled_rounds') != 0: return False, 'IG_NO_CANCEL'
+     if require_int(state, 'failed_subprocesses') != 0: return False, 'IG_SUB_ZERO'
++    if require_bool(state, 'json_has_nan'): return False, 'IG_NO_NAN'
+     return True, "OK"
+
+# ROUND R324 | STAGE L | L27_VERSION_UNIFIED_V1046 | scripts/integration_guards.py
+--- a/scripts/integration_guards.py
++++ b/scripts/integration_guards.py
+@@ -37,3 +37,4 @@
+     if require_int(state, 'failed_subprocesses') != 0: return False, 'IG_SUB_ZERO'
+     if require_bool(state, 'json_has_nan'): return False, 'IG_NO_NAN'
++    if require_str(state, 'version') != VERSION: return False, 'IG_VER'
+     return True, "OK"

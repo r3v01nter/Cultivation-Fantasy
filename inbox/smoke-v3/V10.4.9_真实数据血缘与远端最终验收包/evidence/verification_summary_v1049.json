@@ -1,0 +1,52 @@
+{
+  "schema_version": "V10.4.9",
+  "generated_at_utc": "2026-12-24T14:46:29Z",
+  "run_mode": "STAGING_PREPUSH_LOCAL_ONLY",
+  "staging_checks_passed": 6,
+  "staging_checks_total": 6,
+  "staging_local_pass": true,
+  "final_remote_release_pass": false,
+  "remote_github_head_verified": false,
+  "clean_clone_verified": false,
+  "github_api_tree_verified": false,
+  "overall_pass": false,
+  "overall_status_label": "STAGING_LOCAL_PASS_ONLY_NOT_FINAL",
+  "checks": {
+    "historical_baselines": true,
+    "substantive_evaluator": true,
+    "primary_replay_324": true,
+    "independent_reviewer_324": true,
+    "mutation_attacks_14": true,
+    "wired_production_gate_15": true
+  },
+  "candidate_guard_rules": 324,
+  "replay_4cell_evidence_count": 324,
+  "deduplicated_root_cause_clusters": 17,
+  "validators_passed": 15,
+  "validators_total": 15,
+  "fault_probes_rejected": true,
+  "shared_runtime_modules": [
+    "v1049_common"
+  ],
+  "git_tree_summary": {
+    "pkg_rel": "inbox/gemini/待交付/V10.4.9_真实数据血缘与远端最终验收包",
+    "run_mode": "STAGING_PREPUSH_LOCAL_ONLY",
+    "expected_head": "a0213db3354347e5c4d2f9f06a90d30fbea96087",
+    "actual_head": "a0213db3354347e5c4d2f9f06a90d30fbea96087",
+    "actual_head_from_git_cmd": true,
+    "remote_head": null,
+    "remote_head_status": "NOT_RUN_PREPUSH",
+    "has_origin_remote": false,
+    "git_status": "CLEAN",
+    "tracked_files_clean": true,
+    "tree_parity_status": "VALID_TREE",
+    "git_tree_exact_match": true,
+    "tree_entry_count": 99,
+    "missing_in_tree": [],
+    "extra_in_tree": [],
+    "blob_diffs": [],
+    "github_api_tree_status": "NOT_RUN_PREPUSH",
+    "github_api_tree_mismatches": 0
+  },
+  "errors": []
+}

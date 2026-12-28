@@ -1,0 +1,83 @@
+{
+  "schema_version": "V10.4.10",
+  "verification_layers": {
+    "layer1": "Automated keyword pre-screen (scripts/character_causality_verifier.py)",
+    "layer2": "Cross-version career conflict detector (5 conflicts detected, all explicitly marked AUTHOR_DECISION_REQUIRED)",
+    "layer3": "Manual semantic review ledger & author sovereignty boundary (this file + 07_ & 08_ reports)"
+  },
+  "automated_keyword_scan_is_semantic_signoff": false,
+  "author_decisions_25_blank": true,
+  "zhou_xiaoman_pure_comrade_verified": true,
+  "sampled_semantic_reviews": [
+    {
+      "character": "温见微",
+      "reviewed_sources": [
+        "V7.9.0",
+        "V10.2",
+        "V10.3.6",
+        "V10.3.9 R42/R45",
+        "V10.4.0",
+        "V10.4.5 BOUND-22-H1"
+      ],
+      "agency_and_cost_intact": true,
+      "cross_version_conflict_status": "AUTHOR_DECISION_REQUIRED",
+      "note": "方案 A 伦理边界、数据/工艺共管权与否决权完整保留；寒泉冷萃丹道/医道/阵道测绘/账册稽核四说并存，严禁 AI 代选正史。"
+    },
+    {
+      "character": "许知微",
+      "reviewed_sources": [
+        "V7.9.0",
+        "V10.2",
+        "V10.3.6",
+        "V10.3.9 R42/R45",
+        "V10.4.0",
+        "V10.4.5 BOUND-22-H2"
+      ],
+      "agency_and_cost_intact": true,
+      "cross_version_conflict_status": "AUTHOR_DECISION_REQUIRED",
+      "note": "体制法度/丹录校勘、阵道、底层医道/耐寒灵植、水文取证四说并存，主角缺席情景仍独立行动；长期主业交作者终裁。"
+    },
+    {
+      "character": "苏泠",
+      "reviewed_sources": [
+        "V7.9.0",
+        "V10.2",
+        "V10.3.6",
+        "V10.3.9 R42/R45",
+        "V10.4.0",
+        "V10.4.5 BOUND-22-H3"
+      ],
+      "agency_and_cost_intact": true,
+      "cross_version_conflict_status": "AUTHOR_DECISION_REQUIRED",
+      "note": "天璇阁大道格物/地脉全局、剑道执法、跨郡商路金融、阵法工程四说并存，退出权与独立阵营边界完整保留。"
+    },
+    {
+      "character": "曲红袖",
+      "reviewed_sources": [
+        "V7.9.0",
+        "V10.2",
+        "V10.3.6",
+        "V10.3.9 R42/R45",
+        "V10.4.0",
+        "V10.4.5 BOUND-22-H4"
+      ],
+      "agency_and_cost_intact": true,
+      "cross_version_conflict_status": "AUTHOR_DECISION_REQUIRED",
+      "note": "幽泉宗黑石阁/暗网情报/灰市商路主干最稳定，唯与 BOUND-22-H4(灵泉生态/跨流域调蓄)冲突，已显式标注待作者裁决。"
+    },
+    {
+      "character": "周小满",
+      "reviewed_sources": [
+        "V10.2",
+        "V10.3.9",
+        "V10.4.0",
+        "V10.4.4",
+        "V10.4.9",
+        "V10.4.10"
+      ],
+      "agency_and_cost_intact": true,
+      "cross_version_conflict_status": "PERMANENTLY_LOCKED_PURE_COMRADE",
+      "note": "永久纯战友与工程安全搭档，无隐性官配或暧昧转折。"
+    }
+  ]
+}

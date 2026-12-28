@@ -1,0 +1,81 @@
+{
+  "schema_version": "V10.4.11",
+  "review_date_utc": "2026-12-25",
+  "reviewer": "Gemini_V10411_Audit_Pass (Requires_Author_Final_Signoff)",
+  "layer_separation_notice": "Layer 3 人工语义审阅台账独立于 Layer 1 词面预筛与 Layer 2 跨版本冲突扫描；未审阅或待裁决项显式标为 NOT_REVIEWED 或 AUTHOR_DECISION_REQUIRED，绝不以 100% PASS 替代。",
+  "entries": [
+    {
+      "character": "温见微",
+      "reviewed_file": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "line_anchor": "L9",
+      "chapter_or_section_anchor": "HEROINE-CONFLICT-01 / G-08",
+      "reviewed_scope": "V7.9.0/V10.2 -> V10.3.6 -> V10.3.9 R42/R45 -> V10.4.0 -> V10.4.5 BOUND-22-H1 五层设定对照",
+      "evidence_excerpt": "| **温见微** | 阵道测绘与大型护山/水利复合阵法宗师 | 卷二矿道梯度测绘；卷三三闸临时分压阵；卷五地热护山阵网（V5-N04） | 投入高阶阵盘与灵石、卷三灵力透支，换取三闸免溃与卷五主场防线 | 独立主体，最终感情格局严格留白交",
+      "findings": "独立事业与退出权已保留；但长期主业在不同历史版本间存在分歧，阶段性协作职责兼容，长期正史主业未由 AI 定版。",
+      "semantic_status": "AUTHOR_DECISION_REQUIRED",
+      "unreviewed_boundary": "manuscript/01_80.md 中全部 80 章旧稿的逐章对话语义未做修改亦未做正史继承裁决。"
+    },
+    {
+      "character": "许知微",
+      "reviewed_file": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "line_anchor": "L10",
+      "chapter_or_section_anchor": "HEROINE-CONFLICT-02 / G-08..G-09",
+      "reviewed_scope": "V7.9.0/V10.2 -> V10.3.6 -> V10.3.9 -> V10.4.0 -> V10.4.5 BOUND-22-H2 五层设定对照",
+      "evidence_excerpt": "| **许知微** | 底层医道、灾后急救与耐寒灵植农艺体系 | 卷三主理断河谷救护站；卷四主导耐寒药草轮作（V4-N02）恢复四成产值 | 耗费药材库存并承担高强度救治，保住外门人口与药田生计 | 独立主体，最终感情格局严格留白交作者终裁",
+      "findings": "独立决策权与利益边界完整；长期主业分支差异保留待作者裁决。",
+      "semantic_status": "AUTHOR_DECISION_REQUIRED",
+      "unreviewed_boundary": "manuscript/01_80.md 历史正文未纳入新版正史裁决。"
+    },
+    {
+      "character": "苏泠",
+      "reviewed_file": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "line_anchor": "L11",
+      "chapter_or_section_anchor": "HEROINE-CONFLICT-03 / G-09",
+      "reviewed_scope": "V7.9.0/V10.2 -> V10.3.6 -> V10.3.9 -> V10.4.0 -> V10.4.5 BOUND-22-H3 五层设定对照",
+      "evidence_excerpt": "| **苏泠** | 跨郡灵材商路、能源替代与坊市金融秩序 | 卷二溯源封泥；卷三平价投放灵炭暖玉；卷四签外域灵炭长协压缩宗门赤字六成（V4-N04） | 垫资 68 灵石级并承担商路风险，成为瓦解保守派财政借口的关键力量 | 独立主体，最",
+      "findings": "独立资源投入与退出权完整；多版本主业分工差异保持待裁决。",
+      "semantic_status": "AUTHOR_DECISION_REQUIRED",
+      "unreviewed_boundary": "manuscript/01_80.md 历史正文未纳入新版正史裁决。"
+    },
+    {
+      "character": "曲红袖",
+      "reviewed_file": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "line_anchor": "L12",
+      "chapter_or_section_anchor": "HEROINE-CONFLICT-04 / G-10",
+      "reviewed_scope": "V7.9.0/V10.2 -> V10.3.6 -> V10.3.9 -> V10.4.0 -> V10.4.5 BOUND-22-H4 五层设定对照",
+      "evidence_excerpt": "| **曲红袖** | 独立情报暗网、反渗透与高危暗战行者 | 卷二截获毁闸密谋；卷三擒敌护闸；卷四查出外埠钱庄资金链（V4-N05）；卷五破译奇袭计划 | 负伤并损耗核心暗桩与情报经费，打通宗门内斗至域外博弈证据链 | 独立主体，最终感情",
+      "findings": "独立事业与代价机制完整；长期主业版本分歧保留待裁决。",
+      "semantic_status": "AUTHOR_DECISION_REQUIRED",
+      "unreviewed_boundary": "manuscript/01_80.md 历史正文未纳入新版正史裁决。"
+    },
+    {
+      "character": "周小满",
+      "reviewed_file": "docs/22_人物动机、四女主独立事业与关系边界审计.md",
+      "line_anchor": "L1",
+      "chapter_or_section_anchor": "PERMANENT_COMRADE_BOUNDARY",
+      "reviewed_scope": "全量 docs/ 与核心剧本边界核查",
+      "evidence_excerpt": "> **V10.4.10 跨版本冲突与作者主权说明（V49-06 / V49-10）**：本文档保留历史各轮（R42、V10.4.0、BOUND-22-H1..H4）原始记录以维持审计可追溯性。经 V10.4.10 考古核查，本文档内三套事",
+      "findings": "永久纯战友与工程安全搭档，未发现恋爱、暧昧或官配暗示。",
+      "semantic_status": "VERIFIED_BOUNDARY_INTACT",
+      "unreviewed_boundary": "仅覆核 V10.4.11 docs/ 与当前设计文档；manuscript/01_80.md 只读未动。"
+    },
+    {
+      "character": "历史80章旧稿全量人物对话",
+      "reviewed_file": "manuscript/01_80.md",
+      "line_anchor": "L1-L4514 (READ_ONLY_ARCHIVE)",
+      "chapter_or_section_anchor": "HISTORICAL_MANUSCRIPT_01_80",
+      "reviewed_scope": "未对历史 80 章旧稿逐章开展新版正史语义改写或终审",
+      "evidence_excerpt": "只读归档提交 20b18764 / cf1ad502，manuscript/README.md 于 d0c8453e 标注历史定稿正文",
+      "findings": "需作者先裁决旧 80 章与新版本的法典关系，再决定后续审阅范围。",
+      "semantic_status": "NOT_REVIEWED",
+      "unreviewed_boundary": "全量 4,514 行旧稿保持只读，状态为 NOT_REVIEWED / AUTHOR_DECISION_REQUIRED。"
+    }
+  ],
+  "summary_counts": {
+    "total_entries": 6,
+    "verified_boundary_intact": 1,
+    "author_decision_required": 4,
+    "not_reviewed": 1,
+    "unknown": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": "V10.4.8",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "pair": "AB",
+      "file": "diffs/rounds_stage_AB.diff",
+      "rounds": 54,
+      "bytes": 22726,
+      "sha256": "68d263cf80e93a6c56ca81c0305ce0392e74f1e22f94be8b9635cf7d4573e903"
+    },
+    {
+      "pair": "CD",
+      "file": "diffs/rounds_stage_CD.diff",
+      "rounds": 54,
+      "bytes": 25580,
+      "sha256": "fa0bc8b2e4ef8be2ef72572a04e9409eeb91b4f7c8f30ec559a23311481f9735"
+    },
+    {
+      "pair": "EF",
+      "file": "diffs/rounds_stage_EF.diff",
+      "rounds": 54,
+      "bytes": 24814,
+      "sha256": "c224ed1474811886995e52acca275901836e9f2364c20424ebcb10107eaed9a6"
+    },
+    {
+      "pair": "GH",
+      "file": "diffs/rounds_stage_GH.diff",
+      "rounds": 54,
+      "bytes": 24308,
+      "sha256": "032262c9010294797170b506cd32c6dead8fdf13423c87cf053ef54120074c13"
+    },
+    {
+      "pair": "IJ",
+      "file": "diffs/rounds_stage_IJ.diff",
+      "rounds": 54,
+      "bytes": 25977,
+      "sha256": "8cbef4727e87f508e369b6773e0f6e97a851ebffe849ecbabbeb630d52fe6a97"
+    },
+    {
+      "pair": "KL",
+      "file": "diffs/rounds_stage_KL.diff",
+      "rounds": 54,
+      "bytes": 24495,
+      "sha256": "3a614e30bf8e9357772aa9f198a85e798b8ac7d4da5616bdbf65716836376642"
+    }
+  ]
+}

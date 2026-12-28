@@ -1,0 +1,310 @@
+{
+  "schema_version": "V10.4.11",
+  "all_mutations_rejected_total": 28,
+  "mutations_total": 28,
+  "ast_targeted_mutations_caught": 4,
+  "execution_tier_breakdown": {
+    "STATIC_AST_CONTRACT": 5,
+    "FUNCTION_UNIT_VERIFICATION": 18,
+    "SYSTEM_E2E_MUTATION": 4,
+    "SYNTHETIC_SELF_PROBE": 1
+  },
+  "auth_matrix_passed": 4,
+  "auth_matrix_total": 4,
+  "all_passed": true,
+  "mutations": [
+    {
+      "id": "M01",
+      "description": "Inject eval() in production script",
+      "execution_tier": "STATIC_AST_CONTRACT",
+      "rejected_as_expected": true,
+      "observed_error_code": "AST_EVAL_DETECTED",
+      "ast_targeted": true
+    },
+    {
+      "id": "M02",
+      "description": "Inject __import__() in production script",
+      "execution_tier": "STATIC_AST_CONTRACT",
+      "rejected_as_expected": true,
+      "observed_error_code": "AST_DUNDER_IMPORT_DETECTED",
+      "ast_targeted": true
+    },
+    {
+      "id": "M03",
+      "description": "Independent reviewer imports production simulator",
+      "execution_tier": "STATIC_AST_CONTRACT",
+      "rejected_as_expected": true,
+      "observed_error_code": "IA_FORBIDDEN_PROD_IMPORT",
+      "ast_targeted": true
+    },
+    {
+      "id": "M04",
+      "description": "Remove attestation binding from verify_package_manifest",
+      "execution_tier": "STATIC_AST_CONTRACT",
+      "rejected_as_expected": true,
+      "observed_error_code": "FINAL_BINDING_AST_BROKEN",
+      "ast_targeted": true
+    },
+    {
+      "id": "M05",
+      "description": "Evidence dir outside clone enforcement",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "EVIDENCE_DIR_OUTSIDE_CLONE_VERIFIED"
+    },
+    {
+      "id": "M06",
+      "description": "Disallowed ignored file fails repo_root_clean (V410-10)",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "DISALLOWED_IGNORED_FILE"
+    },
+    {
+      "id": "M07",
+      "description": "Reject embedded credentials in URL and wrong GitHub repo",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "URL_EMBEDDED_CREDENTIALS_FORBIDDEN|ORIGIN_FETCH_REPO_MISMATCH:evil/Cultivation-Fantasy"
+    },
+    {
+      "id": "M08",
+      "description": "Reject truncated=True GitHub API Tree",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "TRUNCATED"
+    },
+    {
+      "id": "M09",
+      "description": "Reject missing runner attestation in Final",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "PROOF_ATTESTATION_MISSING"
+    },
+    {
+      "id": "M10",
+      "description": "Reject empty origin URL",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "EMPTY_URL"
+    },
+    {
+      "id": "M11",
+      "description": "Reject omitted API Tree in FINAL mode",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "MISSING_ARG"
+    },
+    {
+      "id": "M12",
+      "description": "Reject empty API Tree array",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "EMPTY"
+    },
+    {
+      "id": "M13",
+      "description": "Reject API Tree blob SHA mismatch",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "SHA_OR_MODE_MISMATCH"
+    },
+    {
+      "id": "M14",
+      "description": "Reject incomplete API Tree paths",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "INCOMPLETE_PATHS"
+    },
+    {
+      "id": "M15",
+      "description": "Reject commit SHA mismatch in API envelope",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "COMMIT_SHA_MISMATCH"
+    },
+    {
+      "id": "M16",
+      "description": "Reject tree SHA mismatch vs Commit API tree.sha",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "TREE_SHA_MISMATCH"
+    },
+    {
+      "id": "M17",
+      "description": "Verify 3 synthetic AST self-probes fire",
+      "execution_tier": "SYNTHETIC_SELF_PROBE",
+      "rejected_as_expected": true,
+      "observed_error_code": "SELF_PROBES_3_OF_3"
+    },
+    {
+      "id": "M18",
+      "description": "1-byte tamper in tracked file rejected by REAL verify_package_manifest.py CLI (V410-08)",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "MANIFEST_SHA256_MISMATCH",
+      "invoked_real_cli": true,
+      "returncode": 1,
+      "tampered_file": "01_历史资料来源图谱与缺失材料登记.md"
+    },
+    {
+      "id": "M19",
+      "description": "Reject AI checking author decision checkbox",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "AUTHOR_CHECKBOX_VIOLATION:unchecked=24,checked=1"
+    },
+    {
+      "id": "M20",
+      "description": "Reject missing Layer 3 semantic review ledger (V410-11)",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "L3_SEMANTIC_LEDGER_MISSING"
+    },
+    {
+      "id": "M21",
+      "description": "All 6 historical versions (V10.4.5-V10.4.10, 580 files) PASS unmodified then exact 1-byte tamper rejected per version",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "HIST_6VER_EXACT_TAMPER_REJECTED",
+      "unmodified_verified": 580,
+      "per_version_tamper": {
+        "V10.4.5": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.5"
+          ]
+        },
+        "V10.4.6": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.6"
+          ]
+        },
+        "V10.4.7": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.7"
+          ]
+        },
+        "V10.4.8": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.8"
+          ]
+        },
+        "V10.4.9": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.9"
+          ]
+        },
+        "V10.4.10": {
+          "exact_single_version_rejected": true,
+          "failed_versions": [
+            "V10.4.10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "M22",
+      "description": "AST-targeted mutation count strictly separated from total mutations",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "AST_METRIC_SEPARATED_4_OF_28",
+      "ast_targeted_mutations_caught": 4
+    },
+    {
+      "id": "M23",
+      "description": "Reject hand-forged complete proof JSON via CLI and in-process HMAC (V410-02)",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "PROOF_DIRECT_CLI_FORBIDDEN|PROOF_HMAC_INVALID_OR_FORGED",
+      "cli_returncode": 2
+    },
+    {
+      "id": "M24",
+      "description": "Reject replay of previously consumed valid runner attestation (V410-02)",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "PROOF_REPLAY_DETECTED"
+    },
+    {
+      "id": "M25",
+      "description": "Reject proof whose clone_toplevel points to another directory (V410-02)",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "PROOF_TOPLEVEL_MISMATCH"
+    },
+    {
+      "id": "M26",
+      "description": "Reject proof whose clone_command/source mismatches target repo (V410-02)",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "PROOF_CLONE_SOURCE_MISMATCH"
+    },
+    {
+      "id": "M27",
+      "description": "Catch all 7 aliased dynamic-import/sys.path/loader bypasses (V410-09)",
+      "execution_tier": "STATIC_AST_CONTRACT",
+      "rejected_as_expected": true,
+      "observed_error_code": "IA_ALL_7_ALIASES_CAUGHT",
+      "caught_aliases": [
+        "alias_from_importlib",
+        "alias_import_importlib",
+        "alias_builtins_dunder",
+        "alias_var_reassign",
+        "alias_sys_path_from",
+        "alias_sys_path_reassign",
+        "alias_file_loader"
+      ],
+      "missed_aliases": []
+    },
+    {
+      "id": "M28",
+      "description": "Reject API Tree missing truncated flag or missing commit/tree envelope (V410-06)",
+      "execution_tier": "FUNCTION_UNIT_VERIFICATION",
+      "rejected_as_expected": true,
+      "observed_error_code": "MISSING_TRUNCATED_FLAG|INVALID_API_ENVELOPE"
+    }
+  ],
+  "auth_matrix": [
+    {
+      "id": "AUTH-01",
+      "case": "no_credentials_noninteractive",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "returncode": 128,
+      "observed_error_code": "AUTH_REQUIRED",
+      "passed": true,
+      "stderr_redacted": "Cloning into '/tmp/v10411_auth_matrix_6bu3bvhm/c1'...\nfatal: could not read Username for 'http://127.0.0.1:33679': terminal prompts disabled\n"
+    },
+    {
+      "id": "AUTH-02",
+      "case": "invalid_token_rejected",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "returncode": 128,
+      "observed_error_code": "AUTH_FAILED",
+      "token_leaked": false,
+      "passed": true,
+      "stderr_redacted": "Cloning into '/tmp/v10411_auth_matrix_6bu3bvhm/c2'...\nfatal: Authentication failed for 'http://127.0.0.1:33679/Cultivation-Fantasy.git/'\n"
+    },
+    {
+      "id": "AUTH-03",
+      "case": "valid_token_temp_git_askpass_clone_and_ls_remote",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "clone_rc": 0,
+      "ls_remote_rc": 0,
+      "token_leaked": false,
+      "passed": true
+    },
+    {
+      "id": "AUTH-04",
+      "case": "preconfigured_credential_helper_clone_and_ls_remote",
+      "execution_tier": "SYSTEM_E2E_MUTATION",
+      "clone_rc": 0,
+      "ls_remote_rc": 0,
+      "token_leaked": false,
+      "passed": true
+    }
+  ]
+}

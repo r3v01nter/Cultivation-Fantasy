@@ -1,0 +1,182 @@
+{
+  "schema_version": "V10.4.10",
+  "all_passed": true,
+  "passed_count": 22,
+  "total_count": 22,
+  "ast_targeted_passed_count": 4,
+  "ast_targeted_ids": [
+    "M01",
+    "M02",
+    "M03",
+    "M04"
+  ],
+  "results": [
+    {
+      "id": "M01",
+      "category": "AST_TARGETED",
+      "description": "Inject eval() into production script",
+      "passed": true,
+      "rejection_code": "RS_PROD_AST_FINDINGS",
+      "evidence": [
+        {
+          "file": "scripts/v10410_common.py",
+          "line": 70,
+          "kind": "eval"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "category": "AST_TARGETED",
+      "description": "Inject forbidden dynamic import into independent_round_reviewer.py",
+      "passed": true,
+      "rejection_code": "IA_FORBIDDEN_DYNAMIC_IMPORT"
+    },
+    {
+      "id": "M03",
+      "category": "AST_TARGETED",
+      "description": "Inject statically unresolvable __import__(var) into independent_round_reviewer.py",
+      "passed": true,
+      "rejection_code": "IA_UNKNOWN_DYNAMIC_IMPORT"
+    },
+    {
+      "id": "M04",
+      "category": "AST_TARGETED",
+      "description": "Delete remote_head comparison branch in verify_package_manifest.py",
+      "passed": true,
+      "rejection_code": "RC_FINAL_AST_CF"
+    },
+    {
+      "id": "M05",
+      "category": "FINAL_GATE",
+      "description": "Conflate total mutation count (22) into ast_targeted_mutations_caught",
+      "passed": true,
+      "rejection_code": "RS_AST_METRIC_CONFLATION"
+    },
+    {
+      "id": "M06",
+      "category": "FINAL_GATE",
+      "description": "Mix synthetic self-probe count into prod_ast_static_findings_count",
+      "passed": true,
+      "rejection_code": "RS_PROD_AST_FINDINGS"
+    },
+    {
+      "id": "M07",
+      "category": "FINAL_GATE",
+      "description": "Run FINAL_REMOTE_RELEASE without --github-api-tree-json",
+      "passed": true,
+      "rejection_code": "FINAL_MISSING_API_TREE_ARG"
+    },
+    {
+      "id": "M08",
+      "category": "FINAL_GATE",
+      "description": "Reject truncated, empty, and wrong-SHA GitHub API Tree JSON",
+      "passed": true,
+      "rejection_code": "API_TREE_TRUNCATED|API_TREE_EMPTY|API_TREE_SHA_OR_MODE_MISMATCH"
+    },
+    {
+      "id": "M09",
+      "category": "FINAL_GATE",
+      "description": "Final mode without --fresh-clone-proof-json refuses clean_clone_verified",
+      "passed": true,
+      "rejection_code": "FINAL_MISSING_FRESH_CLONE_PROOF"
+    },
+    {
+      "id": "M10",
+      "category": "WORKTREE_SCOPE",
+      "description": "Tracked file modified OUTSIDE delivery package",
+      "passed": true,
+      "rejection_code": "REPO_ROOT_TRACKED_DIRTY"
+    },
+    {
+      "id": "M11",
+      "category": "WORKTREE_SCOPE",
+      "description": "Untracked file added OUTSIDE delivery package",
+      "passed": true,
+      "rejection_code": "REPO_ROOT_UNTRACKED_FILES"
+    },
+    {
+      "id": "M12",
+      "category": "WORKTREE_SCOPE",
+      "description": "Tracked file modified INSIDE delivery package",
+      "passed": true,
+      "rejection_code": "PKG_DIR_DIRTY|REPO_ROOT_TRACKED_DIRTY"
+    },
+    {
+      "id": "M13",
+      "category": "ORIGIN_IDENTITY",
+      "description": "Origin points to wrong owner/fork repository",
+      "passed": true,
+      "rejection_code": "ORIGIN_OWNER_MISMATCH"
+    },
+    {
+      "id": "M14",
+      "category": "ORIGIN_IDENTITY",
+      "description": "Origin points to local bare repo despite identical main commit SHA",
+      "passed": true,
+      "rejection_code": "ORIGIN_INVALID_URL"
+    },
+    {
+      "id": "M15",
+      "category": "ORIGIN_IDENTITY",
+      "description": "Origin fetch and push URLs point to different repositories",
+      "passed": true,
+      "rejection_code": "ORIGIN_FETCH_PUSH_MISMATCH"
+    },
+    {
+      "id": "M16",
+      "category": "HISTORICAL_BASELINE",
+      "description": "Baseline-first PASS then exact 1-byte flip in V10.4.5/00_总执行报告与版本继承.md",
+      "passed": true,
+      "rejection_code": "V10.4.5_MODIFIED",
+      "baseline_first_pass": true,
+      "flipped_file": "00_总执行报告与版本继承.md",
+      "changed_files_count": 1
+    },
+    {
+      "id": "M17",
+      "category": "HISTORICAL_BASELINE",
+      "description": "Baseline-first PASS then exact 1-byte flip in V10.4.9/00_总执行摘要与最终签收边界.md",
+      "passed": true,
+      "rejection_code": "V10.4.9_MODIFIED",
+      "baseline_first_pass": true,
+      "flipped_file": "00_总执行摘要与最终签收边界.md",
+      "changed_files_count": 1
+    },
+    {
+      "id": "M18",
+      "category": "MANIFEST_INTEGRITY",
+      "description": "Tamper 1 byte of manifest-tracked doc",
+      "passed": true,
+      "rejection_code": "MF_HASH_MISMATCH"
+    },
+    {
+      "id": "M19",
+      "category": "CANON_BOUNDARY",
+      "description": "AI checks 1 box in 13_风险登记与作者终裁单.md",
+      "passed": true,
+      "rejection_code": "AI_TICKED_CHECKBOX"
+    },
+    {
+      "id": "M20",
+      "category": "CANON_BOUNDARY",
+      "description": "Strip AUTHOR_DECISION_REQUIRED marker from conflicting heroine career doc",
+      "passed": true,
+      "rejection_code": "CH_L2_UNDISCLOSED_CONFLICT"
+    },
+    {
+      "id": "M21",
+      "category": "CANON_BOUNDARY",
+      "description": "Inject forbidden romance drift for 周小满",
+      "passed": true,
+      "rejection_code": "CC_ZXM_ROMANCE_DRIFT"
+    },
+    {
+      "id": "M22",
+      "category": "CANON_BOUNDARY",
+      "description": "AI unilaterally declares manuscript/01_80.md deprecated",
+      "passed": true,
+      "rejection_code": "GL_HIST_MS_UNDECLARED"
+    }
+  ]
+}

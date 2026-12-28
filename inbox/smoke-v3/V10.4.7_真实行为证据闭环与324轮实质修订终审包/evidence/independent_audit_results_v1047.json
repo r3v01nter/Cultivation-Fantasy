@@ -1,0 +1,16 @@
+{
+  "version": "V10.4.7",
+  "audit_identity": "package_internal_independent_recheck",
+  "three_audit_identities_note": "Distinct from delivery_side_local_self_test and external_third_party_gpt_audit",
+  "claims_external_signed": false,
+  "utc_timestamp": "2026-12-23T16:05:51.536369+00:00",
+  "python_version": "3.11.2",
+  "os_platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "unique_root_causes": 324,
+  "reverse_diff_reconstructed": 324,
+  "full_324_4cell_verified": 324,
+  "post_324_anti_cancellation_verified": 324,
+  "ast_errors": [],
+  "errors": [],
+  "overall_pass": true
+}

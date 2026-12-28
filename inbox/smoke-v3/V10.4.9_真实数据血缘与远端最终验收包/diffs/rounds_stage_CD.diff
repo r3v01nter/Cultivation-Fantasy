@@ -1,0 +1,486 @@
+# ROUND R055 | STAGE C | C01_NON_EMPTY_DIFF | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -11,3 +11,4 @@
+     if not isinstance(state, dict):
+         raise FailClosedError("state must be dict")
++    if require_int(state, 'added_lines') + require_int(state, 'removed_lines') <= 0: return False, 'DQ_EMPTY'
+     return True, "OK"
+
+# ROUND R056 | STAGE C | C02_BEFORE_AFTER_DIFFER | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -12,3 +12,4 @@
+         raise FailClosedError("state must be dict")
+     if require_int(state, 'added_lines') + require_int(state, 'removed_lines') <= 0: return False, 'DQ_EMPTY'
++    if require_str(state, 'before_sha') == require_str(state, 'after_sha'): return False, 'DQ_SAME_SHA'
+     return True, "OK"
+
+# ROUND R057 | STAGE C | C03_REJECT_TEST_HOOK_DEF | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -13,3 +13,4 @@
+     if require_int(state, 'added_lines') + require_int(state, 'removed_lines') <= 0: return False, 'DQ_EMPTY'
+     if require_str(state, 'before_sha') == require_str(state, 'after_sha'): return False, 'DQ_SAME_SHA'
++    if require_bool(state, 'adds_test_hook_fn'): return False, 'DQ_TEST_HOOK'
+     return True, "OK"
+
+# ROUND R058 | STAGE C | C04_REJECT_FAKE_MD_ANCHOR | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -14,3 +14,4 @@
+     if require_str(state, 'before_sha') == require_str(state, 'after_sha'): return False, 'DQ_SAME_SHA'
+     if require_bool(state, 'adds_test_hook_fn'): return False, 'DQ_TEST_HOOK'
++    if require_bool(state, 'adds_fake_pc_anchor'): return False, 'DQ_FAKE_ANCHOR'
+     return True, "OK"
+
+# ROUND R059 | STAGE C | C05_REJECT_JSON_CONTAINER_PAD | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -15,3 +15,4 @@
+     if require_bool(state, 'adds_test_hook_fn'): return False, 'DQ_TEST_HOOK'
+     if require_bool(state, 'adds_fake_pc_anchor'): return False, 'DQ_FAKE_ANCHOR'
++    if require_bool(state, 'adds_json_verified_container'): return False, 'DQ_JSON_PAD'
+     return True, "OK"
+
+# ROUND R060 | STAGE C | C06_REJECT_DESC_ONLY | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -16,3 +16,4 @@
+     if require_bool(state, 'adds_fake_pc_anchor'): return False, 'DQ_FAKE_ANCHOR'
+     if require_bool(state, 'adds_json_verified_container'): return False, 'DQ_JSON_PAD'
++    if require_bool(state, 'desc_or_comment_only'): return False, 'DQ_DESC_ONLY'
+     return True, "OK"
+
+# ROUND R061 | STAGE C | C07_REJECT_TEST_ONLY_TARGET | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -17,3 +17,4 @@
+     if require_bool(state, 'adds_json_verified_container'): return False, 'DQ_JSON_PAD'
+     if require_bool(state, 'desc_or_comment_only'): return False, 'DQ_DESC_ONLY'
++    if require_str(state, 'target_file').startswith('tests/'): return False, 'DQ_TEST_TARGET'
+     return True, "OK"
+
+# ROUND R062 | STAGE C | C08_REJECT_WHITESPACE_ONLY | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -18,3 +18,4 @@
+     if require_bool(state, 'desc_or_comment_only'): return False, 'DQ_DESC_ONLY'
+     if require_str(state, 'target_file').startswith('tests/'): return False, 'DQ_TEST_TARGET'
++    if require_bool(state, 'whitespace_only'): return False, 'DQ_WS_ONLY'
+     return True, "OK"
+
+# ROUND R063 | STAGE C | C09_UNIQUE_ROOT_CAUSE | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -19,3 +19,4 @@
+     if require_str(state, 'target_file').startswith('tests/'): return False, 'DQ_TEST_TARGET'
+     if require_bool(state, 'whitespace_only'): return False, 'DQ_WS_ONLY'
++    if not require_bool(state, 'root_cause_unique'): return False, 'DQ_DUP_RC'
+     return True, "OK"
+
+# ROUND R064 | STAGE C | C10_SHA_CHAIN_COMPUTED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -20,3 +20,4 @@
+     if require_bool(state, 'whitespace_only'): return False, 'DQ_WS_ONLY'
+     if not require_bool(state, 'root_cause_unique'): return False, 'DQ_DUP_RC'
++    if not require_bool(state, 'chain_continuous_computed'): return False, 'DQ_CHAIN'
+     return True, "OK"
+
+# ROUND R065 | STAGE C | C11_REVERSE_REPLAY_COMPUTED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -21,3 +21,4 @@
+     if not require_bool(state, 'root_cause_unique'): return False, 'DQ_DUP_RC'
+     if not require_bool(state, 'chain_continuous_computed'): return False, 'DQ_CHAIN'
++    if not require_bool(state, 'reverse_replay_computed'): return False, 'DQ_REV_REPLAY'
+     return True, "OK"
+
+# ROUND R066 | STAGE C | C12_NO_CANCELLATION_COMPUTED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -22,3 +22,4 @@
+     if not require_bool(state, 'chain_continuous_computed'): return False, 'DQ_CHAIN'
+     if not require_bool(state, 'reverse_replay_computed'): return False, 'DQ_REV_REPLAY'
++    if not require_bool(state, 'no_cancellation_computed'): return False, 'DQ_CANCELLED'
+     return True, "OK"
+
+# ROUND R067 | STAGE C | C13_TARGET_SYMBOL_VERIFIED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -23,3 +23,4 @@
+     if not require_bool(state, 'reverse_replay_computed'): return False, 'DQ_REV_REPLAY'
+     if not require_bool(state, 'no_cancellation_computed'): return False, 'DQ_CANCELLED'
++    if not require_bool(state, 'target_symbol_ast_verified'): return False, 'DQ_NO_SYM'
+     return True, "OK"
+
+# ROUND R068 | STAGE C | C14_NO_POST_MAIN_DEF | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -24,3 +24,4 @@
+     if not require_bool(state, 'no_cancellation_computed'): return False, 'DQ_CANCELLED'
+     if not require_bool(state, 'target_symbol_ast_verified'): return False, 'DQ_NO_SYM'
++    if require_bool(state, 'has_post_main_def'): return False, 'DQ_POST_MAIN'
+     return True, "OK"
+
+# ROUND R069 | STAGE C | C15_WIRED_TO_ENTRYPOINT | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -25,3 +25,4 @@
+     if not require_bool(state, 'target_symbol_ast_verified'): return False, 'DQ_NO_SYM'
+     if require_bool(state, 'has_post_main_def'): return False, 'DQ_POST_MAIN'
++    if not require_bool(state, 'wired_to_prod_entry'): return False, 'DQ_UNWIRED'
+     return True, "OK"
+
+# ROUND R070 | STAGE C | C16_BEFORE_FAIL_REPLAYED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -26,3 +26,4 @@
+     if require_bool(state, 'has_post_main_def'): return False, 'DQ_POST_MAIN'
+     if not require_bool(state, 'wired_to_prod_entry'): return False, 'DQ_UNWIRED'
++    if require_int(state, 'before_exit_code') == 0: return False, 'DQ_BEFORE_FAIL'
+     return True, "OK"
+
+# ROUND R071 | STAGE C | C17_AFTER_PASS_REPLAYED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -27,3 +27,4 @@
+     if not require_bool(state, 'wired_to_prod_entry'): return False, 'DQ_UNWIRED'
+     if require_int(state, 'before_exit_code') == 0: return False, 'DQ_BEFORE_FAIL'
++    if require_int(state, 'after_exit_code') != 0: return False, 'DQ_AFTER_PASS'
+     return True, "OK"
+
+# ROUND R072 | STAGE C | C18_NEG_MUTATION_REJECTED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -28,3 +28,4 @@
+     if require_int(state, 'before_exit_code') == 0: return False, 'DQ_BEFORE_FAIL'
+     if require_int(state, 'after_exit_code') != 0: return False, 'DQ_AFTER_PASS'
++    if require_int(state, 'neg_exit_code') == 0: return False, 'DQ_NEG_MUT'
+     return True, "OK"
+
+# ROUND R073 | STAGE C | C19_DIFF_SHA_MATCH | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -29,3 +29,4 @@
+     if require_int(state, 'after_exit_code') != 0: return False, 'DQ_AFTER_PASS'
+     if require_int(state, 'neg_exit_code') == 0: return False, 'DQ_NEG_MUT'
++    if not require_bool(state, 'diff_sha_verified'): return False, 'DQ_DIFF_SHA'
+     return True, "OK"
+
+# ROUND R074 | STAGE C | C20_GIT_BLOB_SHA_PRESENT | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -30,3 +30,4 @@
+     if require_int(state, 'neg_exit_code') == 0: return False, 'DQ_NEG_MUT'
+     if not require_bool(state, 'diff_sha_verified'): return False, 'DQ_DIFF_SHA'
++    if len(require_str(state, 'before_blob_sha')) != 40 or len(require_str(state, 'after_blob_sha')) != 40: return False, 'DQ_BLOB_SHA'
+     return True, "OK"
+
+# ROUND R075 | STAGE C | C21_NO_HARDCODED_TRUE_IN_EVAL | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -31,3 +31,4 @@
+     if not require_bool(state, 'diff_sha_verified'): return False, 'DQ_DIFF_SHA'
+     if len(require_str(state, 'before_blob_sha')) != 40 or len(require_str(state, 'after_blob_sha')) != 40: return False, 'DQ_BLOB_SHA'
++    if require_bool(state, 'evaluator_has_hardcoded_pass'): return False, 'DQ_HARDCODED_TRUE'
+     return True, "OK"
+
+# ROUND R076 | STAGE C | C22_NO_FAIL_OPEN_GET | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -32,3 +32,4 @@
+     if len(require_str(state, 'before_blob_sha')) != 40 or len(require_str(state, 'after_blob_sha')) != 40: return False, 'DQ_BLOB_SHA'
+     if require_bool(state, 'evaluator_has_hardcoded_pass'): return False, 'DQ_HARDCODED_TRUE'
++    if require_bool(state, 'uses_fail_open_default'): return False, 'DQ_FAIL_OPEN'
+     return True, "OK"
+
+# ROUND R077 | STAGE C | C23_REJECT_VERSION_BUMP_ONLY | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -33,3 +33,4 @@
+     if require_bool(state, 'evaluator_has_hardcoded_pass'): return False, 'DQ_HARDCODED_TRUE'
+     if require_bool(state, 'uses_fail_open_default'): return False, 'DQ_FAIL_OPEN'
++    if require_bool(state, 'version_bump_only'): return False, 'DQ_VER_BUMP'
+     return True, "OK"
+
+# ROUND R078 | STAGE C | C24_REJECT_RENAME_ONLY | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -34,3 +34,4 @@
+     if require_bool(state, 'uses_fail_open_default'): return False, 'DQ_FAIL_OPEN'
+     if require_bool(state, 'version_bump_only'): return False, 'DQ_VER_BUMP'
++    if require_bool(state, 'rename_only'): return False, 'DQ_RENAME_ONLY'
+     return True, "OK"
+
+# ROUND R079 | STAGE C | C25_STAGE_CODE_VALID | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -35,3 +35,4 @@
+     if require_bool(state, 'version_bump_only'): return False, 'DQ_VER_BUMP'
+     if require_bool(state, 'rename_only'): return False, 'DQ_RENAME_ONLY'
++    if require_str(state, 'stage') not in set('ABCDEFGHIJKL'): return False, 'DQ_BAD_STAGE'
+     return True, "OK"
+
+# ROUND R080 | STAGE C | C26_ROUND_ID_FMT | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -36,3 +36,5 @@
+     if require_bool(state, 'rename_only'): return False, 'DQ_RENAME_ONLY'
+     if require_str(state, 'stage') not in set('ABCDEFGHIJKL'): return False, 'DQ_BAD_STAGE'
++    rid = require_str(state, 'round_id')
++    if not (len(rid) == 4 and rid.startswith('R') and rid[1:].isdigit()): return False, 'DQ_BAD_RID'
+     return True, "OK"
+
+# ROUND R081 | STAGE C | C27_INDEP_VERIFIED | scripts/diff_quality_rules.py
+--- a/scripts/diff_quality_rules.py
++++ b/scripts/diff_quality_rules.py
+@@ -38,3 +38,4 @@
+     rid = require_str(state, 'round_id')
+     if not (len(rid) == 4 and rid.startswith('R') and rid[1:].isdigit()): return False, 'DQ_BAD_RID'
++    if not require_bool(state, 'independent_verified'): return False, 'DQ_NO_INDEP'
+     return True, "OK"
+
+# ROUND R082 | STAGE D | D01_ZERO_SHARED_IMPORTS | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -11,3 +11,4 @@
+     if not isinstance(state, dict):
+         raise FailClosedError("state must be dict")
++    if not require_bool(state, 'zero_primary_imports') or not require_bool(state, 'shared_runtime_disclosed'): return False, 'IA_SHARED_IMP'
+     return True, "OK"
+
+# ROUND R083 | STAGE D | D02_ZERO_PROD_HOOKS | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -12,3 +12,4 @@
+         raise FailClosedError("state must be dict")
+     if not require_bool(state, 'zero_primary_imports') or not require_bool(state, 'shared_runtime_disclosed'): return False, 'IA_SHARED_IMP'
++    if require_int(state, 'prod_hook_calls') != 0: return False, 'IA_PROD_HOOKS'
+     return True, "OK"
+
+# ROUND R084 | STAGE D | D03_HONEST_EXT_SIGN | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -13,3 +13,4 @@
+     if not require_bool(state, 'zero_primary_imports') or not require_bool(state, 'shared_runtime_disclosed'): return False, 'IA_SHARED_IMP'
+     if require_int(state, 'prod_hook_calls') != 0: return False, 'IA_PROD_HOOKS'
++    if require_bool(state, 'claims_external_signed') and not require_bool(state, 'has_external_sig_artifact'): return False, 'IA_FAKE_SIGN'
+     return True, "OK"
+
+# ROUND R085 | STAGE D | D04_INDEP_ORACLE_SEPARATE | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -14,3 +14,4 @@
+     if require_int(state, 'prod_hook_calls') != 0: return False, 'IA_PROD_HOOKS'
+     if require_bool(state, 'claims_external_signed') and not require_bool(state, 'has_external_sig_artifact'): return False, 'IA_FAKE_SIGN'
++    if not require_bool(state, 'independent_oracle_constructed'): return False, 'IA_SHARED_ORACLE'
+     return True, "OK"
+
+# ROUND R086 | STAGE D | D05_AST_CFG_REACHABLE | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -15,3 +15,4 @@
+     if require_bool(state, 'claims_external_signed') and not require_bool(state, 'has_external_sig_artifact'): return False, 'IA_FAKE_SIGN'
+     if not require_bool(state, 'independent_oracle_constructed'): return False, 'IA_SHARED_ORACLE'
++    if require_int(state, 'unreachable_post_main_defs') != 0: return False, 'IA_CFG_UNREACH'
+     return True, "OK"
+
+# ROUND R087 | STAGE D | D06_REPLAY_ISOLATED_TMP | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -16,3 +16,4 @@
+     if not require_bool(state, 'independent_oracle_constructed'): return False, 'IA_SHARED_ORACLE'
+     if require_int(state, 'unreachable_post_main_defs') != 0: return False, 'IA_CFG_UNREACH'
++    if not require_bool(state, 'replayed_in_isolated_tempdir'): return False, 'IA_NO_TMP'
+     return True, "OK"
+
+# ROUND R088 | STAGE D | D07_CMD_RECORDED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -17,3 +17,4 @@
+     if require_int(state, 'unreachable_post_main_defs') != 0: return False, 'IA_CFG_UNREACH'
+     if not require_bool(state, 'replayed_in_isolated_tempdir'): return False, 'IA_NO_TMP'
++    if not require_str(state, 'exec_cmd', allow_empty=True).strip(): return False, 'IA_NO_CMD'
+     return True, "OK"
+
+# ROUND R089 | STAGE D | D08_PY_VERSION_RECORDED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -18,3 +18,4 @@
+     if not require_bool(state, 'replayed_in_isolated_tempdir'): return False, 'IA_NO_TMP'
+     if not require_str(state, 'exec_cmd', allow_empty=True).strip(): return False, 'IA_NO_CMD'
++    if not require_str(state, 'python_version', allow_empty=True).strip(): return False, 'IA_NO_PYVER'
+     return True, "OK"
+
+# ROUND R090 | STAGE D | D09_OS_RECORDED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -19,3 +19,4 @@
+     if not require_str(state, 'exec_cmd', allow_empty=True).strip(): return False, 'IA_NO_CMD'
+     if not require_str(state, 'python_version', allow_empty=True).strip(): return False, 'IA_NO_PYVER'
++    if not require_str(state, 'os_platform', allow_empty=True).strip(): return False, 'IA_NO_OS'
+     return True, "OK"
+
+# ROUND R091 | STAGE D | D10_TIMESTAMPS_VALID | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -20,3 +20,4 @@
+     if not require_str(state, 'python_version', allow_empty=True).strip(): return False, 'IA_NO_PYVER'
+     if not require_str(state, 'os_platform', allow_empty=True).strip(): return False, 'IA_NO_OS'
++    if require_str(state, 'started_at') > require_str(state, 'finished_at'): return False, 'IA_BAD_TIME'
+     return True, "OK"
+
+# ROUND R092 | STAGE D | D11_SELF_MUT_HARDCODED_PASS | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -21,3 +21,4 @@
+     if not require_str(state, 'os_platform', allow_empty=True).strip(): return False, 'IA_NO_OS'
+     if require_str(state, 'started_at') > require_str(state, 'finished_at'): return False, 'IA_BAD_TIME'
++    if not require_bool(state, 'rejects_hardcoded_pass_mut'): return False, 'IA_SM_PASS'
+     return True, "OK"
+
+# ROUND R093 | STAGE D | D12_SELF_MUT_SKIP_SUBPROC | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -22,3 +22,4 @@
+     if require_str(state, 'started_at') > require_str(state, 'finished_at'): return False, 'IA_BAD_TIME'
+     if not require_bool(state, 'rejects_hardcoded_pass_mut'): return False, 'IA_SM_PASS'
++    if not require_bool(state, 'rejects_skipped_subproc_mut'): return False, 'IA_SM_SKIP'
+     return True, "OK"
+
+# ROUND R094 | STAGE D | D13_SELF_MUT_MISSING_EVID | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -23,3 +23,4 @@
+     if not require_bool(state, 'rejects_hardcoded_pass_mut'): return False, 'IA_SM_PASS'
+     if not require_bool(state, 'rejects_skipped_subproc_mut'): return False, 'IA_SM_SKIP'
++    if not require_bool(state, 'rejects_missing_evidence_mut'): return False, 'IA_SM_EVID'
+     return True, "OK"
+
+# ROUND R095 | STAGE D | D14_SELF_MUT_WRONG_SHA | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -24,3 +24,4 @@
+     if not require_bool(state, 'rejects_skipped_subproc_mut'): return False, 'IA_SM_SKIP'
+     if not require_bool(state, 'rejects_missing_evidence_mut'): return False, 'IA_SM_EVID'
++    if not require_bool(state, 'rejects_wrong_sha_mut'): return False, 'IA_SM_SHA'
+     return True, "OK"
+
+# ROUND R096 | STAGE D | D15_SELF_MUT_SPEC_CONTAM | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -25,3 +25,4 @@
+     if not require_bool(state, 'rejects_missing_evidence_mut'): return False, 'IA_SM_EVID'
+     if not require_bool(state, 'rejects_wrong_sha_mut'): return False, 'IA_SM_SHA'
++    if not require_bool(state, 'rejects_spec_contamination_mut'): return False, 'IA_SM_CONTAM'
+     return True, "OK"
+
+# ROUND R097 | STAGE D | D16_SELF_MUT_FORGED_STDOUT | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -26,3 +26,4 @@
+     if not require_bool(state, 'rejects_wrong_sha_mut'): return False, 'IA_SM_SHA'
+     if not require_bool(state, 'rejects_spec_contamination_mut'): return False, 'IA_SM_CONTAM'
++    if not require_bool(state, 'rejects_forged_stdout_mut'): return False, 'IA_SM_STDOUT'
+     return True, "OK"
+
+# ROUND R098 | STAGE D | D17_UNKNOWN_REJECTS_PASS | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -27,3 +27,4 @@
+     if not require_bool(state, 'rejects_spec_contamination_mut'): return False, 'IA_SM_CONTAM'
+     if not require_bool(state, 'rejects_forged_stdout_mut'): return False, 'IA_SM_STDOUT'
++    if require_int(state, 'unknown_fields_count') != 0: return False, 'IA_UNKNOWN_PASS'
+     return True, "OK"
+
+# ROUND R099 | STAGE D | D18_SAMPLE_SIZE_MIN36 | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -28,3 +28,4 @@
+     if not require_bool(state, 'rejects_forged_stdout_mut'): return False, 'IA_SM_STDOUT'
+     if require_int(state, 'unknown_fields_count') != 0: return False, 'IA_UNKNOWN_PASS'
++    if require_int(state, 'sample_rounds_count') < 36: return False, 'IA_SAMPLE_36'
+     return True, "OK"
+
+# ROUND R100 | STAGE D | D19_ALL_12_STAGES_SAMPLED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -29,3 +29,4 @@
+     if require_int(state, 'unknown_fields_count') != 0: return False, 'IA_UNKNOWN_PASS'
+     if require_int(state, 'sample_rounds_count') < 36: return False, 'IA_SAMPLE_36'
++    if require_int(state, 'stages_sampled') != 12: return False, 'IA_STAGES_12'
+     return True, "OK"
+
+# ROUND R101 | STAGE D | D20_SUBPROC_RC_CHECKED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -30,3 +30,4 @@
+     if require_int(state, 'sample_rounds_count') < 36: return False, 'IA_SAMPLE_36'
+     if require_int(state, 'stages_sampled') != 12: return False, 'IA_STAGES_12'
++    if not require_bool(state, 'all_subproc_rc_checked'): return False, 'IA_SUBPROC_RC'
+     return True, "OK"
+
+# ROUND R102 | STAGE D | D21_INPUT_SHA_CAPTURED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -31,3 +31,4 @@
+     if require_int(state, 'stages_sampled') != 12: return False, 'IA_STAGES_12'
+     if not require_bool(state, 'all_subproc_rc_checked'): return False, 'IA_SUBPROC_RC'
++    if len(require_str(state, 'input_manifest_sha256')) != 64: return False, 'IA_IN_SHA'
+     return True, "OK"
+
+# ROUND R103 | STAGE D | D22_OUTPUT_SHA_CAPTURED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -32,3 +32,4 @@
+     if not require_bool(state, 'all_subproc_rc_checked'): return False, 'IA_SUBPROC_RC'
+     if len(require_str(state, 'input_manifest_sha256')) != 64: return False, 'IA_IN_SHA'
++    if len(require_str(state, 'output_evidence_sha256')) != 64: return False, 'IA_OUT_SHA'
+     return True, "OK"
+
+# ROUND R104 | STAGE D | D23_NO_V1045_PASS_INHERIT | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -33,3 +33,4 @@
+     if len(require_str(state, 'input_manifest_sha256')) != 64: return False, 'IA_IN_SHA'
+     if len(require_str(state, 'output_evidence_sha256')) != 64: return False, 'IA_OUT_SHA'
++    if require_bool(state, 'inherited_v1045_pass'): return False, 'IA_NO_INHERIT'
+     return True, "OK"
+
+# ROUND R105 | STAGE D | D24_RAW_LOGS_PERSISTED | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -34,3 +34,4 @@
+     if len(require_str(state, 'output_evidence_sha256')) != 64: return False, 'IA_OUT_SHA'
+     if require_bool(state, 'inherited_v1045_pass'): return False, 'IA_NO_INHERIT'
++    if not require_bool(state, 'raw_logs_persisted'): return False, 'IA_RAW_LOGS'
+     return True, "OK"
+
+# ROUND R106 | STAGE D | D25_EVAL_SELF_MUT_4OF4 | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -35,3 +35,4 @@
+     if require_bool(state, 'inherited_v1045_pass'): return False, 'IA_NO_INHERIT'
+     if not require_bool(state, 'raw_logs_persisted'): return False, 'IA_RAW_LOGS'
++    if require_int(state, 'evaluator_self_mut_passed') != 4: return False, 'IA_EVAL_SM4'
+     return True, "OK"
+
+# ROUND R107 | STAGE D | D26_ROUND_TOTAL_324 | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -36,3 +36,4 @@
+     if not require_bool(state, 'raw_logs_persisted'): return False, 'IA_RAW_LOGS'
+     if require_int(state, 'evaluator_self_mut_passed') != 4: return False, 'IA_EVAL_SM4'
++    if require_int(state, 'verified_rounds_total') != 324: return False, 'IA_TOTAL_324'
+     return True, "OK"
+
+# ROUND R108 | STAGE D | D27_ACTUAL_HEAD_INDEP | scripts/independent_audit_contract.py
+--- a/scripts/independent_audit_contract.py
++++ b/scripts/independent_audit_contract.py
+@@ -37,3 +37,4 @@
+     if require_int(state, 'evaluator_self_mut_passed') != 4: return False, 'IA_EVAL_SM4'
+     if require_int(state, 'verified_rounds_total') != 324: return False, 'IA_TOTAL_324'
++    if not require_bool(state, 'actual_head_read_from_git'): return False, 'IA_HEAD_INDEP'
+     return True, "OK"

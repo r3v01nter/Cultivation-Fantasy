@@ -1,0 +1,545 @@
+# === ROUND R163 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -547,4 +547,6 @@
+ def validate_d07_physics(state: dict) -> tuple[bool, str]:
+     """Production D-07 physical mass-balance, pressure-state & circuit-breaker validator."""
++    if abs(state.get("mass_residual", 0.0)) > 1e-6:
++        return False, "D07_MASS_RESIDUAL_EXCEEDED"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R164 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -549,4 +549,6 @@
+     if abs(state.get("mass_residual", 0.0)) > 1e-6:
+         return False, "D07_MASS_RESIDUAL_EXCEEDED"
++    if state.get("storage", 0.0) < 0.0 or state.get("unmet_demand", 0.0) < 0.0:
++        return False, "D07_NEGATIVE_STORAGE"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R165 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -551,4 +551,6 @@
+     if state.get("storage", 0.0) < 0.0 or state.get("unmet_demand", 0.0) < 0.0:
+         return False, "D07_NEGATIVE_STORAGE"
++    if state.get("storage", 0.0) > state.get("s_max", 600.0) or state.get("overflow", 0.0) < 0.0:
++        return False, "D07_STORAGE_EXCEEDS_CAP"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R166 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -553,4 +553,6 @@
+     if state.get("storage", 0.0) > state.get("s_max", 600.0) or state.get("overflow", 0.0) < 0.0:
+         return False, "D07_STORAGE_EXCEEDS_CAP"
++    if state.get("overlinear", False) and (state.get("model_valid", True) or state.get("p_hot") is not None or state.get("extrapolated_used", False)):
++        return False, "D07_SUPERLINEAR_BREAKER_LEAK"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R167 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -555,4 +555,6 @@
+     if state.get("overlinear", False) and (state.get("model_valid", True) or state.get("p_hot") is not None or state.get("extrapolated_used", False)):
+         return False, "D07_SUPERLINEAR_BREAKER_LEAK"
++    if not state.get("scheme_a_isolated", True):
++        return False, "D07_SCHEME_A_LEAK"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R168 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -557,4 +557,6 @@
+     if not state.get("scheme_a_isolated", True):
+         return False, "D07_SCHEME_A_LEAK"
++    if not state.get("scheme_b1_isolated", True):
++        return False, "D07_SCHEME_B1_LEAK"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R169 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -559,4 +559,6 @@
+     if not state.get("scheme_b1_isolated", True):
+         return False, "D07_SCHEME_B1_LEAK"
++    if not state.get("scheme_b2_isolated", True):
++        return False, "D07_SCHEME_B2_LEAK"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R170 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -561,4 +561,6 @@
+     if not state.get("scheme_b2_isolated", True):
+         return False, "D07_SCHEME_B2_LEAK"
++    if not state.get("hysteresis_monotone", True):
++        return False, "D07_HYSTERESIS_NON_MONOTONE"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R171 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -563,4 +563,6 @@
+     if not state.get("hysteresis_monotone", True):
+         return False, "D07_HYSTERESIS_NON_MONOTONE"
++    if abs(state.get("seasonal_weights_sum", 1.0) - 1.0) > 1e-6:
++        return False, "D07_SEASONAL_WEIGHT_DRIFT"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R172 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -565,4 +565,6 @@
+     if abs(state.get("seasonal_weights_sum", 1.0) - 1.0) > 1e-6:
+         return False, "D07_SEASONAL_WEIGHT_DRIFT"
++    if state.get("p_hot") is not None and state.get("cold_backflow_active", False) != (state["p_hot"] < 100.0):
++        return False, "D07_COLD_BACKFLOW_MISMATCH"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R173 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -567,4 +567,6 @@
+     if state.get("p_hot") is not None and state.get("cold_backflow_active", False) != (state["p_hot"] < 100.0):
+         return False, "D07_COLD_BACKFLOW_MISMATCH"
++    if not state.get("recovery_monotone_15y", True):
++        return False, "D07_RECOVERY_NON_MONOTONE"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R174 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -569,4 +569,6 @@
+     if not state.get("recovery_monotone_15y", True):
+         return False, "D07_RECOVERY_NON_MONOTONE"
++    if not (0.0 <= state.get("natural_discharge", 0.0) <= 5000.0):
++        return False, "D07_DISCHARGE_OUT_OF_BOUNDS"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R175 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -571,4 +571,6 @@
+     if not (0.0 <= state.get("natural_discharge", 0.0) <= 5000.0):
+         return False, "D07_DISCHARGE_OUT_OF_BOUNDS"
++    if not state.get("legal_extraction_clamped", True):
++        return False, "D07_EXTRACTION_UNCLAMPED"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R176 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -573,4 +573,6 @@
+     if not state.get("legal_extraction_clamped", True):
+         return False, "D07_EXTRACTION_UNCLAMPED"
++    if not (0.0 <= state.get("valve_leak_rate", 0.0) <= state.get("valve_leak_max", 25.0)):
++        return False, "D07_VALVE_LEAK_OOB"
+     # V1045_STAGE_G_PRI_RULES_SLOT
+     return True, "OK"
+# === ROUND R177 (Stage G) ===
+--- a/scripts/d07_primary_sim.py
++++ b/scripts/d07_primary_sim.py
+@@ -575,5 +575,6 @@
+     if not (0.0 <= state.get("valve_leak_rate", 0.0) <= state.get("valve_leak_max", 25.0)):
+         return False, "D07_VALVE_LEAK_OOB"
+-    # V1045_STAGE_G_PRI_RULES_SLOT
++    if state.get("has_nan_or_inf", False):
++        return False, "D07_NAN_OR_INF"
+     return True, "OK"
+ 
+# === ROUND R178 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -371,4 +371,6 @@
+ def validate_d07_independent(state: dict) -> tuple[bool, str]:
+     """Production D-07 independent algebraic cross-check & shard parity validator."""
++    if abs(state.get("cum_mass_err_15y", 0.0)) > 1e-6:
++        return False, "D07_CUM_MASS_DRIFT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R179 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -373,4 +373,6 @@
+     if abs(state.get("cum_mass_err_15y", 0.0)) > 1e-6:
+         return False, "D07_CUM_MASS_DRIFT"
++    if state.get("inflow", 0.0) < 0.0 or state.get("s_max", 1.0) <= 0.0:
++        return False, "D07_INVALID_CONFIG_BOUNDS"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R180 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -375,4 +375,6 @@
+     if state.get("inflow", 0.0) < 0.0 or state.get("s_max", 1.0) <= 0.0:
+         return False, "D07_INVALID_CONFIG_BOUNDS"
++    if not state.get("units_valid", True):
++        return False, "D07_UNIT_INCONSISTENT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R181 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -377,4 +377,6 @@
+     if not state.get("units_valid", True):
+         return False, "D07_UNIT_INCONSISTENT"
++    if abs(state.get("scheme_a_err", 0.0)) > 1e-9:
++        return False, "D07_IND_SCHEME_A_DRIFT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R182 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -379,4 +379,6 @@
+     if abs(state.get("scheme_a_err", 0.0)) > 1e-9:
+         return False, "D07_IND_SCHEME_A_DRIFT"
++    if abs(state.get("scheme_b1_err", 0.0)) > 1e-9:
++        return False, "D07_IND_SCHEME_B1_DRIFT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R183 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -381,4 +381,6 @@
+     if abs(state.get("scheme_b1_err", 0.0)) > 1e-9:
+         return False, "D07_IND_SCHEME_B1_DRIFT"
++    if abs(state.get("scheme_b2_err", 0.0)) > 1e-9:
++        return False, "D07_IND_SCHEME_B2_DRIFT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R184 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -383,4 +383,6 @@
+     if abs(state.get("scheme_b2_err", 0.0)) > 1e-9:
+         return False, "D07_IND_SCHEME_B2_DRIFT"
++    if not state.get("shard_a_sha_ok", True):
++        return False, "SIM_SHARD_A_CORRUPT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R185 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -385,4 +385,6 @@
+     if not state.get("shard_a_sha_ok", True):
+         return False, "SIM_SHARD_A_CORRUPT"
++    if not state.get("shard_b1_sha_ok", True):
++        return False, "SIM_SHARD_B1_CORRUPT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R186 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -387,4 +387,6 @@
+     if not state.get("shard_b1_sha_ok", True):
+         return False, "SIM_SHARD_B1_CORRUPT"
++    if not state.get("shard_b2_sha_ok", True):
++        return False, "SIM_SHARD_B2_CORRUPT"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R187 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -389,4 +389,6 @@
+     if not state.get("shard_b2_sha_ok", True):
+         return False, "SIM_SHARD_B2_CORRUPT"
++    if not state.get("dq_dp_nonneg", True):
++        return False, "D07_DQ_DP_NEGATIVE"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R188 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -391,4 +391,6 @@
+     if not state.get("dq_dp_nonneg", True):
+         return False, "D07_DQ_DP_NEGATIVE"
++    if not state.get("shutoff_conserved", True):
++        return False, "D07_SHUTOFF_MASS_LOSS"
+     # V1045_STAGE_G_IND_RULES_SLOT
+     return True, "OK"
+# === ROUND R189 (Stage G) ===
+--- a/scripts/d07_independent_verifier.py
++++ b/scripts/d07_independent_verifier.py
+@@ -393,5 +393,6 @@
+     if not state.get("shutoff_conserved", True):
+         return False, "D07_SHUTOFF_MASS_LOSS"
+-    # V1045_STAGE_G_IND_RULES_SLOT
++    if not state.get("deterministic_repro", True):
++        return False, "D07_NON_DETERMINISTIC"
+     return True, "OK"
+ 
+# === ROUND R190 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -128,4 +128,7 @@
+ def validate_hydrology_36h(state: dict) -> tuple[bool, str]:
+     """Production 36-hour main tide, three-gate routing & retention-basin validator."""
++    _exp_q = 4200.0 + 1400.0 * max(0.0, 100.0 - state.get("p_hot", 100.0))
++    if abs(state.get("q_36h", _exp_q) - _exp_q) > 1e-6:
++        return False, "S15_TIDE_FORMULA_VIOLATION"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R191 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -131,4 +131,6 @@
+     if abs(state.get("q_36h", _exp_q) - _exp_q) > 1e-6:
+         return False, "S15_TIDE_FORMULA_VIOLATION"
++    if abs(state.get("hydro_sum", 4200.0) - state.get("q_36h", 4200.0)) > 1e-4:
++        return False, "HYD_36H_INTEGRAL_MISMATCH"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R192 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -133,4 +133,6 @@
+     if abs(state.get("hydro_sum", 4200.0) - state.get("q_36h", 4200.0)) > 1e-4:
+         return False, "HYD_36H_INTEGRAL_MISMATCH"
++    if not (1.0 <= state.get("peak_ratio", 1.5) <= 4.5):
++        return False, "HYD_PEAK_RATIO_OOB"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R193 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -135,4 +135,6 @@
+     if not (1.0 <= state.get("peak_ratio", 1.5) <= 4.5):
+         return False, "HYD_PEAK_RATIO_OOB"
++    if abs(state.get("gate1_in", 0.0) - state.get("gate1_out", 0.0)) > 1e-4:
++        return False, "GATE1_MASS_LOSS"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R194 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -137,4 +137,6 @@
+     if abs(state.get("gate1_in", 0.0) - state.get("gate1_out", 0.0)) > 1e-4:
+         return False, "GATE1_MASS_LOSS"
++    if abs(state.get("gate2_in", 0.0) - state.get("gate2_out", 0.0)) > 1e-4:
++        return False, "GATE2_MASS_LOSS"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R195 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -139,4 +139,6 @@
+     if abs(state.get("gate2_in", 0.0) - state.get("gate2_out", 0.0)) > 1e-4:
+         return False, "GATE2_MASS_LOSS"
++    if abs(state.get("gate3_in", 0.0) - state.get("gate3_out", 0.0)) > 1e-4:
++        return False, "GATE3_MASS_LOSS"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R196 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -141,4 +141,6 @@
+     if abs(state.get("gate3_in", 0.0) - state.get("gate3_out", 0.0)) > 1e-4:
+         return False, "GATE3_MASS_LOSS"
++    if not (0.0 <= state.get("basin_fill", 0.0) <= state.get("basin_cap", 1200.0)) or state.get("basin_spill", 0.0) < 0.0:
++        return False, "BASIN_CAP_VIOLATION"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R197 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -143,4 +143,6 @@
+     if not (0.0 <= state.get("basin_fill", 0.0) <= state.get("basin_cap", 1200.0)) or state.get("basin_spill", 0.0) < 0.0:
+         return False, "BASIN_CAP_VIOLATION"
++    if not state.get("tier_monotone", True):
++        return False, "DISASTER_TIER_NON_MONOTONE"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R198 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -145,4 +145,6 @@
+     if not state.get("tier_monotone", True):
+         return False, "DISASTER_TIER_NON_MONOTONE"
++    if state.get("negative_flow_count", 0) > 0:
++        return False, "NEGATIVE_HOURLY_FLOW"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R199 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -147,4 +147,6 @@
+     if state.get("negative_flow_count", 0) > 0:
+         return False, "NEGATIVE_HOURLY_FLOW"
++    if state.get("steps_count", 36) != 36:
++        return False, "HYDROGRAPH_STEPS_NOT_36"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R200 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -149,4 +149,6 @@
+     if state.get("steps_count", 36) != 36:
+         return False, "HYDROGRAPH_STEPS_NOT_36"
++    if abs(state.get("dt_hours", 2.0) - 2.0) > 1e-9:
++        return False, "SHICHEN_DT_NOT_2H"
+     # V1045_STAGE_H_HYD_RULES_SLOT
+     return True, "OK"
+# === ROUND R201 (Stage H) ===
+--- a/scripts/hydrology_36h_verifier.py
++++ b/scripts/hydrology_36h_verifier.py
+@@ -151,5 +151,6 @@
+     if abs(state.get("dt_hours", 2.0) - 2.0) > 1e-9:
+         return False, "SHICHEN_DT_NOT_2H"
+-    # V1045_STAGE_H_HYD_RULES_SLOT
++    if abs(state.get("gate1_out", 0.0) - state.get("gate2_in", 0.0)) > 1e-4 or abs(state.get("gate2_out", 0.0) - state.get("gate3_in", 0.0)) > 1e-4:
++        return False, "GATE_SERIES_COUPLING_BROKEN"
+     return True, "OK"
+ 
+# === ROUND R202 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -458,4 +458,6 @@
+ def validate_cf_contract(state: dict) -> tuple[bool, str]:
+     """Production 36-counterfactual schema, sensitivity & shard contract validator."""
++    if state.get("cf13_valid", False) or state.get("cf13_p_hot") is not None:
++        return False, "CF13_INVALID_PROPAGATION"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R203 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -460,4 +460,6 @@
+     if state.get("cf13_valid", False) or state.get("cf13_p_hot") is not None:
+         return False, "CF13_INVALID_PROPAGATION"
++    if abs(state.get("cf14_storage", 592.75) - 592.75) > 1e-6 or state.get("cf14_valid", False):
++        return False, "CF14_STORAGE_CONFLICT"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R204 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -462,4 +462,6 @@
+     if abs(state.get("cf14_storage", 592.75) - 592.75) > 1e-6 or state.get("cf14_valid", False):
+         return False, "CF14_STORAGE_CONFLICT"
++    if abs(state.get("cf24_q", 3092.0) - 3092.0) > 1e-6 or abs(state.get("cf24_peak", 463.8) - 463.8) > 1e-6:
++        return False, "CF24_VALUE_CONFLICT"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R205 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -464,4 +464,6 @@
+     if abs(state.get("cf24_q", 3092.0) - 3092.0) > 1e-6 or abs(state.get("cf24_peak", 463.8) - 463.8) > 1e-6:
+         return False, "CF24_VALUE_CONFLICT"
++    if not state.get("cf31_delay_nondecreasing", True):
++        return False, "CF31_DELAY_NON_MONOTONE"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R206 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -466,4 +466,6 @@
+     if not state.get("cf31_delay_nondecreasing", True):
+         return False, "CF31_DELAY_NON_MONOTONE"
++    if state.get("cf35_status") != "RESEARCH_HYPOTHESIS_PENDING_AUTHOR":
++        return False, "CF35_STATUS_VIOLATION"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R207 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -468,4 +468,6 @@
+     if state.get("cf35_status") != "RESEARCH_HYPOTHESIS_PENDING_AUTHOR":
+         return False, "CF35_STATUS_VIOLATION"
++    if state.get("schema_field_count", 0) < 21 or state.get("missing_required_fields"):
++        return False, "CF_SCHEMA_FIELD_MISSING"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R208 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -470,4 +470,6 @@
+     if state.get("schema_field_count", 0) < 21 or state.get("missing_required_fields"):
+         return False, "CF_SCHEMA_FIELD_MISSING"
++    if state.get("invalid_enum_fields"):
++        return False, "CF_INVALID_ENUM"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R209 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -472,4 +472,6 @@
+     if state.get("invalid_enum_fields"):
+         return False, "CF_INVALID_ENUM"
++    if state.get("missing_units"):
++        return False, "CF_UNIT_MISSING"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R210 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -474,4 +474,6 @@
+     if state.get("missing_units"):
+         return False, "CF_UNIT_MISSING"
++    if state.get("shard_count", 0) != 3 or state.get("shard_total_records", 0) != 36 or not state.get("shard_hashes_ok", False):
++        return False, "CF36_SHARD_INCOMPLETE"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R211 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -476,4 +476,6 @@
+     if state.get("shard_count", 0) != 3 or state.get("shard_total_records", 0) != 36 or not state.get("shard_hashes_ok", False):
+         return False, "CF36_SHARD_INCOMPLETE"
++    if not state.get("group_deltas_nonzero", {}).get("Valve", True):
++        return False, "CF_GROUP_VALVE_ZERO_DELTA"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R212 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -478,4 +478,6 @@
+     if not state.get("group_deltas_nonzero", {}).get("Valve", True):
+         return False, "CF_GROUP_VALVE_ZERO_DELTA"
++    if not state.get("group_deltas_nonzero", {}).get("Gate", True):
++        return False, "CF_GROUP_GATE_ZERO_DELTA"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R213 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -480,4 +480,6 @@
+     if not state.get("group_deltas_nonzero", {}).get("Gate", True):
+         return False, "CF_GROUP_GATE_ZERO_DELTA"
++    if not state.get("group_deltas_nonzero", {}).get("Storage", True):
++        return False, "CF_GROUP_STORAGE_ZERO_DELTA"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R214 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -482,4 +482,6 @@
+     if not state.get("group_deltas_nonzero", {}).get("Storage", True):
+         return False, "CF_GROUP_STORAGE_ZERO_DELTA"
++    if not state.get("group_deltas_nonzero", {}).get("Pressure", True):
++        return False, "CF_GROUP_PRESSURE_ZERO_DELTA"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R215 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -484,4 +484,6 @@
+     if not state.get("group_deltas_nonzero", {}).get("Pressure", True):
+         return False, "CF_GROUP_PRESSURE_ZERO_DELTA"
++    if not state.get("group_deltas_nonzero", {}).get("Org", True):
++        return False, "CF_GROUP_ORG_ZERO_DELTA"
+     # V1045_STAGE_H_CF_RULES_SLOT
+     return True, "OK"
+# === ROUND R216 (Stage H) ===
+--- a/scripts/cf_batch_runner.py
++++ b/scripts/cf_batch_runner.py
+@@ -486,5 +486,6 @@
+     if not state.get("group_deltas_nonzero", {}).get("Org", True):
+         return False, "CF_GROUP_ORG_ZERO_DELTA"
+-    # V1045_STAGE_H_CF_RULES_SLOT
++    if not state.get("group_deltas_nonzero", {}).get("Economy", True):
++        return False, "CF_GROUP_ECONOMY_ZERO_DELTA"
+     return True, "OK"
+ 

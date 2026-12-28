@@ -1,0 +1,549 @@
+# ROUND R217 | STAGE I | I01_CHARS_11_FULL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -92,4 +92,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
+     return True, "OK"
+ 
+
+# ROUND R218 | STAGE I | I02_HEROINES_4_FULL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -93,4 +93,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
++    if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
+     return True, "OK"
+ 
+
+# ROUND R219 | STAGE I | I03_ZHOU_PURE_COMRADE | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -94,4 +94,5 @@
+     if require_int(state, 'chars_verified') != 11: return False, 'CH_11'
+     if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
++    if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
+     return True, "OK"
+ 
+
+# ROUND R220 | STAGE I | I04_ZHOU_NO_ROMANCE_HINT | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -95,4 +95,5 @@
+     if require_int(state, 'heroines_verified') != 4: return False, 'CH_H4'
+     if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
++    if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
+     return True, "OK"
+ 
+
+# ROUND R221 | STAGE I | I05_CF_ANCHORS_3OF3 | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -96,4 +96,5 @@
+     if not require_bool(state, 'zhou_pure_comrade'): return False, 'CH_ZHOU'
+     if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
++    if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
+     return True, "OK"
+ 
+
+# ROUND R222 | STAGE I | I06_NEG_TESTS_3OF3 | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -97,4 +97,5 @@
+     if require_int(state, 'zhou_romance_hints') != 0: return False, 'CH_ZHOU_NR'
+     if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
++    if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
+     return True, "OK"
+ 
+
+# ROUND R223 | STAGE I | I07_NO_POST_MAIN_BUG | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -98,4 +98,5 @@
+     if require_int(state, 'cf_anchors_verified') != 3: return False, 'CH_CF3'
+     if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
++    if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
+     return True, "OK"
+ 
+
+# ROUND R224 | STAGE I | I08_INFO_SOURCE_TRACED | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -99,4 +99,5 @@
+     if require_int(state, 'neg_tests_passed') != 3: return False, 'CH_NEG3'
+     if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
++    if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
+     return True, "OK"
+ 
+
+# ROUND R225 | STAGE I | I09_KNOWLEDGE_ORDER_CAUSAL | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -100,4 +100,5 @@
+     if not require_bool(state, 'zhou_fn_defined_before_main'): return False, 'CH_DEF_ORD'
+     if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
++    if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
+     return True, "OK"
+ 
+
+# ROUND R226 | STAGE I | I10_ACTION_PRECONDITIONS | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -101,4 +101,5 @@
+     if not require_bool(state, 'info_sources_traced'): return False, 'CH_SRC'
+     if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
++    if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
+     return True, "OK"
+ 
+
+# ROUND R227 | STAGE I | I11_ACTION_COST_RECORDED | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -102,4 +102,5 @@
+     if not require_bool(state, 'knowledge_before_action'): return False, 'CH_ORD'
+     if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
++    if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
+     return True, "OK"
+ 
+
+# ROUND R228 | STAGE I | I12_WEN_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -103,4 +103,5 @@
+     if not require_bool(state, 'action_preconditions_met'): return False, 'CH_PRE'
+     if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
++    if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
+     return True, "OK"
+ 
+
+# ROUND R229 | STAGE I | I13_XU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -104,4 +104,5 @@
+     if not require_bool(state, 'action_costs_recorded'): return False, 'CH_COST'
+     if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
++    if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
+     return True, "OK"
+ 
+
+# ROUND R230 | STAGE I | I14_SU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -105,4 +105,5 @@
+     if not require_bool(state, 'wen_jianwei_indep'): return False, 'CH_WEN'
+     if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
++    if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
+     return True, "OK"
+ 
+
+# ROUND R231 | STAGE I | I15_QU_CAREER_INDEP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -106,4 +106,5 @@
+     if not require_bool(state, 'xu_zhiwei_indep'): return False, 'CH_XU'
+     if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
++    if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
+     return True, "OK"
+ 
+
+# ROUND R232 | STAGE I | I16_NO_BACKEND_FLOAT_LEAK | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -107,4 +107,5 @@
+     if not require_bool(state, 'su_ling_indep'): return False, 'CH_SU'
+     if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
++    if require_bool(state, 'backend_float_leaked_in_dialogue'): return False, 'CH_FLOAT'
+     return True, "OK"
+ 
+
+# ROUND R233 | STAGE I | I17_EVIDENCE_BOUND_RESP | scripts/character_causality_verifier.py
+--- a/scripts/character_causality_verifier.py
++++ b/scripts/character_causality_verifier.py
+@@ -108,4 +108,5 @@
+     if not require_bool(state, 'qu_hongxiu_indep'): return False, 'CH_QU'
+     if require_bool(state, 'backend_float_leaked_in_dialogue'): return False, 'CH_FLOAT'
++    if not require_bool(state, 'responsibility_evidence_bounded'): return False, 'CH_RESP'
+     return True, "OK"
+ 
+
+# ROUND R234 | STAGE I | I18_MD_CF24_TEAM | docs/13_反事实人物行动与组织因果变化.md
+--- a/docs/13_反事实人物行动与组织因果变化.md
++++ b/docs/13_反事实人物行动与组织因果变化.md
+@@ -57,2 +57,8 @@
+ |---|---|---|---|---|---|
+ | CFCHAR-13-01 | CF-31响应延迟人物行动变化 | 延迟触发基层提前撤离与三闸越权启闭 | 组织冲突升级 | CF-31 | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-I18 | CF-24四女主事业线汇合加固 | 14人4套器材压降至3092.0方 | 行动链 | 因果锚点 |
+
+# ROUND R235 | STAGE I | I19_MD_KNOW_11 | docs/21_人物逐阶段知情矩阵与证据链.md
+--- a/docs/21_人物逐阶段知情矩阵与证据链.md
++++ b/docs/21_人物逐阶段知情矩阵与证据链.md
+@@ -151,2 +151,8 @@
+ | CAUSAL-21-S3 | 阶段三行动代价链 | 越级调阅水文档引发宗门审查与配额扣减 | 资源受限 | 宗门问责 | 因果闭环 |
+ | CAUSAL-21-S45 | 阶段四五终局后果链 | 三方证据汇合触发三闸改制与责任清算 | 制度重构 | 多方对质 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-I19 | 11名核心人物五阶段知情来源 | 55条来源可追溯无事后全知 | 知情链 | 语义契约 |
+
+# ROUND R236 | STAGE I | I20_MD_HER4_IND | docs/22_人物动机、四女主独立事业与关系边界审计.md
+--- a/docs/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/docs/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -48,2 +48,8 @@
+ | BOUND-22-H3 | 第三女主独立事业链 | 独立推进外务执法与灾后财政清算体系 | 自主决策 | 制度博弈与政治代价自担 | 永久锁定 |
+ | BOUND-22-H4 | 第四女主独立事业链 | 独立主持灵泉生态修复与跨流域调蓄研究 | 自主决策 | 学术突破与现场风险自担 | 永久锁定 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-I20 | 四女主独立事业与不可替代性 | 温/许/苏/曲四线独立主体 | 主体性 | 创作红线 |
+
+# ROUND R237 | STAGE I | I21_MD_RESP_EV | docs/23_暗阀责任、宗门责任与证据可支持结论.md
+--- a/docs/23_暗阀责任、宗门责任与证据可支持结论.md
++++ b/docs/23_暗阀责任、宗门责任与证据可支持结论.md
+@@ -55,2 +55,8 @@
+ |---|---|---|---|---|---|
+ | ACCT-23-01 | 暗阀责任证据分级 | 已证实账目异常/合理推断失职/待作者终裁13与18归属 | 三级分明 | GATE-01 | 活跃权威 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-I21 | 责任归属证据边界 | 严禁超证据链定罪 | 证据界 | 语义契约 |
+
+# ROUND R238 | STAGE I | I22_MD_LAYER_SEP | docs/25_工程后台规则与正文可表达信息分层.md
+--- a/docs/25_工程后台规则与正文可表达信息分层.md
++++ b/docs/25_工程后台规则与正文可表达信息分层.md
+@@ -41,2 +41,8 @@
+ | LAYER-25-01 | 工程符号正文防火墙 | 严禁LP/SHA/JSON/公式代码直接进入叙事正文 | 严格隔离 | LAYER-25 | 永久规则 |
+ | LAYER-25-02 | 水文指标感官转译表 | 负压倒灌转译为泉眼吸风寒雾与水脉闷雷 | 感官转译 | LAYER-25 | 永久规则 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-I22 | 后台模型与正文感知分层 | 禁止后台浮点直接入角色口 | 叙事界 | 创作红线 |
+
+# ROUND R239 | STAGE I | I23_MD_ZHOU_PURE | docs/21_人物逐阶段知情矩阵与证据链.md
+--- a/docs/21_人物逐阶段知情矩阵与证据链.md
++++ b/docs/21_人物逐阶段知情矩阵与证据链.md
+@@ -157,2 +157,3 @@
+ |---|---|---|---|---|
+ | V1046-I19 | 11名核心人物五阶段知情来源 | 55条来源可追溯无事后全知 | 知情链 | 语义契约 |
++| V1046-I23 | 周小满永久纯战友知情边界 | 零恋爱零暧昧零官配暗示 | 红线 | 绝对红线 |
+
+# ROUND R240 | STAGE I | I24_MD_WEN_COST | docs/22_人物动机、四女主独立事业与关系边界审计.md
+--- a/docs/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/docs/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -54,2 +54,3 @@
+ |---|---|---|---|---|
+ | V1046-I20 | 四女主独立事业与不可替代性 | 温/许/苏/曲四线独立主体 | 主体性 | 创作红线 |
++| V1046-I24 | 温见微主动选择与代价 | 资源目标边界独立承担后果 | 主体性 | 语义契约 |
+
+# ROUND R241 | STAGE I | I25_MD_XU_COST | docs/22_人物动机、四女主独立事业与关系边界审计.md
+--- a/docs/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/docs/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -55,2 +55,3 @@
+ | V1046-I20 | 四女主独立事业与不可替代性 | 温/许/苏/曲四线独立主体 | 主体性 | 创作红线 |
+ | V1046-I24 | 温见微主动选择与代价 | 资源目标边界独立承担后果 | 主体性 | 语义契约 |
++| V1046-I25 | 许知微主动选择与代价 | 资源目标边界独立承担后果 | 主体性 | 语义契约 |
+
+# ROUND R242 | STAGE I | I26_MD_SU_QU_COST | docs/22_人物动机、四女主独立事业与关系边界审计.md
+--- a/docs/22_人物动机、四女主独立事业与关系边界审计.md
++++ b/docs/22_人物动机、四女主独立事业与关系边界审计.md
+@@ -56,2 +56,3 @@
+ | V1046-I24 | 温见微主动选择与代价 | 资源目标边界独立承担后果 | 主体性 | 语义契约 |
+ | V1046-I25 | 许知微主动选择与代价 | 资源目标边界独立承担后果 | 主体性 | 语义契约 |
++| V1046-I26 | 苏泠与曲红袖主动选择与代价 | 独立关系网与利益边界 | 主体性 | 语义契约 |
+
+# ROUND R243 | STAGE I | I27_MD_CF31_LAG | docs/13_反事实人物行动与组织因果变化.md
+--- a/docs/13_反事实人物行动与组织因果变化.md
++++ b/docs/13_反事实人物行动与组织因果变化.md
+@@ -63,2 +63,3 @@
+ |---|---|---|---|---|
+ | V1046-I18 | CF-24四女主事业线汇合加固 | 14人4套器材压降至3092.0方 | 行动链 | 因果锚点 |
++| V1046-I27 | CF-31决策延迟组织后果 | 溢流升至6300.0方谷沉945.0方 | 行动链 | 因果锚点 |
+
+# ROUND R244 | STAGE J | J01_VOLUMES_5_FULL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -67,4 +67,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
+     return True, "OK"
+ 
+
+# ROUND R245 | STAGE J | J02_VOL1_40_CHAPTERS | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -68,4 +68,5 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
++    if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
+     return True, "OK"
+ 
+
+# ROUND R246 | STAGE J | J03_OUTLINE_UNLOCKED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -69,4 +69,5 @@
+     if require_int(state, 'volumes_verified') != 5: return False, 'NS_V5'
+     if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
++    if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
+     return True, "OK"
+ 
+
+# ROUND R247 | STAGE J | J04_PROSE_UNSTARTED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -70,4 +70,5 @@
+     if require_int(state, 'vol1_chapters') != 40: return False, 'NS_CH40'
+     if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
++    if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
+     return True, "OK"
+ 
+
+# ROUND R248 | STAGE J | J05_NEG_TEST_PASSED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -71,4 +71,5 @@
+     if not require_bool(state, 'outline_unlocked'): return False, 'NS_UNLOCK'
+     if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
++    if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
+     return True, "OK"
+ 
+
+# ROUND R249 | STAGE J | J06_FOIL_FORESHADOW_TRACKED | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -72,4 +72,5 @@
+     if not require_bool(state, 'prose_unstarted'): return False, 'NS_NOPROSE'
+     if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
++    if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
+     return True, "OK"
+ 
+
+# ROUND R250 | STAGE J | J07_VOL1_TO_2_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -73,4 +73,5 @@
+     if not require_bool(state, 'neg_test_passed'): return False, 'NS_NEG'
+     if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
++    if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
+     return True, "OK"
+ 
+
+# ROUND R251 | STAGE J | J08_VOL2_TO_3_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -74,4 +74,5 @@
+     if not require_bool(state, 'foreshadowing_ledger_present'): return False, 'NS_FORE'
+     if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
++    if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
+     return True, "OK"
+ 
+
+# ROUND R252 | STAGE J | J09_VOL3_TO_4_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -75,4 +75,5 @@
+     if not require_bool(state, 'vol1_to_vol2_handoff'): return False, 'NS_H12'
+     if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
++    if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
+     return True, "OK"
+ 
+
+# ROUND R253 | STAGE J | J10_VOL4_TO_5_HANDOFF | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -76,4 +76,5 @@
+     if not require_bool(state, 'vol2_to_vol3_handoff'): return False, 'NS_H23'
+     if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
++    if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
+     return True, "OK"
+ 
+
+# ROUND R254 | STAGE J | J11_CRISIS_INSTITUTIONAL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -77,4 +77,5 @@
+     if not require_bool(state, 'vol3_to_vol4_handoff'): return False, 'NS_H34'
+     if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
++    if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
+     return True, "OK"
+ 
+
+# ROUND R255 | STAGE J | J12_CHAPTER_COST_FAIR | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -78,4 +78,5 @@
+     if not require_bool(state, 'vol4_to_vol5_handoff'): return False, 'NS_H45'
+     if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
++    if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
+     return True, "OK"
+ 
+
+# ROUND R256 | STAGE J | J13_INFO_GAP_FAIR | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -79,4 +79,5 @@
+     if not require_bool(state, 'crises_institutionally_grounded'): return False, 'NS_CRISIS'
+     if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
++    if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
+     return True, "OK"
+ 
+
+# ROUND R257 | STAGE J | J14_NO_MATH_PROSE_DUMP | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -80,4 +80,5 @@
+     if not require_bool(state, 'chapter_costs_verified'): return False, 'NS_COST'
+     if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
++    if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
+     return True, "OK"
+ 
+
+# ROUND R258 | STAGE J | J15_NO_FORCED_EARLY_REVEAL | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -81,4 +81,5 @@
+     if not require_bool(state, 'reader_info_gap_fair'): return False, 'NS_GAP'
+     if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
++    if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
+     return True, "OK"
+ 
+
+# ROUND R259 | STAGE J | J16_NON_TEMPLATE_CONFLICT | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -82,4 +82,5 @@
+     if require_bool(state, 'math_report_in_prose_plan'): return False, 'NS_NOMATH'
+     if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
++    if not require_bool(state, 'non_template_conflict_resolution'): return False, 'NS_NOTMPL'
+     return True, "OK"
+ 
+
+# ROUND R260 | STAGE J | J17_SEMANTIC_AUDIT_NOTE | scripts/narrative_structure_verifier.py
+--- a/scripts/narrative_structure_verifier.py
++++ b/scripts/narrative_structure_verifier.py
+@@ -83,4 +83,5 @@
+     if require_bool(state, 'forced_early_reveal'): return False, 'NS_NOREV'
+     if not require_bool(state, 'non_template_conflict_resolution'): return False, 'NS_NOTMPL'
++    if not require_bool(state, 'machine_plus_human_boundary_marked'): return False, 'NS_SEM'
+     return True, "OK"
+ 
+
+# ROUND R261 | STAGE J | J18_MD_V1_CH40 | docs/16_卷一40章逐章回归矩阵.md
+--- a/docs/16_卷一40章逐章回归矩阵.md
++++ b/docs/16_卷一40章逐章回归矩阵.md
+@@ -74,2 +74,8 @@
+ | ARC-V1-01 | 卷一前20章因果链 | 地表灵泉衰减引发外门配额危机->沈梦天实测留档 | 伏笔FS-01埋设 | 承接第21章 | 因果闭环 |
+ | ARC-V1-02 | 卷一后20章终局交接 | 账册疑点暴露引发宗门调岗与三闸预演 | 回收FS-01/埋设FS-02 | 交接卷二节点1 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-J18 | 卷一40章逐章推进与代价 | 40章全含选择代价或信息差 | 章链 | 结构契约 |
+
+# ROUND R262 | STAGE J | J19_MD_V2_CAUSE | docs/17_卷二剧情阶段与关键章节因果矩阵.md
+--- a/docs/17_卷二剧情阶段与关键章节因果矩阵.md
++++ b/docs/17_卷二剧情阶段与关键章节因果矩阵.md
+@@ -41,2 +41,8 @@
+ | ARC-V2-01 | 卷二前6节点因果链 | 跨峰水权审计与工坊标准博弈并进 | 承接FS-02/埋设FS-03 | 卷二节点1-6 | 因果闭环 |
+ | ARC-V2-02 | 卷二后6节点终局交接 | 局部倒灌演练失控触发财政问责 | 回收FS-02/埋设FS-04 | 交接卷三节点1 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-J19 | 卷二制度危机与承接 | 承接卷一后果推进制度博弈 | 卷链 | 结构契约 |
+
+# ROUND R263 | STAGE J | J20_MD_V3_CAUSE | docs/18_卷三剧情阶段与关键章节因果矩阵.md
+--- a/docs/18_卷三剧情阶段与关键章节因果矩阵.md
++++ b/docs/18_卷三剧情阶段与关键章节因果矩阵.md
+@@ -47,2 +47,8 @@
+ | ARC-V3-01 | 卷三前6节点因果链 | 灾后财政清算与暗阀流向排查正面碰撞 | 承接FS-04/埋设FS-05 | 卷三节点1-6 | 因果闭环 |
+ | ARC-V3-02 | 卷三后6节点终局交接 | 三十六时辰主潮峰值逼近调蓄池极限 | 回收FS-03/埋设FS-06 | 交接卷四节点1 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-J20 | 卷三资源冲突与升级 | 多方利益博弈非模板解决 | 卷链 | 结构契约 |
+
+# ROUND R264 | STAGE J | J21_MD_V4_CAUSE | docs/19_卷四剧情阶段与关键章节因果矩阵.md
+--- a/docs/19_卷四剧情阶段与关键章节因果矩阵.md
++++ b/docs/19_卷四剧情阶段与关键章节因果矩阵.md
+@@ -41,2 +41,8 @@
+ | ARC-V4-01 | 卷四前6节点因果链 | 跨流域灵泉生态修复与暗阀证据链合围 | 承接FS-06/埋设FS-07 | 卷四节点1-6 | 因果闭环 |
+ | ARC-V4-02 | 卷四后6节点终局交接 | 宗门长老会公开对质触发水权改制 | 回收FS-05/埋设FS-08 | 交接卷五节点1 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-J21 | 卷四伏笔回收与代价 | 触发条件与回收代价明确 | 卷链 | 结构契约 |
+
+# ROUND R265 | STAGE J | J22_MD_V5_CAUSE | docs/20_卷五剧情阶段与关键章节因果矩阵.md
+--- a/docs/20_卷五剧情阶段与关键章节因果矩阵.md
++++ b/docs/20_卷五剧情阶段与关键章节因果矩阵.md
+@@ -46,2 +46,8 @@
+ | ARC-V5-01 | 卷五前6节点因果链 | 全流域三闸联调与十五年恢复方案落地 | 回收FS-06/FS-07 | 卷五节点1-6 | 因果闭环 |
+ | ARC-V5-02 | 卷五后6节点终局回收 | 制度定型与各自独立事业延续（总纲保持开放待作者终裁） | 回收FS-08 | 卷五节点7-12 | 因果闭环 |
++
++## V10.4.6 结构化权威契约台账
++
++| 契约ID | 核心条款 | 权威值或约束 | 单位/域 | 状态 |
++|---|---|---|---|---|
++| V1046-J22 | 卷五终局结构与开放边界 | 保持25项终裁开放不锁总纲 | 卷链 | 创作红线 |
+
+# ROUND R266 | STAGE J | J23_MD_V1_FORE | docs/16_卷一40章逐章回归矩阵.md
+--- a/docs/16_卷一40章逐章回归矩阵.md
++++ b/docs/16_卷一40章逐章回归矩阵.md
+@@ -80,2 +80,3 @@
+ |---|---|---|---|---|
+ | V1046-J18 | 卷一40章逐章推进与代价 | 40章全含选择代价或信息差 | 章链 | 结构契约 |
++| V1046-J23 | 卷一伏笔台账要素 | 埋设/可见/触发/回收/代价 | 伏笔 | 语义契约 |
+
+# ROUND R267 | STAGE J | J24_MD_V2_GAP | docs/17_卷二剧情阶段与关键章节因果矩阵.md
+--- a/docs/17_卷二剧情阶段与关键章节因果矩阵.md
++++ b/docs/17_卷二剧情阶段与关键章节因果矩阵.md
+@@ -47,2 +47,3 @@
+ |---|---|---|---|---|
+ | V1046-J19 | 卷二制度危机与承接 | 承接卷一后果推进制度博弈 | 卷链 | 结构契约 |
++| V1046-J24 | 卷二信息差公平性 | 允许局部未知逐步揭示 | 信息差 | 语义契约 |
+
+# ROUND R268 | STAGE J | J25_MD_V3_FAIL | docs/18_卷三剧情阶段与关键章节因果矩阵.md
+--- a/docs/18_卷三剧情阶段与关键章节因果矩阵.md
++++ b/docs/18_卷三剧情阶段与关键章节因果矩阵.md
+@@ -53,2 +53,3 @@
+ |---|---|---|---|---|
+ | V1046-J20 | 卷三资源冲突与升级 | 多方利益博弈非模板解决 | 卷链 | 结构契约 |
++| V1046-J25 | 卷三误判与失败空间 | 拒绝主角绝对正确对手降智 | 博弈 | 语义契约 |
+
+# ROUND R269 | STAGE J | J26_MD_V4_HANDOFF | docs/19_卷四剧情阶段与关键章节因果矩阵.md
+--- a/docs/19_卷四剧情阶段与关键章节因果矩阵.md
++++ b/docs/19_卷四剧情阶段与关键章节因果矩阵.md
+@@ -47,2 +47,3 @@
+ |---|---|---|---|---|
+ | V1046-J21 | 卷四伏笔回收与代价 | 触发条件与回收代价明确 | 卷链 | 结构契约 |
++| V1046-J26 | 卷四至卷五卷间交接 | 未收伏笔与资源状态连续 | 交接 | 结构契约 |
+
+# ROUND R270 | STAGE J | J27_MD_V5_NOPROSE | docs/20_卷五剧情阶段与关键章节因果矩阵.md
+--- a/docs/20_卷五剧情阶段与关键章节因果矩阵.md
++++ b/docs/20_卷五剧情阶段与关键章节因果矩阵.md
+@@ -52,2 +52,3 @@
+ |---|---|---|---|---|
+ | V1046-J22 | 卷五终局结构与开放边界 | 保持25项终裁开放不锁总纲 | 卷链 | 创作红线 |
++| V1046-J27 | 正文试写未授权门禁 | 未获作者明确授权严禁试写 | 红线 | 绝对红线 |
