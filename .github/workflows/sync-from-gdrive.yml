@@ -4,22 +4,22 @@ on:
   workflow_dispatch:
     inputs:
       target_subdir:
-        description: "可选：覆盖目标子目录（留空使用变量 TARGET_SUBDIR；均为空默认 inbox/gdrive；填 . 或 ROOT 允许根目录）"
+        description: "Optional target subdir"
         required: false
         default: ""
         type: string
       unzip_archives:
-        description: "若中转目录包含 .zip 文件，自动安全解压并跳过 .zip 原包"
+        description: "Safely extract .zip archives and skip raw .zip"
         required: false
         default: true
         type: boolean
       export_google_docs:
-        description: "是否将 Google 文档/表格/幻灯片导出为 docx/xlsx/pptx/pdf"
+        description: "Export native Google Docs/Sheets/Slides"
         required: false
         default: false
         type: boolean
       push_mode:
-        description: "推送模式：direct（默认直推当前分支）或 pr（创建新分支并开 PR，兼容分支保护）"
+        description: "Push mode: direct or pr"
         required: false
         default: "direct"
         type: choice
@@ -27,32 +27,32 @@ on:
           - direct
           - pr
       commit_message:
-        description: "可选：自定义 Commit 说明（留空自动生成时间戳）"
+        description: "Optional custom commit message"
         required: false
         default: ""
         type: string
       debug_listing:
-        description: "仅排障用：是否在日志及公开预览 Summary 中列出文件名（默认关闭）"
+        description: "Debug only: list filenames"
         required: false
         default: false
         type: boolean
       skip_nested_zips:
-        description: "嵌套 .zip 处理：false（默认拦截）或 true（跳过嵌套包并告警）"
+        description: "Skip nested .zip files with warning"
         required: false
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；两阶段快照确认（先 PREVIEW 拿摘要，再填 DELETE:<数量>:<16位SHA256>）"
+        description: "Two-phase snapshot mirror delete"
         required: false
         default: false
         type: boolean
       confirm_mirror_delete:
-        description: "仅 mirror_delete=true 时使用：留空/PREVIEW 输出摘要；填 DELETE:<数量>:<16位SHA256> 校验一致才删除"
+        description: "PREVIEW or DELETE:<count>:<sha256_16>"
         required: false
         default: ""
         type: string
       max_age:
-        description: "可选：仅拉取最近一段时间修改的文件（如 24h、7d）；不可与 mirror_delete 同时开启"
+        description: "Optional rclone --max-age filter"
         required: false
         default: ""
         type: string
@@ -63,7 +63,7 @@ permissions:
 
 jobs:
   sync:
-    uses: r3v01nter/Gemini-Win-GitHub-Sync/.github/workflows/sync-from-gdrive-reusable.yml@b7388c8874ed868f3ff6641ad5c0f14da2848c5f # v1.0.0
+    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@83507cc038f5d53a1373c67b66b9ece4140e3fd1
     with:
       target_subdir: ${{ inputs.target_subdir }}
       unzip_archives: ${{ inputs.unzip_archives }}
@@ -79,3 +79,31 @@ jobs:
     secrets:
       GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
       GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+
+  verify-outputs:
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      OUT_HAS_CHANGES: ${{ needs.sync.outputs.has_changes }}
+      OUT_DELIVERED_BRANCH: ${{ needs.sync.outputs.delivered_branch }}
+      OUT_COMMIT_SHA: ${{ needs.sync.outputs.commit_sha }}
+      OUT_PR_URL: ${{ needs.sync.outputs.pr_url }}
+      OUT_STAGED_COUNT: ${{ needs.sync.outputs.staged_count }}
+      OUT_STAGED_BYTES: ${{ needs.sync.outputs.staged_bytes }}
+      OUT_IGNORED_COUNT: ${{ needs.sync.outputs.ignored_count }}
+      OUT_PLANNED_DELETIONS: ${{ needs.sync.outputs.planned_deletions }}
+      OUT_DELETE_TOKEN: ${{ needs.sync.outputs.delete_snapshot_token }}
+    steps:
+      - name: Print non-sensitive workflow_call outputs
+        shell: bash
+        run: |
+          echo "has_changes=${OUT_HAS_CHANGES}"
+          echo "delivered_branch=${OUT_DELIVERED_BRANCH}"
+          echo "commit_sha=${OUT_COMMIT_SHA}"
+          echo "pr_url=${OUT_PR_URL}"
+          echo "staged_count=${OUT_STAGED_COUNT}"
+          echo "staged_bytes=${OUT_STAGED_BYTES}"
+          echo "ignored_count=${OUT_IGNORED_COUNT}"
+          echo "planned_deletions=${OUT_PLANNED_DELETIONS}"
+          echo "delete_snapshot_token=${OUT_DELETE_TOKEN}"
