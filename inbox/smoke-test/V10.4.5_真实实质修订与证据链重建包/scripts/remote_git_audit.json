@@ -1,0 +1,48 @@
+{
+  "schema_version": "V10.4.5",
+  "repo": "r3v01nter/Cultivation-Fantasy",
+  "branch": "main",
+  "expected_head_policy": "REQUIRED_CLI_ARG_STRICT_MATCH",
+  "verified_historical_ancestors": [
+    {
+      "version": "V10.3.9",
+      "sha": "42c627009931675a0d9210c5544d016e3cead116",
+      "role": "historical_baseline"
+    },
+    {
+      "version": "V10.4.0",
+      "sha": "4adc2c0e6f0498f0cde24647f6ed6ba76d9229e8",
+      "role": "historical_baseline"
+    },
+    {
+      "version": "V10.4.1",
+      "sha": "0324d7cfee7b1add1438eaf5d5f12b9c99d02d20",
+      "role": "historical_baseline"
+    },
+    {
+      "version": "V10.4.2",
+      "sha": "2b8e252ebdcc72ceb560fe002019e6dbbe4069d8",
+      "role": "historical_baseline"
+    },
+    {
+      "version": "V10.4.3",
+      "sha": "c7d6e6f674d010484641e71ed60ac23d9d3938f0",
+      "role": "historical_baseline"
+    },
+    {
+      "version": "V10.4.4_taskbook",
+      "sha": "91bc6461f6fd712ce27f42ae545a0c764c7e5424",
+      "role": "taskbook_baseline"
+    },
+    {
+      "version": "V10.4.4",
+      "sha": "c91f77584fa932176dc749cbba4c73b93fed95c0",
+      "role": "direct_work_baseline"
+    },
+    {
+      "version": "V10.4.5_taskbook",
+      "sha": "ae65cd63adc878389adcfb32eb85e7a660c1a450",
+      "role": "current_taskbook_head"
+    }
+  ]
+}

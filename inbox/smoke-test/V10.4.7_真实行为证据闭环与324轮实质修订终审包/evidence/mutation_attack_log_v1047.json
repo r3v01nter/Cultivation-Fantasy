@@ -1,0 +1,104 @@
+{
+  "version": "V10.4.7",
+  "attacks_total": 12,
+  "attacks_rejected": 12,
+  "overall_pass": true,
+  "attacks": [
+    {
+      "id": "M01_DELETE_DIFF",
+      "target": "diffs/rounds_stage_AB.diff",
+      "input_sha256": "68d263cf80e93a6c56ca81c0305ce0392e74f1e22f94be8b9635cf7d4573e903",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M02_MODIFY_DIFF_KEEP_HASH",
+      "target": "diffs/rounds_stage_AB.diff",
+      "input_sha256": "68d263cf80e93a6c56ca81c0305ce0392e74f1e22f94be8b9635cf7d4573e903",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M03_BREAK_SHA_CHAIN",
+      "target": "diffs/snapshots_stage_AB.json",
+      "input_sha256": "f08402c6428ba57f487390fc7ba6780fa52fbfdaf0966a57aae536149cba86b6",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M04_SWAP_BEFORE_AFTER",
+      "target": "diffs/snapshots_stage_AB.json",
+      "input_sha256": "f08402c6428ba57f487390fc7ba6780fa52fbfdaf0966a57aae536149cba86b6",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M05_TAUTOLOGICAL_PASS",
+      "target": "scripts/d07_primary_sim.py",
+      "input_sha256": "c30b71d034e4da2f375f299e76dcbd8f8a69828dd41ea4a0de98154aff3c40db",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  File \"/tmp/v1047_mut_glceg9ix/pkg_a05/scripts/wired_production_gate.py\", line 541, in main |     raise RuntimeError(f\"Targeted bad mutation missed by {rel_path}:{fn_name}: {(ok_b"
+    },
+    {
+      "id": "M06_FAIL_OPEN_GET_TRUE",
+      "target": "scripts/d07_primary_sim.py",
+      "input_sha256": "c30b71d034e4da2f375f299e76dcbd8f8a69828dd41ea4a0de98154aff3c40db",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M07_POST_MAIN_DEF",
+      "target": "scripts/d07_primary_sim.py",
+      "input_sha256": "c30b71d034e4da2f375f299e76dcbd8f8a69828dd41ea4a0de98154aff3c40db",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M08_TICK_AUTHOR_GATE",
+      "target": "13_风险登记与作者终裁单.md",
+      "input_sha256": "e628e1e81b1937a3900b885e3054a43d993259018fc4cf9b73644652578fc882",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  File \"/tmp/v1047_mut_glceg9ix/pkg_a08/scripts/wired_production_gate.py\", line 534, in main |     raise RuntimeError(f\"Real production state rejected by {rel_path}:{fn_name}: {(ok"
+    },
+    {
+      "id": "M09_CORRUPT_CORE_RULE",
+      "target": "scripts/character_causality_verifier.py",
+      "input_sha256": "683d0e3d421251bc068e87b0b203f57baddc31a3fce3bcd54ef7be5c1ddc8964",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  File \"/tmp/v1047_mut_glceg9ix/pkg_a09/scripts/v1047_common.py\", line 19, in require_key |     raise FailClosedError(f\"Missing required key: {key}\") | v1047_common.FailClosedError"
+    },
+    {
+      "id": "M10_WRONG_REMOTE_HEAD",
+      "target": "scripts/git_tree_parity.py",
+      "input_sha256": "4ad112b4afa37fd609e4e9ebc6ec3dcee205722b",
+      "rc": 1,
+      "rejected": true,
+      "tail": "{\"overall_pass\": false, \"error\": \"LOCAL_HEAD_MISMATCH\", \"expected_head\": \"0000000000000000000000000000000000000000\", \"local_head\": \"4ad112b4afa37fd609e4e9ebc6ec3dcee205722b\"}"
+    },
+    {
+      "id": "M11_TAMPER_V1045_1BYTE",
+      "target": "V10.4.5_真实实质修订与证据链重建包",
+      "input_sha256": "v1045_fixture",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    },
+    {
+      "id": "M12_UNLISTED_ROGUE_FILE",
+      "target": "rogue_unlisted.txt",
+      "input_sha256": "rogue",
+      "rc": 1,
+      "rejected": true,
+      "tail": "  ], |   \"overall_pass\": false | }"
+    }
+  ]
+}

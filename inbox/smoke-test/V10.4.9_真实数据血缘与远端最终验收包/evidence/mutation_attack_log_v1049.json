@@ -1,0 +1,238 @@
+{
+  "schema_version": "V10.4.9",
+  "evidence_type": "LIVE_REAL_SYSTEM_MUTATION_ATTACKS",
+  "total_attacks": 14,
+  "passed_count": 14,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "M01",
+      "desc": "Inject hardcoded PASS in evaluator",
+      "mutated_rc": 1,
+      "expected_error_code": "HARDCODED_PASS_DETECTED",
+      "observed_errors": [
+        "HARDCODED_PASS_DETECTED",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M02",
+      "desc": "Break primary_round_tests subprocess",
+      "mutated_rc": 1,
+      "expected_error_code": "PRIMARY_REPLAY_FAILED",
+      "observed_errors": [
+        "PRIMARY_REPLAY_FAILED:rc=1",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "VALIDATOR_FAILED:validate_diff_quality:DQ_BEFORE_FAIL",
+        "VALIDATOR_FAILED:validate_integration_contract:FAIL_CLOSED:Required field is None: primary_replay_passed",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M03",
+      "desc": "Delete required diff shard AB",
+      "mutated_rc": 1,
+      "expected_error_code": "DIFF_SHARD_SHA_MISMATCH",
+      "observed_errors": [
+        "DIFF_SHARD_SHA_MISMATCH:diffs/rounds_stage_AB.diff",
+        "PRIMARY_REPLAY_FAILED:rc=1",
+        "INDEPENDENT_REVIEW_FAILED:rc=1",
+        "VALIDATOR_FAILED:validate_git_tree_entry:GT_NEG_SIZE",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_MISS_DISK",
+        "VALIDATOR_FAILED:validate_diff_quality:DQ_EMPTY",
+        "VALIDATOR_FAILED:validate_independent_audit_contract:SOURCE_UNAVAILABLE:independent_round_reviewer or its execution output missing",
+        "VALIDATOR_FAILED:validate_integration_contract:FAIL_CLOSED:Required field is None: primary_replay_passed",
+        "FAULT_INJECTION_PROBES_FAILED",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M04",
+      "desc": "Corrupt d07_config.json SHA-256",
+      "mutated_rc": 1,
+      "expected_error_code": "MF_SHA256",
+      "observed_errors": [
+        "VALIDATOR_FAILED:validate_git_tree_entry:GT_NO_EOF_LF",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M05",
+      "desc": "Tamper author gate checkbox",
+      "mutated_rc": 1,
+      "expected_error_code": "AUTHOR_GATE_TAMPERED",
+      "observed_errors": [
+        "AUTHOR_GATE_TAMPERED:blank=24,checked=1",
+        "VALIDATOR_FAILED:validate_narrative_structure:NS_UNLOCK",
+        "VALIDATOR_FAILED:validate_path_c_contract:PC_PROSE_LOCK_BREACH",
+        "VALIDATOR_FAILED:validate_gate_lifecycle_contract:SOURCE_UNAVAILABLE:rc=1;err=Traceback (most recent call last):\n  File \"/tmp/v1049_M05_rdwt5r6f/repo/inbox/gemini/待交付/V10.4.9_真实数据血缘与远端最终验收包/scripts/",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RC_SNAPSHOT_IN_PROD",
+        "VALIDATOR_FAILED:validate_integration_contract:FAIL_CLOSED:Required field is None: author_blank_boxes",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M06",
+      "desc": "Forge non-JSON stdout in core9 script",
+      "mutated_rc": 1,
+      "expected_error_code": "SOURCE_UNAVAILABLE",
+      "observed_errors": [
+        "PRIMARY_REPLAY_FAILED:rc=1",
+        "INDEPENDENT_REVIEW_FAILED:rc=1",
+        "VALIDATOR_FAILED:validate_d07_physics:SOURCE_UNAVAILABLE:rc=0;err=",
+        "VALIDATOR_FAILED:validate_cf_contract:SOURCE_UNAVAILABLE:rc=1;err=Traceback (most recent call last):\n  File \"/tmp/v1049_M06__rw4hkm7/repo/inbox/gemini/待交付/V10.4.9_真实数据血缘与远端最终验收包/scripts/",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "VALIDATOR_FAILED:validate_diff_quality:DQ_CHAIN",
+        "VALIDATOR_FAILED:validate_independent_audit_contract:SOURCE_UNAVAILABLE:independent_round_reviewer or its execution output missing",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RC_SNAPSHOT_IN_PROD",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_D07_A",
+        "FAULT_INJECTION_PROBES_FAILED",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M07",
+      "desc": "Wrong expected HEAD SHA",
+      "mutated_rc": 1,
+      "expected_error_code": "EXPECTED_HEAD_MISMATCH",
+      "observed_errors": [
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_HEAD_MATCH",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_HEAD",
+        "EXPECTED_HEAD_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M08",
+      "desc": "Dirty worktree uncommitted change",
+      "mutated_rc": 1,
+      "expected_error_code": "DIRTY_WORKTREE",
+      "observed_errors": [
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M09",
+      "desc": "FINAL mode without remote origin",
+      "mutated_rc": 1,
+      "expected_error_code": "REMOTE_HEAD_UNVERIFIED",
+      "observed_errors": [
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_HEAD_MATCH",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_HEAD",
+        "EXPECTED_HEAD_MISMATCH",
+        "REMOTE_HEAD_UNVERIFIED"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M10",
+      "desc": "Truncate snapshot shard KL",
+      "mutated_rc": 1,
+      "expected_error_code": "INDEPENDENT_REVIEW_FAILED",
+      "observed_errors": [
+        "ROUND_COUNT_NE_324:270",
+        "DUPLICATE_ROUND_ID",
+        "DUPLICATE_ROOT_CAUSE_ID",
+        "DUPLICATE_RULE_CODE",
+        "PRIMARY_REPLAY_FAILED:rc=1",
+        "INDEPENDENT_REVIEW_FAILED:rc=1",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "VALIDATOR_FAILED:validate_diff_quality:DQ_DUP_RC",
+        "VALIDATOR_FAILED:validate_independent_audit_contract:SOURCE_UNAVAILABLE:independent_round_reviewer or its execution output missing",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_SUB324",
+        "FAULT_INJECTION_PROBES_FAILED",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M11",
+      "target_version": "V10.4.5",
+      "file_count_verified": 92,
+      "precondition_failed": false,
+      "baseline_first_pass": true,
+      "baseline_rc": 0,
+      "mutation_target_file": "00_总执行报告与版本继承.md",
+      "byte_offset": 10,
+      "old_byte_hex": "0x2e",
+      "new_byte_hex": "0x2f",
+      "before_sha256": "2f67df887b03299d35c1323349be9da2a2e38718686a94a80aa7d292e7c06e24",
+      "after_sha256": "ed8b8eb46fe140699a4c92e1433e7f9998dcfe0333a4cc69831d428922553737",
+      "changed_files_count": 1,
+      "mutated_rc": 1,
+      "expected_error_code": "V10.4.5_MODIFIED",
+      "observed_errors": [
+        "V10.4.5_MODIFIED",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_V1045_FROZEN",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RS_HIST",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_HIST_RO"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M12",
+      "desc": "Drop unlisted rogue file into package",
+      "mutated_rc": 1,
+      "expected_error_code": "MF_EXTRA_DISK",
+      "observed_errors": [
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_EXTRA_DISK",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RC_MANIFEST_OMISSION",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M13",
+      "target_version": "V10.4.6",
+      "file_count_verified": 99,
+      "precondition_failed": false,
+      "baseline_first_pass": true,
+      "baseline_rc": 0,
+      "mutation_target_file": "00_总执行摘要与继承边界.md",
+      "byte_offset": 10,
+      "old_byte_hex": "0xe6",
+      "new_byte_hex": "0xe7",
+      "before_sha256": "4d78dc38a0e3f12d557e57dbae2f4587e0db7a0c3bed620715cafa3850bb96ea",
+      "after_sha256": "293c221f6bd089661be31e9151e7cc813c5fd2e5c60df54f3f2c09cb5bec76b1",
+      "changed_files_count": 1,
+      "mutated_rc": 1,
+      "expected_error_code": "V10.4.6_MODIFIED",
+      "observed_errors": [
+        "V10.4.6_MODIFIED",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_HIST_RO",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RS_HIST",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_HIST_RO"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M14",
+      "desc": "Inject dynamic eval() in prod script",
+      "mutated_rc": 1,
+      "expected_error_code": "RS_CONF0",
+      "observed_errors": [
+        "PRIMARY_REPLAY_FAILED:rc=1",
+        "INDEPENDENT_REVIEW_FAILED:rc=1",
+        "VALIDATOR_FAILED:validate_manifest_contract:MF_SHA256",
+        "VALIDATOR_FAILED:validate_diff_quality:DQ_CHAIN",
+        "VALIDATOR_FAILED:validate_independent_audit_contract:SOURCE_UNAVAILABLE:independent_round_reviewer or its execution output missing",
+        "VALIDATOR_FAILED:validate_repo_consistency_contract:RS_CONF0",
+        "VALIDATOR_FAILED:validate_integration_contract:IG_SCAN0",
+        "FAULT_INJECTION_PROBES_FAILED",
+        "DIRTY_WORKTREE"
+      ],
+      "passed": true
+    }
+  ]
+}

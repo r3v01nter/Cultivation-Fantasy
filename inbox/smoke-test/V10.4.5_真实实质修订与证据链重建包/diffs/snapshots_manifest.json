@@ -1,0 +1,78 @@
+{
+  "schema_version": "V10.4.5",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "file": "diffs/snapshots_stage_AB.json",
+      "stages": [
+        "A",
+        "B"
+      ],
+      "round_start": 1,
+      "round_end": 54,
+      "count": 54,
+      "size_bytes": 43063,
+      "sha256": "aa99393d44c34ff0d38a93a7a55f4f49f1a4507717abd71cc1d2956f9f0648da"
+    },
+    {
+      "file": "diffs/snapshots_stage_CD.json",
+      "stages": [
+        "C",
+        "D"
+      ],
+      "round_start": 55,
+      "round_end": 108,
+      "count": 54,
+      "size_bytes": 43047,
+      "sha256": "ce0a89a0ddf4836e8916dd1ebca9203cebeff5e6732639b4eb451b7491d788d5"
+    },
+    {
+      "file": "diffs/snapshots_stage_EF.json",
+      "stages": [
+        "E",
+        "F"
+      ],
+      "round_start": 109,
+      "round_end": 162,
+      "count": 54,
+      "size_bytes": 42599,
+      "sha256": "bcc936216530eaba7a62b0f0d3ab8b8008ff999a37b268bfca46aefcc0651904"
+    },
+    {
+      "file": "diffs/snapshots_stage_GH.json",
+      "stages": [
+        "G",
+        "H"
+      ],
+      "round_start": 163,
+      "round_end": 216,
+      "count": 54,
+      "size_bytes": 41774,
+      "sha256": "650bcccab36b343898d88d6e350ccc18406b9c90a5fdf1b1c2fbb35388923f7d"
+    },
+    {
+      "file": "diffs/snapshots_stage_IJ.json",
+      "stages": [
+        "I",
+        "J"
+      ],
+      "round_start": 217,
+      "round_end": 270,
+      "count": 54,
+      "size_bytes": 44295,
+      "sha256": "deecb631b9724a6cfbe1d4f913209c787aafb6eb0307e269cad9fc8ae898170a"
+    },
+    {
+      "file": "diffs/snapshots_stage_KL.json",
+      "stages": [
+        "K",
+        "L"
+      ],
+      "round_start": 271,
+      "round_end": 324,
+      "count": 54,
+      "size_bytes": 42620,
+      "sha256": "85851c0f8d1fbc6df07cbd50d47da51453b426f954695ee551883414e8b436bf"
+    }
+  ]
+}

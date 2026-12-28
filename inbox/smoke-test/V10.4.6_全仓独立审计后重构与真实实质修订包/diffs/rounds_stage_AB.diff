@@ -1,0 +1,490 @@
+# ROUND R001 | STAGE A | A01_BACKSLASH_PATH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -11,3 +11,5 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    p = require_str(state, 'path')
++    if '\\' in p: return False, 'GT_BACKSLASH'
+     return True, "OK"
+
+# ROUND R002 | STAGE A | A02_ABS_PATH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -13,3 +13,4 @@
+     p = require_str(state, 'path')
+     if '\\' in p: return False, 'GT_BACKSLASH'
++    if p.startswith('/'): return False, 'GT_ABS_PATH'
+     return True, "OK"
+
+# ROUND R003 | STAGE A | A03_DOTDOT_TRAVERSAL | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -14,3 +14,4 @@
+     if '\\' in p: return False, 'GT_BACKSLASH'
+     if p.startswith('/'): return False, 'GT_ABS_PATH'
++    if '..' in p.split('/'): return False, 'GT_TRAVERSAL'
+     return True, "OK"
+
+# ROUND R004 | STAGE A | A04_DOT_SEGMENT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -15,3 +15,4 @@
+     if p.startswith('/'): return False, 'GT_ABS_PATH'
+     if '..' in p.split('/'): return False, 'GT_TRAVERSAL'
++    if '.' in p.split('/'): return False, 'GT_DOT_SEG'
+     return True, "OK"
+
+# ROUND R005 | STAGE A | A05_DOUBLE_SLASH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -16,3 +16,4 @@
+     if '..' in p.split('/'): return False, 'GT_TRAVERSAL'
+     if '.' in p.split('/'): return False, 'GT_DOT_SEG'
++    if '//' in p: return False, 'GT_DBL_SLASH'
+     return True, "OK"
+
+# ROUND R006 | STAGE A | A06_TRAILING_SLASH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -17,3 +17,4 @@
+     if '.' in p.split('/'): return False, 'GT_DOT_SEG'
+     if '//' in p: return False, 'GT_DBL_SLASH'
++    if p.endswith('/'): return False, 'GT_TRAIL_SLASH'
+     return True, "OK"
+
+# ROUND R007 | STAGE A | A07_WIN_RESERVED_CON | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -18,3 +18,4 @@
+     if '//' in p: return False, 'GT_DBL_SLASH'
+     if p.endswith('/'): return False, 'GT_TRAIL_SLASH'
++    if any(seg.split('.')[0].upper() in {'CON','PRN','AUX','NUL','COM1','LPT1'} for seg in p.split('/')): return False, 'GT_WIN_RES'
+     return True, "OK"
+
+# ROUND R008 | STAGE A | A08_TRAILING_DOT_SPACE | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -19,3 +19,4 @@
+     if p.endswith('/'): return False, 'GT_TRAIL_SLASH'
+     if any(seg.split('.')[0].upper() in {'CON','PRN','AUX','NUL','COM1','LPT1'} for seg in p.split('/')): return False, 'GT_WIN_RES'
++    if any(seg.endswith((' ', '.')) for seg in p.split('/')): return False, 'GT_WIN_TRAIL'
+     return True, "OK"
+
+# ROUND R009 | STAGE A | A09_CONTROL_CHAR_PATH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -20,3 +20,4 @@
+     if any(seg.split('.')[0].upper() in {'CON','PRN','AUX','NUL','COM1','LPT1'} for seg in p.split('/')): return False, 'GT_WIN_RES'
+     if any(seg.endswith((' ', '.')) for seg in p.split('/')): return False, 'GT_WIN_TRAIL'
++    if any(ord(c) < 32 or ord(c) == 127 for c in p): return False, 'GT_CTRL_CHAR'
+     return True, "OK"
+
+# ROUND R010 | STAGE A | A10_ILLEGAL_WIN_CHARS | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -21,3 +21,4 @@
+     if any(seg.endswith((' ', '.')) for seg in p.split('/')): return False, 'GT_WIN_TRAIL'
+     if any(ord(c) < 32 or ord(c) == 127 for c in p): return False, 'GT_CTRL_CHAR'
++    if any(c in '<>:"|?*' for c in p): return False, 'GT_WIN_CHAR'
+     return True, "OK"
+
+# ROUND R011 | STAGE A | A11_GIT_DIR_INJECTION | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -22,3 +22,4 @@
+     if any(ord(c) < 32 or ord(c) == 127 for c in p): return False, 'GT_CTRL_CHAR'
+     if any(c in '<>:"|?*' for c in p): return False, 'GT_WIN_CHAR'
++    if '.git' in p.split('/'): return False, 'GT_GIT_INJ'
+     return True, "OK"
+
+# ROUND R012 | STAGE A | A12_SYMLINK_MODE | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -23,3 +23,5 @@
+     if any(c in '<>:"|?*' for c in p): return False, 'GT_WIN_CHAR'
+     if '.git' in p.split('/'): return False, 'GT_GIT_INJ'
++    mode = require_str(state, 'mode')
++    if mode == '120000': return False, 'GT_SYMLINK'
+     return True, "OK"
+
+# ROUND R013 | STAGE A | A13_SUBMODULE_MODE | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -25,3 +25,4 @@
+     mode = require_str(state, 'mode')
+     if mode == '120000': return False, 'GT_SYMLINK'
++    if mode == '160000': return False, 'GT_SUBMOD'
+     return True, "OK"
+
+# ROUND R014 | STAGE A | A14_ALLOWED_FILE_MODE | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -26,3 +26,4 @@
+     if mode == '120000': return False, 'GT_SYMLINK'
+     if mode == '160000': return False, 'GT_SUBMOD'
++    if mode not in {'100644', '100755'}: return False, 'GT_BAD_MODE'
+     return True, "OK"
+
+# ROUND R015 | STAGE A | A15_SIZE_NON_NEG | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -27,3 +27,5 @@
+     if mode == '160000': return False, 'GT_SUBMOD'
+     if mode not in {'100644', '100755'}: return False, 'GT_BAD_MODE'
++    sz = require_int(state, 'size')
++    if sz < 0: return False, 'GT_NEG_SIZE'
+     return True, "OK"
+
+# ROUND R016 | STAGE A | A16_SIZE_HARD_CAP_60KB | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -29,3 +29,4 @@
+     sz = require_int(state, 'size')
+     if sz < 0: return False, 'GT_NEG_SIZE'
++    if sz > 61440: return False, 'GT_GT_60KB'
+     return True, "OK"
+
+# ROUND R017 | STAGE A | A17_UTF8_BOM_REJECT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -30,3 +30,4 @@
+     if sz < 0: return False, 'GT_NEG_SIZE'
+     if sz > 61440: return False, 'GT_GT_60KB'
++    if require_bool(state, 'has_bom'): return False, 'GT_UTF8_BOM'
+     return True, "OK"
+
+# ROUND R018 | STAGE A | A18_CRLF_REJECT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -31,3 +31,4 @@
+     if sz > 61440: return False, 'GT_GT_60KB'
+     if require_bool(state, 'has_bom'): return False, 'GT_UTF8_BOM'
++    if require_bool(state, 'has_crlf'): return False, 'GT_CRLF'
+     return True, "OK"
+
+# ROUND R019 | STAGE A | A19_TRAILING_LF_REQ | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -32,3 +32,4 @@
+     if require_bool(state, 'has_bom'): return False, 'GT_UTF8_BOM'
+     if require_bool(state, 'has_crlf'): return False, 'GT_CRLF'
++    if not require_bool(state, 'ends_with_lf'): return False, 'GT_NO_EOF_LF'
+     return True, "OK"
+
+# ROUND R020 | STAGE A | A20_NUL_BYTE_CONTENT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -33,3 +33,4 @@
+     if require_bool(state, 'has_crlf'): return False, 'GT_CRLF'
+     if not require_bool(state, 'ends_with_lf'): return False, 'GT_NO_EOF_LF'
++    if require_bool(state, 'has_nul_byte'): return False, 'GT_NUL_BYTE'
+     return True, "OK"
+
+# ROUND R021 | STAGE A | A21_UTF8_VALID | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -34,3 +34,4 @@
+     if not require_bool(state, 'ends_with_lf'): return False, 'GT_NO_EOF_LF'
+     if require_bool(state, 'has_nul_byte'): return False, 'GT_NUL_BYTE'
++    if not require_bool(state, 'utf8_valid'): return False, 'GT_BAD_UTF8'
+     return True, "OK"
+
+# ROUND R022 | STAGE A | A22_BLOB_SHA1_HEX40 | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -35,3 +35,5 @@
+     if require_bool(state, 'has_nul_byte'): return False, 'GT_NUL_BYTE'
+     if not require_bool(state, 'utf8_valid'): return False, 'GT_BAD_UTF8'
++    bsha = require_str(state, 'blob_sha1')
++    if len(bsha) != 40 or any(c not in '0123456789abcdef' for c in bsha): return False, 'GT_BAD_SHA1'
+     return True, "OK"
+
+# ROUND R023 | STAGE A | A23_CASE_COLLISION | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -37,3 +37,4 @@
+     bsha = require_str(state, 'blob_sha1')
+     if len(bsha) != 40 or any(c not in '0123456789abcdef' for c in bsha): return False, 'GT_BAD_SHA1'
++    if require_bool(state, 'case_collision'): return False, 'GT_CASE_COL'
+     return True, "OK"
+
+# ROUND R024 | STAGE A | A24_DUPLICATE_PATH | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -38,3 +38,4 @@
+     if len(bsha) != 40 or any(c not in '0123456789abcdef' for c in bsha): return False, 'GT_BAD_SHA1'
+     if require_bool(state, 'case_collision'): return False, 'GT_CASE_COL'
++    if require_bool(state, 'duplicate_path'): return False, 'GT_DUP_PATH'
+     return True, "OK"
+
+# ROUND R025 | STAGE A | A25_PYCACHE_REJECT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -39,3 +39,4 @@
+     if require_bool(state, 'case_collision'): return False, 'GT_CASE_COL'
+     if require_bool(state, 'duplicate_path'): return False, 'GT_DUP_PATH'
++    if '__pycache__' in p.split('/') or p.endswith('.pyc'): return False, 'GT_PYCACHE'
+     return True, "OK"
+
+# ROUND R026 | STAGE A | A26_ZIP_ARCHIVE_REJECT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -40,3 +40,4 @@
+     if require_bool(state, 'duplicate_path'): return False, 'GT_DUP_PATH'
+     if '__pycache__' in p.split('/') or p.endswith('.pyc'): return False, 'GT_PYCACHE'
++    if p.lower().endswith(('.zip', '.tar', '.gz', '.7z')): return False, 'GT_ZIP_REJECT'
+     return True, "OK"
+
+# ROUND R027 | STAGE A | A27_PATH_LEN_LIMIT | scripts/git_tree_validators.py
+--- a/scripts/git_tree_validators.py
++++ b/scripts/git_tree_validators.py
+@@ -41,3 +41,4 @@
+     if '__pycache__' in p.split('/') or p.endswith('.pyc'): return False, 'GT_PYCACHE'
+     if p.lower().endswith(('.zip', '.tar', '.gz', '.7z')): return False, 'GT_ZIP_REJECT'
++    if len(p.encode('utf-8')) > 240: return False, 'GT_PATH_LONG'
+     return True, "OK"
+
+# ROUND R028 | STAGE B | B01_VERSION_BIND | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -11,3 +11,4 @@
+     if not isinstance(state, dict):
+         return False, "INVALID_STATE_TYPE"
++    if require_str(state, 'version') != VERSION: return False, 'MF_VER'
+     return True, "OK"
+
+# ROUND R029 | STAGE B | B02_MISSING_DISK_FILES | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -12,3 +12,4 @@
+         return False, "INVALID_STATE_TYPE"
+     if require_str(state, 'version') != VERSION: return False, 'MF_VER'
++    if require_int(state, 'missing_on_disk') != 0: return False, 'MF_MISS_DISK'
+     return True, "OK"
+
+# ROUND R030 | STAGE B | B03_EXTRA_UNTRACKED | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -13,3 +13,4 @@
+     if require_str(state, 'version') != VERSION: return False, 'MF_VER'
+     if require_int(state, 'missing_on_disk') != 0: return False, 'MF_MISS_DISK'
++    if require_int(state, 'extra_on_disk') != 0: return False, 'MF_EXTRA_DISK'
+     return True, "OK"
+
+# ROUND R031 | STAGE B | B04_SHA256_MISMATCH | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -14,3 +14,4 @@
+     if require_int(state, 'missing_on_disk') != 0: return False, 'MF_MISS_DISK'
+     if require_int(state, 'extra_on_disk') != 0: return False, 'MF_EXTRA_DISK'
++    if require_int(state, 'sha256_mismatches') != 0: return False, 'MF_SHA256'
+     return True, "OK"
+
+# ROUND R032 | STAGE B | B05_BLOB_SHA1_MISMATCH | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -15,3 +15,4 @@
+     if require_int(state, 'extra_on_disk') != 0: return False, 'MF_EXTRA_DISK'
+     if require_int(state, 'sha256_mismatches') != 0: return False, 'MF_SHA256'
++    if require_int(state, 'blob_sha1_mismatches') != 0: return False, 'MF_SHA1'
+     return True, "OK"
+
+# ROUND R033 | STAGE B | B06_BYTE_SIZE_MISMATCH | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -16,3 +16,4 @@
+     if require_int(state, 'sha256_mismatches') != 0: return False, 'MF_SHA256'
+     if require_int(state, 'blob_sha1_mismatches') != 0: return False, 'MF_SHA1'
++    if require_int(state, 'size_mismatches') != 0: return False, 'MF_SIZE'
+     return True, "OK"
+
+# ROUND R034 | STAGE B | B07_DUPLICATE_MANIFEST_PATH | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -17,3 +17,4 @@
+     if require_int(state, 'blob_sha1_mismatches') != 0: return False, 'MF_SHA1'
+     if require_int(state, 'size_mismatches') != 0: return False, 'MF_SIZE'
++    if require_int(state, 'duplicate_entries') != 0: return False, 'MF_DUP'
+     return True, "OK"
+
+# ROUND R035 | STAGE B | B08_SELF_REF_EXCLUSION | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -18,3 +18,4 @@
+     if require_int(state, 'size_mismatches') != 0: return False, 'MF_SIZE'
+     if require_int(state, 'duplicate_entries') != 0: return False, 'MF_DUP'
++    if require_bool(state, 'manifest_self_hashed'): return False, 'MF_SELF_REF'
+     return True, "OK"
+
+# ROUND R036 | STAGE B | B09_GIT_TREE_PARITY | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -19,3 +19,4 @@
+     if require_int(state, 'duplicate_entries') != 0: return False, 'MF_DUP'
+     if require_bool(state, 'manifest_self_hashed'): return False, 'MF_SELF_REF'
++    if not require_bool(state, 'git_tree_exact_match'): return False, 'MF_TREE_PARITY'
+     return True, "OK"
+
+# ROUND R037 | STAGE B | B10_EXPECTED_HEAD_MATCH | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -20,3 +20,4 @@
+     if require_bool(state, 'manifest_self_hashed'): return False, 'MF_SELF_REF'
+     if not require_bool(state, 'git_tree_exact_match'): return False, 'MF_TREE_PARITY'
++    if require_str(state, 'expected_head') != require_str(state, 'actual_head'): return False, 'MF_HEAD_MATCH'
+     return True, "OK"
+
+# ROUND R038 | STAGE B | B11_HEAD_HEX40 | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -21,3 +21,5 @@
+     if not require_bool(state, 'git_tree_exact_match'): return False, 'MF_TREE_PARITY'
+     if require_str(state, 'expected_head') != require_str(state, 'actual_head'): return False, 'MF_HEAD_MATCH'
++    ah = require_str(state, 'actual_head')
++    if len(ah) != 40 or any(c not in '0123456789abcdef' for c in ah): return False, 'MF_HEAD_HEX'
+     return True, "OK"
+
+# ROUND R039 | STAGE B | B12_SHARD_DIFF_COUNT | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -23,3 +23,4 @@
+     ah = require_str(state, 'actual_head')
+     if len(ah) != 40 or any(c not in '0123456789abcdef' for c in ah): return False, 'MF_HEAD_HEX'
++    if require_int(state, 'diff_shard_count') < 6: return False, 'MF_DIFF_SHARDS'
+     return True, "OK"
+
+# ROUND R040 | STAGE B | B13_SHARD_SNAP_COUNT | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -24,3 +24,4 @@
+     if len(ah) != 40 or any(c not in '0123456789abcdef' for c in ah): return False, 'MF_HEAD_HEX'
+     if require_int(state, 'diff_shard_count') < 6: return False, 'MF_DIFF_SHARDS'
++    if require_int(state, 'snapshot_shard_count') < 6: return False, 'MF_SNAP_SHARDS'
+     return True, "OK"
+
+# ROUND R041 | STAGE B | B14_SHARD_ROUND_TOTAL | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -25,3 +25,4 @@
+     if require_int(state, 'diff_shard_count') < 6: return False, 'MF_DIFF_SHARDS'
+     if require_int(state, 'snapshot_shard_count') < 6: return False, 'MF_SNAP_SHARDS'
++    if require_int(state, 'shard_rounds_covered') != 324: return False, 'MF_SHARD_324'
+     return True, "OK"
+
+# ROUND R042 | STAGE B | B15_SHARD_SHA_VERIFIED | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -26,3 +26,4 @@
+     if require_int(state, 'snapshot_shard_count') < 6: return False, 'MF_SNAP_SHARDS'
+     if require_int(state, 'shard_rounds_covered') != 324: return False, 'MF_SHARD_324'
++    if not require_bool(state, 'all_shard_hashes_verified'): return False, 'MF_SHARD_SHA'
+     return True, "OK"
+
+# ROUND R043 | STAGE B | B16_CF36_SHARD_PARITY | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -27,3 +27,4 @@
+     if require_int(state, 'shard_rounds_covered') != 324: return False, 'MF_SHARD_324'
+     if not require_bool(state, 'all_shard_hashes_verified'): return False, 'MF_SHARD_SHA'
++    if require_int(state, 'cf36_shard_records') != 36: return False, 'MF_CF36_SHARD'
+     return True, "OK"
+
+# ROUND R044 | STAGE B | B17_SIM_SHARD_SCHEMES | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -28,3 +28,4 @@
+     if not require_bool(state, 'all_shard_hashes_verified'): return False, 'MF_SHARD_SHA'
+     if require_int(state, 'cf36_shard_records') != 36: return False, 'MF_CF36_SHARD'
++    if require_int(state, 'sim_summary_schemes') != 3: return False, 'MF_SIM_SCHEMES'
+     return True, "OK"
+
+# ROUND R045 | STAGE B | B18_MAX_FILE_60KB | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -29,3 +29,4 @@
+     if require_int(state, 'cf36_shard_records') != 36: return False, 'MF_CF36_SHARD'
+     if require_int(state, 'sim_summary_schemes') != 3: return False, 'MF_SIM_SCHEMES'
++    if require_int(state, 'max_file_bytes') > 61440: return False, 'MF_MAX_60KB'
+     return True, "OK"
+
+# ROUND R046 | STAGE B | B19_TOTAL_FILES_POSITIVE | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -30,3 +30,4 @@
+     if require_int(state, 'sim_summary_schemes') != 3: return False, 'MF_SIM_SCHEMES'
+     if require_int(state, 'max_file_bytes') > 61440: return False, 'MF_MAX_60KB'
++    if require_int(state, 'total_files') < 50: return False, 'MF_FILES_POS'
+     return True, "OK"
+
+# ROUND R047 | STAGE B | B20_NO_JSON_NAN | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -31,3 +31,4 @@
+     if require_int(state, 'max_file_bytes') > 61440: return False, 'MF_MAX_60KB'
+     if require_int(state, 'total_files') < 50: return False, 'MF_FILES_POS'
++    if require_bool(state, 'json_has_nan'): return False, 'MF_JSON_NAN'
+     return True, "OK"
+
+# ROUND R048 | STAGE B | B21_NO_DUP_JSON_KEYS | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -32,3 +32,4 @@
+     if require_int(state, 'total_files') < 50: return False, 'MF_FILES_POS'
+     if require_bool(state, 'json_has_nan'): return False, 'MF_JSON_NAN'
++    if require_bool(state, 'json_has_dup_keys'): return False, 'MF_JSON_DUPKEY'
+     return True, "OK"
+
+# ROUND R049 | STAGE B | B22_UTF8_PURE_LF | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -33,3 +33,4 @@
+     if require_bool(state, 'json_has_nan'): return False, 'MF_JSON_NAN'
+     if require_bool(state, 'json_has_dup_keys'): return False, 'MF_JSON_DUPKEY'
++    if not require_bool(state, 'all_utf8_lf'): return False, 'MF_PURE_LF'
+     return True, "OK"
+
+# ROUND R050 | STAGE B | B23_V1045_FROZEN_INTACT | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -34,3 +34,4 @@
+     if require_bool(state, 'json_has_dup_keys'): return False, 'MF_JSON_DUPKEY'
+     if not require_bool(state, 'all_utf8_lf'): return False, 'MF_PURE_LF'
++    if not require_bool(state, 'v1045_baseline_intact'): return False, 'MF_V1045_FROZEN'
+     return True, "OK"
+
+# ROUND R051 | STAGE B | B24_HISTORY_UNTOUCHED | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -35,3 +35,4 @@
+     if not require_bool(state, 'all_utf8_lf'): return False, 'MF_PURE_LF'
+     if not require_bool(state, 'v1045_baseline_intact'): return False, 'MF_V1045_FROZEN'
++    if not require_bool(state, 'historical_dirs_unchanged'): return False, 'MF_HIST_RO'
+     return True, "OK"
+
+# ROUND R052 | STAGE B | B25_BATCH_PLAN_COMPLETE | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -36,3 +36,4 @@
+     if not require_bool(state, 'v1045_baseline_intact'): return False, 'MF_V1045_FROZEN'
+     if not require_bool(state, 'historical_dirs_unchanged'): return False, 'MF_HIST_RO'
++    if not require_bool(state, 'upload_batches_cover_all'): return False, 'MF_BATCH_PLAN'
+     return True, "OK"
+
+# ROUND R053 | STAGE B | B26_ATOMIC_WRITE_CHECK | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -37,3 +37,4 @@
+     if not require_bool(state, 'historical_dirs_unchanged'): return False, 'MF_HIST_RO'
+     if not require_bool(state, 'upload_batches_cover_all'): return False, 'MF_BATCH_PLAN'
++    if not require_bool(state, 'atomic_write_verified'): return False, 'MF_ATOMIC'
+     return True, "OK"
+
+# ROUND R054 | STAGE B | B27_WORKTREE_CLEAN | scripts/manifest_integrity.py
+--- a/scripts/manifest_integrity.py
++++ b/scripts/manifest_integrity.py
+@@ -38,3 +38,4 @@
+     if not require_bool(state, 'upload_batches_cover_all'): return False, 'MF_BATCH_PLAN'
+     if not require_bool(state, 'atomic_write_verified'): return False, 'MF_ATOMIC'
++    if not require_bool(state, 'tracked_files_clean'): return False, 'MF_CLEAN_WT'
+     return True, "OK"

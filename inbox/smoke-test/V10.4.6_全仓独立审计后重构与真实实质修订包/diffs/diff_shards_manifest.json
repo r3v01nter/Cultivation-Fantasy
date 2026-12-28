@@ -1,0 +1,60 @@
+{
+  "version": "V10.4.6",
+  "total_rounds": 324,
+  "shards": [
+    {
+      "pair": "AB",
+      "file": "diffs/rounds_stage_AB.diff",
+      "rounds": 54,
+      "first_round": "R001",
+      "last_round": "R054",
+      "size": 22699,
+      "sha256": "72062d616e88004d6fd8077246984ec7e1bbc72e30bf7615a96395223137bbb4"
+    },
+    {
+      "pair": "CD",
+      "file": "diffs/rounds_stage_CD.diff",
+      "rounds": 54,
+      "first_round": "R055",
+      "last_round": "R108",
+      "size": 25427,
+      "sha256": "77f959fe992d80df463243784e36ffcb6fc7d2bebe2a38ac446324a91a39fefc"
+    },
+    {
+      "pair": "EF",
+      "file": "diffs/rounds_stage_EF.diff",
+      "rounds": 54,
+      "first_round": "R109",
+      "last_round": "R162",
+      "size": 25863,
+      "sha256": "f092e28397b48505ccfba0ec1b83a95ff3b1810eab15a2f7b5143e4469732549"
+    },
+    {
+      "pair": "GH",
+      "file": "diffs/rounds_stage_GH.diff",
+      "rounds": 54,
+      "first_round": "R163",
+      "last_round": "R216",
+      "size": 24236,
+      "sha256": "6d85a1d6e94dcb6f970cfe899f180a70b932a3881964a823e4c5feb9c1bc8ce2"
+    },
+    {
+      "pair": "IJ",
+      "file": "diffs/rounds_stage_IJ.diff",
+      "rounds": 54,
+      "first_round": "R217",
+      "last_round": "R270",
+      "size": 28599,
+      "sha256": "89547755dd37969598bad713ab54cdde4f0beebfa19719ef5ee3b43cf4684bef"
+    },
+    {
+      "pair": "KL",
+      "file": "diffs/rounds_stage_KL.diff",
+      "rounds": 54,
+      "first_round": "R271",
+      "last_round": "R324",
+      "size": 25769,
+      "sha256": "3054a8cae2e8ddf596cd96905d609bd38edd2ab8e087ded100e2394bf70e143e"
+    }
+  ]
+}

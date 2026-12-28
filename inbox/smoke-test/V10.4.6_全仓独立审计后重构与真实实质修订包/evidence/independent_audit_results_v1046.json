@@ -1,0 +1,21 @@
+{
+  "version": "V10.4.6",
+  "audit_scope_declaration": "delivery_side_local_independent_recheck_only_not_external_third_party_signoff",
+  "claims_external_signed": false,
+  "utc_timestamp": "2026-12-23T15:01:50.358504+00:00",
+  "python_version": "3.11.2",
+  "os_platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "verified_rounds": 324,
+  "stratified_oracle_passed": 36,
+  "self_mutations": {
+    "sm1_empty_diff_rejected": true,
+    "sm2_broken_sha_rejected": true,
+    "sm3_post_main_def_rejected": true,
+    "sm4_tautological_stub_rejected": true,
+    "sm5_fail_open_get_true_rejected": true,
+    "sm6_md_tamper_rejected": true
+  },
+  "ast_errors": [],
+  "errors": [],
+  "overall_pass": true
+}

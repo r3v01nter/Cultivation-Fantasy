@@ -1,0 +1,250 @@
+{
+  "schema_version": "V10.4.5",
+  "evidence_type": "PATH_C_DOC_FIELD_COVERAGE_MATRIX",
+  "total_docs": 11,
+  "exact_unit_match_policy": {
+    "schema_version": "V10.4.5",
+    "same_line_only": true,
+    "require_exact_unit_match": true,
+    "reject_missing_unit": true,
+    "reject_unforbidden_duplicate_conflict": true,
+    "reject_cross_paragraph_numeric_leak": true
+  },
+  "documents": [
+    {
+      "doc": "05_D07年度物质守恒与压力状态模型.md",
+      "records": [
+        {
+          "record_id": "PC-05-CF14",
+          "anchor": "CF-14",
+          "field_regex": "越界|first_invalid_v|SRC-CF14-V-4",
+          "expected_value": 592.75,
+          "units": [
+            "万方"
+          ],
+          "forbidden_values": [
+            581.75
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "06_自然泄流、储层封顶与溢流独立模型.md",
+      "records": [
+        {
+          "record_id": "PC-06-CAP",
+          "anchor": "跌破",
+          "field_regex": "储量|外推压头",
+          "expected_value": 600.0,
+          "units": [
+            "万方"
+          ],
+          "forbidden_values": []
+        },
+        {
+          "record_id": "PC-06-YR8",
+          "anchor": "Q_overflow",
+          "field_regex": "独立储层溢流|单独记为",
+          "expected_value": 17.0,
+          "units": [
+            "万方"
+          ],
+          "forbidden_values": []
+        }
+      ]
+    },
+    {
+      "doc": "08_灾后0至15年恢复模型.md",
+      "records": [
+        {
+          "record_id": "PC-08-CF14",
+          "anchor": "SRC-CF14-V-4",
+          "field_regex": "CF-14|储量",
+          "expected_value": 592.75,
+          "units": [
+            "万方"
+          ],
+          "forbidden_values": [
+            581.75
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "10_年度水文、冷脉倒灌与主潮因果耦合.md",
+      "records": [
+        {
+          "record_id": "PC-10-S15",
+          "anchor": "113.5",
+          "field_regex": "正压校验点|主潮恒为",
+          "expected_value": 4200.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": []
+        }
+      ]
+    },
+    {
+      "doc": "11_三闸、调蓄池与灾害分级模型.md",
+      "records": [
+        {
+          "record_id": "PC-11-CF24",
+          "anchor": "SRC-CF24-OVF",
+          "field_regex": "同源锚点",
+          "expected_value": 3092.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            3060.0
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "12_至少36项反事实总表与分组报告.md",
+      "records": [
+        {
+          "record_id": "PC-12-CF14",
+          "anchor": "CF-14",
+          "field_regex": "低于",
+          "expected_value": 600.0,
+          "units": [
+            "万方"
+          ],
+          "forbidden_values": [
+            581.75
+          ]
+        },
+        {
+          "record_id": "PC-12-CF24",
+          "anchor": "CF-25",
+          "field_regex": "三闸完全完好态|S1",
+          "expected_value": 360.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            3060.0
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "13_反事实人物行动与组织因果变化.md",
+      "records": [
+        {
+          "record_id": "PC-13-CF23",
+          "anchor": "CF-23",
+          "field_regex": "净溢流",
+          "expected_value": 6960.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": []
+        },
+        {
+          "record_id": "PC-13-CF24-OVF",
+          "anchor": "CF-24",
+          "field_regex": "净溢流",
+          "expected_value": 3092.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            3060.0
+          ]
+        },
+        {
+          "record_id": "PC-13-CF24-SET",
+          "anchor": "CF-24",
+          "field_regex": "谷沉",
+          "expected_value": 463.8,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            459.0
+          ]
+        },
+        {
+          "record_id": "PC-13-CF31",
+          "anchor": "CF-31",
+          "field_regex": "净溢流",
+          "expected_value": 6300.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": []
+        }
+      ]
+    },
+    {
+      "doc": "14_全卷地理生态与资源系统回归.md",
+      "records": [
+        {
+          "record_id": "PC-14-CF24",
+          "anchor": "SRC-CF24-SET",
+          "field_regex": "CF-24.*谷沉",
+          "expected_value": 463.8,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            459.0
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "15_宗门制度、水权、经济与灾后财政回归.md",
+      "records": [
+        {
+          "record_id": "PC-15-CF35",
+          "anchor": "CF-35",
+          "field_regex": "溢价|双币",
+          "expected_value": 13.33,
+          "units": [
+            "%"
+          ],
+          "forbidden_values": []
+        }
+      ]
+    },
+    {
+      "doc": "21_人物逐阶段知情矩阵与证据链.md",
+      "records": [
+        {
+          "record_id": "PC-21-CF24",
+          "anchor": "后台工程浮点值",
+          "field_regex": "浮点值|水尺",
+          "expected_value": 3092.0,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            3060.0
+          ]
+        }
+      ]
+    },
+    {
+      "doc": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "records": [
+        {
+          "record_id": "PC-22-CF24",
+          "anchor": "SRC-CF24-SET",
+          "field_regex": "CF-24|谷沉压降至",
+          "expected_value": 463.8,
+          "units": [
+            "方"
+          ],
+          "forbidden_values": [
+            459.0
+          ]
+        }
+      ]
+    }
+  ]
+}

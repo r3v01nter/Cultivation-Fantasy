@@ -1,0 +1,163 @@
+{
+  "version": "V10.4.8",
+  "all_attacks_via_unified_entrypoint": true,
+  "attacks_total": 14,
+  "attacks_rejected": 14,
+  "overall_pass": true,
+  "attacks": [
+    {
+      "attack_id": "M01",
+      "description": "Hardcoded PASS in wired_production_gate",
+      "target": "scripts/wired_production_gate.py",
+      "input_sha256": "c9eaa2afb565448f0f7644d3bc73ada611a2158a82bfd0b3b8e59977f433ed1b",
+      "mutated_sha256": "ae61a8ddbc4da69607161c880394b8925f9b33025ced591bd15822560000123f",
+      "returncode": 1,
+      "expected_error_token": "SHA256_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M02",
+      "description": "Fail-open .get(k, True) in d07_primary_sim",
+      "target": "scripts/d07_primary_sim.py",
+      "input_sha256": "a0517352b6e1d1e4ad366e81b3fc168105c374da943de1f9f4b7ea4587e2b588",
+      "mutated_sha256": "8b4d9963d5117e96c8961ec75b4e9534b634b9de21f36689bc5b2f523c546538",
+      "returncode": 1,
+      "expected_error_token": "FAIL_OPEN_GET_DEFAULT",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M03",
+      "description": "Delete diff shard rounds_stage_AB.diff",
+      "target": "diffs/rounds_stage_AB.diff",
+      "input_sha256": "68d263cf80e93a6c56ca81c0305ce0392e74f1e22f94be8b9635cf7d4573e903",
+      "mutated_sha256": "DELETED",
+      "returncode": 1,
+      "expected_error_token": "MISSING_FROM_DISK",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M04",
+      "description": "Tamper snapshot rule_code",
+      "target": "diffs/snapshots_stage_AB.json",
+      "input_sha256": "dbe8adae68c083964504f01b405fa026ab085c701f3f8b8e734b07c39b2ba539",
+      "mutated_sha256": "f7e66771331cf5a74efe6f6f8d7177ffea2c5f25d8101d1f5f02ab6bfae10f22",
+      "returncode": 1,
+      "expected_error_token": "4CELL",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M05",
+      "description": "AI ticks 1 checkbox in 13_ author sheet",
+      "target": "13_风险登记与作者终裁单.md",
+      "input_sha256": "a6135453b14b85407bda9936f24c3e6c65ff0d705e18c6fca681dc5df760a0f0",
+      "mutated_sha256": "6796d7eb9310f016bcecd2d6ad3c42273118315d379009e199c21564f760308f",
+      "returncode": 1,
+      "expected_error_token": "Author sheet checkbox lock violated",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M06",
+      "description": "Tamper 2-layer root digest",
+      "target": "manifests/manifest_root_digest.json",
+      "input_sha256": "a92a7ce538a5be29ecc3e87cd2752f662c79b6486addf79c104d063cf1b191bf",
+      "mutated_sha256": "19a802ce3bfb02058e3a4615c27bdc01eb6bd9672729721cc1a7aea70bcede09",
+      "returncode": 1,
+      "expected_error_token": "ROOT_DIGEST_FILE_MANIFEST_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M07",
+      "description": "Tamper ordinary file manifest",
+      "target": "manifests/v1048_file_manifest.json",
+      "input_sha256": "3c9c9a024bf0714c93eaadbf1ff096746f393fefce0a70ec3ca06b7176e44d61",
+      "mutated_sha256": "bc4c4a62cdf53b797725b454238e0b8b81dee937c4b48fc6347b2381c43fe076",
+      "returncode": 1,
+      "expected_error_token": "ROOT_DIGEST_FILE_MANIFEST_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M08",
+      "description": "Tamper git tree manifest",
+      "target": "manifests/v1048_git_tree_manifest.json",
+      "input_sha256": "94caeb4c6f1bf1b3eb9cc60f1b089c69a2f5716e751b39722dbfd43add68a22e",
+      "mutated_sha256": "37cdfbc88e4226dd7995c033cb0320f653c5a183b59c51e43871dbdfb0186d98",
+      "returncode": 1,
+      "expected_error_token": "ROOT_DIGEST_GIT_TREE_MANIFEST_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M09",
+      "description": "Break snapshot after_sha256 chain",
+      "target": "diffs/snapshots_stage_CD.json",
+      "input_sha256": "bc6f27e68d5e228f629baa0a7b0acd1d6a860ff9ca1aa7ec7ddd8ebd4e9bb4f2",
+      "mutated_sha256": "772137622181aed86bbf7914e5d842fe769ee01a34acfdb1f93ba4117ce4626a",
+      "returncode": 1,
+      "expected_error_token": "CHAIN_BREAK_SHA256",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M10",
+      "description": "Genuine remote origin/main HEAD mismatch",
+      "target": "origin/main",
+      "input_sha256": "afb98dc9a2f87b82fbe9d2232b10d80be8aba149",
+      "mutated_sha256": "614f48a3a49f30769a54c91c1a4aafd9367085f7",
+      "returncode": 1,
+      "expected_error_token": "REMOTE_GITHUB_HEAD_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M11",
+      "description": "1-byte tamper on complete 92-file V10.4.5 frozen baseline",
+      "target": "V10.4.5_真实实质修订与证据链重建包/00_总执行报告与版本继承.md",
+      "input_sha256": "2f67df887b03299d35c1323349be9da2a2e38718686a94a80aa7d292e7c06e24",
+      "mutated_sha256": "e5701d9b722c25ce1ec5fdb4a14e5e8ae4e25a77715dc5515debc5609c22a036",
+      "returncode": 1,
+      "expected_error_token": "V10.4.5_MODIFIED",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M12",
+      "description": "Add unlisted extra file to package",
+      "target": "evidence/rogue_unlisted.txt",
+      "input_sha256": "ABSENT",
+      "mutated_sha256": "a82f117191b070bb64f8e260264cd9854a16550695d7cf29c8710de67d046770",
+      "returncode": 1,
+      "expected_error_token": "UNLISTED_EXTRA_FILE",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M13",
+      "description": "1-byte tamper on complete 99-file V10.4.6 frozen baseline",
+      "target": "V10.4.6_全仓独立审计后重构与真实实质修订包/00_总执行摘要与继承边界.md",
+      "input_sha256": "4d78dc38a0e3f12d557e57dbae2f4587e0db7a0c3bed620715cafa3850bb96ea",
+      "mutated_sha256": "d1ec68b66dc9c3058614d81642c43056271585a476686fac02541d69b1751b12",
+      "returncode": 1,
+      "expected_error_token": "V10.4.6_MODIFIED",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    },
+    {
+      "attack_id": "M14",
+      "description": "Corrupt shared runtime v1048_common.py",
+      "target": "scripts/v1048_common.py",
+      "input_sha256": "fe74d557e4f1eee6b6bef0be643aafba2a21756ebff97d22e0b4c7b09880a90f",
+      "mutated_sha256": "d3349b901c603511769ffa0d9ae86b84c1c6ab15d2edc79ca77aa191ab7fd4d5",
+      "returncode": 1,
+      "expected_error_token": "SHA256_MISMATCH",
+      "rejected": true,
+      "tail": "      \"stderr_tail\": [] |     } |   ] | }"
+    }
+  ]
+}

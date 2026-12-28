@@ -1,0 +1,30 @@
+{
+  "schema_version": "V10.4.5",
+  "total_records": 36,
+  "shards": [
+    {
+      "file": "scripts/cf36_part1_cf01_12.json",
+      "count": 12,
+      "first_id": "CF-01",
+      "last_id": "CF-12",
+      "size_bytes": 31835,
+      "sha256": "d4eb5b6e29a51b7242441f81365aa280c9cb2664c121387ae50376fbb880f7d6"
+    },
+    {
+      "file": "scripts/cf36_part2_cf13_24.json",
+      "count": 12,
+      "first_id": "CF-13",
+      "last_id": "CF-24",
+      "size_bytes": 33322,
+      "sha256": "8e7a9bb740914b16e4edf16ae91748bdccd82a1a058f04da8c6e598db17c90b1"
+    },
+    {
+      "file": "scripts/cf36_part3_cf25_36.json",
+      "count": 12,
+      "first_id": "CF-25",
+      "last_id": "CF-36",
+      "size_bytes": 36119,
+      "sha256": "d6b6984ac4fbdafc00756b9c66f69e50e01bbb3d57e5834c7dcc49f79eeb75e5"
+    }
+  ]
+}

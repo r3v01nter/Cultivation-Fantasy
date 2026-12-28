@@ -1,0 +1,450 @@
+{
+  "schema_version": "V10.4.10",
+  "valid_statuses": [
+    "OPEN",
+    "DECIDED",
+    "EXPIRED"
+  ],
+  "system_gates": [
+    {
+      "gate_id": "GATE-V1045-RELEASE",
+      "author_decision_item": "V10.4.4 独立终审放行门禁（GPT 第 28 号审计）",
+      "target_version": "V10.4.10",
+      "target_object": "V10.4.9_真实实质修订与证据链重建包/",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "GATE-01",
+      "author_decision_item": "暗阀年抽采与压头标定：方案 A（13.0万方/年, k_P=0.125）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/d07_config.json#scheme_a_13",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-02",
+      "author_decision_item": "暗阀年抽采与压头标定：方案 B1（18.0万方/年, k_P=0.125）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/d07_config.json#scheme_b1_18",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-03",
+      "author_decision_item": "暗阀年抽采与压头标定：方案 B2（18.0万方/年, k_P=0.103448）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/d07_config.json#scheme_b2_18_recal",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-04",
+      "author_decision_item": "沈梦天开篇年龄与生年干支：路线 R1（戊辰[05]年九月初八）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#shen_r1",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-05",
+      "author_decision_item": "沈梦天开篇年龄与生年干支：路线 R2（己巳[06]年九月初八）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#shen_r2",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-06",
+      "author_decision_item": "沈梦天开篇年龄与生年干支：路线 R3（壬申[09]年正月初十）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#shen_r3",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-07",
+      "author_decision_item": "陆闻生年路线：方案 A（甲子[01]年冬月初三）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#lu_a",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-08",
+      "author_decision_item": "陆闻生年路线：方案 B（乙丑[02]年冬月初三）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#lu_b",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-09",
+      "author_decision_item": "温见微生日与登场年龄锚点：方案 A（辛未[08]年六月十五）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#wen_a",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-10",
+      "author_decision_item": "温见微生日与登场年龄锚点：方案 B（壬申[09]年冬月十五）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py#wen_b",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-11",
+      "author_decision_item": "货币换算与月例口径：方案 A（1灵石=100碎灵砂）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/cf_batch_runner.py#CF-35-scheme_a",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-12",
+      "author_decision_item": "货币换算与月例口径：方案 B（1灵石=10碎灵砂，研究假设待裁决）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/cf_batch_runner.py#CF-35-scheme_b",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-13",
+      "author_decision_item": "批准锁定 V10.3.9 版 D-07 多层水文模型与 21 字段 Schema（d07_primary_sim.py / cf_schema.json）",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/d07_primary_sim.py",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-14",
+      "author_decision_item": "暂缓锁定 V10.3.9 版 D-07 多层模型并提出修改意见",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/d07_primary_sim.py",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-15",
+      "author_decision_item": "批准锁定 V10.3.9 版 C-01~C-11 历法规范与全员未决生日锚点",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-16",
+      "author_decision_item": "暂缓锁定 V10.3.9 版历法规范并提出修改意见",
+      "target_version": "V10.4.10",
+      "target_object": "scripts/calendar_age_audit.py",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-17",
+      "author_decision_item": "四位核心女主最终关系格局：格局 A（长期并行开放，独立事业）",
+      "target_version": "V10.4.10",
+      "target_object": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-18",
+      "author_decision_item": "四位核心女主最终关系格局：格局 B（中后期自然收束至唯一正缘）",
+      "target_version": "V10.4.10",
+      "target_object": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-19",
+      "author_decision_item": "四位核心女主最终关系格局：格局 C（阶段性情感交集，最终各自成道）",
+      "target_version": "V10.4.10",
+      "target_object": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-20",
+      "author_decision_item": "四位核心女主最终关系格局：格局 D（作者自定义格局）",
+      "target_version": "V10.4.10",
+      "target_object": "22_人物动机、四女主独立事业与关系边界审计.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-21",
+      "author_decision_item": "老石叔卷三/卷五最终结局：路线 A（卷三伤重退隐，卷五见证清算）",
+      "target_version": "V10.4.10",
+      "target_object": "21_人物逐阶段知情矩阵与证据链.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-22",
+      "author_decision_item": "老石叔卷三/卷五最终结局：路线 B（卷三寒潮殉职，留账本遗证）",
+      "target_version": "V10.4.10",
+      "target_object": "21_人物逐阶段知情矩阵与证据链.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-23",
+      "author_decision_item": "老石叔卷三/卷五最终结局：路线 C（作者自定义结局）",
+      "target_version": "V10.4.10",
+      "target_object": "21_人物逐阶段知情矩阵与证据链.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-24",
+      "author_decision_item": "批准基于 V10.3.9 基线与上述勾选结果正式锁定唯一总纲",
+      "target_version": "V10.4.10",
+      "target_object": "00_总执行报告、审计结论承接与版本继承.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    },
+    {
+      "gate_id": "GATE-25",
+      "author_decision_item": "批准在唯一总纲锁定后启动下一阶段正文试写（未勾选则继续禁止）",
+      "target_version": "V10.4.10",
+      "target_object": "00_总执行报告、审计结论承接与版本继承.md",
+      "status": "OPEN",
+      "decided_version": null,
+      "expiry_rule": {
+        "trigger": "GATE_STATUS_IN",
+        "values": [
+          "DECIDED",
+          "EXPIRED"
+        ],
+        "action": "EXPIRE_WHITELIST"
+      }
+    }
+  ],
+  "transition_policy": {
+    "allowed_transitions": {
+      "OPEN": [
+        "DECIDED",
+        "EXPIRED"
+      ],
+      "DECIDED": [
+        "EXPIRED"
+      ],
+      "EXPIRED": []
+    },
+    "ai_may_set_decided": false,
+    "allow_global_legacy_version_compat": false
+  },
+  "historical_system_gates": [
+    {
+      "gate_id": "GATE-V1042-RELEASE",
+      "target_version": "V10.4.2",
+      "status": "EXPIRED",
+      "readonly_archive": true
+    }
+  ]
+}
