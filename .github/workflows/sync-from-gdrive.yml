@@ -14,12 +14,12 @@ on:
         default: true
         type: boolean
       export_google_docs:
-        description: "是否将 Google 文档/表格/幻灯片导出为 docx/xlsx/pptx/pdf"
+        description: "是否将 Google 文档/表格/幻灯片导出为 md/csv/pptx/pdf（Docs→.md，Sheets→.csv）"
         required: false
         default: false
         type: boolean
       push_mode:
-        description: "推送模式：direct（默认直推当前分支）或 pr（创建新分支并开 PR，兼容分支保护）"
+        description: "推送模式：direct（默认直推当前分支）或 pr（复用确定性 PR 分支并开/更新 PR，兼容分支保护）"
         required: false
         default: "direct"
         type: choice
@@ -27,7 +27,7 @@ on:
           - direct
           - pr
       commit_message:
-        description: "可选：自定义 Commit 说明（留空自动生成时间戳）"
+        description: "可选：自定义 Commit 说明（留空自动生成 UTC 时间戳）"
         required: false
         default: ""
         type: string
@@ -63,7 +63,10 @@ permissions:
 
 jobs:
   sync:
-    uses: r3v01nter/Gemini-Win-GitHub-Sync/.github/workflows/sync-from-gdrive-reusable.yml@b7388c8874ed868f3ff6641ad5c0f14da2848c5f # v1.0.0
+    # Pinned to v1.0.0 commit SHA (which internally pins action.yml/src/ to frozen SHA 5d81eb04f8e03d52068736690ff0763a815be747).
+    # Optional reusable inputs also supported: target_branch, pr_branch, google_docs_export_formats, allow_agent_config_files.
+    # Optional custom token secret supported: GH_TOKEN (defaults to built-in github.token).
+    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@d044abbfa73a946030fe0102acc903c7e5f86dd4 # v1.0.0
     with:
       target_subdir: ${{ inputs.target_subdir }}
       unzip_archives: ${{ inputs.unzip_archives }}
