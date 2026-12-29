@@ -42,12 +42,12 @@ on:
         default: false
         type: boolean
       mirror_delete:
-        description: "【高危】默认 false 不删除；两阶段快照确认（先 PREVIEW 拿摘要，再填 DELETE:<数量>:<16位SHA256>）"
+        description: "【高危】默认 false 不删除；两阶段快照确认（先 PREVIEW 拿摘要，再填 DELETE:<数量>:<64位SHA256>）"
         required: false
         default: false
         type: boolean
       confirm_mirror_delete:
-        description: "仅 mirror_delete=true 时使用：留空/PREVIEW 输出摘要；填 DELETE:<数量>:<16位SHA256> 校验一致才删除"
+        description: "仅 mirror_delete=true 时使用：留空/PREVIEW 输出摘要；填 DELETE:<数量>:<64位SHA256> 校验一致才删除"
         required: false
         default: ""
         type: string
@@ -63,10 +63,10 @@ permissions:
 
 jobs:
   sync:
-    # Pinned to v1.0.0 commit SHA (which internally pins action.yml/src/ to frozen SHA 5d81eb04f8e03d52068736690ff0763a815be747).
+    # Pinned to v1.1.0 commit SHA (which internally pins action.yml/src/ to frozen SHA 84ba12afe8678181d9d8dbf52653988835925939).
     # Optional reusable inputs also supported: target_branch, pr_branch, google_docs_export_formats, allow_agent_config_files.
     # Optional custom token secret supported: GH_TOKEN (defaults to built-in github.token).
-    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@d044abbfa73a946030fe0102acc903c7e5f86dd4 # v1.0.0
+    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@6410acdd3eb94b23e2380ef6cd4fe175fc9489a9 # v1.1.0
     with:
       target_subdir: ${{ inputs.target_subdir }}
       unzip_archives: ${{ inputs.unzip_archives }}
