@@ -63,10 +63,10 @@ permissions:
 
 jobs:
   sync:
-    # Pinned to v1.3.1 commit SHA (which internally pins action.yml/src/ to frozen SHA 9bf1c2929a1f26b6963698c7bd3fd5845501fa06).
+    # Pinned to v1.4.0 commit SHA (which internally pins action.yml/src/ to frozen SHA f19fc9998f8ab647abe2d7aa9ea51a8faeb37437).
     # Optional reusable inputs also supported: dry_run, gdrive_team_drive_id, include_patterns, exclude_patterns, pr_title, pr_labels, target_branch, pr_branch, google_docs_export_formats, allow_agent_config_files, allow_build_config_files.
     # Optional secrets supported: GDRIVE_ACCESS_TOKEN (mutually exclusive with GDRIVE_SA_JSON), GH_TOKEN (defaults to built-in github.token).
-    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@ebd0f887760761aa65fe6252b428297ac76735a0 # v1.3.1
+    uses: r3v01nter/gdrive-to-github-action/.github/workflows/sync-reusable.yml@007d5ad186bb2572a886f7d480209197bb636a62 # v1.4.0
     with:
       target_subdir: ${{ inputs.target_subdir }}
       unzip_archives: ${{ inputs.unzip_archives }}
