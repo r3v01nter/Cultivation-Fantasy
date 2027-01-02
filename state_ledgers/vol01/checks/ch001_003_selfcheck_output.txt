@@ -1,0 +1,40 @@
+=== V10.5 SAMPLE CHAPTERS AUTOMATED CHECK (REPRODUCIBLE) ===
+
+[ch_001.md]
+  Bytes: 11767 (<=30720: True)
+  UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3455 | Hanzi (incl title): 3465 | Non-ws chars (body): 3871
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+
+[ch_002.md]
+  Bytes: 12546 (<=30720: True)
+  UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3690 | Hanzi (incl title): 3699 | Non-ws chars (body): 4131
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+
+[ch_003.md]
+  Bytes: 12998 (<=30720: True)
+  UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3841 | Hanzi (incl title): 3851 | Non-ws chars (body): 4278
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+
+=== POV SPLIT (EXACT BODY HANZI, CH01-03 ONLY) ===
+  Ch01: Shen=3455 (100.0%) | Other=0 (0.0%)
+  Ch02: Shen=2593 (70.3%) | Zhou=1097 (29.7%)
+  Ch03: Shen=2557 (66.6%) | Lu=1284 (33.4%)
+  Ch01-03 Total: Shen=8605 (78.33%) | Other=2381 (21.67%)
+  Full-Act (Ch01-10) POV Gate Status: PENDING_ACTUAL_CH04_10_MEASUREMENT
+
+OVERALL_PASS: True
