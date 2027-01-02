@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Strict reproducible automated self-check validator for V10.5 Vol 01 chapters.
+"""Strict reproducible automated self-check validator for V10.5 Vol 01 (Ch001-010 Act 1).
 
-Implements GPT G-22 hardening recommendations:
+Features:
 - Exact single-occurrence check for every POV scene delimiter (fails loudly if missing or duplicated)
 - Exact sum invariant: sum(POV Hanzi) == chapter body Hanzi
+- Full ledger cross-check against ledger_after_ch010.md:
+  * Every chapter body Hanzi count
+  * Every chapter's exact per-POV split numbers and percentages (full table verification)
+  * Cumulative total body Hanzi, Shen/Other Hanzi and percentages
+- Enforces G-13 Act-1 (Ch01-Ch10) POV Gate: 62.0% <= Shen% <= 75.0%
 - UTF-8 no-BOM, pure LF, <= 30 KB, Hanzi in [3000, 4000]
 - Zero hits on C-11 forbidden terms, extended background numbers, stray ASCII words,
   old-draft bleed/outline-jump phrases, and Zhou Xiaoman romance terms
+- Guards against zero-division when chapters are missing or empty
 - Records script SHA-256, per-chapter SHA-256, Python version, and platform for traceability
-- Supports optional ledger cross-check and never declares Ch01-10 Act-1 POV pass prematurely
 """
 
 import hashlib
@@ -30,6 +35,8 @@ CHAPTER_SPECS = [
     ("ch_006.md", "走过来的是个瘦削少年，背上背着只破竹篓", "LaoShi", "Shen"),
     ("ch_007.md", None, "Wen", None),
     ("ch_008.md", "……\n\n东街尾角，一间招牌被烟熏得发黑的灰市茶铺二楼。", "Shen", "Qu"),
+    ("ch_009.md", "……\n\n酉时末，天色彻底暗透。", "Shen", "Xu"),
+    ("ch_010.md", "……\n\n周小满背贴着刺骨冰凉的斜缝石壁", "Shen", "Zhou"),
 ]
 
 C11_PATTERNS = [
@@ -98,6 +105,17 @@ ZHOU_ROMANCE_PATTERNS = [
     r"芳心",
 ]
 
+LABEL_ZH = {
+    "Shen": "沈",
+    "Zhou": "周",
+    "Lu": "陆",
+    "Zhang": "张",
+    "LaoShi": "老石叔",
+    "Wen": "温见微",
+    "Qu": "曲红袖",
+    "Xu": "许知微",
+}
+
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -111,41 +129,59 @@ def non_ws_count(text: str) -> int:
     return len(re.sub(r"\s+", "", text))
 
 
-def cross_check_ledger(ledger_path: Path, chapter_stats: dict, total_hz: int, shen_hz: int, other_hz: int) -> tuple[bool, list[str]]:
+def cross_check_ledger(
+    ledger_path: Path,
+    chapter_rows: list[tuple[str, int, str, int, str | None, int]],
+    total_hz: int,
+    shen_hz: int,
+    other_hz: int,
+) -> tuple[bool, list[str]]:
     errors = []
     if not ledger_path.exists():
         return False, [f"ledger missing: {ledger_path.name}"]
     text = ledger_path.read_text(encoding="utf-8")
 
-    # Verify each chapter row Hanzi count appears identically in ledger
-    for fname, hz in chapter_stats.items():
-        pat = rf"\|\s*`{re.escape(fname)}`\s*\|\s*`{hz:,}`\s*\|"
-        if not re.search(pat, text):
-            errors.append(f"ledger mismatch or missing row for {fname} expected body Hanzi {hz:,}")
+    # Full per-chapter Hanzi AND per-POV split table verification
+    for fname, hz, l1, p1, l2, p2 in chapter_rows:
+        if hz == 0:
+            errors.append(f"chapter {fname} has zero Hanzi")
+            continue
+        p1_pct = f"{p1 / hz * 100:.1f}%"
+        if l2 is None:
+            expected_pov = f"{LABEL_ZH[l1]} `{p1:,}` (`100.0%`)"
+        else:
+            p2_pct = f"{p2 / hz * 100:.1f}%"
+            expected_pov = f"{LABEL_ZH[l1]} `{p1:,}` (`{p1_pct}`) / {LABEL_ZH[l2]} `{p2:,}` (`{p2_pct}`)"
+        row_pat = rf"\|\s*`{re.escape(fname)}`\s*\|\s*`{hz:,}`\s*\|\s*`[\d,]+ B`\s*\|\s*{re.escape(expected_pov)}\s*\|"
+        if not re.search(row_pat, text):
+            errors.append(f"ledger per-chapter POV row mismatch for {fname}: expected body={hz:,}, pov='{expected_pov}'")
 
-    # Verify total body Hanzi + Shen/Other Hanzi + percentages
-    shen_pct = f"{shen_hz / total_hz * 100:.2f}%" if total_hz > 0 else "N/A"
-    other_pct = f"{other_hz / total_hz * 100:.2f}%" if total_hz > 0 else "N/A"
-    for label, token in [
-        ("total_body_hz", f"**`{total_hz:,}`**"),
-        ("shen_hz_pct", f"沈 `{shen_hz:,}` (`{shen_pct}`)"),
-        ("other_hz_pct", f"配角与女主 `{other_hz:,}` (`{other_pct}`)"),
-    ]:
-        if token not in text:
-            errors.append(f"ledger summary missing exact token for {label}: {token}")
+    # Cumulative summary verification
+    if total_hz > 0:
+        shen_pct = f"{shen_hz / total_hz * 100:.2f}%"
+        other_pct = f"{other_hz / total_hz * 100:.2f}%"
+        for label, token in [
+            ("total_body_hz", f"**`{total_hz:,}`**"),
+            ("shen_hz_pct", f"沈 `{shen_hz:,}` (`{shen_pct}`)"),
+            ("other_hz_pct", f"配角与四女主 `{other_hz:,}` (`{other_pct}`)"),
+        ]:
+            if token not in text:
+                errors.append(f"ledger summary missing exact token for {label}: {token}")
+    else:
+        errors.append("total_body_hz is 0; cannot verify cumulative ledger percentages")
 
     return len(errors) == 0, errors
 
 
 def main() -> int:
     script_path = Path(__file__).resolve()
-    ledger_path = ROOT / "state_ledgers" / "vol01" / "ledger_after_ch008.md"
+    ledger_path = ROOT / "state_ledgers" / "vol01" / "ledger_after_ch010.md"
     all_ok = True
     total_body_hz = 0
-    pov_totals = {}
-    chapter_stats = {}
+    pov_totals: dict[str, int] = {}
+    chapter_rows: list[tuple[str, int, str, int, str | None, int]] = []
 
-    print("=== V10.5 VOL01 CH001-008 STRICT AUTOMATED CHECK ===")
+    print("=== V10.5 VOL01 ACT-1 (CH001-010) STRICT AUTOMATED CHECK ===")
     print(f"Environment: Python {platform.python_version()} | {platform.platform()}")
     print(f"Script SHA-256: {sha256_file(script_path)}")
 
@@ -196,50 +232,56 @@ def main() -> int:
         if rom_hits:
             all_ok = False
 
-        # Strict delimiter & exact-sum POV invariant
+        p1, p2 = 0, 0
         if delim is None:
             p1, p2 = hz_body, 0
             print(f"  POV: {label1}={p1} (100.0%) | SumOK: True")
             pov_totals[label1] = pov_totals.get(label1, 0) + p1
+            chapter_rows.append((fname, hz_body, label1, p1, None, 0))
         else:
             occ = body.count(delim)
             if occ != 1:
                 print(f"  POV DELIMITER ERROR: expected 1 occurrence, found {occ}!")
                 all_ok = False
+            elif hz_body == 0:
+                print("  POV ERROR: chapter body Hanzi is 0!")
+                all_ok = False
             else:
                 left, right = body.split(delim, 1)
-                if delim.startswith("……"):
-                    p1 = hanzi_count(left)
-                    p2 = hanzi_count(delim + right)
-                else:
-                    p1 = hanzi_count(left)
-                    p2 = hanzi_count(delim + right)
+                p1 = hanzi_count(left)
+                p2 = hanzi_count(delim + right)
                 sum_ok = (p1 + p2 == hz_body)
                 if not sum_ok:
                     all_ok = False
                 print(f"  POV: {label1}={p1} ({p1 / hz_body * 100:.1f}%) | {label2}={p2} ({p2 / hz_body * 100:.1f}%) | DelimOcc=1 | SumOK: {sum_ok}")
                 pov_totals[label1] = pov_totals.get(label1, 0) + p1
                 pov_totals[label2] = pov_totals.get(label2, 0) + p2
+                chapter_rows.append((fname, hz_body, label1, p1, label2, p2))
 
         total_body_hz += hz_body
-        chapter_stats[fname] = hz_body
 
     shen_hz = pov_totals.get("Shen", 0)
     other_hz = total_body_hz - shen_hz
-    print("\n=== CUMULATIVE POV SPLIT (EXACT BODY HANZI, CH01-08 ONLY) ===")
+    print("\n=== ACT-1 FINAL POV SPLIT (EXACT BODY HANZI, CH01-10) ===")
     print(f"  Total body Hanzi: {total_body_hz}")
+    g13_pass = False
     if total_body_hz == 0:
-        print("  ERROR: Total body Hanzi is 0 (missing chapter files); skipping percentages.")
+        print("  ERROR: Total body Hanzi is 0; skipping percentages.")
         all_ok = False
     else:
-        print(f"  Shen: {shen_hz} ({shen_hz / total_body_hz * 100:.2f}%)")
-        print(f"  Supporting/Heroines: {other_hz} ({other_hz / total_body_hz * 100:.2f}%)")
-    print(f"  Breakdown: {pov_totals}")
-    print("  Full-Act (Ch01-10) POV Gate Status: PENDING_ACTUAL_CH09_10_MEASUREMENT")
+        shen_ratio = shen_hz / total_body_hz * 100.0
+        other_ratio = other_hz / total_body_hz * 100.0
+        g13_pass = (62.0 <= shen_ratio <= 75.0) and (len(chapter_rows) == 10)
+        print(f"  Shen: {shen_hz} ({shen_ratio:.2f}%)")
+        print(f"  Supporting/Heroines: {other_hz} ({other_ratio:.2f}%)")
+        print(f"  Breakdown: {pov_totals}")
+        print(f"  G-13 Act-1 POV Gate [62.0%-75.0% Shen]: {'PASS' if g13_pass else 'FAIL'}")
+        if not g13_pass:
+            all_ok = False
 
-    ledger_ok, ledger_errs = cross_check_ledger(ledger_path, chapter_stats, total_body_hz, shen_hz, other_hz)
-    print(f"\n=== LEDGER CROSS-CHECK ({ledger_path.name}) ===")
-    print(f"  LedgerMatch: {ledger_ok}")
+    ledger_ok, ledger_errs = cross_check_ledger(ledger_path, chapter_rows, total_body_hz, shen_hz, other_hz)
+    print(f"\n=== FULL LEDGER CROSS-CHECK ({ledger_path.name}) ===")
+    print(f"  LedgerMatch (per-chapter POV table + cumulative): {ledger_ok}")
     if ledger_errs:
         for e in ledger_errs:
             print(f"  LEDGER ERROR: {e}")
