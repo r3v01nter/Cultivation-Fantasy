@@ -111,11 +111,39 @@ def non_ws_count(text: str) -> int:
     return len(re.sub(r"\s+", "", text))
 
 
+def cross_check_ledger(ledger_path: Path, chapter_stats: dict, total_hz: int, shen_hz: int, other_hz: int) -> tuple[bool, list[str]]:
+    errors = []
+    if not ledger_path.exists():
+        return False, [f"ledger missing: {ledger_path.name}"]
+    text = ledger_path.read_text(encoding="utf-8")
+
+    # Verify each chapter row Hanzi count appears identically in ledger
+    for fname, hz in chapter_stats.items():
+        pat = rf"\|\s*`{re.escape(fname)}`\s*\|\s*`{hz:,}`\s*\|"
+        if not re.search(pat, text):
+            errors.append(f"ledger mismatch or missing row for {fname} expected body Hanzi {hz:,}")
+
+    # Verify total body Hanzi + Shen/Other Hanzi + percentages
+    shen_pct = f"{shen_hz / total_hz * 100:.2f}%" if total_hz > 0 else "N/A"
+    other_pct = f"{other_hz / total_hz * 100:.2f}%" if total_hz > 0 else "N/A"
+    for label, token in [
+        ("total_body_hz", f"**`{total_hz:,}`**"),
+        ("shen_hz_pct", f"沈 `{shen_hz:,}` (`{shen_pct}`)"),
+        ("other_hz_pct", f"配角与女主 `{other_hz:,}` (`{other_pct}`)"),
+    ]:
+        if token not in text:
+            errors.append(f"ledger summary missing exact token for {label}: {token}")
+
+    return len(errors) == 0, errors
+
+
 def main() -> int:
     script_path = Path(__file__).resolve()
+    ledger_path = ROOT / "state_ledgers" / "vol01" / "ledger_after_ch008.md"
     all_ok = True
     total_body_hz = 0
     pov_totals = {}
+    chapter_stats = {}
 
     print("=== V10.5 VOL01 CH001-008 STRICT AUTOMATED CHECK ===")
     print(f"Environment: Python {platform.python_version()} | {platform.platform()}")
@@ -194,15 +222,29 @@ def main() -> int:
                 pov_totals[label2] = pov_totals.get(label2, 0) + p2
 
         total_body_hz += hz_body
+        chapter_stats[fname] = hz_body
 
     shen_hz = pov_totals.get("Shen", 0)
     other_hz = total_body_hz - shen_hz
     print("\n=== CUMULATIVE POV SPLIT (EXACT BODY HANZI, CH01-08 ONLY) ===")
     print(f"  Total body Hanzi: {total_body_hz}")
-    print(f"  Shen: {shen_hz} ({shen_hz / total_body_hz * 100:.2f}%)")
-    print(f"  Supporting/Heroines: {other_hz} ({other_hz / total_body_hz * 100:.2f}%)")
+    if total_body_hz == 0:
+        print("  ERROR: Total body Hanzi is 0 (missing chapter files); skipping percentages.")
+        all_ok = False
+    else:
+        print(f"  Shen: {shen_hz} ({shen_hz / total_body_hz * 100:.2f}%)")
+        print(f"  Supporting/Heroines: {other_hz} ({other_hz / total_body_hz * 100:.2f}%)")
     print(f"  Breakdown: {pov_totals}")
     print("  Full-Act (Ch01-10) POV Gate Status: PENDING_ACTUAL_CH09_10_MEASUREMENT")
+
+    ledger_ok, ledger_errs = cross_check_ledger(ledger_path, chapter_stats, total_body_hz, shen_hz, other_hz)
+    print(f"\n=== LEDGER CROSS-CHECK ({ledger_path.name}) ===")
+    print(f"  LedgerMatch: {ledger_ok}")
+    if ledger_errs:
+        for e in ledger_errs:
+            print(f"  LEDGER ERROR: {e}")
+        all_ok = False
+
     print(f"\nOVERALL_PASS: {all_ok}")
     return 0 if all_ok else 1
 
