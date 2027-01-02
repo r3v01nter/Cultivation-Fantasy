@@ -1,6 +1,6 @@
-=== V10.5 VOL01 ACT-1 (CH001-010) STRICT AUTOMATED CHECK ===
+=== V10.5 VOL01 ACT-1 (CH001-010) STRICT AUTOMATED CHECK (SEMANTIC POV v2) ===
 Environment: Python 3.14.10 | Windows-11-10.0.26300-SP0
-Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
+Script SHA-256: 494a55d8b6fac07094341fe191e8ce79e130de387215fee573e78e4194d3ddb4
 
 [ch_001.md] SHA-256: 6c3124fbf515c8f8b99473582b54ac5a5e1eed7201de10a1d1816eac00544f4f
   Bytes: 11767 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -10,7 +10,7 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=3455 (100.0%) | SumOK: True
+  POV segments: [Shen:3455] | Agg: Shen=3455 (100.0%) | DelimOcc=1 each | SumOK: True
 
 [ch_002.md] SHA-256: 555ac0e8dc9fcb6e77b9f801f66b34abf3e493204e6b5efded1107e46f6845ed
   Bytes: 12546 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -20,7 +20,7 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=2593 (70.3%) | Zhou=1097 (29.7%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:2593 -> Zhou:1097] | Agg: Shen=2593 (70.3%) | Zhou=1097 (29.7%) | DelimOcc=1 each | SumOK: True
 
 [ch_003.md] SHA-256: 26a42a26071b5abac0f1951c93ee9f6f06e7b609e389f7cb0cb6c0fd7a5a4421
   Bytes: 12998 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -30,37 +30,37 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=2557 (66.6%) | Lu=1284 (33.4%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:2557 -> Lu:1284] | Agg: Shen=2557 (66.6%) | Lu=1284 (33.4%) | DelimOcc=1 each | SumOK: True
 
-[ch_004.md] SHA-256: 12a83f059d18915fca06a97666b2d5fc6761823011ab2508767ac9584bf0a6a3
-  Bytes: 11329 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
-  Hanzi (body): 3360 | Hanzi (incl title): 3375 | Non-ws chars (body): 3726
+[ch_004.md] SHA-256: 508da3842bb8ee482846220292cbbd4de53c5be43357a6ce1402cfe266a52282
+  Bytes: 11470 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3404 | Hanzi (incl title): 3419 | Non-ws chars (body): 3773
   Hanzi in [3000, 4000]: True
   ASCII words count: 0 []
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=3360 (100.0%) | SumOK: True
+  POV segments: [Shen:3404] | Agg: Shen=3404 (100.0%) | DelimOcc=1 each | SumOK: True
 
-[ch_005.md] SHA-256: 51d63346d6c86828042e2991696e13676f4ce8b23654955325aaa0c5156b3d09
-  Bytes: 11110 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
-  Hanzi (body): 3254 | Hanzi (incl title): 3267 | Non-ws chars (body): 3655
+[ch_005.md] SHA-256: c6e4d3765708b22c18de38f27daeb6691ff0ccceddbde245b09017c22e26e4aa
+  Bytes: 10906 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3188 | Hanzi (incl title): 3201 | Non-ws chars (body): 3585
   Hanzi in [3000, 4000]: True
   ASCII words count: 0 []
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=2058 (63.2%) | Zhang=1196 (36.8%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:1772 -> LinYue:220 -> Zhang:1196] | Agg: Shen=1772 (55.6%) | LinYue=220 (6.9%) | Zhang=1196 (37.5%) | DelimOcc=1 each | SumOK: True
 
-[ch_006.md] SHA-256: 6b01d46be0a58c710c87875a6d3d6e3c090ff6883b9a8dc7aaab31fb0eba4102
-  Bytes: 10036 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
-  Hanzi (body): 3007 | Hanzi (incl title): 3017 | Non-ws chars (body): 3302
+[ch_006.md] SHA-256: a3a2579c65f13c6700d9b6c6e6e52fe4c01bb3dedffded34370a7fa00dde7ae6
+  Bytes: 10277 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3077 | Hanzi (incl title): 3087 | Non-ws chars (body): 3381
   Hanzi in [3000, 4000]: True
   ASCII words count: 0 []
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: LaoShi=1123 (37.3%) | Shen=1884 (62.7%) | DelimOcc=1 | SumOK: True
+  POV segments: [LaoShi:1710 -> Shen:1115 -> LaoShi:252] | Agg: LaoShi=1962 (63.8%) | Shen=1115 (36.2%) | DelimOcc=1 each | SumOK: True
 
 [ch_007.md] SHA-256: 90e8c8c84b2bca2473a3b6379aa63450e223893e7c2166fea03174021c2272c6
   Bytes: 10755 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -70,7 +70,7 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Wen=3204 (100.0%) | SumOK: True
+  POV segments: [Wen:3204] | Agg: Wen=3204 (100.0%) | DelimOcc=1 each | SumOK: True
 
 [ch_008.md] SHA-256: 9eb7794a32c1d6cf86b685427485b995a1c016d3e1c00212d31311f80ad63eef
   Bytes: 10987 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -80,7 +80,7 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=1879 (57.7%) | Qu=1379 (42.3%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:1879 -> Qu:1379] | Agg: Shen=1879 (57.7%) | Qu=1379 (42.3%) | DelimOcc=1 each | SumOK: True
 
 [ch_009.md] SHA-256: c586fc744f00b68c08bbc6a096523fb4df5736672fc3c7691234bddc761e279d
   Bytes: 11569 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
@@ -90,23 +90,23 @@ Script SHA-256: a88130ec3d4229624154c2f3f6714c339832b653ef5f8979c2384799608fa0fe
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=2980 (87.1%) | Xu=442 (12.9%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:2980 -> Xu:442] | Agg: Shen=2980 (87.1%) | Xu=442 (12.9%) | DelimOcc=1 each | SumOK: True
 
-[ch_010.md] SHA-256: dfc9a0845f7b646995e6204d3aea22e2cd85a9d6c1f1a4f5a64b65fab2c4cb82
-  Bytes: 12636 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
-  Hanzi (body): 3775 | Hanzi (incl title): 3788 | Non-ws chars (body): 4158
+[ch_010.md] SHA-256: f80e3426bd8004268f3664365ed579f033608ea1065aff19833f466e9c9e0385
+  Bytes: 13190 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3946 | Hanzi (incl title): 3959 | Non-ws chars (body): 4342
   Hanzi in [3000, 4000]: True
   ASCII words count: 0 []
   C-11 hits: 0 []
   Old-bleed / outline-jump hits: 0 []
   Zhou-Xiaoman romance prescreen hits: 0 []
-  POV: Shen=3071 (81.4%) | Zhou=704 (18.6%) | DelimOcc=1 | SumOK: True
+  POV segments: [Shen:3243 -> Zhou:703] | Agg: Shen=3243 (82.2%) | Zhou=703 (17.8%) | DelimOcc=1 each | SumOK: True
 
-=== ACT-1 FINAL POV SPLIT (EXACT BODY HANZI, CH01-10) ===
-  Total body Hanzi: 34266
-  Shen: 23837 (69.56%)
-  Supporting/Heroines: 10429 (30.44%)
-  Breakdown: {'Shen': 23837, 'Zhou': 1801, 'Lu': 1284, 'Zhang': 1196, 'LaoShi': 1123, 'Wen': 3204, 'Qu': 1379, 'Xu': 442}
+=== ACT-1 FINAL POV SPLIT (EXACT BODY HANZI, CH01-10, SEMANTIC v2) ===
+  Total body Hanzi: 34485
+  Shen: 22998 (66.69%)
+  Supporting/Heroines: 11487 (33.31%)
+  Breakdown: {'Shen': 22998, 'Zhou': 1800, 'Lu': 1284, 'LinYue': 220, 'Zhang': 1196, 'LaoShi': 1962, 'Wen': 3204, 'Qu': 1379, 'Xu': 442}
   G-13 Act-1 POV Gate [62.0%-75.0% Shen]: PASS
 
 === FULL LEDGER CROSS-CHECK (ledger_after_ch010.md) ===
