@@ -1,0 +1,92 @@
+=== V10.5 VOL01 CH001-008 STRICT AUTOMATED CHECK ===
+Environment: Python 3.14.10 | Windows-11-10.0.26300-SP0
+Script SHA-256: 99bb0ae8c557e8f898f2b40d3b5e6788e81d511a3e58b1e826c0c403c7bab774
+
+[ch_001.md] SHA-256: 6c3124fbf515c8f8b99473582b54ac5a5e1eed7201de10a1d1816eac00544f4f
+  Bytes: 11767 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3455 | Hanzi (incl title): 3465 | Non-ws chars (body): 3871
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=3455 (100.0%) | SumOK: True
+
+[ch_002.md] SHA-256: 555ac0e8dc9fcb6e77b9f801f66b34abf3e493204e6b5efded1107e46f6845ed
+  Bytes: 12546 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3690 | Hanzi (incl title): 3699 | Non-ws chars (body): 4131
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=2593 (70.3%) | Zhou=1097 (29.7%) | DelimOcc=1 | SumOK: True
+
+[ch_003.md] SHA-256: 26a42a26071b5abac0f1951c93ee9f6f06e7b609e389f7cb0cb6c0fd7a5a4421
+  Bytes: 12998 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3841 | Hanzi (incl title): 3851 | Non-ws chars (body): 4278
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=2557 (66.6%) | Lu=1284 (33.4%) | DelimOcc=1 | SumOK: True
+
+[ch_004.md] SHA-256: 12a83f059d18915fca06a97666b2d5fc6761823011ab2508767ac9584bf0a6a3
+  Bytes: 11329 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3360 | Hanzi (incl title): 3375 | Non-ws chars (body): 3726
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=3360 (100.0%) | SumOK: True
+
+[ch_005.md] SHA-256: f214558c8227955e91fedc27a9591fd97d818fe42524fca5c7c31a508f1167ef
+  Bytes: 10963 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3213 | Hanzi (incl title): 3226 | Non-ws chars (body): 3606
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=2017 (62.8%) | Zhang=1196 (37.2%) | DelimOcc=1 | SumOK: True
+
+[ch_006.md] SHA-256: 3a432ad5e1e674e7b43a2f8920cacddf7bd45b5b6e746a65ed3c34b632276d9f
+  Bytes: 10036 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3007 | Hanzi (incl title): 3017 | Non-ws chars (body): 3302
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: LaoShi=1123 (37.3%) | Shen=1884 (62.7%) | DelimOcc=1 | SumOK: True
+
+[ch_007.md] SHA-256: c2fe234d7a2508461b9260979b9aca759c0ea284b5b4bab0934392fb92e36f19
+  Bytes: 10695 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3188 | Hanzi (incl title): 3202 | Non-ws chars (body): 3517
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Wen=3188 (100.0%) | SumOK: True
+
+[ch_008.md] SHA-256: 7aaf0535b91ce9afbe89849e33208ca0f6a9d2933eccc5ce73878bc36de4d144
+  Bytes: 10975 (<=30720: True) | UTF-8 no-BOM: True | Pure LF: True
+  Hanzi (body): 3255 | Hanzi (incl title): 3267 | Non-ws chars (body): 3611
+  Hanzi in [3000, 4000]: True
+  ASCII words count: 0 []
+  C-11 hits: 0 []
+  Old-bleed / outline-jump hits: 0 []
+  Zhou-Xiaoman romance prescreen hits: 0 []
+  POV: Shen=1876 (57.6%) | Qu=1379 (42.4%) | DelimOcc=1 | SumOK: True
+
+=== CUMULATIVE POV SPLIT (EXACT BODY HANZI, CH01-08 ONLY) ===
+  Total body Hanzi: 27009
+  Shen: 17742 (65.69%)
+  Supporting/Heroines: 9267 (34.31%)
+  Breakdown: {'Shen': 17742, 'Zhou': 1097, 'Lu': 1284, 'Zhang': 1196, 'LaoShi': 1123, 'Wen': 3188, 'Qu': 1379}
+  Full-Act (Ch01-10) POV Gate Status: PENDING_ACTUAL_CH09_10_MEASUREMENT
+
+OVERALL_PASS: True
